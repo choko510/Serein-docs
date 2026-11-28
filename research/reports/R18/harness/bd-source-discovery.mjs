@@ -50,7 +50,10 @@ try{
  snapshot.sort((a,b)=>a.id<b.id?-1:a.id>b.id?1:0);
  assert.equal(new Set(snapshot.map(x=>x.id)).size,snapshot.length,'duplicate store IDs');
  writeFileSync(join(out,'store-snapshot.json'),JSON.stringify(snapshot,null,2)+'\n');
+ const aliases={"Updated ImageFolder":["ImageFolder","1070"],"Updated GifCaptioner":["GifCaptioner","1074"],"Updated BetterTTS":["BetterTTS","1188"],"Updated BypassBlockedOrIgnored":["BypassBlockedOrIgnored","1262"],"Updated NoSpotifyPause":["NoSpotifyPause","1269"],"Updated VideoCompressor":["VideoCompressor","1410"],"Updated AutoSwitchStatus":["AutoSwitchStatus","1459"]};
  const queue=fixture.names.map(name=>{
+   const alias=aliases[name];
+   if(alias){const candidates=snapshot.filter(x=>x.name===alias[0]&&x.id===alias[1]);return {name,match:'reviewed-store-display-prefix',candidates};}
    const exact=snapshot.filter(x=>x.name===name), normalized=snapshot.filter(x=>norm(x.name)===norm(name));
    const candidates=exact.length?exact:normalized;
    return {name,match:exact.length?'exact':'normalized',candidates};
