@@ -4224,20 +4224,20 @@ Inspect parent/child blobs or local Git for these. Binary/rename-only records no
 <!-- upstream-patch-ledger:start -->
 ```tsv
 sha	parents	subject	status	files	complete	missing	partial	fingerprint
-e60412215a2dcae837e8b41b2365cee80208ec5c	1	docs(issues): explain voice and frame diagnostic collection	pending					
-54ddffc8092bc55b45b7d8918040e23c3a95c37b	1	fix(voice): play the leave cue when hanging up a joined call (#699)	pending					
-e12117ed2df57e4e1ac742a6c61f9f9d2e71dc94	1	feat(voice): tap voice channel name label to switch to the channel (#707)	pending					
-04f348092910a77cc317516b25577ad006cb708b	1	fix: repoint stale repo links & mentions (#708)	pending					
-10e4ed46788e3a9117d733df6f856cb49f2b772e	1	chore(extensions): pin catalog to 04f348092910	pending					
-4e57079a047e398dc90e27a946a5206164f2c259	1	fix(ui): count yourself in the group DM member subtitle	pending					
-1d688495ec1eda6e387044e88b94fd8e3853036b	1	feat(voice): play stream cues for remote Go Live and new viewers	pending					
-acafb4b957708d4db2e256f22c8a574920b9a182	1	fix(presence): show non-friend DM recipients' status from shared guilds (#700)	pending					
-c0033baa0738dd985129bd01a2c48be93bdf30e8	1	fix(audio): play M4A/AAC/FLAC attachments and stop buffering stalls (#703)	pending					
-aa5a691fdbc60e7404e0bfaec2cd403a2bffec89	1	feat(ui): let an opened avatar zoom down to its chip size (#678)	pending					
-c75717c918004da741dce6de36c678aa1c60cbfb	1	build(flatpak): bump GNOME runtime to 51 and gtk4 to 0.11.5	pending					
-044c1b34d1a68d9e9090f9f39e8d2f0c5c2cece4	1	fix(nix): keep bundled libopus symbols local to the executable (#712)	pending					
-0164e129b174a9b464a82eff908f516508eca4c8	1	fix(voice): keep the camera preview alive and turn call errors into toasts	pending					
-e2788f2cc588277f8b5437b2d7e96d304550d252	1	fix(tray): exit on system close while hidden and quit on Ctrl+Q	pending					
+e60412215a2dcae837e8b41b2365cee80208ec5c	1	docs(issues): explain voice and frame diagnostic collection	scanned	2	2	0	0	6457a73a4589e766
+54ddffc8092bc55b45b7d8918040e23c3a95c37b	1	fix(voice): play the leave cue when hanging up a joined call (#699)	scanned	2	2	0	0	99ec84a60eea5eca
+e12117ed2df57e4e1ac742a6c61f9f9d2e71dc94	1	feat(voice): tap voice channel name label to switch to the channel (#707)	scanned	1	1	0	0	e9c64c5a6f2c376f
+04f348092910a77cc317516b25577ad006cb708b	1	fix: repoint stale repo links & mentions (#708)	scanned	9	9	0	0	84dc1df42ba19437
+10e4ed46788e3a9117d733df6f856cb49f2b772e	1	chore(extensions): pin catalog to 04f348092910	scanned	1	1	0	0	c76280822432c8dc
+4e57079a047e398dc90e27a946a5206164f2c259	1	fix(ui): count yourself in the group DM member subtitle	scanned	1	1	0	0	822be8cd546f121d
+1d688495ec1eda6e387044e88b94fd8e3853036b	1	feat(voice): play stream cues for remote Go Live and new viewers	scanned	13	12	1	0	
+acafb4b957708d4db2e256f22c8a574920b9a182	1	fix(presence): show non-friend DM recipients' status from shared guilds (#700)	scanned	7	7	0	0	53e82d525bd1640a
+c0033baa0738dd985129bd01a2c48be93bdf30e8	1	fix(audio): play M4A/AAC/FLAC attachments and stop buffering stalls (#703)	scanned	18	12	6	0	
+aa5a691fdbc60e7404e0bfaec2cd403a2bffec89	1	feat(ui): let an opened avatar zoom down to its chip size (#678)	scanned	8	8	0	0	2ed2057809525e15
+c75717c918004da741dce6de36c678aa1c60cbfb	1	build(flatpak): bump GNOME runtime to 51 and gtk4 to 0.11.5	scanned	6	6	0	0	f7b6ccd5a05a187e
+044c1b34d1a68d9e9090f9f39e8d2f0c5c2cece4	1	fix(nix): keep bundled libopus symbols local to the executable (#712)	scanned	1	1	0	0	fe5d01fd96db731d
+0164e129b174a9b464a82eff908f516508eca4c8	1	fix(voice): keep the camera preview alive and turn call errors into toasts	scanned	8	8	0	0	ade2eede8753082a
+e2788f2cc588277f8b5437b2d7e96d304550d252	1	fix(tray): exit on system close while hidden and quit on Ctrl+Q	scanned	3	3	0	0	e3d56685b7df992a
 825e8cfd9ab8b3b03b374c9e6fede8dd575f859c	1	fix(ui): redraw toasts as compact neutral cards	pending					
 2465d9d397b68d46a8cb725d09f02b2f45558347	1	test: prune low-signal tests and document test policy	pending					
 3d56e5fb696503f477ac1f2976046611890a8900	1	fix(badges): space detail cards and fill gaming badge progress	pending					
