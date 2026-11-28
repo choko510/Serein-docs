@@ -1909,3 +1909,568 @@ packaging/linux/README.md	modified	1	12	complete-lines	9f2faa8a228e8922	-
 scripts/build-ffmpeg.py	modified	15	6	complete-lines	b9f5c2108ea2ba37	-
 scripts/compare-replay.py	modified	9	0	complete-lines	be9a1eef2dbed809	-
 ```
+
+### PR 25 page 1
+
+rows=2; complete-lines=2; partial-lines=0; missing=0
+
+```tsv
+packaging/ffmpeg/README.md	modified	5	0	complete-lines	92840012729e0f09	-
+scripts/build-ffmpeg.py	modified	1	1	complete-lines	869f902516e42b9d	-
+```
+
+### PR 26 page 1
+
+rows=25; complete-lines=25; partial-lines=0; missing=0
+
+```tsv
+apps/desktop/src/connection/session.rs	modified	507	11	complete-lines	e67439509ae1fd40	-
+apps/desktop/src/screen.rs	modified	244	22	complete-lines	45025b153a7b63ce	-
+assets/licenses/voice/PROVENANCE.md	modified	3	0	complete-lines	2f3462d9fa272101	-
+crates/discord-gateway/src/lib.rs	modified	1	0	complete-lines	b1615c0f9c9afcf8	-
+crates/discord-gateway/src/voice.rs	modified	159	0	complete-lines	f35eb4cf4d6f4a2d	-
+crates/discord-voice/examples/linux_screen.rs	modified	1	1	complete-lines	fc94ee69ab382042	-
+crates/discord-voice/src/screen.rs	modified	466	27	complete-lines	2680fca015ecadfa	-
+crates/discord-voice/src/screen/audio_windows.rs	modified	26	12	complete-lines	a2ac9912f42b72e9	-
+crates/discord-voice/src/screen/capture.rs	modified	2	0	complete-lines	3d7c6185caeb02cb	-
+crates/discord-voice/src/screen/capture_macos.rs	modified	27	5	complete-lines	463ae95743e04e9f	-
+crates/discord-voice/src/screen/capture_windows.rs	modified	93	6	complete-lines	e015f7c439cf2677	-
+crates/discord-voice/src/screen/linux.rs	modified	42	19	complete-lines	a63e7ee8922569e9	-
+crates/discord-voice/src/test_stream.rs	modified	120	13	complete-lines	0a29ea4eec01a3f8	-
+crates/discord-voice/src/transport.rs	modified	367	21	complete-lines	ef298df0a828d622	-
+crates/discord-voice/src/video_encode.rs	modified	247	50	complete-lines	45b9ffb31fd07d8d	-
+crates/discord-voice/tests/native/test_video_queries.py	modified	58	5	complete-lines	8135c00c1e86f5f5	-
+crates/discord-voice/tests/native/video_amf_control_test.c	added	360	0	complete-lines	0dddf501deb753f0	-
+crates/discord-voice/tests/native/video_encode_timing_test.c	modified	108	0	complete-lines	6d57a51a343acb96	-
+crates/platform/src/video/video_encode_ffmpeg.c	modified	77	19	complete-lines	766a72dcd0abf164	-
+crates/platform/src/video/video_encode_ffmpeg.h	modified	18	0	complete-lines	2afbfe04690f750b	-
+docs/performance.md	modified	43	0	complete-lines	f24d603803a1743b	-
+docs/voice.md	modified	16	0	complete-lines	a0352db21258bc76	-
+packaging/ffmpeg/README.md	modified	10	1	complete-lines	68e7617f71c0a590	-
+packaging/ffmpeg/test_bundle.py	modified	10	0	complete-lines	7ea10dcfa741bae8	-
+scripts/build-ffmpeg.py	modified	177	0	complete-lines	062c4c00e13cca7a	-
+```
+
+### PR 27 page 1
+
+rows=42; complete-lines=40; partial-lines=0; missing=2
+
+```tsv
+apps/desktop/examples/profile_preview.rs	modified	31	5	complete-lines	b773ed19f6d69472	-
+apps/desktop/src/connection.rs	modified	10	0	complete-lines	575defe251d969bb	-
+apps/desktop/src/connection/lanes.rs	modified	256	0	complete-lines	b33f2f0d1a6443d6	-
+apps/desktop/src/connection/session.rs	modified	39	2	complete-lines	48777872b0b1f113	-
+apps/desktop/src/desktop_commands.rs	modified	9	0	complete-lines	b26aafc88cf329e1	-
+apps/desktop/src/desktop_frame.rs	modified	15	0	complete-lines	6c55fa7fe9bfbdd6	-
+crates/client-core/src/channel_actions.rs	modified	7	0	complete-lines	6cc1f62440646344	-
+crates/client-core/src/commands.rs	modified	12	0	complete-lines	09c78b3a86546bf1	-
+crates/client-core/src/events.rs	modified	4	0	complete-lines	cbe94f02849620fe	-
+crates/client-core/src/lib.rs	modified	5	0	complete-lines	d4d87be6d30e50d2	-
+crates/client-core/src/navigation.rs	modified	135	3	complete-lines	bc68c152a13b8f26	-
+crates/client-core/src/notifications.rs	modified	94	60	complete-lines	3efd73bed776d553	-
+crates/client-core/src/personal_channels.rs	modified	119	91	complete-lines	2d356681ad116dae	-
+crates/client-core/src/preferences_sync.rs	added	2305	0	complete-lines	2bdd6c7dc08fce6f	-
+crates/client-core/src/reducer.rs	modified	5	1	complete-lines	08431b6a11e5c3d7	-
+crates/client-core/src/server_actions.rs	modified	141	102	complete-lines	1be09d34f910f117	-
+crates/client-core/src/trail.rs	modified	1	0	complete-lines	b61363b3cedfd268	-
+crates/discord-api/src/channel_actions.rs	modified	2	2	complete-lines	203b7d7b0329c986	-
+crates/discord-api/src/commands.rs	modified	8	0	complete-lines	96bbc145ef12c073	-
+crates/discord-api/src/lib.rs	modified	1	0	complete-lines	f5e8078486c7e1ef	-
+crates/discord-api/src/preferences_sync.rs	added	135	0	complete-lines	a51697d3a56be38c	-
+crates/discord-gateway/src/lib.rs	modified	77	61	complete-lines	b1227fcf37e15423	-
+crates/discord-protocol/src/notifications.rs	modified	137	14	complete-lines	329831db69c278e0	-
+crates/model/src/guild_preferences.rs	added	95	0	complete-lines	87095490360b4b36	-
+crates/model/src/lib.rs	modified	1	0	complete-lines	0433aa3eb8ff87e8	-
+crates/ui/src/browse_channels.rs	modified	1255	280	complete-lines	1bd7b9c1455254c5	-
+crates/ui/src/categories.rs	modified	80	37	complete-lines	c74e6c4d99edeb5c	-
+crates/ui/src/channel_menu.rs	modified	105	67	complete-lines	501c6034598660ac	-
+crates/ui/src/extension_admin_actions.rs	modified	141	26	complete-lines	6eac8200e5a3a5d6	-
+crates/ui/src/lib.rs	modified	1	0	complete-lines	3994027d749d5d05	-
+crates/ui/src/panels.rs	modified	14	1	complete-lines	6504b38db2328438	-
+crates/ui/src/server_notification_tests.rs	modified	171	107	complete-lines	7f80f378c5f5c92b	-
+crates/ui/src/server_notifications.rs	modified	25	37	complete-lines	784a6c96c489b830	-
+crates/ui/src/view.rs	modified	71	19	complete-lines	6924558cdf4e4121	-
+docs/discord-compatibility.md	modified	27	0	complete-lines	56c8f378c746c7c2	-
+docs/performance.md	modified	72	0	complete-lines	82212e6d1e42d7ef	-
+docs/pr-evidence/channel-preferences/README.md	added	82	0	complete-lines	45ee595ea898013e	-
+docs/pr-evidence/channel-preferences/after.png	added	0	0	missing	-	-
+docs/pr-evidence/channel-preferences/before.png	added	0	0	missing	-	-
+docs/storage-policy.md	modified	15	0	complete-lines	41c505f616f94e0b	-
+fuzz/fuzz_targets/decode.rs	modified	4	1	complete-lines	1eb92ca74a9786c0	-
+fuzz/fuzz_targets/state_transitions.rs	modified	43	15	complete-lines	fbbeab3bfa3ce34c	-
+```
+
+### PR 28 page 1
+
+rows=47; complete-lines=45; partial-lines=0; missing=2
+
+```tsv
+apps/desktop/examples/profile_preview.rs	modified	4	1	complete-lines	60db52229b4bfda0	-
+apps/desktop/src/connection.rs	modified	94	0	complete-lines	eccc87aa7539c312	-
+apps/desktop/src/connection/session.rs	modified	9	1	complete-lines	2fef092b045d9285	-
+apps/desktop/src/desktop_events.rs	modified	3	0	complete-lines	1265cac6ceb28d5b	-
+apps/desktop/src/desktop_frame.rs	modified	6	0	complete-lines	9f1f05f34f0acc25	-
+apps/desktop/src/sign_in.rs	modified	4	0	complete-lines	953a512c0c9db99d	-
+crates/client-core/src/screen.rs	modified	27	1	complete-lines	698a7cc5f3fe5822	-
+crates/discord-gateway/Cargo.toml	modified	3	0	complete-lines	bfcfc9fc59ea26a1	-
+crates/discord-gateway/src/connection_diagnostics.rs	added	182	0	complete-lines	28cf70ec8a3110b0	-
+crates/discord-gateway/src/lib.rs	modified	399	68	complete-lines	3c61be2dfc5e55a0	-
+crates/discord-gateway/src/member_search.rs	modified	244	24	complete-lines	6423994f0320b399	-
+crates/discord-gateway/src/outgoing.rs	added	885	0	complete-lines	a860360d1720ae38	-
+crates/discord-gateway/src/recovery_tests.rs	modified	380	0	complete-lines	c87911164c60cc7a	-
+crates/discord-voice/build.rs	added	7	0	complete-lines	05ddab8ad5846db6	-
+crates/discord-voice/examples/linux_screen.rs	modified	4	4	complete-lines	c43523187b9832a5	-
+crates/discord-voice/src/screen.rs	modified	58	0	complete-lines	cf9b442b5a43e315	-
+crates/discord-voice/src/screen/audio_linux.rs	modified	52	6	complete-lines	18b9cbfdaf561ce7	-
+crates/discord-voice/src/screen/audio_windows.rs	modified	186	32	complete-lines	28c33ae8244618af	-
+crates/discord-voice/src/screen/capture.rs	modified	1	0	complete-lines	f2f561def549ee92	-
+crates/discord-voice/src/screen/capture_macos.rs	modified	272	31	complete-lines	ea6fcb64ad4ea6c9	-
+crates/discord-voice/src/screen/capture_windows.rs	modified	39	4	complete-lines	10ae4cc4f981e5a8	-
+crates/discord-voice/src/screen/linux.rs	modified	51	8	complete-lines	fc37f4a7f881c2af	-
+crates/discord-voice/src/screen/portal_linux.rs	modified	34	0	complete-lines	7b3c4a64c84699c2	-
+crates/discord-voice/src/test_stream.rs	modified	3	1	complete-lines	738d64005585b7e4	-
+crates/discord-voice/src/transport.rs	modified	96	20	complete-lines	3ec9efab60aa83bc	-
+crates/ui/locales/cs/main.ftl	modified	6	0	complete-lines	69549f6dee7b1e13	-
+crates/ui/locales/de/main.ftl	modified	6	0	complete-lines	71e2482c73d1de6c	-
+crates/ui/locales/en-US/main.ftl	modified	6	0	complete-lines	a56da66ba5286e56	-
+crates/ui/locales/es/main.ftl	modified	6	0	complete-lines	2518c97d3925c6f8	-
+crates/ui/locales/fr/main.ftl	modified	6	0	complete-lines	b1885ab49887bc13	-
+crates/ui/locales/it/main.ftl	modified	6	0	complete-lines	dad08c6fbb3d3125	-
+crates/ui/locales/ja/main.ftl	modified	6	0	complete-lines	3ac008d43b8df23b	-
+crates/ui/locales/pl/main.ftl	modified	6	0	complete-lines	0b89e6ab0cf31449	-
+crates/ui/locales/pt-BR/main.ftl	modified	6	0	complete-lines	072dca635806d11c	-
+crates/ui/locales/ru/main.ftl	modified	6	0	complete-lines	04d65d8fc4c6bfdb	-
+crates/ui/locales/tr/main.ftl	modified	6	0	complete-lines	ed2f419704db3a9c	-
+crates/ui/locales/zh-CN/main.ftl	modified	6	0	complete-lines	8ce2cdd033107988	-
+crates/ui/locales/zh-TW/main.ftl	modified	6	0	complete-lines	3b0ce83f2bf26eef	-
+crates/ui/src/lib.rs	modified	13	0	complete-lines	a350fa886725db64	-
+crates/ui/src/screen.rs	modified	37	11	complete-lines	e7d4d2d4027e006d	-
+crates/ui/src/updates.rs	modified	14	3	complete-lines	a52e07d86ba42b63	-
+docs/discord-compatibility.md	modified	38	0	complete-lines	c7b0204accac1539	-
+docs/performance.md	modified	17	0	complete-lines	4ce804991990619c	-
+docs/pr-evidence/gateway-audio/README.md	added	90	0	complete-lines	ee78f8e5f01de28f	-
+docs/pr-evidence/gateway-audio/after.png	added	0	0	missing	-	-
+docs/pr-evidence/gateway-audio/before.png	added	0	0	missing	-	-
+docs/storage-policy.md	modified	17	0	complete-lines	30ed54459b077b74	-
+```
+
+### PR 29 page 1
+
+rows=47; complete-lines=41; partial-lines=0; missing=6
+
+```tsv
+apps/desktop/src/screen.rs	modified	55	7	complete-lines	f0d734f88a8ced70	-
+crates/model/src/application_commands.rs	modified	109	15	complete-lines	b3c9ba7327922076	-
+crates/ui/locales/cs/main.ftl	modified	405	0	complete-lines	f383672af54ff088	-
+crates/ui/locales/de/main.ftl	modified	411	0	complete-lines	2dd6c0f80ad625c4	-
+crates/ui/locales/en-US/main.ftl	modified	383	0	complete-lines	83aae895f4a7326e	-
+crates/ui/locales/es/main.ftl	modified	411	0	complete-lines	bc32bf051de731ea	-
+crates/ui/locales/fr/main.ftl	modified	411	0	complete-lines	e1046f7920131204	-
+crates/ui/locales/it/main.ftl	modified	411	0	complete-lines	c2e0fb3d30862814	-
+crates/ui/locales/ja/main.ftl	modified	411	0	complete-lines	5c19409d010fca06	-
+crates/ui/locales/pl/main.ftl	modified	411	0	complete-lines	01738c13d00a6c6c	-
+crates/ui/locales/pt-BR/main.ftl	modified	411	0	complete-lines	ddcb4f5f5b9b97e0	-
+crates/ui/locales/ru/main.ftl	modified	411	0	complete-lines	9d2c61c9b8ec1592	-
+crates/ui/locales/tr/main.ftl	modified	411	0	complete-lines	ec1c171e161a5500	-
+crates/ui/locales/zh-CN/main.ftl	modified	407	0	complete-lines	e2f3c9cea2dd59d5	-
+crates/ui/locales/zh-TW/main.ftl	modified	407	0	complete-lines	42e6b1b8613528bd	-
+crates/ui/src/attachments.rs	modified	258	28	complete-lines	537b0a677a8bac67	-
+crates/ui/src/browse_channels.rs	modified	755	141	complete-lines	34f17871a94e77c4	-
+crates/ui/src/channel_menu.rs	modified	71	1	complete-lines	ddbac9b19342a358	-
+crates/ui/src/community.rs	modified	241	202	complete-lines	43ff87facb5cee56	-
+crates/ui/src/composer.rs	modified	221	27	complete-lines	6f62f7ad22f98019	-
+crates/ui/src/design.rs	modified	5	0	complete-lines	aa8ba114bf87144a	-
+crates/ui/src/dialog.rs	modified	63	4	complete-lines	b3f9eb0e5d8dd2d5	-
+crates/ui/src/mfa.rs	modified	387	43	complete-lines	78570daf443d50f3	-
+crates/ui/src/mod_view.rs	modified	168	4	complete-lines	e3b32d892d7f8b0e	-
+crates/ui/src/onboarding.rs	modified	171	2	complete-lines	90ed043538b3856e	-
+crates/ui/src/post_menu.rs	modified	23	3	complete-lines	a30dea706826f377	-
+crates/ui/src/privacy_settings.rs	modified	509	118	complete-lines	f826eb9431132c69	-
+crates/ui/src/profiles.rs	modified	74	16	complete-lines	eeab25a9407fd0ac	-
+crates/ui/src/screen.rs	modified	167	16	complete-lines	15fba3b9e831b43c	-
+crates/ui/src/server_settings.rs	modified	249	8	complete-lines	318203a0743c8b4b	-
+crates/ui/src/settings.rs	modified	1042	74	complete-lines	3f7f4ea891358d9c	-
+crates/ui/src/slash_builtin.rs	modified	177	22	complete-lines	3a9facaec06a8f3d	-
+crates/ui/src/slash_commands.rs	modified	203	23	complete-lines	1f5a249eeffaa00f	-
+crates/ui/src/timeline.rs	modified	141	5	complete-lines	00e020821d239c0b	-
+crates/ui/src/timeline/row.rs	modified	9	7	complete-lines	82cc89dc22cd7728	-
+crates/ui/src/user_direct.rs	modified	74	4	complete-lines	7d6f72cbdd06904a	-
+crates/ui/src/video.rs	modified	113	7	complete-lines	55334281e92ebca2	-
+crates/ui/src/view.rs	modified	17	6	complete-lines	4f589e17038f2a78	-
+crates/ui/src/voice.rs	modified	660	170	complete-lines	3aafa8c91006bda9	-
+docs/performance.md	modified	23	0	complete-lines	2e0478f9abc4519a	-
+docs/pr-evidence/desktop-ui-polish/README.md	added	44	0	complete-lines	ae48177a8b2be5a8	-
+docs/pr-evidence/desktop-ui-polish/compact-after.png	added	0	0	missing	-	-
+docs/pr-evidence/desktop-ui-polish/compact-before.png	added	0	0	missing	-	-
+docs/pr-evidence/desktop-ui-polish/search-after.png	added	0	0	missing	-	-
+docs/pr-evidence/desktop-ui-polish/search-before.png	added	0	0	missing	-	-
+docs/pr-evidence/desktop-ui-polish/stage-after.png	added	0	0	missing	-	-
+docs/pr-evidence/desktop-ui-polish/stage-before.png	added	0	0	missing	-	-
+```
+
+### PR 30 page 1
+
+rows=39; complete-lines=37; partial-lines=0; missing=2
+
+```tsv
+.github/release/check.mjs	modified	2	2	complete-lines	7f6a6b669eb27b01	-
+.github/release/notes.mjs	modified	2	2	complete-lines	5898202ddc45eff5	-
+.github/workflows/ci.yml	modified	2	2	complete-lines	0657d3f43402d9e1	-
+.github/workflows/release.yml	modified	1	1	complete-lines	a778057d87c9ddd6	-
+.github/workflows/windows-installers.yml	modified	2	1	complete-lines	bd2c562dc562c3d1	-
+THIRD_PARTY_NOTICES.md	modified	1	1	complete-lines	5afe0bbe92a374ba	-
+apps/desktop/src/updater.rs	modified	7	3	complete-lines	3133f274334a85b2	-
+apps/desktop/src/updater_install.rs	modified	9	0	complete-lines	8a9ea6a9f7a0e6f8	-
+apps/desktop/src/voice.rs	modified	11	0	complete-lines	09be1db30781bd74	-
+assets/licenses/voice/PROVENANCE.md	modified	3	3	complete-lines	8994d465ff258e1c	-
+crates/discord-voice/src/camera.rs	modified	434	7	complete-lines	9432ff763aecb1fd	-
+crates/discord-voice/src/video_encode.rs	modified	6	0	complete-lines	c1f89e7b4fc4436e	-
+crates/discord-voice/tests/native/test_video_queries.py	modified	1	1	complete-lines	32fa18da546cad6e	-
+crates/local-store/src/lib.rs	modified	44	0	complete-lines	ea2bb89b12b81f81	-
+crates/model/src/voice_settings.rs	modified	24	0	complete-lines	748861f4e6a2ae16	-
+crates/platform/build.rs	modified	9	1	complete-lines	71df72f57f4d6eb1	-
+crates/platform/src/video/denoise.rs	added	133	0	complete-lines	82a43bbf9c7564d1	-
+crates/platform/src/video/mod.rs	modified	2	0	complete-lines	cd9b7c2b36fcad6b	-
+crates/platform/src/video/video_denoise.c	added	95	0	complete-lines	54976bb28dd7af9d	-
+crates/ui/locales/en-US/main.ftl	modified	11	0	complete-lines	d9cc5e7e083afcbf	-
+crates/ui/src/lib.rs	modified	3	0	complete-lines	2ce309130bd2dec6	-
+crates/ui/src/voice.rs	modified	181	1	complete-lines	b705f113a064b050	-
+docs/pr-evidence/webcam-denoising/README.md	added	70	0	complete-lines	18388d8e36b4d03e	-
+docs/pr-evidence/webcam-denoising/after.png	added	0	0	missing	-	-
+docs/pr-evidence/webcam-denoising/before.png	added	0	0	missing	-	-
+docs/voice.md	modified	10	0	complete-lines	8d8ddb10c1125d0f	-
+packaging/ffmpeg/README.md	modified	8	3	complete-lines	f99db356c0feb222	-
+packaging/ffmpeg/bundle.py	modified	3	3	complete-lines	9372d1a193b559fd	-
+packaging/ffmpeg/test_bundle.py	modified	14	3	complete-lines	90347569282d60ff	-
+packaging/flatpak/README.md	modified	1	1	complete-lines	2509c47934fa01b2	-
+packaging/linux/package.py	modified	4	4	complete-lines	fc6880be534b5d8f	-
+packaging/linux/test_package.py	modified	4	4	complete-lines	4cf9fd64b20221f8	-
+packaging/windows/README.md	modified	7	7	complete-lines	33a2b742a7f8725d	-
+packaging/windows/check_update_archive.py	modified	6	6	complete-lines	de206c35e08426a3	-
+packaging/windows/installer.nsi	modified	1	0	complete-lines	1b7be428028d735e	-
+packaging/windows/test_installer.py	modified	2	2	complete-lines	9d5cc59adcbb5fc1	-
+packaging/windows/test_update_archive.py	modified	7	7	complete-lines	940047c2a51a3095	-
+scripts/build-ffmpeg.py	modified	14	4	complete-lines	d7aa7ce853217988	-
+tools/xtask/src/main.rs	modified	1	0	complete-lines	f03cafc4809532d0	-
+```
+
+### PR 31 page 1
+
+rows=51; complete-lines=51; partial-lines=0; missing=0
+
+```tsv
+apps/desktop/src/connection.rs	modified	185	32	complete-lines	9f7d94d3e15724d3	-
+apps/desktop/src/connection/events.rs	modified	173	23	complete-lines	d21454ec4d6d3778	-
+apps/desktop/src/connection/session.rs	modified	83	20	complete-lines	060b57ec2b3d6336	-
+apps/desktop/src/desktop_events.rs	modified	35	5	complete-lines	d3509e6096f6c607	-
+apps/desktop/src/desktop_frame.rs	modified	1	0	complete-lines	82af85ab97c56c64	-
+apps/desktop/src/extension_app.rs	modified	1	0	complete-lines	82af85ab97c56c64	-
+crates/client-core/src/auth.rs	modified	6	0	complete-lines	a8803478db1a4dbc	-
+crates/client-core/src/events.rs	modified	8	0	complete-lines	3764d6da47a62853	-
+crates/client-core/src/lib.rs	modified	3	0	complete-lines	31011c2d69ce1c77	-
+crates/client-core/src/member_identity.rs	added	341	0	complete-lines	5aa6f79c1cd08712	-
+crates/client-core/src/member_list.rs	modified	1	0	complete-lines	bbed54c99baf307f	-
+crates/client-core/src/member_search.rs	modified	22	1	complete-lines	dc13a1462d2c9807	-
+crates/client-core/src/navigation.rs	modified	8	0	complete-lines	bb942fb8a235541b	-
+crates/client-core/src/permissions.rs	modified	10	23	complete-lines	f8874920feb03513	-
+crates/client-core/src/permissions_tests.rs	modified	217	2	complete-lines	ab95002c920e241f	-
+crates/client-core/src/reducer.rs	modified	17	2	complete-lines	f022fec74286edcb	-
+crates/client-core/src/resident.rs	modified	1	0	complete-lines	5b7c4d6c65e963a9	-
+crates/client-core/src/typing.rs	modified	11	2	complete-lines	3d8ddb032763abf3	-
+crates/client-core/src/user_actions.rs	modified	3	5	complete-lines	dad5db290fd419dd	-
+crates/discord-api/src/command_permissions.rs	modified	2	2	complete-lines	4de3255c7199ba83	-
+crates/discord-api/src/community_admin.rs	modified	1	3	complete-lines	7fa9a01d747f767a	-
+crates/discord-api/src/history.rs	modified	13	5	complete-lines	e029e69afd78e626	-
+crates/discord-api/src/http.rs	modified	111	45	complete-lines	c01ccba865ca9bcf	-
+crates/discord-api/src/interactions.rs	modified	1	1	complete-lines	4eff0020c8d50faa	-
+crates/discord-api/src/lib.rs	modified	216	15	complete-lines	210be45a14978a8c	-
+crates/discord-api/src/proxy_tests.rs	modified	1	1	complete-lines	a3a9d1e6555d2bf6	-
+crates/discord-api/src/rate_limits.rs	added	214	0	complete-lines	514315b9b577ad76	-
+crates/discord-gateway/src/channel_events.rs	modified	1	1	complete-lines	085197adb914ed51	-
+crates/discord-gateway/src/connection_diagnostics.rs	modified	4	0	complete-lines	f0b15fa7912bf466	-
+crates/discord-gateway/src/lib.rs	modified	397	90	complete-lines	029366d5262a275f	-
+crates/discord-gateway/src/member_search.rs	modified	134	0	complete-lines	b94ab1471c03362d	-
+crates/discord-gateway/src/outgoing.rs	modified	136	46	complete-lines	cb60e5abbb69d46e	-
+crates/discord-gateway/src/recovery_tests.rs	modified	284	3	complete-lines	606b363d4aa6d4ff	-
+crates/discord-protocol/src/lib.rs	modified	26	9	complete-lines	6d26d09a56a3df04	-
+crates/discord-protocol/src/member_identity.rs	added	129	0	complete-lines	16e1c433d55622ea	-
+crates/discord-protocol/src/permissions.rs	modified	20	0	complete-lines	b406055e35592b99	-
+crates/discord-protocol/src/ready.rs	modified	22	0	complete-lines	096c3407ad88abc8	-
+crates/discord-protocol/src/typing.rs	modified	52	3	complete-lines	e073f747e37ab4b1	-
+crates/model/src/lib.rs	modified	1	1	complete-lines	591ecca28ab84399	-
+crates/model/src/members.rs	modified	68	1	complete-lines	d1fa04ab85b9d29c	-
+crates/session-cache/src/lib.rs	modified	42	0	complete-lines	958d9131ecf449b6	-
+crates/ui/locales/en-US/main.ftl	modified	2	0	complete-lines	5b9b1fb09593f0c5	-
+crates/ui/src/member_search.rs	modified	14	1	complete-lines	3f95b6bf825acf4b	-
+crates/ui/src/mentions.rs	modified	189	4	complete-lines	9a9f39cce290d272	-
+crates/ui/src/privacy_settings.rs	modified	2	0	complete-lines	eadf3691ceecc35c	-
+crates/ui/src/typing.rs	modified	95	25	complete-lines	f8c1ad1bc22df8aa	-
+docs/discord-compatibility.md	modified	59	0	complete-lines	e0e9454bd0d014cf	-
+docs/performance.md	modified	141	0	complete-lines	8a3953dd0353f009	-
+docs/pr-evidence/connection-reliability/README.md	added	173	0	complete-lines	4222ca135494cd07	-
+fuzz/fuzz_targets/decode.rs	modified	12	0	complete-lines	51413c5d956a8fac	-
+fuzz/fuzz_targets/state_transitions.rs	modified	52	3	complete-lines	db87a1b57c49ada2	-
+```
+
+### PR 32 page 1
+
+rows=49; complete-lines=49; partial-lines=0; missing=0
+
+```tsv
+.github/workflows/ci.yml	modified	1	0	complete-lines	71bd5203eafe71ff	-
+apps/desktop/src/cache.rs	modified	1967	21	complete-lines	288827f243fd091b	-
+apps/desktop/src/connection.rs	modified	27	0	complete-lines	1b5e22b541b1637b	-
+apps/desktop/src/connection/session.rs	modified	4	1	complete-lines	927e2603fa79fdc8	-
+apps/desktop/src/desktop_events.rs	modified	381	11	complete-lines	5469b2e4d5745f12	-
+apps/desktop/src/desktop_frame.rs	modified	6	4	complete-lines	a323de404f8a172e	-
+apps/desktop/src/desktop_history.rs	modified	263	5	complete-lines	39a8e65f32915c19	-
+apps/desktop/src/desktop_startup.rs	modified	10	1	complete-lines	24266780e2193e36	-
+apps/desktop/src/main.rs	modified	87	2	complete-lines	24b679453bd3ac79	-
+crates/client-core/src/events.rs	modified	40	0	complete-lines	8f73ae4efbae107a	-
+crates/client-core/src/expressions.rs	added	286	0	complete-lines	b1317f82498d862c	-
+crates/client-core/src/gifs.rs	modified	82	7	complete-lines	e621ad4af9a3bcb5	-
+crates/client-core/src/history.rs	modified	3	1	complete-lines	ee98cf17104b3c69	-
+crates/client-core/src/lib.rs	modified	21	0	complete-lines	42adfe19890b7f0e	-
+crates/client-core/src/member_identity.rs	modified	439	25	complete-lines	30891a60ed1395bc	-
+crates/client-core/src/member_list.rs	modified	48	2	complete-lines	dc0910cbceac25a6	-
+crates/client-core/src/member_search.rs	modified	54	1	complete-lines	8366f6b8842ee786	-
+crates/client-core/src/navigation.rs	modified	14	14	complete-lines	e3d223223d3c527f	-
+crates/client-core/src/permissions_tests.rs	modified	711	0	complete-lines	10ea95411fb8d97d	-
+crates/client-core/src/reducer.rs	modified	16	1	complete-lines	6ea70bf3b45612cd	-
+crates/client-core/src/resident.rs	modified	375	23	complete-lines	81a8646ad7c266d3	-
+crates/client-core/src/server_display.rs	added	450	0	complete-lines	72b1f5655b888fb6	-
+crates/client-core/src/view_revisions.rs	modified	8	0	complete-lines	67565047f578379b	-
+crates/discord-gateway/src/lib.rs	modified	145	13	complete-lines	204f623412e14cf3	-
+crates/discord-gateway/src/member_search.rs	modified	196	19	complete-lines	404f462abd3ba999	-
+crates/discord-protocol/src/lib.rs	modified	94	14	complete-lines	32e76a4d4b4b199e	-
+crates/discord-protocol/src/ready.rs	modified	4	4	complete-lines	a5c06eefa9fe557d	-
+crates/local-store/src/accounts.rs	modified	4	0	complete-lines	5cd41cf8147a96fb	-
+crates/local-store/src/expression_catalog.rs	added	824	0	complete-lines	2a64ddac295651a6	-
+crates/local-store/src/history.rs	modified	253	1	complete-lines	88e503626464c73f	-
+crates/local-store/src/lib.rs	modified	6	2	complete-lines	561e2dcd4470f07c	-
+crates/local-store/src/member_displays.rs	added	436	0	complete-lines	24f431ca9e07f6b8	-
+crates/local-store/src/schema.rs	modified	32	0	complete-lines	6ec8087956c8c17a	-
+crates/local-store/src/server_displays.rs	added	423	0	complete-lines	6a6a814d5c85317f	-
+crates/model/src/lib.rs	modified	2	2	complete-lines	4d4a88afff3b60a0	-
+crates/model/src/members.rs	modified	30	0	complete-lines	88d554bec9af742a	-
+crates/model/src/navigation.rs	modified	29	0	complete-lines	a785b6fe9df8de79	-
+crates/model/src/reactions.rs	modified	1	1	complete-lines	51b017313618cc2d	-
+crates/model/src/stickers.rs	modified	31	1	complete-lines	4a4f3c813c496dd5	-
+crates/ui/locales/en-US/main.ftl	modified	3	0	complete-lines	ec6d5ce218e28e49	-
+crates/ui/src/command_permissions.rs	modified	8	1	complete-lines	55f8bfb3b779b0d3	-
+crates/ui/src/emoji_picker.rs	modified	86	26	complete-lines	28a5bcde223aa115	-
+crates/ui/src/mentions.rs	modified	100	6	complete-lines	2131252210b76a0b	-
+crates/ui/src/stickers.rs	modified	46	7	complete-lines	dc60db12b7c7406e	-
+docs/performance.md	modified	96	0	complete-lines	84ce0cd9dac47080	-
+docs/pr-evidence/chat-member-loading/README.md	added	70	0	complete-lines	95d9438676e353d1	-
+docs/storage-policy.md	modified	64	0	complete-lines	aa4d91d6fe7d5ffb	-
+fuzz/fuzz_targets/state_transitions.rs	modified	38	4	complete-lines	dae2d557ccaf6bae	-
+tools/replay-bench/src/main.rs	modified	220	0	complete-lines	dac4ea9ac9a9dd14	-
+```
+
+### PR 33 page 1
+
+rows=100; complete-lines=100; partial-lines=0; missing=0
+
+```tsv
+Cargo.lock	modified	1	0	complete-lines	e4e4fe30c9586715	-
+apps/desktop/examples/profile_preview.rs	modified	21	2	complete-lines	ae589afa30ee4662	-
+apps/desktop/src/avatars.rs	modified	161	4	complete-lines	bbd3db6f3cb632f5	-
+apps/desktop/src/cache.rs	modified	2415	235	complete-lines	71c1de695b1d128b	-
+apps/desktop/src/connection.rs	modified	5	0	complete-lines	e899f14b610dc9a7	-
+apps/desktop/src/connection/session.rs	modified	8	1	complete-lines	6741cff7b8ed90f4	-
+apps/desktop/src/desktop_commands.rs	modified	5	6	complete-lines	3458fdc700fea6ef	-
+apps/desktop/src/desktop_events.rs	modified	34	1	complete-lines	2069da7d1cfe73f5	-
+apps/desktop/src/desktop_frame.rs	modified	2	0	complete-lines	18b4706ca0cf2529	-
+apps/desktop/src/desktop_history.rs	modified	84	13	complete-lines	30865c5480206431	-
+apps/desktop/src/desktop_startup.rs	modified	2	0	complete-lines	dd8d6e64943b81fc	-
+apps/desktop/src/extension_app.rs	modified	5	0	complete-lines	fecba5ef14471118	-
+apps/desktop/src/extension_bridge.rs	modified	1	0	complete-lines	5db525aeec455dec	-
+apps/desktop/src/extension_member_details.rs	modified	2	0	complete-lines	d15ef8967ebf4563	-
+apps/desktop/src/force_sync.rs	added	2974	0	complete-lines	2915d8d974c76e2c	-
+apps/desktop/src/game_activity.rs	modified	1	0	complete-lines	ca6daf8f571f4648	-
+apps/desktop/src/main.rs	modified	5	0	complete-lines	1c31c1b7d49a1210	-
+apps/desktop/src/member_cache_search.rs	added	95	0	complete-lines	eef88ce157fa4a46	-
+apps/desktop/src/post_menu_demo.rs	modified	1	0	complete-lines	ca6daf8f571f4648	-
+apps/desktop/src/server_settings_demo.rs	modified	1	0	complete-lines	ca6daf8f571f4648	-
+apps/desktop/src/sign_in.rs	modified	5	0	complete-lines	58d33aab5eaf550c	-
+crates/client-core/src/account_settings.rs	modified	1	0	complete-lines	ca6daf8f571f4648	-
+crates/client-core/src/application_commands.rs	modified	1	0	complete-lines	ca6daf8f571f4648	-
+crates/client-core/src/archives.rs	modified	2	0	complete-lines	87c2b8387c3b06c7	-
+crates/client-core/src/cached_history.rs	added	71	0	complete-lines	5e99daabe56cb287	-
+crates/client-core/src/channel_actions.rs	modified	3	0	complete-lines	dcdc8bf0c53416d8	-
+crates/client-core/src/community.rs	modified	1	0	complete-lines	ca6daf8f571f4648	-
+crates/client-core/src/community_admin.rs	modified	1	0	complete-lines	ca6daf8f571f4648	-
+crates/client-core/src/events.rs	modified	17	0	complete-lines	f5e9ee76ecab9ddd	-
+crates/client-core/src/force_sync_apply.rs	added	1226	0	complete-lines	a6ac19d0073c6498	-
+crates/client-core/src/force_sync_read.rs	added	291	0	complete-lines	c0d8d632b4324ca3	-
+crates/client-core/src/forum.rs	modified	1	0	complete-lines	ca6daf8f571f4648	-
+crates/client-core/src/gifs.rs	modified	1	0	complete-lines	ca6daf8f571f4648	-
+crates/client-core/src/group_actions.rs	modified	2	0	complete-lines	87c2b8387c3b06c7	-
+crates/client-core/src/lib.rs	modified	16	0	complete-lines	59c2d7b28d6cd67c	-
+crates/client-core/src/member_identity.rs	modified	684	51	complete-lines	42e3c68b510fc4ad	-
+crates/client-core/src/member_list.rs	modified	1	0	complete-lines	5db525aeec455dec	-
+crates/client-core/src/member_search.rs	modified	214	23	complete-lines	82d17d2ad64ac6f2	-
+crates/client-core/src/mfa.rs	modified	1	0	complete-lines	ca6daf8f571f4648	-
+crates/client-core/src/navigation.rs	modified	1	0	complete-lines	fb64a6525b6eaac6	-
+crates/client-core/src/notifications.rs	modified	3	0	complete-lines	c200746df8c48eb2	-
+crates/client-core/src/owned_cosmetics.rs	modified	1	0	complete-lines	ca6daf8f571f4648	-
+crates/client-core/src/permissions.rs	modified	1	2	complete-lines	47a0476a72b0c3bc	-
+crates/client-core/src/permissions_tests.rs	modified	488	0	complete-lines	f6dbd9c9d0abda16	-
+crates/client-core/src/personal_channels.rs	modified	1	0	complete-lines	ca6daf8f571f4648	-
+crates/client-core/src/polls.rs	modified	1	0	complete-lines	ca6daf8f571f4648	-
+crates/client-core/src/preload.rs	modified	1	0	complete-lines	ca6daf8f571f4648	-
+crates/client-core/src/presence.rs	modified	4	0	complete-lines	da004fc71ca9e45b	-
+crates/client-core/src/profile.rs	modified	3	0	complete-lines	c200746df8c48eb2	-
+crates/client-core/src/reactions.rs	modified	2	0	complete-lines	87c2b8387c3b06c7	-
+crates/client-core/src/read_state.rs	modified	1	0	complete-lines	ca6daf8f571f4648	-
+crates/client-core/src/reducer.rs	modified	159	34	complete-lines	103a25ad3aa38b36	-
+crates/client-core/src/replies.rs	modified	2	0	complete-lines	87c2b8387c3b06c7	-
+crates/client-core/src/resident.rs	modified	8	0	complete-lines	8b48d34309e04fc9	-
+crates/client-core/src/server_access.rs	modified	1	0	complete-lines	ca6daf8f571f4648	-
+crates/client-core/src/server_actions.rs	modified	2	0	complete-lines	87c2b8387c3b06c7	-
+crates/client-core/src/server_admin.rs	modified	3	0	complete-lines	c200746df8c48eb2	-
+crates/client-core/src/server_audit_log.rs	modified	1	0	complete-lines	ca6daf8f571f4648	-
+crates/client-core/src/server_display.rs	modified	2	0	complete-lines	9f06d48f8b8e28e3	-
+crates/client-core/src/server_integrations.rs	modified	1	0	complete-lines	ca6daf8f571f4648	-
+crates/client-core/src/server_moderation.rs	modified	1	0	complete-lines	ca6daf8f571f4648	-
+crates/client-core/src/server_profile.rs	modified	1	0	complete-lines	ca6daf8f571f4648	-
+crates/client-core/src/server_roles.rs	modified	1	0	complete-lines	ca6daf8f571f4648	-
+crates/client-core/src/soundboard.rs	modified	1	0	complete-lines	ca6daf8f571f4648	-
+crates/client-core/src/threads.rs	modified	2	0	complete-lines	87c2b8387c3b06c7	-
+crates/client-core/src/typing.rs	modified	2	0	complete-lines	87c2b8387c3b06c7	-
+crates/client-core/src/user_actions.rs	modified	4	0	complete-lines	8b45ebaf8da90b71	-
+crates/client-core/src/voice.rs	modified	8	0	complete-lines	5ae08ac40208b375	-
+crates/discord-api/Cargo.toml	modified	3	0	complete-lines	f11a4d887b5412d0	-
+crates/discord-api/src/force_sync.rs	added	1112	0	complete-lines	4408cd4eaaae09ee	-
+crates/discord-api/src/forum.rs	modified	53	37	complete-lines	b94147f49c6a6c4a	-
+crates/discord-api/src/lib.rs	modified	1	0	complete-lines	fcd6bcb33e00c372	-
+crates/discord-gateway/src/lib.rs	modified	200	8	complete-lines	df07dca9c1bcede9	-
+crates/discord-gateway/src/member_search.rs	modified	187	16	complete-lines	cb119617272967dd	-
+crates/discord-gateway/src/outgoing.rs	modified	110	1	complete-lines	1348c1d72a6f089b	-
+crates/discord-gateway/src/roster.rs	added	743	0	complete-lines	a3c18aefd5f1507f	-
+crates/discord-gateway/src/voice.rs	modified	20	0	complete-lines	9da439e3d9b10200	-
+crates/discord-protocol/src/lib.rs	modified	72	0	complete-lines	b652482a5747cf36	-
+crates/discord-protocol/src/member_identity.rs	modified	44	0	complete-lines	211fdcd5a2ba9d57	-
+crates/discord-protocol/src/relationships.rs	modified	1	0	complete-lines	ca6daf8f571f4648	-
+crates/discord-protocol/src/thread_members.rs	modified	16	1	complete-lines	38716aa3483da029	-
+crates/discord-protocol/src/users.rs	modified	1	0	complete-lines	ca6daf8f571f4648	-
+crates/local-store/src/accounts.rs	modified	1	24	complete-lines	151affc0756060ce	-
+crates/local-store/src/cache_budget.rs	added	828	0	complete-lines	8d163c8e0cb362e1	-
+crates/local-store/src/cache_cleanup.rs	added	287	0	complete-lines	635b9fc54cb304c3	-
+crates/local-store/src/expression_catalog.rs	modified	1	1	complete-lines	aa1156bc41bf1709	-
+crates/local-store/src/history.rs	modified	289	280	complete-lines	b38fadc5154a6dda	-
+crates/local-store/src/lib.rs	modified	35	9	complete-lines	bf0961a8e2d1251e	-
+crates/local-store/src/member_displays.rs	modified	481	26	complete-lines	5d4cd4685f55a4c3	-
+crates/local-store/src/schema.rs	modified	74	2	complete-lines	e295378be28629a9	-
+crates/local-store/src/sync_history.rs	added	1587	0	complete-lines	edd70f0a6b20cdea	-
+crates/model/src/cache_preferences.rs	modified	33	3	complete-lines	a7a98ff473aa68bc	-
+crates/model/src/lib.rs	modified	4	2	complete-lines	9a5b673d4646bdb8	-
+crates/model/src/members.rs	modified	59	6	complete-lines	4bb5a70d866aef3e	-
+crates/model/src/profile.rs	modified	2	0	complete-lines	87c2b8387c3b06c7	-
+crates/model/src/system_messages.rs	modified	2	0	complete-lines	87c2b8387c3b06c7	-
+crates/model/src/users.rs	modified	76	0	complete-lines	5cc917ad70a8939a	-
+crates/session-cache/src/lib.rs	modified	63	0	complete-lines	59395f6b327fe346	-
+crates/test-support/src/lib.rs	modified	16	0	complete-lines	f2d00f0be5a944fd	-
+crates/ui/examples/member_flicker.rs	modified	1	0	complete-lines	ca6daf8f571f4648	-
+```
+
+### PR 34 page 1
+
+rows=47; complete-lines=44; partial-lines=0; missing=3
+
+```tsv
+.github/workflows/ci.yml	modified	12	2	complete-lines	0e0bf443b91e58cc	-
+.github/workflows/release.yml	modified	2	2	complete-lines	ecaaaad8928ae009	-
+Cargo.lock	modified	2	0	complete-lines	703a635735e05263	-
+THIRD_PARTY_NOTICES.md	modified	9	7	complete-lines	77b886c66c836cdf	-
+apps/desktop/src/desktop_startup.rs	modified	6	0	complete-lines	19c324b1e935b891	-
+apps/desktop/src/voice.rs	modified	3	0	complete-lines	08b9e756dbdf7c17	-
+assets/licenses/voice/PROVENANCE.md	modified	12	7	complete-lines	8b96b42b89e9f872	-
+assets/licenses/voice/ffmpeg-COPYING.GPLv2.txt	added	339	0	complete-lines	67583778b1590b69	-
+crates/discord-voice/Cargo.toml	modified	1	0	complete-lines	5e6fecab9add02a5	-
+crates/discord-voice/examples/echo.rs	modified	5	0	complete-lines	40c814e760f3b400	-
+crates/discord-voice/src/audio.rs	modified	2	7	complete-lines	09e3bbdc6cd71ecf	-
+crates/discord-voice/src/audio/lavasr.rs	modified	174	44	complete-lines	850f392b13b970cf	-
+crates/discord-voice/src/camera.rs	modified	76	0	complete-lines	ec0471a0634e0104	-
+crates/model/src/voice_settings.rs	modified	9	0	complete-lines	5b4e5f0a144fea22	-
+crates/platform/Cargo.toml	modified	6	1	complete-lines	d02ad10c4a3d59ba	-
+crates/platform/build.rs	modified	1	1	complete-lines	f2a71fd0f9ad2764	-
+crates/platform/src/speech.rs	modified	3	1	complete-lines	830a18347e5e1aad	-
+crates/platform/src/video/denoise.rs	modified	113	83	complete-lines	2fa940bf8ce5f6fd	-
+crates/platform/src/video/denoise/camera_filter.wgsl	added	181	0	complete-lines	aac1e3f82daa2f6f	-
+crates/platform/src/video/denoise/gpu.rs	added	539	0	complete-lines	5efd6069690e2eb4	-
+crates/platform/src/video/video_denoise.c	modified	11	5	complete-lines	f269265d8e1dfb0e	-
+crates/ui/locales/en-US/main.ftl	modified	6	5	complete-lines	ea21b1f6d8c89fc6	-
+crates/ui/src/lib.rs	modified	2	0	complete-lines	50e6bf02e0088144	-
+crates/ui/src/voice.rs	modified	123	51	complete-lines	8c9ba44bc995b9df	-
+deny.toml	modified	6	0	complete-lines	b34c85f67ae95e7a	-
+docs/performance.md	modified	54	1	complete-lines	62c7c792e0434495	-
+docs/platform-support.md	modified	2	2	complete-lines	cd90fa62de8714ca	-
+docs/pr-evidence/webcam-filter-toggle/README.md	added	12	0	complete-lines	fa4e31a130dc14c4	-
+docs/pr-evidence/webcam-filter-toggle/after.png	added	0	0	missing	-	-
+docs/pr-evidence/webcam-filter-toggle/before.png	added	0	0	missing	-	-
+docs/pr-evidence/webcam-gpu/README.md	added	11	0	complete-lines	bcbbf2850c169263	-
+docs/pr-evidence/webcam-gpu/unavailable.png	added	0	0	missing	-	-
+docs/voice.md	modified	20	16	complete-lines	be7885819c726398	-
+nix/README.md	modified	4	3	complete-lines	aaebe8364902cf7b	-
+nix/package.nix	modified	6	3	complete-lines	cd8a0608b9485098	-
+packaging/ffmpeg/README.md	modified	7	6	complete-lines	cbc0c842f073c0bf	-
+packaging/ffmpeg/bundle.py	modified	12	4	complete-lines	be776e9743d326d5	-
+packaging/ffmpeg/test_bundle.py	modified	50	4	complete-lines	dcf4cd65e962bf10	-
+packaging/flatpak/README.md	modified	1	1	complete-lines	035123db2f9c8c4c	-
+packaging/flatpak/cz.viceverse.serein.metainfo.xml	modified	1	1	complete-lines	256dc087b082a474	-
+packaging/linux/package.py	modified	5	4	complete-lines	9a3a4bc576d8764a	-
+packaging/linux/test_package.py	modified	5	1	complete-lines	33ef6e4ab43395dc	-
+packaging/windows/check_update_archive.py	modified	4	0	complete-lines	0400350443492ce6	-
+packaging/windows/installer.nsi	modified	3	0	complete-lines	17a867e532c41ea4	-
+packaging/windows/test_installer.py	modified	6	2	complete-lines	a46aa7a2b26111ce	-
+packaging/windows/test_update_archive.py	modified	3	2	complete-lines	3869fa1192554651	-
+scripts/build-ffmpeg.py	modified	12	9	complete-lines	2ee12fef11e39ffd	-
+```
+
+### PR 35 page 1
+
+rows=27; complete-lines=21; partial-lines=0; missing=6
+
+```tsv
+apps/desktop/src/connection/session.rs	modified	37	1	complete-lines	1b93536f3201ef3a	-
+apps/desktop/src/desktop_history.rs	modified	5	6	complete-lines	d87ca74437a99774	-
+apps/desktop/src/extension_app.rs	modified	2	0	complete-lines	2fe54619741296b5	-
+crates/client-core/src/cached_history.rs	modified	4	2	complete-lines	7f3991ce015ff046	-
+crates/client-core/src/history.rs	modified	1	1	complete-lines	6005839376168098	-
+crates/client-core/src/reducer.rs	modified	21	13	complete-lines	3d33773d89c9906b	-
+crates/client-core/src/replies.rs	modified	290	8	complete-lines	0a21a5c766689968	-
+crates/client-core/src/resident.rs	modified	10	1	complete-lines	967b7ee95f59233e	-
+crates/client-core/src/search.rs	modified	228	12	complete-lines	8025e5391cc9457a	-
+crates/local-store/src/history.rs	modified	13	3	complete-lines	ef37f85aff89d6dc	-
+crates/local-store/src/sync_history.rs	modified	57	0	complete-lines	52fe227e38ed2901	-
+crates/session-cache/src/lib.rs	modified	51	3	complete-lines	dea23e6cd7770ab0	-
+crates/test-support/src/lib.rs	modified	7	1	complete-lines	4d4410c8268c05b5	-
+crates/ui/locales/en-US/main.ftl	modified	5	1	complete-lines	6b35ec95f0af26f3	-
+crates/ui/src/scroll.rs	modified	26	1	complete-lines	a165dc866ff3f1a3	-
+crates/ui/src/search.rs	modified	521	314	complete-lines	39797c3f68f0edcd	-
+crates/ui/src/search_filters.rs	modified	109	25	complete-lines	739b8ed68945120d	-
+crates/ui/src/search_navigation_tests.rs	modified	20	15	complete-lines	7755981765c15738	-
+crates/ui/src/switcher.rs	modified	259	39	complete-lines	74c85afd16ff5891	-
+crates/ui/src/timeline.rs	modified	89	1	complete-lines	be0c0f9be66dd1ff	-
+docs/performance.md	modified	67	0	complete-lines	ae64cbef5cabaa4f	-
+docs/pr-evidence/conversation-search/after-filters.png	added	0	0	missing	-	-
+docs/pr-evidence/conversation-search/after-home.png	added	0	0	missing	-	-
+docs/pr-evidence/conversation-search/after.png	added	0	0	missing	-	-
+docs/pr-evidence/conversation-search/before-filters.png	added	0	0	missing	-	-
+docs/pr-evidence/conversation-search/before-home.png	added	0	0	missing	-	-
+docs/pr-evidence/conversation-search/before.png	added	0	0	missing	-	-
+```
+
+### PR 36 page 1
+
+rows=5; complete-lines=5; partial-lines=0; missing=0
+
+```tsv
+crates/client-core/src/member_identity.rs	modified	155	29	complete-lines	58dbe65bc3aafcdb	-
+crates/client-core/src/permissions_tests.rs	modified	63	0	complete-lines	dd2132e64f25d285	-
+crates/model/src/members.rs	modified	54	6	complete-lines	128930a849f4b8c0	-
+docs/performance.md	modified	85	0	complete-lines	ce18e29bec0a549a	-
+tools/replay-bench/src/main.rs	modified	99	0	complete-lines	30a5eda5adf97b61	-
+```
