@@ -1,0 +1,19 @@
+# R19 — Test plan / NOT_RUN
+
+## 環境・証拠
+固定SHA、合成fixture、実アカウントなし。Windows native（WSL不可）Microsoft IME/Google日本語入力、Linux X11/Wayland IBus/Fcitx5+Mozc、macOS日本語入力。OS/build、IME版、locale、display server、DPI、renderer/features、font inventory、event順を記録。合成event、実IME、性能を別receipt。ログはsynthetic textのみ、秘密・実メッセージ・clipboard内容を保存しない。hosted CIを実IME合格にしない。
+
+## 静的・合成手順
+承認済み環境でread-only clone、固定SHA checkout、git rev-parse HEAD、git status --porcelain、cargo metadata --locked --format-version 1、cargo tree --locked -e features、各repoのrelease build。cargo test --workspace --locked -- --listで実際のtest名確認。Serein composer_enter_ignores_idle_linux_ime_updates、native_delete_undo_copy_and_ime_keep_wire_mentions、missing_keys_fall_back_to_english、keeps_only_the_last_requested_catalog_loadedをfilter実行。composer_focus/composer_scroll例はmanifest確認後offlineで起動。全コマンド未実施。
+Enabled/Preedit/Commit/Disabled、空preedit、同フレームCommit+Enter両順序、repeat/keyup、DeleteSurrounding、focus移動、channel/draft切替、IME toggle、picker/search、Shift+Enter/keypad Enter/Ctrl+Enter、設定キー。send-command counterとexact wire bytesをassert。韓国語の意図的pass-throughと日本語確定Enterは区別、曖昧なら誤送信防止優先。preeditはdraft/undo/送信に入れない。commit一回。別の明示Enterで送信一回。
+
+## Windows手順（未実施）
+設定 > 時刻と言語 > 言語と地域で日本語キーボード、Win+SpaceでMicrosoft IME、ひらがな。offline composerで nihongo → Space → 日本語を選択 → Enter。send counter=0、表示日本語一回。もう一度Enterでsend=1、正しいchannel、余計な改行なし。Google日本語入力も同じ。100/125/150/200% DPI、混在scaleのmonitor移動、composer scroll、最大化、modal、alt-tab、IME toggle、候補選択、mention/emoji、検索へのfocus。候補窓がcaretに追従、可能ならpreeditを覆わない。Ctrl+A/C/V/X/Z/Y、redo、選択、連続20回、rapid key/repeat。Narrator/NVDAで名前・focus・selection・commit。Linux/macOSでは同等操作とOrca/VoiceOver。CPU/GPUそれぞれ実施、pixel差より入力契約・geometryの一致優先。
+
+## fixture
+日本語/ひらがな/漢字/ＡＢＣ１２３/ｶﾞ/ガ/が/か＋U+3099/𠮷/葛󠄀/🍣/👩‍💻/🇯🇵/♾️、禁則・改行CRLF/LF・256 scalar/1024 byte境界、Markdown URL/code fence/inline code/mention <@123> / channel <#456>、https://example.invalid/Ａ?q=%E6%97%A5。byte/scalar/graphemeを分離。copy原文、wire原文、選択offset、grapheme削除、invalid UTF-8禁止。NFC/NFKCは検索indexに限定、normalized→原文highlight、exact mode比較、権限・削除・logout purge。
+FTL AST parse、attribute/term/variable/select parity、fallback count、hardcoded callsites、警告/同意/認証を優先、日本語母語レビュー。狭窓/長いラベル、locale切替/再起動、composition中locale切替、keyboard navigation、AccessKit。raw key/format error/clippingなし。実画面未実施。
+font-strategy.mdに従いR08/R17のschemaへ測定値を記録。候補窓physical/logical coordinate、scroll/clip、glyph/emoji、atlas世代、RAM/GPU、p95。screen reader parityをCPU rendererの採否ゲートに含める。
+
+## gate (proposal)
+P0: 誤送信、二重送信、wrong channel、commit欠落/重複、wire破損ゼロ。P1: caret/candidate、欠落glyph、翻訳essential UI、undo/redo、キーボード・読み上げ、crash/hangなし。対応全laneでPASSが必要、NOT_RUNはPASSにしない。失敗はSHA/環境/最小イベント順/expected/actual/log/video。R07で2区間replay、feature on/off、patch削除判定。R13/R17へ引継ぎ。本体実装・live account試験なし。
