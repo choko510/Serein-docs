@@ -43,3 +43,21 @@
 - 外部 worker が必要なら OS 権限最小、明示 user intent、versioned IPC、長さ/queue/time limit、no credential/raw private data、crash/timeout で停止、署名・ライセンス監査。初期採用なし。
 
 feature-off は byte-identical binary を要求しないが、上流の observable behavior、ネット/権限/永続化副作用、性能差の根拠を必要とする。拡張同士の on/off 組合せは pairwise + 重要な全組合せ。上流保護が弱い場合は修正を優先し、比較基準との差として明記する。
+
+## 第2次精査: 実境界の訂正と契約
+
+R01で [MessagingUi::show](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/ui/src/lib.rs#L5380-L5385) が &mut State を受け Vec<Command> を返し、[Desktop側呼出し](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/main.rs#L7098-L7115) と結合することを確認した報告がある。UIがtransport/credentialを所有しないことはUI/Core完全分離を意味しない。[State::apply](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/client-core/src/lib.rs#L2686-L2710)、[Envelope](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/client-core/src/lib.rs#L733-L750) の世代管理を回避しない。既存SDKのhost actionとnative UIの責務を混同しない。上記行番号はR01報告の参照。
+
+| 候補 | 追加契約 / 拒否条件 |
+|---|---|
+| SDK UI/Mod | 既存 package, capability, host commandを優先。API_VERSIONだけで互換保証しない。old/new package×old/new host、unknown enum/field、grant未許可・取消後のin-flight actionを試す。native built-inの権限はWasm同等と仮定しない |
+| Core observer | event generation + account epoch + monotonic sequence、bounded queue/drop policy。UI thread block不可。DTOで不要なmessage contentを渡さない |
+| Audio | frame format、sample rate/channels、deadline、bypass/stop、allocation budget、AEC/NS/AGC順序を上流と照合。R03/R09の既存機能重複を除く |
+| Media worker | owner/stream generation、backpressure、GPU/CPU buffer ownership、OS permission失効、reconnect、worker kill後zero lingering handle |
+| Cache | authorityはserver/core、visibility invalidation、deletion/retention、account/credential separation、quotaの合計。権限喪失で古い表示を残さない |
+| Renderer | upstream paint-only、texture/emoji budgetを維持。R05案は個別測定。offで独自GPU初期化なし、device-lossとIME/アクセシビリティを試す |
+| Network/PROTECT | R03/R09の全経路証明未完。mandatory privacy controlなら経路障害時停止、通常通信に戻さない。初期の独自transport置換を拒否 |
+| Settings/Diagnostics | revisioned atomic write、遅延workerにgeneration fence、ログの文字列/URL/ID/credential拒否、rollbackとaccount切替 |
+
+設計判断: 追加public traitを9境界すべてに実装するのではなく、実際に選んだ機能の最小seamだけ設ける。SDKに既にあるinterface_uiのhost実装でもUI直接変更は競合し得る（実ハンクPoC）。未確認のSDK actionを既存機能と断定しない。R06の素材/ライセンスgateはfeature offでも配布artifactに含まれるなら必要。
+

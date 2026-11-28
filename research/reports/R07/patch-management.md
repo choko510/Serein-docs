@@ -53,3 +53,16 @@ ID 永続、commit SHA は replay で変わる。owner は実担当者承認ま�
 参照: [git-range-diff](https://git-scm.com/docs/git-range-diff), [git-patch-id](https://git-scm.com/docs/git-patch-id), [git-rerere](https://git-scm.com/docs/git-rerere)。一般仕様参照、今回 upstream git history replay は not run。
 
 事故予防: patch dependency を最大限減らす、上流ファイルの整形・rename と機能変更を混ぜない、generated diff と vendor を別集計し隠さない。mandatory security fix は optional feature と分離する。
+
+## 第2次精査: self-reference / concurrent promotion / recovery
+
+前版の「manifestとstack同時更新」は自己参照を避ける必要がある。候補ツリーの一部であるmanifestがそのmanifest自身を含むcommit SHAを列挙することは禁止。独立した管理ref/control manifestに source stack SHA と patch IDs/order/owner/tests を保持し、candidate SHA/tree digest、evidence digest、approval identity、policy versionへ結合。候補自身には必要ならstack generation/manifest digestのみ。manifest digestの計算対象が候補ツリーのdigestを再帰的に参照しないよう正規化を定義する。生成時と検証時に同じcanonical serializationを使う。
+
+- accepted pointer は upstream SHA、stack SHA、tested candidate tree、promoted main SHA、evidence digest を一つのtransaction recordとして扱う。複数ref更新のatomicityはgit hosting依存。可能なら単一 authoritative refをCAS。mainとcontrolの二段階の場合は intent record → expected-main update → finalize record、途中状態で次のpromotion/releaseを拒否し、read-backで復旧。main先行/metadata先行/途中crashを負試験。
+- 通常mergeはcandidate treeの一致を保証しない。review済みexact candidate treeを使い、旧mainとcandidateを親にした統合commitを構成する案。main history/新upstream ancestryを維持し、変更差分と削除を人間が承認する。通常mergeで等価なら通常mergeでよい。ホスティングのbranch protection/署名/reviewがこれを許さなければ回避せず停止。既存保護を緩める設計は不可。
+- mainとstackの移動はexpected SHAで拒否。候補生成時点のmainをapprovalに束縛。新releaseに対して古い承認・古いrerere結果を使わない。
+- patch廃止後もprovenance/tombstone、上流受入根拠、設定migration、license noticeの保持期間を記録。revertで古い脆弱なコードを復活させない。
+- patch ID rename/重複、missing owner、cycle、implicit commit、lockfile漂流、空patch、merge-parent mismatchをvalidator negative fixtureに追加。
+
+合成Git実行で exact-tree promotion、main/candidate/新upstream ancestry、stale expected-head拒否を確認した（[PoC](poc-evidence.md)）。実GitHub branch protectionでのpromotion/atomicity・署名・crash recoveryはNOT_RUN。
+

@@ -1,6 +1,6 @@
 # R07 — Upstream-first Maintainability Architecture
 
-- 状態: IN_PROGRESS / 設計案提出、実上流 replay 未完了。採用・実装・マージ未承認。
+- 状態: IN_PROGRESS / 第2次精査・実ハンク投影試験追加、完全上流 replay 未完了。採用・実装・マージ未承認。
 - 観測日: 2026-11-28 JST / R07 調査担当
 - 設計 repo: [main 固定 SHA c321cce7e4d43b47a4ad2f8b11134ea1d1dadfec](https://github.com/choko510/Serein-docs/tree/c321cce7e4d43b47a4ad2f8b11134ea1d1dadfec)
 - 上流: [ViceVerse-cz/Serein main 6d1fa13f776545492a0250ca3973c54890d8a286](https://github.com/ViceVerse-cz/Serein/commit/6d1fa13f776545492a0250ca3973c54890d8a286)、観測時の最新 HEAD (2026-11-27 16:05:36 UTC)。
@@ -42,7 +42,7 @@
 
 ライセンス・帰属は R06 を通過してから。SDK が許すこととプロジェクトが許すことは別。非公開データ保持、権限回避、自動大量操作は対象外。上記候補のテスト、off/rollback、採用条件は各子文書に記載。
 
-## 依存関係と未解決
+## 初回時点の依存関係と未解決（歴史的観測、最新は第2次精査）
 
 取得時 main の reports は README のみ。R01 branch は main と同一で、R01 報告書は未取得。R02 branch 87432144b090e70cb0fe3175759c13c1c1f6e280 に commits.csv、R03 branch 2ac37670486df8e6fd8b1f40e336680469b93c09 に commits.csv/prs.csv を確認したが、完成報告は未確認であり inventory の内容は採用判断に使用していない。R04/R05/R08 branch は観測時 main と同一。R06/R09/R10 は main に報告なし、観測時 branch 一覧にもなし。並行調査で変動するため不存在の恒久的主張ではない。
 
@@ -63,3 +63,38 @@
 - [実証・再現手順](R07/poc-evidence.md)
 
 Phase 1 前に実上流 2回以上の replay、feature-on/off、各 OS、security・license・性能・rollback を確認する。今回の成果物は設計専用。外部 repo 変更、実装 repo 作成、マージは行わない。
+
+## 第2次精査（2026-11-28 JST）
+
+PR #8 の前回 HEAD a3b7d05633e51efd05276f06865ef28249c9609d を基準に再監査。main と上流 HEAD は変更なし。以下の更新は前版の依存未取得記述を置き換える現時点の証拠であり、他担当報告を完了扱いしない。
+
+| 担当 / Draft PR | 固定報告 | R07への影響 |
+|---|---|---|
+| R01 [#2](https://github.com/choko510/Serein-docs/pull/2) | [cd91ee4e90cf](https://github.com/choko510/Serein-docs/blob/cd91ee4e90cf0022e52f0024b6050838ba8e3339/research/reports/R01-upstream.md) | UI は &mut State を受ける、独立境界と断定しない。30 commit の頻度を照合。 |
+| R02 [#3](https://github.com/choko510/Serein-docs/pull/3) | [f7c80edbb320](https://github.com/choko510/Serein-docs/blob/f7c80edbb3201b93e60ebe3b7d80cbe0747c072a/research/reports/R02-nuserein.md) | 双方変更319 paths、全636独自commitのmetadataとpatch読了は区別。FFmpeg/LavaSR等はR06/R08前提。 |
+| R03 [#1](https://github.com/choko510/Serein-docs/pull/1) | [feefc64d41f3](https://github.com/choko510/Serein-docs/blob/feefc64d41f3c4612b49828279b9e55969563ba9/research/reports/R03-nivra.md) | 477独自commit、PROTECT独立crateでも全経路依存は高リスク。音声/診断重複を排除。 |
+| R04 [#5](https://github.com/choko510/Serein-docs/pull/5) | [cfae71188cea](https://github.com/choko510/Serein-docs/blob/cfae71188cea211970380f4c1df7e99c21b743fd/research/reports/R04-dsrp.md) | 166カタログ中31実装系ラベルは実行済み数でない。静的typing等は上流同等候補。 |
+| R05 [#4](https://github.com/choko510/Serein-docs/pull/4) | [0f5d756cb38b](https://github.com/choko510/Serein-docs/blob/0f5d756cb38bdd746de3663bf520a6a8a217932b/research/reports/R05-yapfast.md) | 30MBは旧版Linux作者測定。CPU描画、worker寿命は独立検証、既存cacheと重複しない。 |
+| R06 [#9](https://github.com/choko510/Serein-docs/pull/9) | [2b34b53dfe5c](https://github.com/choko510/Serein-docs/blob/2b34b53dfe5ce09ee2ea48907168b44e5e187405/research/reports/R06-licenses.md) | GPL系直接移植、通知音、モデル、artifact noticeをrelease gateにする。SDK/IPCは自動的な免責でない。 |
+| R08 [#6](https://github.com/choko510/Serein-docs/pull/6) | [921426c7efdc](https://github.com/choko510/Serein-docs/blob/921426c7efdce01c0db960088de4d4fbf838ef07/research/reports/R08-benchmarks.md) | reducer replayと実nativeプロセス計測を別ゲート。Windows private bytes・GPU・機能成立。 |
+| R09 [#7](https://github.com/choko510/Serein-docs/pull/7) | [fbf1769c494d](https://github.com/choko510/Serein-docs/blob/fbf1769c494dd971cd6e53141146dae626dfe8be/research/reports/R09-security.md) | Wasm import拒否・fuel維持。native mod同等sandboxと仮定しない。mandatory control失効はfail closed。 |
+| R10 [#10](https://github.com/choko510/Serein-docs/pull/10) | [81a34409014b](https://github.com/choko510/Serein-docs/blob/81a34409014bfb13ba3a121b40abb72d3bdf3738/research/reports/R10-discovery.md) | 上流同等機能再移植禁止。追加forkの網羅性未確定、GPUI移行D保留。 |
+
+9件の主報告を取得（選択範囲を照合、全添付/全patchの独立再監査ではない）。いずれも調査途上。R01/R02/R03/R04/R05/R06/R08/R09/R10 の更新時に採否再判定。R11/R12未実施。各報告がmainに未mergeでも固定SHA参照できるため、依存PRのmergeを待たず証拠照合できる。採用確定は不可。
+
+### 第2次の追加証拠
+
+- E10: [R01短期頻度](https://github.com/choko510/Serein-docs/blob/cd91ee4e90cf0022e52f0024b6050838ba8e3339/research/reports/R01-upstream.md) の30 commits中UI20、desktop18、ui/lib 9、desktop/main 8。R01の他担当集計。
+- E11: 90日窓の選択10 path の commits API をページング。ui/lib 414、desktop/main 337、core/lib 190返却、SDK author lib 7、host lib 23。詳しくは [PoC](R07/poc-evidence.md)。全path順位とは異なる。
+- E12: 非重複区間 B→A 8 commits/96 files、A→H 21/124、32共通path。実ソース差分の投影Git replay 4回、独立追加2成功/同一hunk変更2競合。完全checkoutでない。
+- E13: 合成Gitで exact-tree promotion、親履歴保持、stale ref拒否を試験。別ファイルの意味変更で cherry-pick成功にも関わらずcontract試験失敗するnegative fixtureを実行。
+- E14: 実 clone再試行もDNS failure。Rustのbuild/feature-on-off、実機性能、完全上流replay、競合修正工数は未実施。R07 statusはIN_PROGRESS。
+
+### 再設計で解決する矛盾
+
+stack manifest が自身のcommit SHAを含むと自己参照になる。stack/lock/approval を別のcontrol refまたは署名済みimmutable evidenceに置き、candidate tree digestと結合する。main に通常mergeしただけでcandidate tree一致と仮定しない。新しい main と candidate を親にした reviewed exact-tree integration を採用候補とし、branch protectionがそれを許さない場合は安全な停止と再設計を選ぶ。承認後のmain/stack移動はleaseで拒否し、atomic promotion/recoveryを必須にする。詳細はpatch-management/sync-workflow。
+
+## R07終了条件の再判定
+
+設計項目は7文書すべて記述、静的実証を追加。完全な実上流replay 2回、各OS build/test、feature-on/off、R06/R09承認、R08同条件実測、実修正時間が未達。EVIDENCE_READY/採用確定/merge-readyは主張しない。
+

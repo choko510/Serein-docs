@@ -1,6 +1,6 @@
 # R07 — PoC evidence and reproducibility
 
-状態: PARTIAL / 実上流 replay NOT_RUN。2026-11-28 JST。実測と予測を区別する。
+状態: PARTIAL / 実ハンク投影replay実施、完全実上流 replay NOT_RUN。2026-11-28 JST。実測と予測を区別する。
 
 ## A. 実上流履歴の静的比較 (実施)
 
@@ -105,3 +105,53 @@ In network-enabled isolated runner with no credentials, no remote write:
 Create representative A (SDK offline tool), B (bounded diagnostics or verified existing seam), C (cache policy) patch stacks against both historical bases, identical intent, not necessarily identical textual diff. No actual user data. Review R01/R06/R09 first. Record patch SHA and test manifest, run baseline builds and tests on each base, then checkout target HEAD in independent worktree, cherry-pick sequence, first conflict capture stages/path/symbol/repair active minutes, after resolution range-diff and full CI. Run feature-on/off both, Rust toolchain and dependency pins, R08 benchmark repeated same conditions, package and rollback. Compare to upstream target control. Add non-overlapping historical intervals (e.g. B→A→HEAD) and 30/90-day history after clone to reduce overlap bias. Store logs, fixture hashes, environment, raw results, and no credential. Do not push to upstream or create implementation repo.
 
 Acceptance: at least two real replay cycles with representative features on/off and recorded repair effort, no unresolved security/semantic failure; R07 remains IN_PROGRESS until evidence exists.
+
+## D. 第2次精査: 非重複区間・90日パス履歴 (実データ、静的)
+
+B=16b235feb309d6cf6071d19dfd939ea9af18b73f、A=e5fe9f0b58a53237a338aca36351d6325420199e、H=6d1fa13f776545492a0250ca3973c54890d8a286 は固定。B→A [compare](https://github.com/ViceVerse-cz/Serein/compare/16b235feb309d6cf6071d19dfd939ea9af18b73f...e5fe9f0b58a53237a338aca36351d6325420199e) ahead=8 behind=0 files=96、A→H ahead=21 behind=0 files=124。path intersection 32 (locale, UI, core, desktop, vendor, docs等を含む)。連続区間なので重複commitはない。net path touch数のため全commit頻度ではない。R01は別途30commitの個別files集計を報告、UI20/30、desktop18/30、ui/lib9、desktop/main8。
+
+90日path filter結果は [maintenance-budget](maintenance-budget.md) に全10パスのページ件数を掲載。再現例 (GET / URL encode path):
+    
+    https://api.github.com/repos/ViceVerse-cz/Serein/commits?sha=6d1fa13f776545492a0250ca3973c54890d8a286&since=2026-08-29T16:05:36Z&per_page=100&page=1&path=crates/ui/src/lib.rs
+
+短ページまでページング、UI414/desktop337は各ページ全SHAのunique集計を再実施し重複0。core190は各ページ内unique、ページ間は時刻順で非重複の範囲、横断SHA dedup未実施。全パスfrequency/Hは未確定。
+
+## E. 実ソースハンク投影による2区間replay (TEST, partial)
+
+再度 git ls-remote を実行し exit128、DNS could not resolve host。APIで実ソースの差分を得て、実上流の2つの変更hunkのみをローカルGitに投影した。完全ファイル/履歴をcloneしたのではない。対象 crates/ui/src/interface_ui.rs:
+- B→A: @@ -639,6 +639,7 @@ mod tests: User fixture の discriminator と primary_guild の間に username: None を追加。
+- A→H: @@ -609,7 +609,15 @@ fn paint_text: paint_badge の FontId生成を semibold_family から ink_family + 色指定へ変更。
+
+fixture は実ハンクのcontext/追加削除行を保持し、他の行を明示的な省略マーカーで置換。B/A/Hの投影commitは本家SHAではない。各区間のbaseに独立path追加と意図的な直接変更を作り cherry-pick -x。直接変更はB→Aで discriminator の値を1に、A→HでFontIdのサイズを12.0に変更する人工的な競合プローブ（機能提案ではない）。修正せず abort。
+
+| 区間 | 仮想patch | exit | 操作ms | unmerged path | 終了時clean |
+|---|---|---:|---:|---|---|
+| B→A | 独立path | 0 | 4.21 | なし | yes |
+| B→A | 直接変更 | 1 | 4.67 | crates/ui/src/interface_ui.rs | yes |
+| A→H | 独立path | 0 | 4.48 | なし | yes |
+| A→H | 直接変更 | 1 | 4.49 | crates/ui/src/interface_ui.rs | yes |
+
+投影SHA: B 8e6e1c4d744311065eb461c48a3b9b529d913b38、A eff16858dab42e9cd6dd0c38f529a71d3946bc9f、H c2957185ba76a944d3fd30d8a0e2eeafbbff81b8。各patch SHA順: 7c42801b683c5881f634a506bd6de992acbf8fb3、20c430eb255ca79c8ebb80b67b23df90cd597499、d566c57bdf5074aa8620262e23e8a76690ef47fa、b1253425ebc2bfa08ca56cd03f5684689e420eef。成功後の投影ファイルは上流targetと一致、独立追加存在をassert、失敗後abortでtarget HEADに戻ることをassert。Git 2.47.3 / Linux、perf_counter_ns。修正時間 NOT_RUN。上記msは単一処理の実測で実上流の工数ではない。
+
+再現手順: B→A/A→H のGitHub compare REST JSON .files から当該pathのpatchを抽出、旧行（context + minus）と新行（context + plus）を作る。2hunkを元の行順に置き中間に省略マーカーを入れる。B/A/Hを順にcommitし各baseから独立ファイルの追加commitと上記直接変更commitを別々に作る。targetへdetachして cherry-pick -x、git diff --name-only --diff-filter=U、失敗時 git cherry-pick --abort、git status --porcelain。独立追加ではtargetとsource projectionが一致することをassert。実ファイルのRust文法/全依存関係は試験範囲外。
+
+## F. Promotion と semantic conflict の負試験 (合成TEST)
+
+Linux/Git 2.47.3。使い捨てrepoで U0→old main (独自patch)、U0→U1→candidate (新patch)を作り、次を実行:
+    
+    tree=$(git rev-parse "$candidate^{tree}")
+    next=$(git commit-tree "$tree" -p "$oldmain" -p "$candidate" -m "Reviewed exact candidate tree")
+    test "$(git rev-parse "$next^{tree}")" = "$tree"
+    git update-ref refs/heads/main "$next" "$oldmain"
+    # oldmain を再利用する stale update は非zeroを要求
+    git update-ref refs/heads/main "$candidate" "$oldmain"
+    # 各 oldmain, candidate, U1 は next の祖先であること
+
+結果: exact-tree parity PASS、3親祖先関係の検査PASS（統合commit自体は2親）、stale expected-head拒否PASS、mainがnextのままPASS。GitHubでの保護ルール・複数ref atomic更新・署名/承認は未実施。
+
+別の合成fixture: contract=units=milliseconds、派生consumer=units=milliseconds、上流contractがsecondsへ変更。consumer追加のcherry-pickは成功、contract==consumerのassertは不一致を検出。semantic conflictのnegative testが期待通り失敗したことを確認。実Sereinの意味競合検出率ではない。
+
+## G. 実証残件
+
+完全clone/replayが環境上BLOCKED、実build/OS試験/SDK機能on-off/実修正工数/benchmark/rollback dataはNOT_RUN、他担当もDraftでR06/R09 release blockers未解消。実ハンク投影は前版の完全合成fixtureより具体的な反証だが、Phase 1前の実上流2回replayの代替にはならない。
+

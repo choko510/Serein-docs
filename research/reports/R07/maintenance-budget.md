@@ -39,3 +39,29 @@ Phase 1 前に実上流2回以上、可能なら30日/90日履歴を用い、独
     evidence_digests/owner/exception_expiry: ...
 
 R08 の測定ノイズ、fixture/runner、cold/warm、process-tree、VRAM、latency を用いる。R09 の vulnerability severity/mandatory control を反映。R06 の license gate と別に運用。保守者の実時間を主指標とし、数値目標のためだけに抽象化しない。
+
+## 第2次精査: 90日窓の観測値
+
+対象 HEAD の時刻 2026-11-27T16:05:36Z から90日前 2026-08-29T16:05:36Z 以降。GitHub commits API の path filter、per_page=100。選択パスの返却commit数であり、rename追跡なし、merge/history simplificationの影響、全パス母集団未取得。上流のファイル変更総回数との同一視をしない。
+
+| path | 返却commit数 | ページ件数 |
+|---|---:|---|
+| crates/ui/src/lib.rs | 414 | 100/100/100/100/14; SHA重複0 |
+| apps/desktop/src/main.rs | 337 | 100/100/100/37/0; SHA重複0 |
+| crates/client-core/src/lib.rs | 190 | 100/90/0 |
+| Cargo.toml | 47 | 47 |
+| crates/discord-voice/src/transport.rs | 42 | 42 |
+| crates/session-cache/src/lib.rs | 38 | 38 |
+| crates/extensions/src/lib.rs | 23 | 23 |
+| vendor/egui/SEREIN-PATCH.md | 11 | 11 |
+| extensions/sdk/src/lib.rs | 7 | 7 |
+| crates/ui/src/interface_ui.rs | 3 | 3 |
+
+R01の直近30 commit頻度でもui/lib 9、desktop/main 8。選択パス内でmain/UIの高頻度を支持するが、SDKはhost UI・permission・runtimeの変更を受けるため低コストを保証しない。interface_ui 3件でも選択した2ハンクは独自変更と実際に競合した（投影試験）。頻度が低くても変更位置と意味によってリスクがある。
+
+H（90日全path上位10%）はまだUNKNOWN、選択10件の順位で代替しない。補助警戒指標として、90日path APIで100件以上の対象に触るpatchは個別review/ADRを要求する案（今回の3パス）。これは暫定・repo寿命/履歴粒度に依存。全pathの頻度はclone可能な環境で git log --format + --name-status -M を収集、first-parentと全到達commitを別集計しrename/merge/diff coverageを明示する。
+
+### 指標のすり抜け対策
+
+direct churnは追加ファイルへ既存コードを移動した場合、rename前後のoriginを追い実質変更を併記。独自crateの総LOC、依存数、binary/resource増加、release artifact数、API/ABI surface countも別計測。単なる行数削減のためのprivate facade追加を拒否。初期60/120分のactive修正閾値は今回の数msのGit操作から校正しない。実保守者の作業時間、再実行、CI待ち、失敗/撤回を別記録する。security lagが閾値超過する場合は派生機能freezeと最小安全なupstream releaseを優先する。
+

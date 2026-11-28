@@ -29,3 +29,20 @@
 5. 構造置換の利益が証明できないなら defer/reject。
 
 採用しない場合、短期の機能追加速度・独自 UI の自由度・最大の最適化可能性は下がる。代わりに upstream security fix、撤回可能性、少人数保守を維持する。人員/予算が不足したら extension-only 構成へ縮退し、上流追従を優先する。
+
+## 第2次精査: 採用形態と運用の反証
+
+R02報告はNuSereinと上流の両変更319 paths、R03はNivraの477独自commit、R04は83独自commitを報告。forkの規模はそのまま移植価値でなく、レビュー/撤回の単位を定める根拠である。比較元の固定報告は[総合報告](../R07-upstream-sync.md) E10–E14。
+
+| 反証・条件 | 設計判断 |
+|---|---|
+| SDK拡張が10件あっても配布、manifest、grant、起動時互換試験が必要 | SDK-firstは無保守ではない。独自catalogは初期ローカルpackageに限定、既存loaderを再利用 |
+| SDKに必要な音声リアルタイム処理がない | SDKを強引に拡張せず、native pure crate + upstream seamを個別ADR、性能/安全性が不明なら保留 |
+| Cargo workspace globに追加するとoffでもlock/test/packageに影響 | 専用extension workspace、optional dependency、全workspaceとproduction artifactを別監査 |
+| 外部workerは隔離を改善してもRSSやOS配布費を増加 | R08プロセスツリー計測で実利益を確認、R09 IPC/kill/revokeを先に試験 |
+| Git mirror/stackが複雑になり管理者だけが復旧可能 | 初期は1 upstream/1 stack/1 candidate、操作を文書化し第三者で復旧演習 |
+| 上流への提案が拒否/長期停滞 | 無期限patch維持でなく期限付きowner、代替SDK、撤回 |
+| submoduleで本家を無変更に保てるがhookが必要 | 本家forkへの間接変更に置き換わるだけ。上流提供の十分なAPIがある独立library以外は不採用 |
+
+R05の旧版Linuxメモリ測定、R10のGPUI実験はrenderer全面置換の根拠にしない。上流同期方式を選ぶADRには、単純merge方式との実測工数比較も含める。必要な運用が複雑化したらstack自動化より機能数の削減を先に選ぶ。
+

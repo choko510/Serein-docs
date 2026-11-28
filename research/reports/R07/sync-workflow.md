@@ -35,3 +35,25 @@ Commands from [upstream CI](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f
 ## rollback
 
 Candidate failure: abort/close draft, leave release untouched. Runtime failure after release: disable optional feature via safe off and revoke grants, or revert via new PR to previous verified tree if safe. No forced history rewrite. Back up profile/database before migration, use versioned migration with atomicity, test restore. Security fix must not be rolled back to vulnerable version: prefer upstream-only patched emergency build or safe disable/stop service. Retain last-good artifacts and digests, data compatibility and minimum supported security version. If no safe rollback, halt distribution/affected function. No automatic rollback without checking security floor.
+
+## 第2次精査: 承認・公開経路の競合と意味的競合
+
+| failure mode | 検出と停止 |
+|---|---|
+| 同時同期/新機能PRがmainを更新 | exact expected-main/stack/control CAS、承認digest不一致でSTALE、再生成 |
+| candidate の作成後に上流が進む | policyでsecurity-criticalならstale、通常更新はpinを保持して次candidateへ。承認に対象SHAを明示 |
+| upstream履歴書換/タグ差替 | ancestry + repo identity + pinned tree/digest、手動レビューまでfetchのみ |
+| rerereが古い解消を適用 | autoupdate=false、index/working tree/range-diff確認、contract fixture、人間承認 |
+| patch replay成功だが契約変更 | typed fixtures、units/order/generation、snapshot/behavior comparator、negative mutation test。テキスト非競合を成功条件にしない |
+| CI skip/timeout/flaky/欠測 | required check manifestが全件PASSを要求、skip/unknown/not runはblock。再試験の初回ログ保持 |
+| candidate artifactが差替 | input/toolchain/lock/fixture/candidate tree/outputsをdigest・provenanceで束縛しpublish前再確認 |
+| source dependency/advisory変化 | pinned dependency + license/SBOM、advisory snapshot time、latest relevant security gate。未知はrelease block |
+| stale worker / privileged runner | run lease/fencing token、read-only execution、trusted metadata publisherのみ書込、untrusted workflow実行なし |
+| promotion途中のcrash | pending intentとCAS、main/control整合確認まで配布停止、同一intent再開または安全な明示rollback |
+
+### R08/R09に合わせた必須ゲート補正
+
+reducer replay/soak 5はnative 24h soakやRSSではない。R08のfixtureでプロセスツリーのprivate resident/commit、GPU、cold/warm、機能成立、p95 latency、audio underrunを別検証し、同一artifactを比較。R06のrelease blocker（配布素材/依存/license notices）をsource scanだけで閉じない。R09のmandatory security control、grant失効とlate result、credential/log redaction、account isolationをreplay gateに追加。機能offは安全な退避であって保護解除ではない。
+
+exact-tree統合の証明はローカル合成fixtureのみ。CIの具体workflow・GitHub保護ルール・実機試験は未実装。build failure、security regression、semantic negative、stale lease、rollback failureを実runnerで反証するまではmerge-readyとしない。
+
