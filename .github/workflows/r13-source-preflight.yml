@@ -1,0 +1,96 @@
+name: R13 independent source preflight
+on:
+  push:
+    branches: ['research/r13-build-verification']
+    paths: ['.github/workflows/r13-source-preflight.yml']
+permissions: {}
+jobs:
+  preflight:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - project: Serein
+            repo: ViceVerse-cz/Serein
+            sha: 6d1fa13f776545492a0250ca3973c54890d8a286
+            toolchain: '1.99.1'
+            lock: 4806023f33a6beeec0e9b7ef2992aad8de6d584a
+          - project: NuSerein
+            repo: MCShotty/NuSerein
+            sha: d63ec3b7055b6a122ea4df469e6c6be82c7fa4e3
+            toolchain: '1.98.1'
+            lock: a9caca7710ebfb0b6695d8099f4973f75f6aa55f
+          - project: Nivra
+            repo: vitorhubdev/Nivra
+            sha: 53f89bf4f7e2a64f3d57093ab505716ac163ae37
+            toolchain: '1.98.1'
+            lock: 7184cbccf2eb2e5f4c7d9f6dcc1915a8c7e738a1
+          - project: dsrp
+            repo: projecthorizon993/dsrp
+            sha: f5a8dfec0dfbfd345ad94dac980251783d90ac61
+            toolchain: '1.98.1'
+            lock: 1d3fbe09e28dac25e4f836a61f49359d1abf5208
+          - project: YapFast
+            repo: yapfast/yapfast
+            sha: cfa11e7cad4849dd4b29307ef862ac4216deb6c7
+            toolchain: '1.100'
+            lock: 8e757e25f603c5e1da2c9fe6d5379e6021c1ec72
+    env:
+      TARGET_REPO: ${{ matrix.repo }}
+      TARGET_SHA: ${{ matrix.sha }}
+      TOOLCHAIN: ${{ matrix.toolchain }}
+      EXPECTED_LOCK: ${{ matrix.lock }}
+      EVIDENCE: ${{ runner.temp }}/r13-evidence
+      SOURCE: ${{ runner.temp }}/r13-source
+      GIT_CONFIG_NOSYSTEM: '1'
+      GIT_CONFIG_GLOBAL: /dev/null
+      GIT_TERMINAL_PROMPT: '0'
+    steps:
+      - name: Fetch immutable source (no upstream workflow)
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$EVIDENCE" "$SOURCE"
+          printf 'run=%s\nattempt=%s\njob=%s\nrepo=%s\nsha=%s\n' "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" "$GITHUB_JOB" "$TARGET_REPO" "$TARGET_SHA" > "$EVIDENCE/identity.txt"
+          uname -a >> "$EVIDENCE/identity.txt"
+          git init -q "$SOURCE"
+          git -C "$SOURCE" -c core.hooksPath=/dev/null -c protocol.file.allow=never fetch --no-tags --depth=1 "https://github.com/$TARGET_REPO.git" "$TARGET_SHA" > "$EVIDENCE/fetch.log" 2>&1
+          test "$(git -C "$SOURCE" rev-parse FETCH_HEAD)" = "$TARGET_SHA"
+          test "$(git -C "$SOURCE" rev-parse 'FETCH_HEAD:Cargo.lock')" = "$EXPECTED_LOCK"
+          git -C "$SOURCE" ls-tree -r FETCH_HEAD > "$EVIDENCE/tree.txt"
+          git -C "$SOURCE" show 'FETCH_HEAD:rust-toolchain.toml' > "$EVIDENCE/toolchain-declared.toml"
+          git -C "$SOURCE" show 'FETCH_HEAD:Cargo.lock' | sha256sum > "$EVIDENCE/lock-sha256.txt"
+          git -C "$SOURCE" -c core.hooksPath=/dev/null -c submodule.recurse=false checkout --detach FETCH_HEAD >> "$EVIDENCE/fetch.log" 2>&1
+          printf 'source_identity=PASS\n' >> "$EVIDENCE/results.txt"
+      - name: Check formatting only (no build scripts)
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo 'command=cargo fmt --all -- --check' >> "$EVIDENCE/results.txt"
+          if ! rustup toolchain install "$TOOLCHAIN" --profile minimal --component rustfmt > "$EVIDENCE/toolchain-install.log" 2>&1; then
+            echo 'fmt=BLOCKED toolchain acquisition' >> "$EVIDENCE/results.txt"
+            exit 1
+          fi
+          rustup run "$TOOLCHAIN" rustc -vV > "$EVIDENCE/versions.txt"
+          rustup run "$TOOLCHAIN" cargo -V >> "$EVIDENCE/versions.txt"
+          rustup run "$TOOLCHAIN" rustfmt -V >> "$EVIDENCE/versions.txt"
+          cd "$SOURCE"
+          set +e
+          CARGO_NET_OFFLINE=true cargo +"$TOOLCHAIN" fmt --all -- --check > "$EVIDENCE/fmt.log" 2>&1
+          rc=$?
+          set -e
+          printf 'fmt_exit=%s\n' "$rc" >> "$EVIDENCE/results.txt"
+          git status --porcelain > "$EVIDENCE/status-after.txt"
+          test ! -s "$EVIDENCE/status-after.txt"
+          if [ "$rc" -eq 0 ]; then echo 'fmt=PASS' >> "$EVIDENCE/results.txt"; else echo 'fmt=FAIL_OR_BLOCKED triage log' >> "$EVIDENCE/results.txt"; fi
+          exit "$rc"
+      - name: Preserve evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: r13-preflight-${{ matrix.project }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/r13-evidence
+          if-no-files-found: error
+          retention-days: 14
