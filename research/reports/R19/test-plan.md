@@ -17,3 +17,26 @@ font-strategy.mdに従いR08/R17のschemaへ測定値を記録。候補窓physic
 
 ## gate (proposal)
 P0: 誤送信、二重送信、wrong channel、commit欠落/重複、wire破損ゼロ。P1: caret/candidate、欠落glyph、翻訳essential UI、undo/redo、キーボード・読み上げ、crash/hangなし。対応全laneでPASSが必要、NOT_RUNはPASSにしない。失敗はSHA/環境/最小イベント順/expected/actual/log/video。R07で2区間replay、feature on/off、patch削除判定。R13/R17へ引継ぎ。本体実装・live account試験なし。
+
+## 第二次精査 — 実行した独立Unicode fixture
+Python unicodedata UCD 15.1.0 / regex 2026.5.9。NFC/NFKC equality:
+| pair | raw | NFC | NFKC |
+|---|---|---|---|
+| が / か＋結合濁点 | false | true | true |
+| ガ / ｶﾞ | false | false | true |
+| ＡＢＣ / ABC | false | false | true |
+| ① / 1 | false | false | true |
+| ㍿ / 株式会社 | false | false | true |
+| 👩‍💻 / 👩💻 | false | false | false |
+
+| text | UTF-8 bytes | scalar | regex X clusters |
+|---|---:|---:|---:|
+| か＋U+3099 | 6 | 2 | 1 |
+| 𠮷 | 4 | 1 | 1 |
+| 葛＋U+E0100 | 7 | 2 | 1 |
+| 👩‍💻 | 11 | 3 | 1 |
+| 🇯🇵 | 8 | 2 | 1 |
+| ♾️ | 6 | 2 | 1 |
+| CRLF | 2 | 2 | 1 |
+再現: import unicodedata as u, regex; u.normalize("NFC", a)==u.normalize("NFC", b); len(a.encode()), len(a), len(regex.findall(r"\\X", a))（実Python式ではraw文字列内backslash1個）。クライアント実装結果ではない。
+追加ネイティブ試験: Windows first preedit直後の描画（winit #4862）、IME toggle時hang (#4798)、X11 input context再作成 (#4727/#4803)、macOS unmark→insert (#4650)、surrogate内cursor (#4596)、preedit無し句読点 (#4576)、Wayland cursor-area反復 (#4084)。winit 0.30.13のempty preedit→commitとmaster #4768の新契約を別 fixture。Windows Process key filter有無をtraceし、IME確定キーと別のsend keyを照合。次フレームEnter replayをchannel/focus/draft generation変更と組み合わせ、未送信内容の消失も検査。実機結果は未実施。

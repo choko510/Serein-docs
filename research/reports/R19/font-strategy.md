@@ -23,3 +23,6 @@ R08/R17へ接続。固定release/fixture/font checksum/locale/DPI/renderer。5�
 
 ## License / rollback
 [existing CJK license path](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/assets/fonts/NotoSansCJK-LICENSE.txt) はtreeに存在、本文未確認。[Noto CJK](https://github.com/notofonts/noto-cjk)、[OFL](https://openfontlicense.org/)、[fonttools subset](https://fonttools.readthedocs.io/en/latest/subset/)。正確なasset由来・著作権・reserved font names・再配布/派生条件をR06で確認。OS font無断同梱なし、emoji別権利、GPL系YapFastコード直接移植なし。既存providerを優先、汎用修正は上流へ還元候補。system-only/subset offで現行に戻す。すべて未実測。
+
+## 第二次精査 — 物理asset同一性
+Serein/NuSerein/dsrp各固定treeのNotoSansCJK-Regular.ttc.zstは同一Git blob cce09b1f79423c810522fdebe6ad9dcac70d438e、12,171,653 bytes（約11.61 MiB）。LICENSE同一blob d952d62c065f3f35fb83a173496e90b21525aef3、4301 bytes。Serein LICENSE L1–35を実読、SIL OFL 1.1。フォント単体販売禁止、ソフト同梱可、派生のreserved names・OFL維持条件。asset本体の展開・内部name table・出所の検証は未実施。圧縮と展開サイズは別、RAMに両方residentするかは計測が必要。JP regional subsetの候補はFontToolsでname/cmap/GSUB/GPOS/variation tables確認後、任意メッセージのcomplete fallbackを維持。未搭載OSでsilent tofu禁止。

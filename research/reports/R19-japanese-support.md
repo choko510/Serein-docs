@@ -77,3 +77,54 @@ R06ライセンス、R09ログ/権限、R08/R17実測、R07同期、R11/R12統�
 
 ## 残件
 Windows Microsoft/Google、Linux IBus/Fcitx5 X11/Wayland、macOS日本語入力は全てNOT_RUN。全platform adapter、winit PR全数、FTL AST/直書き/画面、フォント実物/ライセンス/メモリ、全文検索、renderer parity未確認。採用確定・EVIDENCE_READYではない。成果物は [IME matrix](R19/ime-matrix.csv)、[font](R19/font-strategy.md)、[localization](R19/localization-coverage.csv)、[test plan](R19/test-plan.md)。
+
+## 第二次精査（2026-11-29 JST）
+追加実施: 3組のja/en全FTLの字句シグネチャ比較、5クライアントのIME/検索主要経路、winit 0.30.13実コードと12 PRのmetadata、CJK asset blob照合、ローカルPython Unicode fixture。正式Fluent ASTは別独立検証。固定SHAは初回と同一。前回報告の残件を更新するが全実機検証の完了とはしない。
+
+### IME — 追加反証と責任境界
+- [Serein test L8109–8170](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/ui/src/lib.rs#L8109-L8170): composer_enter_passed_on_after_composition_sends_next_frame は空preedit/空commit/非空commitとEnterを同フレームに入力し、同フレームの送信なし、次フレームのSendを期待する。Nix synthetic。現行仕様として明示されており誤送信の再現証拠ではない。日本語IMEでOSが確認キーを渡すか、別の意図的Enterを渡すかが重要。変換確定EnterがOSで消費されていればリスクは顕在化しない。
+- [egui-winit Windows Process key](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-winit/src/lib.rs#L689-L720): allow_ime時にNamedKey::Processを除外する。Windows IMEのすべての確定キーを判定できる証明ではない。
+- [egui-winit L797–862](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-winit/src/lib.rs#L797-L862): Enabled/Disabledは無視、Preedit byte rangeは安全なsliceからscalarへ変換、Windowsの0..0 cursor回避、Commit転送。Disabled単独で旧compositionが残らないかはfocus/cancel test対象。
+- [egui-winit L1308–1362](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-winit/src/lib.rs#L1308-L1362): allow toggle、composition interruptでoff/on、pixels_per_pointでphysical rect、rect変化またはinputありでcursor area更新。Wayland IBus再送loop、mixed DPI、同一focusへの再requestを測定。
+- [NuSerein L1111–1121](https://github.com/MCShotty/NuSerein/blob/d63ec3b7055b6a122ea4df469e6c6be82c7fa4e3/crates/ui/src/composer.rs#L1111-L1121)、[Nivra L3449–3459](https://github.com/vitorhubdev/Nivra/blob/53f89bf4f7e2a64f3d57093ab505716ac163ae37/crates/ui/src/lib.rs#L3449-L3459)、[dsrp L2994–3004](https://github.com/projecthorizon993/dsrp/blob/f5a8dfec0dfbfd345ad94dac980251783d90ac61/crates/ui/src/lib.rs#L2994-L3004): いずれも非空IME eventまたは既存activeをframe gateにする。現行Sereinのcomposer_imeによるfocus ownerとime_enter replayはこのブロックにない。旧挙動の盲目的移植は不可。Nivra L7011以降、dsrp L5918以降にidle preedit回帰test、両者にpicker focusおよび「語」のedit IME合成test（Nivra L7634–7687、dsrp L6733–6786）。未実行。
+- YapFast fieldはpreedit削除・commit/undoの分離を維持。候補窓、アクセシビリティ、実機は未証明。CPU/GPU切替だけで入力契約が一致するとはいえない。
+
+### winit exact tag / upstream比較
+全5 lockのwinit 0.30.13に対応する公式 annotated tag object 45a6f047c7eb0d68f37138cbdd38eec9cd4c1575、commit [e9809ef54b18499bb4f2cac945719ecc2a61061b](https://github.com/rust-windowing/winit/tree/e9809ef54b18499bb4f2cac945719ecc2a61061b)。registry tarballのchecksum/実解決graphは別検証。
+| platform | tag固定コード | 所見 |
+|---|---|---|
+| API | [event.rs L746–800](https://github.com/rust-windowing/winit/blob/e9809ef54b18499bb4f2cac945719ecc2a61061b/src/event.rs#L746-L800) | empty Preedit→Commitを契約例として明記 |
+| Windows | [event_loop.rs L1513–1614](https://github.com/rust-windowing/winit/blob/e9809ef54b18499bb4f2cac945719ecc2a61061b/src/platform_impl/windows/event_loop.rs#L1513-L1614) / [ime.rs L76–141](https://github.com/rust-windowing/winit/blob/e9809ef54b18499bb4f2cac945719ecc2a61061b/src/platform_impl/windows/ime.rs#L76-L141) | WM_IME開始/終了、Hangul例外、空preedit、commit、GCS_CURSORPOS、cursor area |
+| macOS | [view.rs L269–413](https://github.com/rust-windowing/winit/blob/e9809ef54b18499bb4f2cac945719ecc2a61061b/src/platform_impl/macos/view.rs#L269-L413) | setMarkedText/unmarkText/insertText、Preedit/Commit |
+| Wayland | [text_input L101–147](https://github.com/rust-windowing/winit/blob/e9809ef54b18499bb4f2cac945719ecc2a61061b/src/platform_impl/linux/wayland/seat/text_input/mod.rs#L101-L147) | Disabled、空preedit、commit、preedit |
+| X11 | [ime L193–197](https://github.com/rust-windowing/winit/blob/e9809ef54b18499bb4f2cac945719ecc2a61061b/src/platform_impl/linux/x11/ime/mod.rs#L193-L197) | spotとIME enable |
+
+検索: IME 50、preedit 50、composition 42、candidate window 17、Fcitx 5、IBus 12 returned records（重複含む、先頭50 cap、全数censusでない）。12件のPR本文/metadata確認。下記は作者の報告とtag比較であり、Sereinでの再現ではない。
+| PR | branch/state | 根拠と優先度 |
+|---|---|---|
+| [4862](https://github.com/rust-windowing/winit/pull/4862) | master open | Windows 11 Microsoft日本語IME初回Preedit後のRedrawRequested欠落。P1、first glyph/idle repaint test |
+| [4798](https://github.com/rust-windowing/winit/pull/4798) | master open | IMM呼出中のlock/reentrancy懸念。P1、hang watchdog、0.30実装と差分照合 |
+| [4746](https://github.com/rust-windowing/winit/pull/4746) | master open | Microsoft韓国語IME cursor、egui側0..0 workaroundあり。P1 |
+| [4803](https://github.com/rust-windowing/winit/pull/4803) | v0.30.x open | X11 caret spot backport、IME候補窓。P1 |
+| [4727](https://github.com/rust-windowing/winit/pull/4727) | master open | X11 context replacementでIBus focus/候補位置。P1 |
+| [4650](https://github.com/rust-windowing/winit/pull/4650) | v0.30.x open | macOS unmarkText後のcommit欠落。P0候補 |
+| [4759](https://github.com/rust-windowing/winit/pull/4759) | v0.30.x open | Apple韓国語初回keypress。JPだけでなくKR回帰防止 |
+| [4576](https://github.com/rust-windowing/winit/pull/4576) | master open | macOS marked textなしCJK句読点commit欠落。P0候補 |
+| [4768](https://github.com/rust-windowing/winit/pull/4768) | master merged 943fcf0a | empty Preedit before Commit廃止、API意味変更。0.30.13とdiverged (+140/-467) |
+| [4596](https://github.com/rust-windowing/winit/pull/4596) | master merged 4ef144b5 | UTF-16 surrogate-safe cursor range。0.30.13とdiverged (+140/-403) |
+| [4084](https://github.com/rust-windowing/winit/pull/4084) | master merged 77f1c73f | Wayland IBus再送loop回避。0.30.13とdiverged (+140/-181) |
+| [4745](https://github.com/rust-windowing/winit/pull/4745) | master merged a2e81881 | disableでmarked text破棄。0.30.13とdiverged (+140/-469) |
+比較APIはmerge SHAをbase、0.30.13 tag commitをhead、全4件common ancestor 1682703b5cb09095fcfb23fbf5f92827e99dda2a。merge SHAそのものはtagの祖先でない。backport同等性は未証明。master全面更新より0.30.xの公式修正を優先し、未マージPRの丸ごと採用・AI実装の無検証採用は禁止候補。実機failが確認されてから最小パッチ、上流レビュー、削除条件を設定。
+
+### 検索と翻訳追加結果
+| client | code | 観測 |
+|---|---|---|
+| Serein | [search L304–475](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/ui/src/search.rs#L304-L475) | wire + lowercase |
+| NuSerein | [search L321–569](https://github.com/MCShotty/NuSerein/blob/d63ec3b7055b6a122ea4df469e6c6be82c7fa4e3/crates/ui/src/search.rs#L321-L569) | wire + lowercase |
+| Nivra | [search L189–275](https://github.com/vitorhubdev/Nivra/blob/53f89bf4f7e2a64f3d57093ab505716ac163ae37/crates/ui/src/search.rs#L189-L275) | trim query、username lowercase substring |
+| dsrp | [search L286–381](https://github.com/projecthorizon993/dsrp/blob/f5a8dfec0dfbfd345ad94dac980251783d90ac61/crates/ui/src/search.rs#L286-L381) | wire + lowercase |
+| YapFast | [search L529–536](https://github.com/yapfast/yapfast/blob/cfa11e7cad4849dd4b29307ef862ac4216deb6c7/crates/yapfast-iced/src/search.rs#L529-L536) / [place search L353–407](https://github.com/yapfast/yapfast/blob/cfa11e7cad4849dd4b29307ef862ac4216deb6c7/crates/yapfast-core/src/application/place_search.rs#L353-L407) | query history保存、place名lowercase/substring/word scoring |
+選択ファイルの正規化キーワード走査でNFC/NFKCの呼出は見つからず。ローカル全文index実装の不存在までは証明しない。
+字句比較は各行のmessage/term IDと継続行を収集、変数名 $name と属性名 .name の集合を比較。共通ID Serein 2567、NuSerein 3200、dsrp 2320（計8087）すべてで差異0。完全一致body Serein12/Nu140/dsrp11、Han/Hiragana/Katakanaなし15/142/13。固有名詞・短縮名や未訳候補を区別する必要あり。select variant風の行検出差8/9/6は日本語のplural簡略化および角括弧の通常文を含むためエラー数ではない。公式AST検証・format・全callsiteは別。
+ローカルPython UCD 15.1.0、regex 2026.5.9でUnicode fixtureを実行。が/か＋結合濁点はNFC/NFKC同一、ガ/ｶﾞ、ＡＢＣ/ABC、①/1、㍿/株式会社はNFKCのみ同一、👩‍💻/👩💻はどちらも非同一。7 grapheme fixtureは各1 cluster（test-plan参照）。これはクライアントでのTESTではなく言語処理の独立参照。
+環境: git ls-remote失敗（Could not resolve host: github.com）、rustc/cargo未導入、fluent.syntax未導入かつpip解決失敗。R13 #11 HEAD 2d9ea0ade742ed161e107d70637acecfe65984fe のsource/lock/fmt 5/5 PASSはR13報告値、native build準備中。R17 #13 HEAD 5f2e2dd4ef81b93797526dd74bce95f3a5ce4944 の合成cache実測はclient font/IME実測ではない。R19独立実IMEは依然NOT_RUN。
