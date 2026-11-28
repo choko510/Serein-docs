@@ -1,0 +1,170 @@
+name: R13 Windows isolation retry
+on:
+  push:
+    branches: ['research/r13-build-verification']
+    paths: ['.github/workflows/r13-windows-gateway-retry.yml']
+permissions: {}
+env:
+  SHA: 6d1fa13f776545492a0250ca3973c54890d8a286
+  LOCK: 4806023f33a6beeec0e9b7ef2992aad8de6d584a
+jobs:
+  windows:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-2025
+            host: x86_64-pc-windows-msvc
+          - os: windows-11-arm
+            host: aarch64-pc-windows-msvc
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 100
+    env:
+      HOST_TRIPLE: ${{ matrix.host }}
+    steps:
+      - name: Prepare native source and offline dependencies
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $root = 'C:\r13-gateway'
+          New-Item -ItemType Directory -Path $root, "$root\src", "$root\cargo", "$root\target", "$root\home", "$root\evidence" -Force | Out-Null
+          $e = "$root\evidence"
+          "run=$env:GITHUB_RUN_ID`nsha=$env:SHA`nhost=$env:HOST_TRIPLE" | Set-Content "$e\identity.txt"
+          $env:GIT_TERMINAL_PROMPT = '0'
+          $env:GIT_CONFIG_NOSYSTEM = '1'
+          git init -q "$root\src"
+          git -C "$root\src" -c core.hooksPath=NUL fetch --depth=1 --no-tags https://github.com/ViceVerse-cz/Serein.git $env:SHA *> "$e\source.log"
+          if ($LASTEXITCODE -ne 0) { throw 'source fetch failed' }
+          if ((git -C "$root\src" rev-parse FETCH_HEAD) -ne $env:SHA) { throw 'source SHA mismatch' }
+          if ((git -C "$root\src" rev-parse FETCH_HEAD:Cargo.lock) -ne $env:LOCK) { throw 'lock mismatch' }
+          git -C "$root\src" -c core.hooksPath=NUL -c core.autocrlf=false checkout --detach FETCH_HEAD
+          if ($LASTEXITCODE -ne 0) { throw 'checkout failed' }
+          $tc = "1.99.1-$env:HOST_TRIPLE"
+          rustup toolchain install $tc --profile minimal --component clippy --component rustfmt *> "$e\toolchain.log"
+          if ($LASTEXITCODE -ne 0) { throw 'toolchain unavailable' }
+          rustup run $tc rustc -vV | Add-Content "$e\toolchain.log"
+          if (-not (Select-String -Path "$e\toolchain.log" -SimpleMatch "host: $env:HOST_TRIPLE")) { throw 'wrong native host' }
+          $rust = Split-Path (Split-Path (rustup which --toolchain $tc rustc))
+          robocopy $rust "$root\rust" /E /NFL /NDL /NJH /NJS /NP *> "$e\copy.log"
+          if ($LASTEXITCODE -ge 8) { throw 'toolchain staging failed' }
+          $env:CARGO_HOME = "$root\cargo"
+          Push-Location "$root\src"
+          & "$root\rust\bin\cargo.exe" fetch --locked *> "$e\fetch.log"
+          $rc = $LASTEXITCODE
+          Pop-Location
+          if ($rc -ne 0) { throw 'dependency acquisition failed' }
+      - name: Verify per-user firewall before running external code
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $root = 'C:\r13-gateway'
+          $e = "$root\evidence"
+          $user = 'r13test'
+          $password = ConvertTo-SecureString ("R13!" + [guid]::NewGuid().ToString() + [guid]::NewGuid().ToString()) -AsPlainText -Force
+          $rule = 'R13 isolation gate'
+          $created = $false
+          try {
+            $acct = New-LocalUser -Name $user -Password $password -AccountNeverExpires -PasswordNeverExpires
+            $created = $true
+            $sid = $acct.SID.Value
+            $cred = [pscredential]::new("$env:COMPUTERNAME\$user", $password)
+            $runnerSid = [Security.Principal.WindowsIdentity]::GetCurrent().User.Value
+            icacls $root /inheritance:r /grant:r "*S-1-5-18:(OI)(CI)F" "*S-1-5-32-544:(OI)(CI)F" "*${runnerSid}:(OI)(CI)F" "*${sid}:(OI)(CI)RX" *> "$e\acl.log"
+            if ($LASTEXITCODE -ne 0) { throw 'ACL root setup failed' }
+            foreach ($dir in @('cargo','target','home')) {
+              icacls "$root\$dir" /grant:r "*${sid}:(OI)(CI)M" >> "$e\acl.log"
+              if ($LASTEXITCODE -ne 0) { throw 'ACL writable staging failed' }
+            }
+            $publicIp = [Net.Dns]::GetHostAddresses('github.com') | Where-Object AddressFamily -eq InterNetwork | Select-Object -First 1
+            if (-not $publicIp) { throw 'public baseline DNS unavailable' }
+            $baseline = [Net.Sockets.TcpClient]::new()
+            try {
+              $task = $baseline.ConnectAsync($publicIp,443)
+              if (-not $task.Wait(5000) -or -not $baseline.Connected) { throw 'public baseline unreachable' }
+            } finally { $baseline.Dispose() }
+            if ((Get-NetFirewallProfile | Where-Object Enabled -ne True).Count -gt 0) { throw 'firewall profile disabled' }
+            New-NetFirewallRule -DisplayName $rule -Direction Outbound -Action Block -Enabled True -Profile Any -LocalUser "D:(A;;CC;;;$sid)" | Out-Null
+            Get-NetFirewallRule -DisplayName $rule | Format-List Name,Enabled,Direction,Action | Out-File "$e\firewall.txt"
+            @'
+          param([string]$PublicIp)
+          $ErrorActionPreference = 'Stop'
+          $root = 'C:\r13-gateway'
+          # No runner environment, repo token, or actual account data is inherited
+          # by commands that execute third-party code.
+          $keep = @('SystemRoot','WINDIR','COMSPEC','PATHEXT','PROCESSOR_ARCHITECTURE','PROCESSOR_ARCHITEW6432','ProgramFiles','ProgramFiles(x86)','ProgramW6432','ProgramData','USERNAME','USERDOMAIN','OS','NUMBER_OF_PROCESSORS')
+          foreach ($name in @([Environment]::GetEnvironmentVariables('Process').Keys)) {
+            if ($name -notin $keep) { [Environment]::SetEnvironmentVariable([string]$name,$null,'Process') }
+          }
+          if (@([Environment]::GetEnvironmentVariables('Process').Keys | Where-Object { $_ -notin $keep }).Count -ne 0) { throw 'environment sanitization failed' }
+          $env:USERPROFILE = "$root\home"; $env:HOME = "$root\home"
+          $env:APPDATA = "$root\home"; $env:LOCALAPPDATA = "$root\home"
+          $env:TEMP = "$root\home"; $env:TMP = "$root\home"
+          $env:PATH = "$root\rust\bin;$env:SystemRoot\System32;$env:SystemRoot;C:\Program Files\Git\cmd;C:\Program Files\CMake\bin"
+          $env:CARGO_HOME = "$root\cargo"; $env:CARGO_TARGET_DIR = "$root\target"; $env:CARGO_NET_OFFLINE = 'true'
+          $env:CARGO_BUILD_JOBS = '2'; $env:CARGO_PROFILE_DEV_DEBUG = '0'; $env:CARGO_PROFILE_TEST_DEBUG = '0'; $env:CARGO_INCREMENTAL = '0'
+          $env:GIT_CONFIG_COUNT = '1'; $env:GIT_CONFIG_KEY_0 = 'safe.directory'; $env:GIT_CONFIG_VALUE_0 = "$root/src"
+          $identity = [Security.Principal.WindowsIdentity]::GetCurrent()
+          $principal = [Security.Principal.WindowsPrincipal]::new($identity)
+          if ($principal.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) { throw 'child must not be administrator' }
+          foreach ($addr in @('127.0.0.1','::1')) {
+            $listener = [Net.Sockets.TcpListener]::new([Net.IPAddress]::Parse($addr),0)
+            try {
+              $listener.Start()
+              $client = [Net.Sockets.TcpClient]::new([Net.IPAddress]::Parse($addr).AddressFamily)
+              try {
+                $client.Connect([Net.IPAddress]::Parse($addr),$listener.LocalEndpoint.Port)
+                $accepted = $listener.AcceptTcpClient(); $accepted.Dispose()
+              } finally { $client.Dispose() }
+            } finally { $listener.Stop() }
+          }
+          foreach ($addr in @($PublicIp,'2606:4700:4700::1111')) {
+            $client = [Net.Sockets.TcpClient]::new([Net.IPAddress]::Parse($addr).AddressFamily)
+            try {
+              try { $null = $client.ConnectAsync([Net.IPAddress]::Parse($addr),443).Wait(3000) } catch {}
+              if ($client.Connected) { throw "external network unexpectedly reachable: $addr" }
+            } finally { $client.Dispose() }
+          }
+          'native-isolation PASS; loopback available; external canary blocked; non-admin'
+          Set-Location "$root\src"
+          $script:failed = $false
+          function Run-Test([string]$Label,[string[]]$Argv) {
+            & "$root\rust\bin\cargo.exe" @Argv *> "$root\target\$Label.log"
+            $rc = $LASTEXITCODE
+            "RESULT $Label $rc $($Argv -join ' ')"
+            if ($rc -ne 0) { $script:failed = $true }
+          }
+          Run-Test 'gateway-compile' @('test','--locked','--offline','-p','discord-gateway','--lib','--no-run')
+          if (-not $script:failed) {
+            foreach ($n in 1..20) {
+              Run-Test "gateway-$n" @('test','--locked','--offline','-p','discord-gateway','--lib','recovery_tests::recovery_probes_a_ready_socket_and_resumes_only_when_it_is_silent','--','--exact','--nocapture','--test-threads=1')
+            }
+            Run-Test 'gateway-suite' @('test','--locked','--offline','-p','discord-gateway','--lib')
+          }
+          Run-Test 'locked-build' @('build','--locked','--offline','--workspace')
+          Run-Test 'workspace-tests' @('test','--locked','--offline','--workspace')
+          Run-Test 'doc-tests' @('test','--locked','--offline','--workspace','--doc')
+          Run-Test 'clippy' @('clippy','--locked','--offline','--workspace','--all-targets','--','-D','warnings')
+          Run-Test 'release-build' @('build','--locked','--offline','--workspace','--release')
+          if ($script:failed) { exit 1 }
+          exit 0
+          '@ | Set-Content "$root\child.ps1"
+            $ps = "$env:SystemRoot\System32\WindowsPowerShell\v1.0\powershell.exe"
+            $proc = Start-Process -FilePath $ps -Credential $cred -LoadUserProfile -ArgumentList @('-NoProfile','-NonInteractive','-ExecutionPolicy','Bypass','-File',"$root\child.ps1",'-PublicIp',$publicIp.IPAddressToString) -WorkingDirectory $root -Wait -PassThru -RedirectStandardOutput "$e\child.stdout" -RedirectStandardError "$e\child.stderr"
+            if (-not (Select-String -Path "$e\child.stdout" -SimpleMatch 'native-isolation PASS')) { throw 'native isolation not established; product tests blocked' }
+            Get-ChildItem "$root\target" -File -Filter '*.log' | Copy-Item -Destination $e
+            Get-Content "$e\child.stdout"
+            git -C "$root\src" status --porcelain | Set-Content "$e\source-after.txt"
+            if ((Get-Item "$e\source-after.txt").Length -gt 0) { throw 'source changed' }
+            if ($proc.ExitCode -ne 0) { throw "native commands failed: $($proc.ExitCode)" }
+          } finally {
+            Remove-NetFirewallRule -DisplayName $rule -ErrorAction SilentlyContinue
+            if ($created) { Remove-LocalUser -Name $user -ErrorAction SilentlyContinue }
+          }
+      - name: Preserve evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: r13-windows-gateway-${{ matrix.os }}-${{ github.run_attempt }}
+          path: C:\r13-gateway\evidence
+          if-no-files-found: error
+          retention-days: 14
