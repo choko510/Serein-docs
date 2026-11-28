@@ -1,0 +1,1391 @@
+{
+  "method": "heuristic lexical indicators; not findings or whole-file semantic audit; first 12 matching line numbers and total counts; comments/test code included; no secret values captured",
+  "start": 0,
+  "end": 17,
+  "records": [
+    {
+      "repo": "Serein",
+      "head": "6d1fa13f776545492a0250ca3973c54890d8a286",
+      "path": ".cargo/audit.toml",
+      "blob_sha": "b7ebfeae88952d694de6546a861851efa87b7b12",
+      "line_count": 27,
+      "character_count": 1367,
+      "indicators": {
+        "auth_secret": {
+          "count": 1,
+          "lines": [
+            9
+          ]
+        }
+      }
+    },
+    {
+      "repo": "Serein",
+      "head": "6d1fa13f776545492a0250ca3973c54890d8a286",
+      "path": ".github/release/bun.lock",
+      "blob_sha": "2d522e61a1c24ca85fd6ad8014141c36ab0ec8d0",
+      "line_count": 947,
+      "character_count": 90383,
+      "indicators": {
+        "proxy_route": {
+          "count": 8,
+          "lines": [
+            68,
+            214,
+            216,
+            376,
+            552,
+            652,
+            654,
+            790
+          ]
+        },
+        "auth_secret": {
+          "count": 4,
+          "lines": [
+            32,
+            34,
+            70,
+            386
+          ]
+        },
+        "redaction_zeroize": {
+          "count": 5,
+          "lines": [
+            320,
+            554,
+            578,
+            702,
+            746
+          ]
+        },
+        "retry": {
+          "count": 13,
+          "lines": [
+            44,
+            68,
+            512,
+            546,
+            554,
+            560,
+            588,
+            636,
+            684,
+            702,
+            726,
+            752
+          ]
+        },
+        "worker": {
+          "count": 2,
+          "lines": [
+            288,
+            488
+          ]
+        },
+        "timeouts": {
+          "count": 4,
+          "lines": [
+            192,
+            330,
+            342,
+            438
+          ]
+        }
+      }
+    },
+    {
+      "repo": "Serein",
+      "head": "6d1fa13f776545492a0250ca3973c54890d8a286",
+      "path": ".github/release/check.mjs",
+      "blob_sha": "81b82bcda9b4178a7b66c9e894fdc1f6f8ba016f",
+      "line_count": 90,
+      "character_count": 5342,
+      "indicators": {
+        "permissions": {
+          "count": 3,
+          "lines": [
+            36,
+            43,
+            52
+          ]
+        },
+        "process": {
+          "count": 5,
+          "lines": [
+            4,
+            60,
+            63,
+            64,
+            65
+          ]
+        },
+        "integrity": {
+          "count": 4,
+          "lines": [
+            17,
+            28,
+            36,
+            37
+          ]
+        }
+      }
+    },
+    {
+      "repo": "Serein",
+      "head": "6d1fa13f776545492a0250ca3973c54890d8a286",
+      "path": ".github/release/notes.mjs",
+      "blob_sha": "e61beac69be202ed25003fc727c9889ba532303d",
+      "line_count": 186,
+      "character_count": 6513,
+      "indicators": {
+        "process": {
+          "count": 6,
+          "lines": [
+            1,
+            38,
+            129,
+            130,
+            133,
+            155
+          ]
+        },
+        "integrity": {
+          "count": 3,
+          "lines": [
+            152,
+            154,
+            164
+          ]
+        },
+        "logs": {
+          "count": 2,
+          "lines": [
+            127,
+            140
+          ]
+        }
+      }
+    },
+    {
+      "repo": "Serein",
+      "head": "6d1fa13f776545492a0250ca3973c54890d8a286",
+      "path": ".github/release/release.mjs",
+      "blob_sha": "b48266ff85aef4d6e68187b11885d0ae423a9994",
+      "line_count": 138,
+      "character_count": 6591,
+      "indicators": {
+        "permissions": {
+          "count": 1,
+          "lines": [
+            24
+          ]
+        },
+        "process": {
+          "count": 7,
+          "lines": [
+            5,
+            24,
+            33,
+            47,
+            89,
+            128,
+            133
+          ]
+        },
+        "integrity": {
+          "count": 5,
+          "lines": [
+            2,
+            43,
+            46,
+            54,
+            57
+          ]
+        }
+      }
+    },
+    {
+      "repo": "Serein",
+      "head": "6d1fa13f776545492a0250ca3973c54890d8a286",
+      "path": ".github/workflows/release.yml",
+      "blob_sha": "cd3531c045cf8236f154f48bdc1b438941361851",
+      "line_count": 209,
+      "character_count": 7048,
+      "indicators": {
+        "auth_secret": {
+          "count": 5,
+          "lines": [
+            48,
+            61,
+            165,
+            191,
+            201
+          ]
+        },
+        "permissions": {
+          "count": 4,
+          "lines": [
+            16,
+            29,
+            162,
+            198
+          ]
+        },
+        "retirement": {
+          "count": 1,
+          "lines": [
+            24
+          ]
+        },
+        "timeouts": {
+          "count": 1,
+          "lines": [
+            89
+          ]
+        },
+        "integrity": {
+          "count": 2,
+          "lines": [
+            186,
+            188
+          ]
+        }
+      }
+    },
+    {
+      "repo": "Serein",
+      "head": "6d1fa13f776545492a0250ca3973c54890d8a286",
+      "path": "apps/desktop/examples/protector_lifecycle.rs",
+      "blob_sha": "c713e5665dd16b55c1870ea1d0234a41b8259c19",
+      "line_count": 156,
+      "character_count": 4314,
+      "indicators": {
+        "permissions": {
+          "count": 1,
+          "lines": [
+            59
+          ]
+        },
+        "epoch": {
+          "count": 7,
+          "lines": [
+            34,
+            86,
+            93,
+            112,
+            123,
+            137,
+            153
+          ]
+        },
+        "resource_limits": {
+          "count": 1,
+          "lines": [
+            21
+          ]
+        },
+        "worker": {
+          "count": 2,
+          "lines": [
+            14,
+            153
+          ]
+        },
+        "retirement": {
+          "count": 1,
+          "lines": [
+            50
+          ]
+        },
+        "timeouts": {
+          "count": 2,
+          "lines": [
+            9,
+            14
+          ]
+        },
+        "panic": {
+          "count": 31,
+          "lines": [
+            8,
+            12,
+            14,
+            20,
+            39,
+            40,
+            44,
+            45,
+            51,
+            53,
+            63,
+            65
+          ]
+        },
+        "files": {
+          "count": 1,
+          "lines": [
+            151
+          ]
+        },
+        "process": {
+          "count": 1,
+          "lines": [
+            50
+          ]
+        },
+        "logs": {
+          "count": 1,
+          "lines": [
+            152
+          ]
+        }
+      }
+    },
+    {
+      "repo": "Serein",
+      "head": "6d1fa13f776545492a0250ca3973c54890d8a286",
+      "path": "apps/desktop/src/cache.rs",
+      "blob_sha": "029e9488bfed4ce0fc298d5ff4fe34b46d526cac",
+      "line_count": 1334,
+      "character_count": 38102,
+      "indicators": {
+        "epoch": {
+          "count": 46,
+          "lines": [
+            139,
+            158,
+            164,
+            178,
+            179,
+            181,
+            184,
+            222,
+            223,
+            228,
+            238,
+            317
+          ]
+        },
+        "retry": {
+          "count": 1,
+          "lines": [
+            789
+          ]
+        },
+        "resource_limits": {
+          "count": 22,
+          "lines": [
+            52,
+            126,
+            213,
+            245,
+            258,
+            265,
+            271,
+            272,
+            273,
+            276,
+            278,
+            283
+          ]
+        },
+        "worker": {
+          "count": 3,
+          "lines": [
+            337,
+            338,
+            351
+          ]
+        },
+        "retirement": {
+          "count": 5,
+          "lines": [
+            44,
+            672,
+            681,
+            842,
+            851
+          ]
+        },
+        "panic": {
+          "count": 128,
+          "lines": [
+            375,
+            581,
+            601,
+            677,
+            680,
+            698,
+            699,
+            700,
+            701,
+            708,
+            713,
+            714
+          ]
+        },
+        "files": {
+          "count": 2,
+          "lines": [
+            745,
+            903
+          ]
+        },
+        "process": {
+          "count": 2,
+          "lines": [
+            674,
+            844
+          ]
+        },
+        "logs": {
+          "count": 1,
+          "lines": [
+            747
+          ]
+        },
+        "tests": {
+          "count": 7,
+          "lines": [
+            752,
+            756,
+            840,
+            907,
+            1060,
+            1095,
+            1228
+          ]
+        }
+      }
+    },
+    {
+      "repo": "Serein",
+      "head": "6d1fa13f776545492a0250ca3973c54890d8a286",
+      "path": "apps/desktop/src/camera_gateway_demo.rs",
+      "blob_sha": "48880fc357de5797dcf8ae7bc0ac672dc44e13ce",
+      "line_count": 281,
+      "character_count": 8144,
+      "indicators": {
+        "permissions": {
+          "count": 1,
+          "lines": [
+            34
+          ]
+        },
+        "epoch": {
+          "count": 2,
+          "lines": [
+            42,
+            65
+          ]
+        },
+        "resource_limits": {
+          "count": 1,
+          "lines": [
+            241
+          ]
+        },
+        "worker": {
+          "count": 4,
+          "lines": [
+            10,
+            148,
+            213,
+            240
+          ]
+        },
+        "retirement": {
+          "count": 1,
+          "lines": [
+            241
+          ]
+        },
+        "panic": {
+          "count": 10,
+          "lines": [
+            28,
+            37,
+            50,
+            57,
+            63,
+            91,
+            93,
+            97,
+            101,
+            241
+          ]
+        },
+        "logs": {
+          "count": 5,
+          "lines": [
+            105,
+            244,
+            249,
+            250,
+            256
+          ]
+        },
+        "tests": {
+          "count": 2,
+          "lines": [
+            274,
+            276
+          ]
+        }
+      }
+    },
+    {
+      "repo": "Serein",
+      "head": "6d1fa13f776545492a0250ca3973c54890d8a286",
+      "path": "apps/desktop/src/clipboard.rs",
+      "blob_sha": "262fa394e0bda46c8832aa6fbd3ec703a7d96c4b",
+      "line_count": 314,
+      "character_count": 10337,
+      "indicators": {
+        "epoch": {
+          "count": 10,
+          "lines": [
+            14,
+            22,
+            68,
+            139,
+            275,
+            276,
+            278,
+            290,
+            298,
+            306
+          ]
+        },
+        "resource_limits": {
+          "count": 10,
+          "lines": [
+            34,
+            41,
+            108,
+            166,
+            168,
+            180,
+            206,
+            207,
+            257,
+            264
+          ]
+        },
+        "unbounded": {
+          "count": 1,
+          "lines": [
+            34
+          ]
+        },
+        "worker": {
+          "count": 2,
+          "lines": [
+            31,
+            32
+          ]
+        },
+        "retirement": {
+          "count": 2,
+          "lines": [
+            238,
+            240
+          ]
+        },
+        "panic": {
+          "count": 21,
+          "lines": [
+            239,
+            241,
+            242,
+            243,
+            249,
+            250,
+            252,
+            259,
+            261,
+            264,
+            265,
+            266
+          ]
+        },
+        "files": {
+          "count": 1,
+          "lines": [
+            253
+          ]
+        },
+        "process": {
+          "count": 1,
+          "lines": [
+            238
+          ]
+        },
+        "tests": {
+          "count": 6,
+          "lines": [
+            222,
+            224,
+            235,
+            256,
+            274,
+            305
+          ]
+        }
+      }
+    },
+    {
+      "repo": "Serein",
+      "head": "6d1fa13f776545492a0250ca3973c54890d8a286",
+      "path": "apps/desktop/src/credentials.rs",
+      "blob_sha": "6ef2de5629da1402ca0eeb989d16f41f05cbf84a",
+      "line_count": 357,
+      "character_count": 12425,
+      "indicators": {
+        "auth_secret": {
+          "count": 11,
+          "lines": [
+            1,
+            33,
+            48,
+            60,
+            65,
+            70,
+            75,
+            120,
+            167,
+            223,
+            268
+          ]
+        },
+        "epoch": {
+          "count": 16,
+          "lines": [
+            45,
+            62,
+            94,
+            112,
+            113,
+            121,
+            122,
+            124,
+            128,
+            133,
+            157,
+            161
+          ]
+        },
+        "resource_limits": {
+          "count": 3,
+          "lines": [
+            48,
+            141,
+            180
+          ]
+        },
+        "worker": {
+          "count": 2,
+          "lines": [
+            1,
+            55
+          ]
+        },
+        "retirement": {
+          "count": 4,
+          "lines": [
+            136,
+            289,
+            290,
+            293
+          ]
+        },
+        "timeouts": {
+          "count": 12,
+          "lines": [
+            11,
+            43,
+            120,
+            133,
+            141,
+            157,
+            158,
+            168,
+            247,
+            256,
+            266,
+            278
+          ]
+        },
+        "panic": {
+          "count": 36,
+          "lines": [
+            242,
+            244,
+            246,
+            248,
+            249,
+            250,
+            253,
+            254,
+            256,
+            257,
+            260,
+            261
+          ]
+        },
+        "tests": {
+          "count": 4,
+          "lines": [
+            227,
+            230,
+            306,
+            337
+          ]
+        }
+      }
+    },
+    {
+      "repo": "Serein",
+      "head": "6d1fa13f776545492a0250ca3973c54890d8a286",
+      "path": "apps/desktop/src/notification_runtime.rs",
+      "blob_sha": "2854e683891b78ecefb57f97b6c2407441ad2288",
+      "line_count": 660,
+      "character_count": 21001,
+      "indicators": {
+        "epoch": {
+          "count": 3,
+          "lines": [
+            328,
+            383,
+            443
+          ]
+        },
+        "resource_limits": {
+          "count": 3,
+          "lines": [
+            197,
+            281,
+            316
+          ]
+        },
+        "worker": {
+          "count": 2,
+          "lines": [
+            21,
+            109
+          ]
+        },
+        "retirement": {
+          "count": 7,
+          "lines": [
+            22,
+            89,
+            109,
+            125,
+            126,
+            149,
+            150
+          ]
+        },
+        "panic": {
+          "count": 20,
+          "lines": [
+            355,
+            364,
+            378,
+            406,
+            411,
+            418,
+            430,
+            433,
+            485,
+            553,
+            554,
+            570
+          ]
+        },
+        "logs": {
+          "count": 1,
+          "lines": [
+            391
+          ]
+        },
+        "tests": {
+          "count": 6,
+          "lines": [
+            394,
+            402,
+            531,
+            539,
+            603,
+            635
+          ]
+        }
+      }
+    },
+    {
+      "repo": "Serein",
+      "head": "6d1fa13f776545492a0250ca3973c54890d8a286",
+      "path": "apps/desktop/src/proxy_auth.rs",
+      "blob_sha": "064899d410aad86b15f45bcfd830e79f38000528",
+      "line_count": 254,
+      "character_count": 7705,
+      "indicators": {
+        "proxy_route": {
+          "count": 9,
+          "lines": [
+            1,
+            2,
+            17,
+            61,
+            75,
+            94,
+            117,
+            148,
+            164
+          ]
+        },
+        "auth_secret": {
+          "count": 10,
+          "lines": [
+            56,
+            75,
+            108,
+            119,
+            124,
+            127,
+            133,
+            142,
+            170,
+            238
+          ]
+        },
+        "redaction_zeroize": {
+          "count": 4,
+          "lines": [
+            169,
+            170,
+            237,
+            238
+          ]
+        },
+        "retry": {
+          "count": 3,
+          "lines": [
+            75,
+            108,
+            142
+          ]
+        },
+        "resource_limits": {
+          "count": 1,
+          "lines": [
+            115
+          ]
+        },
+        "worker": {
+          "count": 1,
+          "lines": [
+            31
+          ]
+        },
+        "timeouts": {
+          "count": 3,
+          "lines": [
+            177,
+            188,
+            194
+          ]
+        },
+        "panic": {
+          "count": 13,
+          "lines": [
+            161,
+            175,
+            183,
+            187,
+            190,
+            194,
+            197,
+            203,
+            213,
+            225,
+            240,
+            241
+          ]
+        },
+        "tests": {
+          "count": 3,
+          "lines": [
+            156,
+            159,
+            201
+          ]
+        }
+      }
+    },
+    {
+      "repo": "Serein",
+      "head": "6d1fa13f776545492a0250ca3973c54890d8a286",
+      "path": "apps/desktop/src/updater.rs",
+      "blob_sha": "0ac0ca8764bc0b1a22b1b8d22e027c7ff1a139b9",
+      "line_count": 968,
+      "character_count": 29185,
+      "indicators": {
+        "explicit_direct": {
+          "count": 1,
+          "lines": [
+            447
+          ]
+        },
+        "auth_secret": {
+          "count": 2,
+          "lines": [
+            1,
+            468
+          ]
+        },
+        "resource_limits": {
+          "count": 21,
+          "lines": [
+            22,
+            23,
+            264,
+            265,
+            282,
+            343,
+            351,
+            389,
+            429,
+            430,
+            496,
+            519
+          ]
+        },
+        "worker": {
+          "count": 12,
+          "lines": [
+            258,
+            267,
+            284,
+            365,
+            366,
+            368,
+            369,
+            373,
+            432,
+            821,
+            856,
+            865
+          ]
+        },
+        "retirement": {
+          "count": 43,
+          "lines": [
+            67,
+            159,
+            175,
+            180,
+            190,
+            192,
+            269,
+            283,
+            286,
+            288,
+            289,
+            311
+          ]
+        },
+        "timeouts": {
+          "count": 3,
+          "lines": [
+            449,
+            450,
+            451
+          ]
+        },
+        "panic": {
+          "count": 4,
+          "lines": [
+            278,
+            303,
+            307,
+            612
+          ]
+        },
+        "files": {
+          "count": 3,
+          "lines": [
+            846,
+            889,
+            912
+          ]
+        },
+        "archive": {
+          "count": 1,
+          "lines": [
+            856
+          ]
+        },
+        "integrity": {
+          "count": 32,
+          "lines": [
+            4,
+            52,
+            593,
+            676,
+            702,
+            708,
+            709,
+            714,
+            772,
+            773,
+            777,
+            790
+          ]
+        }
+      }
+    },
+    {
+      "repo": "Serein",
+      "head": "6d1fa13f776545492a0250ca3973c54890d8a286",
+      "path": "apps/desktop/src/updater_delta.rs",
+      "blob_sha": "85d7e5e30344c30d6f3853c2aa517b35f9740c9a",
+      "line_count": 456,
+      "character_count": 14482,
+      "indicators": {
+        "resource_limits": {
+          "count": 8,
+          "lines": [
+            1,
+            10,
+            11,
+            25,
+            79,
+            99,
+            140,
+            231
+          ]
+        },
+        "worker": {
+          "count": 2,
+          "lines": [
+            244,
+            321
+          ]
+        },
+        "retirement": {
+          "count": 29,
+          "lines": [
+            95,
+            132,
+            135,
+            155,
+            159,
+            227,
+            231,
+            240,
+            242,
+            252,
+            267,
+            268
+          ]
+        },
+        "timeouts": {
+          "count": 2,
+          "lines": [
+            256,
+            274
+          ]
+        },
+        "files": {
+          "count": 12,
+          "lines": [
+            166,
+            245,
+            258,
+            305,
+            327,
+            398,
+            399,
+            410,
+            434,
+            435,
+            443,
+            453
+          ]
+        },
+        "process": {
+          "count": 1,
+          "lines": [
+            361
+          ]
+        },
+        "integrity": {
+          "count": 19,
+          "lines": [
+            4,
+            33,
+            44,
+            64,
+            102,
+            103,
+            119,
+            139,
+            140,
+            225,
+            230,
+            233
+          ]
+        }
+      }
+    },
+    {
+      "repo": "Serein",
+      "head": "6d1fa13f776545492a0250ca3973c54890d8a286",
+      "path": "apps/desktop/src/updater_install.rs",
+      "blob_sha": "4cb0161f1bceec37f790a366fe6494d0c6ed6696",
+      "line_count": 1148,
+      "character_count": 35947,
+      "indicators": {
+        "permissions": {
+          "count": 7,
+          "lines": [
+            292,
+            567,
+            568,
+            690,
+            691,
+            693,
+            699
+          ]
+        },
+        "resource_limits": {
+          "count": 11,
+          "lines": [
+            13,
+            14,
+            122,
+            235,
+            466,
+            514,
+            592,
+            624,
+            626,
+            675,
+            1084
+          ]
+        },
+        "unbounded": {
+          "count": 3,
+          "lines": [
+            60,
+            261,
+            1085
+          ]
+        },
+        "worker": {
+          "count": 3,
+          "lines": [
+            820,
+            844,
+            877
+          ]
+        },
+        "retirement": {
+          "count": 49,
+          "lines": [
+            151,
+            202,
+            203,
+            222,
+            261,
+            271,
+            277,
+            279,
+            280,
+            281,
+            282,
+            296
+          ]
+        },
+        "unsafe_ffi": {
+          "count": 1,
+          "lines": [
+            430
+          ]
+        },
+        "panic": {
+          "count": 1,
+          "lines": [
+            1145
+          ]
+        },
+        "files": {
+          "count": 20,
+          "lines": [
+            117,
+            223,
+            226,
+            357,
+            359,
+            377,
+            383,
+            568,
+            571,
+            575,
+            611,
+            657
+          ]
+        },
+        "archive": {
+          "count": 5,
+          "lines": [
+            436,
+            527,
+            554,
+            584,
+            1068
+          ]
+        },
+        "process": {
+          "count": 13,
+          "lines": [
+            266,
+            296,
+            316,
+            728,
+            739,
+            764,
+            810,
+            814,
+            832,
+            838,
+            854,
+            901
+          ]
+        },
+        "integrity": {
+          "count": 5,
+          "lines": [
+            3,
+            527,
+            597,
+            734,
+            736
+          ]
+        },
+        "tests": {
+          "count": 2,
+          "lines": [
+            1141,
+            1143
+          ]
+        }
+      }
+    },
+    {
+      "repo": "Serein",
+      "head": "6d1fa13f776545492a0250ca3973c54890d8a286",
+      "path": "apps/desktop/src/updater_linux.sh",
+      "blob_sha": "829d9cbde55eafbb8b116fae67ec785475496a62",
+      "line_count": 38,
+      "character_count": 931,
+      "indicators": {
+        "retirement": {
+          "count": 1,
+          "lines": [
+            7
+          ]
+        }
+      }
+    },
+    {
+      "repo": "Serein",
+      "head": "6d1fa13f776545492a0250ca3973c54890d8a286",
+      "path": "crates/client-core/src/auth.rs",
+      "blob_sha": "8d8e860fa708f88a84473be101722821515d9c0b",
+      "line_count": 182,
+      "character_count": 5877,
+      "indicators": {
+        "auth_secret": {
+          "count": 5,
+          "lines": [
+            120,
+            167,
+            168,
+            170,
+            171
+          ]
+        },
+        "redaction_zeroize": {
+          "count": 6,
+          "lines": [
+            5,
+            116,
+            119,
+            134,
+            142,
+            149
+          ]
+        },
+        "permissions": {
+          "count": 2,
+          "lines": [
+            28,
+            63
+          ]
+        },
+        "retry": {
+          "count": 9,
+          "lines": [
+            30,
+            31,
+            32,
+            34,
+            35,
+            68,
+            70,
+            71,
+            159
+          ]
+        },
+        "resource_limits": {
+          "count": 12,
+          "lines": [
+            41,
+            42,
+            45,
+            74,
+            75,
+            86,
+            87,
+            152,
+            153,
+            154,
+            161,
+            162
+          ]
+        },
+        "panic": {
+          "count": 5,
+          "lines": [
+            154,
+            167,
+            168,
+            170,
+            178
+          ]
+        },
+        "tests": {
+          "count": 2,
+          "lines": [
+            145,
+            148
+          ]
+        }
+      }
+    }
+  ]
+}
