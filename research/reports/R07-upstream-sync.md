@@ -1,6 +1,6 @@
 # R07 — Upstream-first Maintainability Architecture
 
-- 状態: IN_PROGRESS / R07-B: actual history replay PASS, original contract FAIL (4 OS×2 cycles, repeated), corrected candidate verification running at observation. Draft; adoption not authorized.
+- 状態: IN_PROGRESS / R07-B: corrected focused matrix 4/4 PASS, supplemental 3/3 PASS, broad contract and additional core audit pending; Draft; adoption not authorized.
 - 観測日: 2026-11-28 JST / R07 調査担当
 - 設計 repo: [main 固定 SHA c321cce7e4d43b47a4ad2f8b11134ea1d1dadfec](https://github.com/choko510/Serein-docs/tree/c321cce7e4d43b47a4ad2f8b11134ea1d1dadfec)
 - 上流: [ViceVerse-cz/Serein main 6d1fa13f776545492a0250ca3973c54890d8a286](https://github.com/ViceVerse-cz/Serein/commit/6d1fa13f776545492a0250ca3973c54890d8a286)、観測時の最新 HEAD (2026-11-27 16:05:36 UTC)。
@@ -102,6 +102,8 @@ stack manifest が自身のcommit SHAを含むと自己参照になる。stack/l
 実上流の履歴取得・2区間3patchずつのreplay・Git tree rollback・90日全path集計を完了。非マージ1196 commits、2440変更path、6/6 replay成功、競合0、修正0分（競合修正のみ）。[第3次実証](R07/verification/actions-evidence.md) に固定run/job/ZIP digest・patch SHA・scopeを記録。R07の実上流clone NOT_RUN、90日全path未取得、実replay未実施との旧記載は歴史的観測に読み替える。当時のビルド/機能on-off・SDK host・依存監査・反復性能は未確定だった（R07-Bで旧結果と修正runを分離）。研究用workflowを追加（利用者承認済み）、本家・main・実装repoに変更なし。状態 IN_PROGRESS。
 
 ## R07-B 契約違反と再検証（2026-11-29 JST）
-旧4 OSの両同期区間でcandidate-cache-onのみFAIL、11 pass / 1 fail、449 vs 498。旧追加SDK/perf/auditは3/3 PASS、ただし別gateであり契約FAILを覆さない。[失敗原因・修正・証拠](R07/verification/r07b-contract-failure.md)。修正HEAD d72c774156bf838af31f20ca9e53f1a5983f57b2、actual replay 6/6・exact-tree・Git rollback PASS。旧「実行中/未確定」は当時の状態で、旧runは終了済み。修正後4 OS・追加runの結果は確認まで未確定。R07は保守設計・試験であり製品採用ではない。
+旧4 OSの両同期区間でcandidate-cache-onのみFAIL、11 pass / 1 fail、449 vs 498。旧追加SDK/perf/auditは3/3 PASS、ただし別gateであり契約FAILを覆さない。[失敗原因・修正・証拠](R07/verification/r07b-contract-failure.md)。修正HEAD d72c774156bf838af31f20ca9e53f1a5983f57b2、actual replay 6/6・exact-tree・Git rollback PASS。旧「実行中/未確定」は当時の状態で、旧runは終了済み。修正後先行4 OSと追加runは完了（4/4・3/3 PASS）。広範囲の4 OS契約と追加core auditは未確定。R07は保守設計・試験であり製品採用ではない。
 
 最新の実行状況は [R07-B current evidence index](R07/verification/status.md)。backtrace専用run 46168829104 と実Rust API/依存drift負試験を追加。旧ログのbacktrace欠落を再現で補う。
+
+R07-B先行検証は全4 OSで12/12 cache on/off (両区間)、旧backtrace再現、削除・実Rust API・依存負試験PASS。修正後SDK/性能/依存監査3/3 PASS。実上流履歴6/6 PASS。追加Core集約fixtureの500件前提を静的発見し別runで検証中。全結果は [status](R07/verification/status.md) / [JSON](R07/verification/r07b-verified-results.json)。

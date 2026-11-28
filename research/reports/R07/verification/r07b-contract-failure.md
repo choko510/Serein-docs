@@ -1,6 +1,6 @@
 # R07-B — Upstream replay contract failure investigation
 
-Status: FIX_PUSHED / history PASS / corrected contract and supplement results pending at first observation (2026-11-29 JST). No EVIDENCE_READY or merge-ready. See latest run section below. Scope is research-only, disposable clone.
+Status: focused corrected matrix PASS 4/4; corrected supplemental PASS 3/3; broad and core boundary audit pending at observation. No EVIDENCE_READY or merge-ready. See current index.
 
 ## 1. Fixed provenance and reproducible failure
 
@@ -73,3 +73,38 @@ Initial status: contracts macOS 141051317899, Windows x64 141051317927, Linux 14
 Source [4d5c848ce24b9f40cd1bc3be9930480ca3408ae0](https://github.com/choko510/Serein-docs/commit/4d5c848ce24b9f40cd1bc3be9930480ca3408ae0), [run 46168829104](https://github.com/choko510/Serein-docs/actions/runs/46168829104). Four jobs: Ubuntu 141052365733, macOS 141052365949, Windows x64 141052366093, Windows ARM64 141052366153. See [current evidence index](status.md) for current conclusions. Exact historical script loaded with git show (full checkout, no write to upstream); original two historical cache failures re-run with RUST_BACKTRACE=1; require exact panic + backtrace, not arbitrary failure. The focused corrected cache tests retain all tests and run both intervals baseline/off/on. Negative deletion visibility mutates actual get() filter (expect original named test failure at Id(10)). Real local Rust API and dependency fixtures compile and resolve Cargo locks independently on clean cherry-picks. Actual compiler type mismatch and runtime assertion, not just descriptor comparison. Both fixtures use path deps/offline locked tests; no claim of actual upstream dependency upgrade. Full run still separately required.
 
 Old additional job exact candidate SHAs: SDK 71d2567ded824a09d52d381594ad182b30ca7d76, audit 65bf4ee914d5c79459be4ccffde7287e1c2d8205, perf 3ae6ee47622e4bb6b5208e8e7dd63b9057ab0533. Raw SDK log includes immutable legacy App Toolbox foreground snapshot, five old data events, ten new-event grant rejections. Audit loaded 1571 advisories, scanned 889 root-lock crate dependencies, license policy six offline fixtures. Not proof of product-wide security/license compliance.
+
+## 7. Verified corrected focused matrix (4/4) and supplement (3/3)
+
+All four jobs in [46168829104](https://github.com/choko510/Serein-docs/actions/runs/46168829104) completed SUCCESS. Downloaded ZIPs, verified SHA-256 and inspected commands.log/results.json. Exact per-gate command, candidate SHA, mutation/lock SHA and exit recorded in [r07b-verified-results.json](r07b-verified-results.json) (structured job-log records). Baseline 11 tests, corrected OFF and ON 12 tests, 0 failures and 0 ignored, each OS at each target A/H. All eight historical named re-runs failed as expected with 449 vs 498 and RUST_BACKTRACE=1. Unlike original Run, backtraces were captured. Common trace is panic handler → core::panicking::panic_fmt → assert_failed_inner → assert_failed<usize,usize> → session_cache::tests::deleted_rows_keep_payloads_reject_late_content_and_hide_from_get (frame 4) → closure (frame 5). Unix src/lib.rs:1079:4 / 985:71; Windows src\\lib.rs:1079 / 985. Rust revision 58cf8f9c35b355199727627d07ae34a4e2846d67; platform-specific symbols and line numbers differ. Full captured short backtrace in ZIP; not RUST_BACKTRACE=full.
+
+| OS | Job | Artifact ID | Verified SHA256 | corrected candidate A / H |
+|---|---:|---:|---|---|
+| Linux | 141052365733 | 15272911026 | edaf0ea2be8459339c434afa637b95a295e9c0daa94c7d97f2d332b88ebf1ed2 | 46209a5cb6495e869f5a251ba7974aa64b3b1cc9 / 1779a1ba91afd0fe9ec68760aa710721a6cf90a9 |
+| macOS | 141052365949 | 15272543543 | 2a8c98e1e365fc25e475ae60d031822443bd5a91482ae8b8d78682d93cf367b1 | 634490ed1d063e9c2d96af3c75594bca2b8400b3 / 08eb686dc0f7aae0cba5e26e146385ca07db8458 |
+| Windows x64 | 141052366093 | 15272722698 | 7d9eaff6e0c5427c73ecbc1f8744a04388036b9d8ae08e22951ac07c8e833135 | f8434c9e97c9db9c6217fb5e4356f060a3916805 / 5deb0953d9af85985df1e9965fb158cd9e39759f |
+| Windows ARM64 | 141052366153 | 15272409700 | a8fe7ec75f7a50d859d4e21b46c4b849bd220568247a79dfe2329b57afae261c | df7a0fd91eccb9e341912034de650adc00c4aa10 / 04ba0c47629732fdb400cc334ca554427c6d2209 |
+
+Positive and negative gates: all 4 deletion-visibility mutations rejected by the existing named test at `timeline.get(Id(10)).is_none()`, exit101, trace present; all 4 actual local Rust API mutations rejected by E0308 expected u64, exit101, positive locked test succeeded; all 4 dependency 1.0.0→1.1.0 local Cargo resolution mutations rejected by runtime assertion 8 vs 7, exit101; positive locked test succeeded. API/dependency independent consumer cherry-pick successful, no text conflict. Dependency lock before bc622114712a9f51f16f6274e697d1148f2c9d4927b553f7bfe2bcd669cf4696 → after 5254e33a98dd9e513db52c1b23108af54f57b2f8424785ce38c14d2cb1bbb2ff on all OS. Real compiler/resolver; controlled fixture, not real third-party upgrade. Restored deletion mutation provenance gate PASS. The historical re-run is intentionally expected failure, not a hidden failure or test ignore.
+
+All corrected supplemental jobs in [46168492038](https://github.com/choko510/Serein-docs/actions/runs/46168492038) SUCCESS, digest verified:
+
+| Job | ID | Artifact | Verified SHA256 | candidate |
+|---|---:|---:|---|---|
+| SDK | 141051317904 | 15273505050 | 09e21522543f33eab2af2cdc8524ce04d1b450a1dab65a48abc7106c189a3998 | 14c9fb78d48bb0214986fec21e83f4b97a3dbd7e |
+| audit | 141051317479 | 15272404744 | 4c283d1eb7a89828a04c9cef79c5356e328b16b1e1d6d54ef3b95f19da5d868c | 598763bd070bc802f6c66435f68bfaede7c76ccc |
+| perf | 141051317806 | 15272498334 | c0ea2373d2795c83b48d573e0d5ce2bf305693833064849a9ec75f5e4fd61584 | 4c7ed978f0a27cdc20ec5d73671012d4a7d622aa |
+
+Same commands as section 4; corrected perf additionally sets independent cap expectation and checks all five ON results exactly 450. All 15 measured samples passed. Baseline/off/on median metrics:
+
+| variant | reducer elapsed ms | RSS KiB | retained min..max bytes | rows |
+|---|---:|---:|---|---:|
+| baseline | 59.404041 | 4144 | 431992..432477 | 500 |
+| OFF | 60.146573 | 4224 | 431992..432477 | 500 |
+| ON | 59.887461 | 4096 | 388950..388950 | 450 |
+
+OFF ratios 1.012499688 / 1.019305019, both within unchanged 5% threshold. Baseline binary digest bec36723d130e2739dc8347becae604b02a86dde403ae4e1fa7e07c32b6f9a; off b053607eb9b8a8e205ebcafd1567a465b3ab0092952b7ce047a028a74dcb6304; on 31d2955ac02af5188afb99e0260964346f18fcb509c9cbd31d6b5ac0825f019c. Corrected lockfile and advisory digests same as old verified audit. SDK host/legacy actual fixtures succeed. Not native GUI/audio/GPU or user-data rollback.
+
+## 8. Additional core contract audit (separate candidate, not a hidden scope reduction)
+
+Static review found [resident.rs:728–755](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/client-core/src/resident.rs#L728-L755): aggregate LRU fixture assumes 3×500 rows exceeds aggregate MAX_ROWS=1475 and asserts active 500, one resident window, 1000 total. At cap450, 3×450=1350 does not exceed aggregate budget; a separate capacity assumption exists. Not covered by the original listed cache/diagnostics/desktop/reducer/soak suite. This is a static predicted failure pending actual run; do not claim the broad candidate is product-wide compatible. New isolated [core boundary audit 46169209017](https://github.com/choko510/Serein-docs/actions/runs/46169209017), job 141053536812, source 30829b197c997862f210bb09ef5614dad00dbd60, executes actual baseline/off core tests, targeted original ON fixture failure with exact marker, and a separate fixture-only correction (full_windows=MAX_ROWS/cap, pressure full_windows+1, exact retained rows/windows). No production change. It does not alter or retroactively invalidate the already tested source SHA of the broad/extra/focused runs; any future adoption needs this separate scope closed. Status at observation: running. [current index](status.md).
