@@ -7,12 +7,12 @@
 
 | Repo | SHA | recursive tree の blob 数 |
 |---|---|---:|
-| YapFast | [cfa11e7cad4849dd4b29307ef862ac4216deb6c7](https://github.com/yapfast/yapfast/tree/cfa11e7cad4849dd4b29307ef862ac4216deb6c7) | 未集計 (tree entries 6347) |
+| YapFast | [cfa11e7cad4849dd4b29307ef862ac4216deb6c7](https://github.com/yapfast/yapfast/tree/cfa11e7cad4849dd4b29307ef862ac4216deb6c7) | 6154 (tree entries 6347) |
 | Serein | [6d1fa13f776545492a0250ca3973c54890d8a286](https://github.com/ViceVerse-cz/Serein/tree/6d1fa13f776545492a0250ca3973c54890d8a286) | 1908 |
 | NuSerein | [d63ec3b7055b6a122ea4df469e6c6be82c7fa4e3](https://github.com/MCShotty/NuSerein/tree/d63ec3b7055b6a122ea4df469e6c6be82c7fa4e3) | 1837 |
 | Nivra | [53f89bf4f7e2a64f3d57093ab505716ac163ae37](https://github.com/vitorhubdev/Nivra/tree/53f89bf4f7e2a64f3d57093ab505716ac163ae37) | 1424 |
 
-YapFast は別系統として扱い共通祖先を仮定しない。Serein 派生同士の merge-base は未取得（R02/R03 へ委譲）。docs の README, AGENTS, charter, upstream strategy, performance, research README, template を読了。初回 issues/pulls 各100件取得は空、branches に R02 のみ別担当として存在。共有台帳・本体未変更。手段: GitHub API GET branches/main, git/trees/<tree>?recursive=1, SHA 固定 contents/fetch_file（選択した Rust ソース・manifest・文書の全文取得または指定範囲から抽出）。ローカル checkout、cargo 実行、依存展開、全シンボル精査は not run。以下の CODE は読んだ範囲の実装、DOC は作者の説明、実測値は外部報告のみ。全ソース読了・EVIDENCE_READY は主張しない。
+YapFast は別系統として扱い共通祖先を仮定しない。Serein 派生同士の merge-base は未取得（R02/R03 へ委譲）。docs の README, AGENTS, charter, upstream strategy, performance, research README, template を読了。初回 issues/pulls 各100件取得は空、branches に R02 のみ別担当として存在。共有台帳・本体未変更。手段: GitHub API GET branches/main, git/trees/<tree>?recursive=1, SHA 固定 contents/fetch_file（選択した Rust ソース・manifest・文書の全文取得または指定範囲から抽出）。ローカル checkout、cargo 実行、依存展開、全シンボル精査は not run。以下の CODE は読んだ範囲の実装、DOC は作者の説明、実測値は外部報告のみ。全ソース読了・EVIDENCE_READY は主張しない。第二次精査では下記追補の範囲を追加取得した。
 
 ## 要約
 
@@ -62,3 +62,20 @@ CSVの順に、P0 計測/fixture、P1 画素とキューの生存期間・非表
 ## 第二次精査（追補）
 
 [反証台帳 D01–D25](R05/deep-audit.md) と [全依存集計](R05/dependency-audit.md) を追加。4リポジトリの最新main再確認でSHA変化なし。YapFast blob数は6,154（tree entries6,347）と確定。全4 repoの11,323 blobsをtree inventory化し、Cargo.lock全3,733 entriesを記録。これは内容読了ではない。重要な修正: Sereinは既にLinux/glibc allocator tuning、画像/texture idle eviction、GPU video in-place更新、media thread teardownを持つ。NuSereinは既にLavaSR process supervisorを持つ。YapFast workerの停止期限はpipe書込み/mutex取得を含まない。worker自身のTLSは初期化される。候補の採用はこれらの重複と異常終了リスクの反証を踏まえて再評価する。ローカル cargo/rustcなし、GitHub DNS失敗を実際に確認。実測/全ソース監査は未完了のため IN_PROGRESS。
+
+## 第二次精査の最終整理
+
+[ソースカバレッジ](R05/source-coverage.md): 全文取得＋機械的索引 50ファイル（54,445 split lines）、最終取得失敗0。初回の一過性エラーは記録済み。全11,323 blobと全3,733 lock entryの目録と区別する。証拠25件（D01–D25）、候補22件（P00–P21）。以下の優先順位は旧ロードマップを上書きする採否案であり、採用確定ではない。
+
+| 段階 | 優先候補 | 進むための条件 |
+|---|---|---|
+| 0 | P00/P21 計測基盤と指標の統一 | 固定fixture・全子プロセス・GPU・5回反復・raw sample |
+| 1 | P01–P06/P14/P18 既存予算・idle eviction・GPU/allocator の残余を検証 | 既存経路のallocation/retentionを数値で特定、同等実装の重複禁止 |
+| 2 | P07/P15/P20 WS/pool/D3D11 staging | 既存実装差・回帰の証拠、局所patchで済むこと |
+| 3 | P08–P10/P16/P19 worker | NuSerein supervisor比較、既存teardown後の残余、fault/IPC/security gate |
+| 4 | P11/P17/P12 tray destroy・CPU backend | 段階1–3で目標未達かつ上流追従の追加費用を正当化する実測 |
+| 対象外 | P13 iced全面移行 | 初期開発では採用しない |
+
+### 実機試験の受入条件（提案）
+
+各最適化を一つずつ feature on/off で比較する。合成fixtureとrelease/同一driver、CPU/GPU backend・表示寸法を固定。baseline、steady、peak、終了60秒後を比較し、中央値・IQR・全サンプルを保存。改善が測定ノイズ内なら採用しない。通常チャットの100MB以下・Idle30–50MBは未保証。10%の回帰警戒は旧共通方針のまま暫定、絶対差・ノイズも考慮。CPU、frame/input p95、音声underrun/jitter、起動/復帰、通知、IME、権限、cache削除、同期replayを同時ゲートにする。プロセス分離は親強制終了、spawn直後失敗、pipe stall、子異常終了、mapping検証、100回起動終了の全ケースで残存子なしを要求。計測・試験結果は not run。R06/R07/R08/R09の最終承認を待つ。
