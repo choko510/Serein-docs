@@ -84,18 +84,18 @@ YapFast,yapfast/yapfast,cfa11e7cad4849dd4b29307ef862ac4216deb6c7,S14,multiwatch,
 YapFast,yapfast/yapfast,cfa11e7cad4849dd4b29307ef862ac4216deb6c7,S15,release,R08-native,NOT_RUN,0,No native executable or validated common offline adapter in current session
 YapFast,yapfast/yapfast,cfa11e7cad4849dd4b29307ef862ac4216deb6c7,S16,sync,R08-native,NOT_RUN,0,No native executable or validated common offline adapter in current session
 YapFast,yapfast/yapfast,cfa11e7cad4849dd4b29307ef862ac4216deb6c7,S17,soak24h,R08-native,NOT_RUN,0,No native executable or validated common offline adapter in current session
-Serein,ViceVerse-cz/Serein,6d1fa13f776545492a0250ca3973c54890d8a286,CORE-default,default,inherited-replay,NOT_RUN,0,Hosted job required; workload parity not yet verified
-Serein,ViceVerse-cz/Serein,6d1fa13f776545492a0250ca3973c54890d8a286,CORE-wide-channels,wide-channels,inherited-replay,NOT_RUN,0,Hosted job required; workload parity not yet verified
-Serein,ViceVerse-cz/Serein,6d1fa13f776545492a0250ca3973c54890d8a286,CORE-soak-5,soak-5,inherited-replay,NOT_RUN,0,Hosted job required; workload parity not yet verified
-NuSerein,MCShotty/NuSerein,d63ec3b7055b6a122ea4df469e6c6be82c7fa4e3,CORE-default,default,inherited-replay,NOT_RUN,0,Hosted job required; workload parity not yet verified
-NuSerein,MCShotty/NuSerein,d63ec3b7055b6a122ea4df469e6c6be82c7fa4e3,CORE-wide-channels,wide-channels,inherited-replay,NOT_RUN,0,Hosted job required; workload parity not yet verified
-NuSerein,MCShotty/NuSerein,d63ec3b7055b6a122ea4df469e6c6be82c7fa4e3,CORE-soak-5,soak-5,inherited-replay,NOT_RUN,0,Hosted job required; workload parity not yet verified
-Nivra,vitorhubdev/Nivra,53f89bf4f7e2a64f3d57093ab505716ac163ae37,CORE-default,default,inherited-replay,NOT_RUN,0,Hosted job required; workload parity not yet verified
-Nivra,vitorhubdev/Nivra,53f89bf4f7e2a64f3d57093ab505716ac163ae37,CORE-wide-channels,wide-channels,inherited-replay,NOT_RUN,0,Hosted job required; workload parity not yet verified
-Nivra,vitorhubdev/Nivra,53f89bf4f7e2a64f3d57093ab505716ac163ae37,CORE-soak-5,soak-5,inherited-replay,NOT_RUN,0,Hosted job required; workload parity not yet verified
-dsrp,projecthorizon993/dsrp,f5a8dfec0dfbfd345ad94dac980251783d90ac61,CORE-default,default,inherited-replay,NOT_RUN,0,Hosted job required; workload parity not yet verified
-dsrp,projecthorizon993/dsrp,f5a8dfec0dfbfd345ad94dac980251783d90ac61,CORE-wide-channels,wide-channels,inherited-replay,NOT_RUN,0,Hosted job required; workload parity not yet verified
-dsrp,projecthorizon993/dsrp,f5a8dfec0dfbfd345ad94dac980251783d90ac61,CORE-soak-5,soak-5,inherited-replay,NOT_RUN,0,Hosted job required; workload parity not yet verified
+Serein,ViceVerse-cz/Serein,6d1fa13f776545492a0250ca3973c54890d8a286,CORE-default,default,inherited-replay,BLOCKED,0,Release reducer built; runtime isolation preflight failed in prior runs; corrected run not evaluated
+Serein,ViceVerse-cz/Serein,6d1fa13f776545492a0250ca3973c54890d8a286,CORE-wide-channels,wide-channels,inherited-replay,BLOCKED,0,Release reducer built; runtime isolation preflight failed in prior runs; corrected run not evaluated
+Serein,ViceVerse-cz/Serein,6d1fa13f776545492a0250ca3973c54890d8a286,CORE-soak-5,soak-5,inherited-replay,BLOCKED,0,Release reducer built; runtime isolation preflight failed in prior runs; corrected run not evaluated
+NuSerein,MCShotty/NuSerein,d63ec3b7055b6a122ea4df469e6c6be82c7fa4e3,CORE-default,default,inherited-replay,BLOCKED,0,Release reducer built; runtime isolation preflight failed in prior runs; corrected run not evaluated
+NuSerein,MCShotty/NuSerein,d63ec3b7055b6a122ea4df469e6c6be82c7fa4e3,CORE-wide-channels,wide-channels,inherited-replay,BLOCKED,0,Release reducer built; runtime isolation preflight failed in prior runs; corrected run not evaluated
+NuSerein,MCShotty/NuSerein,d63ec3b7055b6a122ea4df469e6c6be82c7fa4e3,CORE-soak-5,soak-5,inherited-replay,BLOCKED,0,Release reducer built; runtime isolation preflight failed in prior runs; corrected run not evaluated
+Nivra,vitorhubdev/Nivra,53f89bf4f7e2a64f3d57093ab505716ac163ae37,CORE-default,default,inherited-replay,BLOCKED,0,Release reducer built; runtime isolation preflight failed in prior runs; corrected run not evaluated
+Nivra,vitorhubdev/Nivra,53f89bf4f7e2a64f3d57093ab505716ac163ae37,CORE-wide-channels,wide-channels,inherited-replay,BLOCKED,0,Release reducer built; runtime isolation preflight failed in prior runs; corrected run not evaluated
+Nivra,vitorhubdev/Nivra,53f89bf4f7e2a64f3d57093ab505716ac163ae37,CORE-soak-5,soak-5,inherited-replay,BLOCKED,0,Release reducer built; runtime isolation preflight failed in prior runs; corrected run not evaluated
+dsrp,projecthorizon993/dsrp,f5a8dfec0dfbfd345ad94dac980251783d90ac61,CORE-default,default,inherited-replay,BLOCKED,0,Release reducer built; runtime isolation preflight failed in prior runs; corrected run not evaluated
+dsrp,projecthorizon993/dsrp,f5a8dfec0dfbfd345ad94dac980251783d90ac61,CORE-wide-channels,wide-channels,inherited-replay,BLOCKED,0,Release reducer built; runtime isolation preflight failed in prior runs; corrected run not evaluated
+dsrp,projecthorizon993/dsrp,f5a8dfec0dfbfd345ad94dac980251783d90ac61,CORE-soak-5,soak-5,inherited-replay,BLOCKED,0,Release reducer built; runtime isolation preflight failed in prior runs; corrected run not evaluated
 YapFast,yapfast/yapfast,cfa11e7cad4849dd4b29307ef862ac4216deb6c7,CORE-default,default,inherited-replay,UNSUPPORTED,0,No equivalent reducer CLI established
 YapFast,yapfast/yapfast,cfa11e7cad4849dd4b29307ef862ac4216deb6c7,CORE-wide-channels,wide-channels,inherited-replay,UNSUPPORTED,0,No equivalent reducer CLI established
 YapFast,yapfast/yapfast,cfa11e7cad4849dd4b29307ef862ac4216deb6c7,CORE-soak-5,soak-5,inherited-replay,UNSUPPORTED,0,No equivalent reducer CLI established
