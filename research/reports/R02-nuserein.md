@@ -1,6 +1,6 @@
-# R02 — NuSerein Full Fork Audit (partial inventory + targeted source audit)
+# R02 — NuSerein Full Fork Audit (complete inventory, targeted source/CI audit; semantic gates pending)
 
-- 状態: **IN_PROGRESS / PARTIAL — EVIDENCE_READY ではない**
+- 状態: **IN_PROGRESS / PARTIAL — inventory complete; semantic/runtime evidence pending; EVIDENCE_READY ではない**
 - 担当: R02 / 2026-11-28 JST
 - 成果物管理: [Serein-docs](https://github.com/choko510/Serein-docs) / main `c321cce7e4d43b47a4ad2f8b11134ea1d1dadfec`
 - 対象: [NuSerein main](https://github.com/MCShotty/NuSerein/commit/d63ec3b7055b6a122ea4df469e6c6be82c7fa4e3) `d63ec3b7055b6a122ea4df469e6c6be82c7fa4e3`
@@ -104,3 +104,36 @@ R01: upstream core/SDK境界照合。R06: GPL/モデル/vendor/暗号依存。R0
 - commits.csvに11列（patch_scan_statusからpatch_feature_candidate）を追加。個別commit RESTの先頭100 file records、patch行数照合、変更scope、追加宣言名（最大20）、pathベース機能候補、正規化changed-line FNV64の候補値を記録する。これは機械的patch screeningであり人間の意味的精読/テスト/実際のpatch-idを代替しない。mergeはfirst-parent APIのみ、combined/remerge diff未取得。100件時は続ページ必要。fingerprintはUTF-16 code unitベースを基本とし、初期一部バッチの非BMP差・衝突・空白差を考慮して候補扱い。metadata classification/提案の列は暫定を維持。
 - この追補のチェックポイント: 96/636個別commitを試行（terminal 88, merge first-parent 7, more pages 1, fetch error 0）。これは最終集計ではない。後続コミットのCSVを正本として数え直す。
 - 最新main確認時にNu/Serein HEADは前回固定値と一致。ローカルGit再試行もDNS失敗、connectorの.compare.patch/commit.patch URLは404/422、個別RESTへの切替。実行試験はnot run。
+
+## 最新の監査到達点 — 第3回追補（2026-11-28、上の初回/第2回チェックポイントを更新）
+
+**固定対象の inventory / REST patch screening / merge parent path screening / PR CI record inventory / lock graph comparison は全数取得済み。意味的全パッチレビューと実行ゲートは未完。状態は PARTIAL のまま。**
+
+| 対象 | 最新結果 | 証拠/制限 |
+|---|---:|---|
+| Nu 独自 commit | 636/636 | 522非merge、114 mergeの第一親差分、全ページ終端 |
+| Nu commit file records | 10,078 | patch行数一致 9,149、省略 924、不一致 5。同一pathの反復を含む |
+| 上流独自 commit | 288/288 | 全ページ終端。2件の大規模egui更新は330/126 recordsまで取得 |
+| 上流 commit file records | 3,166 | 一致 2,882、省略 256、不一致 28 |
+| Nu PR file inventory | 53/53, 62 pages, 3,065 records | 2,918 merged / 147 open #53、2,826行数一致、239 patch省略 |
+| PR direct commit lists | 53/53 | merged 465 unique fork SHA; 残171はdirect list外、merge/standalone等。#53の17 SHAは固定mainと交差0 |
+| Nu非merge fingerprint比較 | 457 eligible | 上流219 eligible、cross hash match 0。比較不能は除外し意味等価とは区別 |
+| Nu同一変更行の再照合 | 17 groups / 41 commits | changed lines文字列直接一致。15 groupsは全員contextも一致、2 groupsはcontextで分割、計19 groups。追加24件を候補統合、最終到達性は別途 |
+| merge両親比較 | 114/114 | 106 compare terminal、8全tree補完。58件候補pathなし、56件あり、704 path records / 144 unique paths |
+| PRごとの採否・hotspots | 53/53 | features.mdに移植境界、後続・重複・採否の提案 |
+| PR CI exact-head records | 53/53 / 141 records | success39 / failure78 / cancelled24。全取得記録がsuccessのみのPRは4件。履歴CIであり、merge結果・現在main・実機を保証しない |
+| Cargo.lock package graph | Nu909 / upstream889 | shared638、Nu-only271、up-only251、shared edge diff124。曖昧/未解決参照0、target/features実測未実施 |
+
+### 重要発見（追加確認）
+
+1. [RustSec 0387](https://rustsec.org/advisories/RUSTSEC-2026-0387.html) の修正版条件は >=0.7.6。Nuの0.7.11と本家の0.5.5の差をlock全graph・advisory本文で確認。上流は [.cargo/audit.toml L16](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.cargo/audit.toml#L16-L26) で0387を含む7件を監査除外、yanked checkも無効化している。Nuはこれらの除外なし。実際のvoice pathの漏洩/悪用可能性は未評価。NS-13を最優先の上流修正候補とするが、本家の暗号を無効化・全vendor置換しない。
+2. [PR50初期CI](https://github.com/MCShotty/NuSerein/actions/runs/45064217558) はproduction buildで失敗（[Windows job](https://github.com/MCShotty/NuSerein/actions/runs/45064217558/job/137336639971) E0599 SigningKey::sign）。[最終PR HEAD](https://github.com/MCShotty/NuSerein/actions/runs/45355853091) はnative 13/13、Linux packages 8/8、Nix 2/2成功。security job logも確認済み。ただし固定Nu main d63ec3bの [native](https://github.com/MCShotty/NuSerein/actions/runs/45589372824) 13/13と [Nix](https://github.com/MCShotty/NuSerein/actions/runs/45589372764) 2/2がcancelled。最新mainをgreenと扱わない。
+3. 上流固定HEADの [native CI](https://github.com/ViceVerse-cz/Serein/actions/runs/46030631007) 8/8、[Nix](https://github.com/ViceVerse-cz/Serein/actions/runs/46030631071) 2/2成功。一方 [nightly release](https://github.com/ViceVerse-cz/Serein/actions/runs/46141126520) macOS [Offline checks](https://github.com/ViceVerse-cz/Serein/actions/runs/46141126520/job/140967173242) で discord-gateway recovery_probes_a_ready_socket_and_resumes_only_when_it_is_silent がfailed（67 passed/1 failed）、publish/repositories skipped。Gateway修正のfixture比較を優先。
+4. #53の [native CI](https://github.com/MCShotty/NuSerein/actions/runs/46121797786) は成功だがsecurity/fuzz/licensesの3 jobs skipped。Nix success。17 SHA/147 file recordsは未マージなのでmainに混入しない。
+5. 114 mergeは一括移植対象ではない。両親どちらとも違うpathは自動mergeでも生じるため、704 recordsを手動競合解消と断定しない。個別mergeの再現と実際のremerge diffが残る。c0885d45、35f31bddは第一親に対する差分0だが第二親とのtree差が851/1061あり、履歴だけで単純な新機能数を数えてはならない。
+
+### 判定と残ゲート
+
+- すべての636行にrefined_classification、候補ID、個別の暫定採否/理由、直接PR所属、patch status、duplicate/merge evidenceを記録。未分類51件をsubject+path cuesで暫定再分類。全行の意味・安全性レビューを完了したとは言わない。テスト・文書・branding・mergeは機能移植と分離。
+- `git ls-remote https://github.com/MCShotty/NuSerein.git HEAD` を再実行、DNS解決不可 (exit128)。git clone、git patch-id、range-diff、remerge-diff、Rust build/test/audit、実際の同期競合解消、GPU実測、Discord通信は not run。RESTが省略/切詰めたテキスト差分の親子blob復元、全patch意味レビュー、完全な依存ライセンス/FFmpeg/model配布条件、全CI jobログ、実機性能、上流等価性の残余検証が必要。ハッシュ一致なしを全機能非重複とは判断しない。
+- 採用確定はしない。R06/R07/R08/R09に証拠を引継ぎ、R11で選択する。共有台帳・main・外部repoには書かない。調査用PR #3はDraftのまま。
