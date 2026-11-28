@@ -3768,3 +3768,128 @@ packaging/windows/test_installer.py	modified	30	4	complete-lines	33889e796126a40
 tools/generate-brand-assets.py	added	94	0	complete-lines	e869197dd5ef7329	-
 tools/generate-icons.py	modified	1	1	complete-lines	093bb88764e2a34f	-
 ```
+
+### PR 49 page 2
+
+rows=64; complete-lines=61; partial-lines=0; missing=3
+
+```tsv
+crates/ui/src/server_sounds.rs	modified	2	2	complete-lines	70f76cb3530761f5	-
+crates/ui/src/server_stickers.rs	modified	1	1	complete-lines	e64961b0e0fc7b84	-
+crates/ui/src/slash_commands.rs	modified	1	1	complete-lines	e64961b0e0fc7b84	-
+crates/ui/src/switcher.rs	modified	2	2	complete-lines	ea95de2b6a2975cd	-
+crates/ui/src/theme_editor.rs	modified	1	1	complete-lines	4c8980d66333d4e4	-
+crates/ui/src/thread_members.rs	modified	1	1	complete-lines	e64961b0e0fc7b84	-
+crates/ui/src/timeline.rs	modified	82	1	complete-lines	1ea7f55530c9e254	-
+crates/ui/src/toasts.rs	modified	36	4	complete-lines	8e1283e2148826d2	-
+crates/ui/src/updates.rs	modified	1	1	complete-lines	cb7fa497afc9b8e4	-
+crates/ui/src/user_menu.rs	modified	1	1	complete-lines	e64961b0e0fc7b84	-
+crates/ui/src/video.rs	modified	56	1	complete-lines	9805df83e42d9fb8	-
+crates/ui/src/view.rs	modified	158	94	complete-lines	f1286b6c08ad532f	-
+crates/ui/src/voice.rs	modified	147	19	complete-lines	c5fda22f86be21e7	-
+crates/ui/src/voice_messages.rs	modified	1	1	complete-lines	e64961b0e0fc7b84	-
+deny.toml	modified	3	3	complete-lines	882a153a96da83b9	-
+docs/design.md	modified	16	0	complete-lines	32795564633172db	-
+docs/discord-compatibility.md	modified	62	1	complete-lines	1f4ade47beadb846	-
+docs/platform-support.md	modified	3	2	complete-lines	4715d1bbfb318fba	-
+docs/pr-evidence/signal-desk-full-pass/README.md	added	521	0	complete-lines	966b17861fad21a4	-
+docs/pr-evidence/signal-desk-full-pass/conversation-narrow-before.png	added	0	0	missing	-	-
+docs/pr-evidence/signal-desk-full-pass/forum-narrow-before.png	added	0	0	missing	-	-
+docs/pr-evidence/signal-desk-full-pass/stage-narrow-before.png	added	0	0	missing	-	-
+docs/storage-policy.md	modified	3	2	complete-lines	98993b674a3d7890	-
+docs/threat-model.md	modified	5	7	complete-lines	b431e36237d4c2a9	-
+nix/package.nix	modified	1	1	complete-lines	7a97172f54591e5e	-
+packaging/linux/package.py	modified	1	0	complete-lines	6bde31b6d180e98c	-
+packaging/linux/test_package.py	modified	2	2	complete-lines	09bd64ac3de969ed	-
+scripts/capture-design-gallery.py	added	54	0	complete-lines	bdc27d2fb14313dc	-
+tests/license-policy.cjs	modified	1	1	complete-lines	d3077435fe525f5b	-
+tests/xtask-package.cjs	modified	6	0	complete-lines	5048fab137b4207f	-
+tools/xtask/src/main.rs	modified	4	0	complete-lines	1ed82d02199c4271	-
+vendor/davey/Cargo.toml	modified	2	2	complete-lines	e235fa18c7e71fde	-
+vendor/davey/SEREIN-PATCH.md	modified	2	0	complete-lines	46c3469a610d7fe0	-
+vendor/davey/src/signing_key_pair.rs	modified	3	4	complete-lines	1d5c0d4c75ceaaa6	-
+vendor/hpke-rs-0.8/.cargo_vcs_info.json	added	6	0	complete-lines	fc7f2e2b0bba1ff2	-
+vendor/hpke-rs-0.8/Cargo.toml	added	87	0	complete-lines	1cd27d5d340b8463	-
+vendor/hpke-rs-0.8/Cargo.toml.orig	added	91	0	complete-lines	c2b2f2a9bb74e865	-
+vendor/hpke-rs-0.8/LICENSE-MPL-2.0.txt	added	373	0	complete-lines	d80682b7fe67b9c9	-
+vendor/hpke-rs-0.8/Readme.md	added	68	0	complete-lines	3f3d21e350f71ab9	-
+vendor/hpke-rs-0.8/SEREIN-PATCH.md	added	3	0	complete-lines	33c7cdc274a0b0c9	-
+vendor/hpke-rs-0.8/src/dh_kem.rs	added	201	0	complete-lines	b1420d023239362b	-
+vendor/hpke-rs-0.8/src/kdf.rs	added	77	0	complete-lines	3c9bbce1767fe05b	-
+vendor/hpke-rs-0.8/src/kem.rs	added	240	0	complete-lines	6710563e795a00b0	-
+vendor/hpke-rs-0.8/src/lib.rs	added	1290	0	complete-lines	75ee23c195eb3d5c	-
+vendor/hpke-rs-0.8/src/prelude.rs	added	5	0	complete-lines	b1e27d0675871837	-
+vendor/hpke-rs-0.8/src/test_aead.rs	added	128	0	complete-lines	3c38d98e4fdec80d	-
+vendor/hpke-rs-0.8/src/test_kdf.rs	added	26	0	complete-lines	65d9bd921467760b	-
+vendor/hpke-rs-0.8/src/util.rs	added	49	0	complete-lines	6e882b1f47843f02	-
+vendor/openmls_basic_credential/.cargo_vcs_info.json	added	6	0	complete-lines	8eb58cd2ad3f9975	-
+vendor/openmls_basic_credential/Cargo.toml	added	63	0	complete-lines	f66f5d5dffe1a5d9	-
+vendor/openmls_basic_credential/Cargo.toml.orig	added	24	0	complete-lines	5dc1e21750a12f8c	-
+vendor/openmls_basic_credential/LICENSE	added	19	0	complete-lines	9262230d71e379bf	-
+vendor/openmls_basic_credential/README.md	added	6	0	complete-lines	be15f3815834aba9	-
+vendor/openmls_basic_credential/SEREIN-PATCH.md	added	7	0	complete-lines	f8b93d7fb9a5e5ac	-
+vendor/openmls_basic_credential/src/lib.rs	added	197	0	complete-lines	8c2183ff3a5b42d6	-
+vendor/openmls_rust_crypto/.cargo_vcs_info.json	added	6	0	complete-lines	be906ecc8ab550d9	-
+vendor/openmls_rust_crypto/Cargo.toml	added	99	0	complete-lines	04cdc8c326700e12	-
+vendor/openmls_rust_crypto/Cargo.toml.orig	added	37	0	complete-lines	729fa0e10876cc8f	-
+vendor/openmls_rust_crypto/LICENSE	added	19	0	complete-lines	9262230d71e379bf	-
+vendor/openmls_rust_crypto/README.md	added	13	0	complete-lines	71dc4a91866c42e2	-
+vendor/openmls_rust_crypto/SEREIN-PATCH.md	added	7	0	complete-lines	70822e88a53e1182	-
+vendor/openmls_rust_crypto/src/hmac.rs	added	31	0	complete-lines	dbac317666637118	-
+vendor/openmls_rust_crypto/src/lib.rs	added	37	0	complete-lines	356340ab76bcd4b6	-
+vendor/openmls_rust_crypto/src/provider.rs	added	457	0	complete-lines	8b6607d8cb162ed6	-
+```
+
+### PR 53 page 2
+
+rows=47; complete-lines=46; partial-lines=0; missing=1
+
+```tsv
+crates/ui/src/keybinds.rs	modified	55	28	complete-lines	47ce9bf38719225d	-
+crates/ui/src/lib.rs	modified	302	5	complete-lines	b05e767437996935	-
+crates/ui/src/local_time.rs	modified	11	0	complete-lines	61ee6828b047d05b	-
+crates/ui/src/local_time/zone.rs	modified	1	1	complete-lines	bbf4e624d7eb58af	-
+crates/ui/src/member_guide.rs	modified	1	0	complete-lines	d941902cbbb9bf2c	-
+crates/ui/src/mentions.rs	modified	7	0	complete-lines	57aca45a5277ec99	-
+crates/ui/src/message_menu.rs	modified	50	1	complete-lines	9292b3216557af1e	-
+crates/ui/src/mod_view.rs	modified	294	65	complete-lines	e7978e6f8941d2bd	-
+crates/ui/src/moderation_bulk.rs	modified	10	5	complete-lines	759541bb04618dd6	-
+crates/ui/src/notifications.rs	modified	103	39	complete-lines	bed0ef188b2d0cdf	-
+crates/ui/src/owned_cosmetics.rs	modified	151	55	complete-lines	bd54142ae493ee8c	-
+crates/ui/src/panels.rs	modified	313	22	complete-lines	7a429b8ffdf3ea81	-
+crates/ui/src/pending.rs	modified	10	3	complete-lines	c7ef4a480ded51f3	-
+crates/ui/src/profile_edit.rs	modified	17	9	complete-lines	3848086c5deb434b	-
+crates/ui/src/profiles.rs	modified	5	2	complete-lines	6d418828c0fd9424	-
+crates/ui/src/recovery_demo.rs	modified	13	34	complete-lines	452ac76579ddd240	-
+crates/ui/src/registered_games.rs	modified	18	8	complete-lines	a61694a39bfe6019	-
+crates/ui/src/screen.rs	modified	241	57	complete-lines	85c7fc83b1263542	-
+crates/ui/src/search.rs	modified	397	138	complete-lines	3a2a6397ba817a8f	-
+crates/ui/src/search_date_picker.rs	added	489	0	complete-lines	76366072967a0175	-
+crates/ui/src/search_filters.rs	modified	122	90	complete-lines	a599b2767cd83b7c	-
+crates/ui/src/server_access.rs	modified	241	48	complete-lines	32a4bcda60505b82	-
+crates/ui/src/server_admin.rs	modified	61	28	complete-lines	3f8171f33dd14d0f	-
+crates/ui/src/server_automod.rs	modified	53	25	complete-lines	499fb0bef8fbef43	-
+crates/ui/src/server_integrations.rs	modified	105	0	complete-lines	bacb84817d1c7fab	-
+crates/ui/src/server_menu.rs	modified	17	13	complete-lines	bc4c02bc069e5edc	-
+crates/ui/src/server_moderation.rs	modified	259	38	complete-lines	d0f0f7bc41e530eb	-
+crates/ui/src/server_notification_tests.rs	modified	10	2	complete-lines	cacaa65aa4b4d2e0	-
+crates/ui/src/server_notifications.rs	modified	5	2	complete-lines	e885652968a1d825	-
+crates/ui/src/server_settings.rs	modified	738	226	complete-lines	6a5c03f3cf7871a0	-
+crates/ui/src/settings.rs	modified	11	6	complete-lines	06565022236ca5a4	-
+crates/ui/src/timeline.rs	modified	59	11	complete-lines	f05ab8fe59b26f0c	-
+crates/ui/src/timeline/row.rs	modified	3	1	complete-lines	8627de2358e0261f	-
+crates/ui/src/title_bar_tests.rs	modified	15	23	complete-lines	fb4013a789b72b77	-
+crates/ui/src/video.rs	modified	16	7	complete-lines	7d2eb6dade81a063	-
+crates/ui/src/view.rs	modified	320	80	complete-lines	ef9313021a2da9e2	-
+crates/ui/src/voice.rs	modified	2392	288	missing	-	-
+crates/ui/tests/own_activity.rs	modified	1	0	complete-lines	d941902cbbb9bf2c	-
+docs/design.md	modified	17	2	complete-lines	9bc9f8a2aa52a2f9	-
+docs/desktop-parity.md	added	197	0	complete-lines	40e30f1447e5c476	-
+docs/discord-compatibility.md	modified	85	1	complete-lines	13ac39933c2414a3	-
+docs/platform-support.md	modified	3	2	complete-lines	9c48c8206c003b45	-
+docs/storage-policy.md	modified	13	0	complete-lines	51d73909454e50ac	-
+docs/voice.md	modified	24	11	complete-lines	c43652bfe90bb30d	-
+scripts/capture-design-gallery.py	modified	1	1	complete-lines	7e52d1db468917b5	-
+tools/replay-bench/src/main.rs	modified	1	0	complete-lines	d941902cbbb9bf2c	-
+tools/tray-debug/src/main.rs	modified	1	0	complete-lines	2e1bfddec046ea36	-
+```
