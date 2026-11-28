@@ -1092,3 +1092,41 @@ cfe206a3b14bb976dfb3623be7bac9af10e44148
 c562507e732b7055ec7d6d700289a14d9bb188c4
 85c4199220d5817c776bdb41d2b82aa8944aee37
 ```
+
+### PR commits 52 page 1
+
+count=5; fork-exclusive=5
+
+```text
+cfe206a3b14bb976dfb3623be7bac9af10e44148
+02366843c3542534c9a85478e928d3f98a8fb1cc
+9b6793f79f6720276a76ee78294af425e11a866c
+790ce8f10241efd9e33d35cbf3e12138a2111693
+c562507e732b7055ec7d6d700289a14d9bb188c4
+```
+
+### PR commits 53 page 1
+
+count=17; fork-exclusive=0
+
+```text
+c413f96c35dc76abb5706233863226d391e0f72e
+61cc3f123816fc027c192f5a452983df34f6e8d5
+52a98726699507dc0f1fde940de13926148b0de6
+492b9d90c7a1d42e4dd845367be9cdba4b465490
+78385f1809b92fe9f9facb1ea603b5f32c9f873c
+5cff7e1f3f883fa520a94f1862f8c0317f0a9d7f
+8a923a4468dcdeb5270fe0689d3bd6c27c285064
+8247bb3d5824499d3322d749580462f7aa7cb8c7
+c92591bcb798f227875dcc6ba34cbb2b15f409f0
+50c58ae8102447c1eca4ec0181c76edce3815667
+8e00eb9f7d7bca8d78badd206787016335dd8520
+c87e53a6230226f16827c8514b3179a08eca529a
+1b8e20192f4e49f64e84cc43387437495f6ddc74
+7a6c151b48be868ffa792cff65c45bbd6c971e6f
+67618922eae16b8dfef6bfbba5ddce766581f4f9
+75017130d7488b5abb77ce2b3387ed44043ce9f2
+a9e551e4498f56c03e7017b66204707ea20b833f
+```
+
+Direct list audit: 53/53 endpoint lists; pagination terminal=true; merged PR direct membership covers 465/636 distinct fork-exclusive commits; remaining 171 not explicitly present in merged PR commit lists (includes merge commits and rewritten/standalone history); open PR #53 overlap=0. Direct list membership does not prove merge provenance.
