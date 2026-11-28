@@ -1,0 +1,95 @@
+name: R17 research measurement
+on:
+  push:
+    branches: [research/r17-memory-measurement]
+permissions:
+  contents: read
+jobs:
+  synthetic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: python -m pip install psutil==7.2.2
+      - run: |
+          mkdir -p evidence
+          python research/reports/R17/cache_probe.py evidence/cache-probe-raw.json > evidence/summary.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r17-synthetic-cache
+          path: evidence/
+          retention-days: 30
+  core:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Serein
+            repo: ViceVerse-cz/Serein
+            sha: 6d1fa13f776545492a0250ca3973c54890d8a286
+            rust: '1.99.1'
+          - name: NuSerein
+            repo: MCShotty/NuSerein
+            sha: d63ec3b7055b6a122ea4df469e6c6be82c7fa4e3
+            rust: '1.98.1'
+          - name: Nivra
+            repo: vitorhubdev/Nivra
+            sha: 53f89bf4f7e2a64f3d57093ab505716ac163ae37
+            rust: '1.98.1'
+          - name: dsrp
+            repo: projecthorizon993/dsrp
+            sha: f5a8dfec0dfbfd345ad94dac980251783d90ac61
+            rust: '1.98.1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      TARGET_REPO: ${{ matrix.repo }}
+      TARGET_SHA: ${{ matrix.sha }}
+      RUST_VERSION: ${{ matrix.rust }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Prepare independent source
+        run: |
+          mkdir -p evidence
+          git init client
+          git -C client remote add origin "https://github.com/$TARGET_REPO.git"
+          git -C client fetch --depth=1 origin "$TARGET_SHA"
+          git -C client checkout --detach FETCH_HEAD
+          test "$(git -C client rev-parse HEAD)" = "$TARGET_SHA"
+          git -C client rev-parse HEAD > evidence/source-sha.txt
+          uname -a > evidence/environment.txt
+          lscpu >> evidence/environment.txt
+          rustup toolchain install "$RUST_VERSION" --profile minimal
+          rustc "+$RUST_VERSION" -Vv >> evidence/environment.txt
+          python -m pip install psutil==7.2.2
+      - name: Build fixed release reducer
+        run: |
+          set -o pipefail
+          cd client
+          cargo "+$RUST_VERSION" build --release --locked -p replay-bench 2>&1 | tee ../evidence/build.log
+          sha256sum target/release/replay-bench > ../evidence/binary-sha.txt
+      - name: Offline advisory samples
+        run: |
+          set -e
+          export HOME="$(mktemp -d)"
+          PYTHON="$(command -v python)"
+          BINARY="$PWD/client/target/release/replay-bench"
+          COLLECT="$PWD/research/reports/R17/collect.py"
+          # User+network namespace: no fallback to network-enabled execution.
+          unshare -Urn -- true
+          status=0
+          unshare -Urn -- "$PYTHON" "$COLLECT" --out evidence/default -- "$BINARY" || status=1
+          unshare -Urn -- "$PYTHON" "$COLLECT" --out evidence/wide -- "$BINARY" --wide-channels || status=1
+          unshare -Urn -- "$PYTHON" "$COLLECT" --out evidence/soak -- "$BINARY" --soak 5 || status=1
+          exit "$status"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r17-core-${{ matrix.name }}
+          path: evidence/
+          retention-days: 30
