@@ -1197,3 +1197,66 @@ Each PR is mapped to a preliminary decision, a lower-intrusion boundary, and lar
 2. A/B independent UX, accessibility, offline test fixtures: #8–10, #17, #20, #29, #35, #42, #48, #52.
 3. Media and GPU: #1, #3, #4, #6, #7, #16, #22, #24, #26, #30, #34, #43; licensing, driver, latency, memory gate before adopting.
 4. #23, #37, #40 and fork-specific release changes: reject wholesale; use evidence for independent design only. #53 remains open and outside the merged source inventory.
+
+## Follow-up: hosted CI by exact PR head (all 53)
+
+REST actions/runs?head_sha=...&per_page=100. Every workflow record is exact-head, not necessarily triggered by this PR; completed success is hosted result only. Skipped/cancelled/missing jobs are not success, and no live Discord or GPU proof follows. The actual job/log checks for selected runs appear in the main report and dependencies.md.
+
+<!-- pr-ci-ledger:start -->
+```tsv
+pr	head	state	status	total_runs	run_id:name:event:conclusion
+1	cd92b3f86e9390f5bc1c0d0e81c2cc3f570a0990	merged	pending		
+2	b9a28702fa20300fb0769e9ecac6a130a457029c	merged	pending		
+3	36d2b853d5f32e849f2f263959b5030dc951fc0d	merged	pending		
+4	8a369cc3c71c18d97065dde8197c16d90970ed0a	merged	pending		
+5	03664d88acf83556599a3eb67ccc9be7bc72a859	merged	pending		
+6	8e49770ca6d512b65cab3b67c51c7e9ed23f5bad	merged	pending		
+7	dc633980cae127e067039c2b03fcc661a4d0792d	merged	pending		
+8	78ad8e50a7be6aa22194a88e507c226ba904f0fc	merged	pending		
+9	2d7ad3ff7a7432c77ab9b1938a30b51a4092b310	merged	pending		
+10	1f87c10c75dc32970d318889b3b7a5f6ffe356db	merged	pending		
+11	5518d2eafe944cf148dcab6d4223a4d83d3896b3	merged	pending		
+12	df0bc2312cb7f1dfe2d27f4f03768b557caab5c2	merged	pending		
+13	44ba2d58b1edec4e1c020843e397f88a404f1d30	merged	pending		
+14	17dd6ea6fc9e0e71adef4f1df6a298755ca52754	merged	pending		
+15	98148aace31d9d3318de7a32cd2272112c7421ab	merged	pending		
+16	2902d7bc7a1e91d0f3f962a5c7d5c51853540683	merged	pending		
+17	0f86c389af00e0cc61805561c2313cdbd9acd4d8	merged	pending		
+18	f89a7fccb6a932a0f124c77a63ddc7004bb6205e	merged	pending		
+19	62a21c313bf3b7c4a6496a9c2650b1817b6e2d9c	merged	pending		
+20	c7968095aadebe16078f698e8211a470b66caafd	merged	pending		
+21	30d3437ffe6a3b5d06ecd2ae67c7d2f1c76cd28b	merged	pending		
+22	be2f6eca4136bee3a88207c17c8bf76bdb99f599	merged	pending		
+23	6a4b84a7a5c5c53ed154c5fee2035c3f81870b63	merged	pending		
+24	dd69b7bc6211cc2a287206914fd7b34ad952a9b2	merged	pending		
+25	c0075c9687d248cb4eadef810fb68670482a26e8	merged	pending		
+26	d11d2aee92225474731809320e958218fac28df2	merged	pending		
+27	e73bb7b0af3b2c902c96f66f50ea7e0cb3007dc9	merged	pending		
+28	3e4b854b54694d4a080770785dcf18557a0fa202	merged	pending		
+29	c991521bbf34b2ecd83887db9198d983b4fe3687	merged	pending		
+30	dff256ff43c3f4321e42e1ee6e3d9809980fefba	merged	pending		
+31	af8653089d0324741a2f4027f4a0d447ef0f2016	merged	pending		
+32	4e7c2aa7ca81c71319c5e3f437f5f8d7b5d89be8	merged	pending		
+33	0d3d57dfd3ba675ebf819b489dffa030832bbdc0	merged	pending		
+34	4a4d299375517d80c526e03c7b267fd17d7295cb	merged	pending		
+35	cc5dc66f2f9a819921d46b9cc6a6af536996bb83	merged	pending		
+36	a029f30e803eb212eb39777c79c61dcf2aa765f2	merged	pending		
+37	0b2bcace296bab48669da8451487f734ec7b4726	merged	pending		
+38	ebe068eaa3a41cc2e7d39e4814b0a518df052bc2	merged	pending		
+39	94696f7cb328c91c6e6b8e26f8f6712531bf8943	merged	pending		
+40	ee03deee965b0208db27c0dd94de0def459cf8b9	merged	pending		
+41	7c21d2706f7762d05c0164ac0c6fcffbe0b7d140	merged	pending		
+42	7c8cfa64ae22332d9fef7cc2dfe3dfe458c4a0cf	merged	pending		
+43	cafb61dfd96b6203459c0b1b0d3d3e7068b37bad	merged	pending		
+44	b490844ebfd4650a7082d497f1cee759803d62f8	merged	pending		
+45	15bce037e3e007a63aa70264815406fc0f5b145c	merged	pending		
+46	c85e506f957b852907c83fd61d1add6d1cade790	merged	pending		
+47	7f627a6e09c2541100dd92efdb9044d13d277ed8	merged	pending		
+48	552e5d8d3273ef430e5d965f837b2c8cd583d8cc	merged	pending		
+49	d6f2aecbadeec2aed561ee8b6ec9c3a790915e85	merged	pending		
+50	1b34841b1ea011d0c72e742f9e682c1cf3754b58	merged	pending		
+51	85c4199220d5817c776bdb41d2b82aa8944aee37	merged	pending		
+52	c562507e732b7055ec7d6d700289a14d9bb188c4	merged	pending		
+53	a9e551e4498f56c03e7017b66204707ea20b833f	open	pending		
+```
+<!-- pr-ci-ledger:end -->
