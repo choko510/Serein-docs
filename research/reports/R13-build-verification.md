@@ -60,3 +60,13 @@ All requested independent native target/feature combinations are tracked, includ
 Root dependency lock acquisition review: all registry entries have 64-digit checksum; only crates.io registry and fixed GitHub Git refs (egui, btls, wreq, wreq-util, DeepFilterNet, const_panic, matrix-rust-sdk, matrix-rust-rtc) observed. Non-vendor build scripts fetched and screened for subprocess, file, native compiler and download paths; NuSerein FFmpeg recipe reviewed for source URLs/checksums and native prerequisites, not full execution closure. Transitive code remains untrusted, not an audited safe dependency set.
 
 Added scoped Linux build workflow with a network-enabled locked fetch stage (no compilation), then offline non-root Docker execution, no capabilities, no Docker socket, source/toolchain read-only, no account credentials, bounded resources. Docker base image digest and apt inventory recorded per job, not predetermined immutable apt snapshot. NuSerein tests only model/client-core/discord-gateway; full native remains BLOCKED on pinned FFmpeg. Other four attempt workspace build/test/doc/clippy/release. This is a new isolated experiment, not full upstream CI parity. Source/network isolation is enforced at container boundary, not a claim of complete dependency semantic review. Runtime hardware, fake Discord, SDK, replay/fuzz/soak, other OS native runs remain pending. Results must be collected from completed run artifacts before claims of native PASS.
+
+### Isolated Linux run registered
+
+[Run 46168953745](https://github.com/choko510/Serein-docs/actions/runs/46168953745) (workflow commit 026cf297f20ca9b9971e4dcbc0c72ab13cfef795) observed in progress, 5 jobs preparing source/toolchain/container. No build/test exit or artifact observed yet; ledger marks commands NOT_RUN until individual execution evidence is collected. Full NuSerein native workspace remains BLOCKED. No assumption that queued/planned commands actually execute.
+
+- Serein: [job 141052751021](https://github.com/choko510/Serein-docs/actions/runs/46168953745/job/141052751021)
+- NuSerein: [job 141052751211](https://github.com/choko510/Serein-docs/actions/runs/46168953745/job/141052751211)
+- Nivra: [job 141052751199](https://github.com/choko510/Serein-docs/actions/runs/46168953745/job/141052751199)
+- dsrp: [job 141052751230](https://github.com/choko510/Serein-docs/actions/runs/46168953745/job/141052751230)
+- YapFast: [job 141052751278](https://github.com/choko510/Serein-docs/actions/runs/46168953745/job/141052751278)
