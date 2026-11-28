@@ -7,3 +7,5 @@ GitHub workflow records results and raw command logs, including errors. PASS on 
 Run from a clean directory with Python 3 and Git, network and upstream pinned Rust toolchain available: `python verify.py --mode history` or `python verify.py --mode test --native`. Results under r07-evidence. Use a fresh working directory per run. Workflow uses read-only permissions and pinned checkout/upload action revisions. No candidate is promoted. Results are pending until the Actions run actually executes and is inspected.
 
 R07-B: original failure investigation and corrected-run evidence: [r07b-contract-failure.md](r07b-contract-failure.md). The corrected probe retains exact fixture invariants, explicitly runs enabled replay/soak/wide, and rejects named semantic mutations. Historical failed runs remain evidence; no PASS claim until corrected run completes. The original and corrected candidate are distinct.
+
+Focused historical backtrace and Rust drift: `python focused.py` from a full docs checkout. See [status](status.md). No deployment or external writes.

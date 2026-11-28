@@ -40,7 +40,7 @@ Phase 1 前に実上流2回以上、可能なら30日/90日履歴を用い、独
 
 R08 の測定ノイズ、fixture/runner、cold/warm、process-tree、VRAM、latency を用いる。R09 の vulnerability severity/mandatory control を反映。R06 の license gate と別に運用。保守者の実時間を主指標とし、数値目標のためだけに抽象化しない。
 
-## 第2次精査: 90日窓の観測値
+## 第2次精査: 90日窓の観測値（選択パスのみの歴史的記録）
 
 対象 HEAD の時刻 2026-11-27T16:05:36Z から90日前 2026-08-29T16:05:36Z 以降。GitHub commits API の path filter、per_page=100。選択パスの返却commit数であり、rename追跡なし、merge/history simplificationの影響、全パス母集団未取得。上流のファイル変更総回数との同一視をしない。
 

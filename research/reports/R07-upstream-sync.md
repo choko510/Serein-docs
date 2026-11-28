@@ -5,7 +5,7 @@
 - 設計 repo: [main 固定 SHA c321cce7e4d43b47a4ad2f8b11134ea1d1dadfec](https://github.com/choko510/Serein-docs/tree/c321cce7e4d43b47a4ad2f8b11134ea1d1dadfec)
 - 上流: [ViceVerse-cz/Serein main 6d1fa13f776545492a0250ca3973c54890d8a286](https://github.com/ViceVerse-cz/Serein/commit/6d1fa13f776545492a0250ca3973c54890d8a286)、観測時の最新 HEAD (2026-11-27 16:05:36 UTC)。
 - 比較 base: e5fe9f0b58a53237a338aca36351d6325420199e、16b235feb309d6cf6071d19dfd939ea9af18b73f。compare は双方 behind=0。別 fork の merge-base は対象外。
-- ツール: GitHub connector の branch/tree/file/compare API、Linux ローカル Git 2.47.3。再帰 tree 2252 entries / truncated=false。実 clone は DNS failure。29件の個別 commit 詳細の一括取得はツール上限で完遂せず、頻度の全数集計は未実施。
+- 初回調査のツール（歴史的観測。Actions実証は後節）: GitHub connector の branch/tree/file/compare API、Linux ローカル Git 2.47.3。再帰 tree 2252 entries / truncated=false。実 clone は DNS failure。29件の個別 commit 詳細の一括取得はツール上限で完遂せず、頻度の全数集計は未実施。
 - 関連: R01〜R10、Feature ID は共有台帳・R11 の照合後に付与。本調査は共有台帳を変更しない。
 
 ## 要約 / 提案
@@ -88,18 +88,20 @@ PR #8 の前回 HEAD a3b7d05633e51efd05276f06865ef28249c9609d を基準に再監
 - E11: 90日窓の選択10 path の commits API をページング。ui/lib 414、desktop/main 337、core/lib 190返却、SDK author lib 7、host lib 23。詳しくは [PoC](R07/poc-evidence.md)。全path順位とは異なる。
 - E12: 非重複区間 B→A 8 commits/96 files、A→H 21/124、32共通path。実ソース差分の投影Git replay 4回、独立追加2成功/同一hunk変更2競合。完全checkoutでない。
 - E13: 合成Gitで exact-tree promotion、親履歴保持、stale ref拒否を試験。別ファイルの意味変更で cherry-pick成功にも関わらずcontract試験失敗するnegative fixtureを実行。
-- E14: 実 clone再試行もDNS failure。Rustのbuild/feature-on-off、実機性能、完全上流replay、競合修正工数は未実施。R07 statusはIN_PROGRESS。
+- E14（第2次時点）: 実 clone再試行もDNS failure。Rustのbuild/feature-on-off、実機性能、完全上流replay、競合修正工数は未実施。R07 statusはIN_PROGRESS。
 
 ### 再設計で解決する矛盾
 
 stack manifest が自身のcommit SHAを含むと自己参照になる。stack/lock/approval を別のcontrol refまたは署名済みimmutable evidenceに置き、candidate tree digestと結合する。main に通常mergeしただけでcandidate tree一致と仮定しない。新しい main と candidate を親にした reviewed exact-tree integration を採用候補とし、branch protectionがそれを許さない場合は安全な停止と再設計を選ぶ。承認後のmain/stack移動はleaseで拒否し、atomic promotion/recoveryを必須にする。詳細はpatch-management/sync-workflow。
 
-## R07終了条件の再判定
+## R07終了条件の再判定（第2次時点の歴史的判定）
 
 設計項目は7文書すべて記述、静的実証を追加。完全な実上流replay 2回、各OS build/test、feature-on/off、R06/R09承認、R08同条件実測、実修正時間が未達。EVIDENCE_READY/採用確定/merge-readyは主張しない。
 
 ## 第3次精査（GitHub Actions）
-実上流の履歴取得・2区間3patchずつのreplay・Git tree rollback・90日全path集計を完了。非マージ1196 commits、2440変更path、6/6 replay成功、競合0、修正0分（競合修正のみ）。[第3次実証](R07/verification/actions-evidence.md) に固定run/job/ZIP digest・patch SHA・scopeを記録。R07の実上流clone NOT_RUN、90日全path未取得、実replay未実施との旧記載は歴史的観測に読み替える。ビルド/機能on-off・SDK host・依存監査・反復性能は実行結果確認まで未確定。研究用workflowを追加（利用者承認済み）、本家・main・実装repoに変更なし。状態 IN_PROGRESS。
+実上流の履歴取得・2区間3patchずつのreplay・Git tree rollback・90日全path集計を完了。非マージ1196 commits、2440変更path、6/6 replay成功、競合0、修正0分（競合修正のみ）。[第3次実証](R07/verification/actions-evidence.md) に固定run/job/ZIP digest・patch SHA・scopeを記録。R07の実上流clone NOT_RUN、90日全path未取得、実replay未実施との旧記載は歴史的観測に読み替える。当時のビルド/機能on-off・SDK host・依存監査・反復性能は未確定だった（R07-Bで旧結果と修正runを分離）。研究用workflowを追加（利用者承認済み）、本家・main・実装repoに変更なし。状態 IN_PROGRESS。
 
 ## R07-B 契約違反と再検証（2026-11-29 JST）
 旧4 OSの両同期区間でcandidate-cache-onのみFAIL、11 pass / 1 fail、449 vs 498。旧追加SDK/perf/auditは3/3 PASS、ただし別gateであり契約FAILを覆さない。[失敗原因・修正・証拠](R07/verification/r07b-contract-failure.md)。修正HEAD d72c774156bf838af31f20ca9e53f1a5983f57b2、actual replay 6/6・exact-tree・Git rollback PASS。旧「実行中/未確定」は当時の状態で、旧runは終了済み。修正後4 OS・追加runの結果は確認まで未確定。R07は保守設計・試験であり製品採用ではない。
+
+最新の実行状況は [R07-B current evidence index](R07/verification/status.md)。backtrace専用run 46168829104 と実Rust API/依存drift負試験を追加。旧ログのbacktrace欠落を再現で補う。

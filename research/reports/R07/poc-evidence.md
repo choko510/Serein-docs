@@ -1,6 +1,6 @@
 # R07 — PoC evidence and reproducibility
 
-状態: PARTIAL / 実ハンク投影replay実施、完全実上流 replay NOT_RUN。2026-11-28 JST。実測と予測を区別する。
+状態: R07-B / 実上流2区間replay・全path・Git tree rollback PASS。旧契約FAIL、修正後は [current evidence index](verification/status.md) 参照。A–Gは歴史的観測（2026-11-28 JST）。
 
 ## A. 実上流履歴の静的比較 (実施)
 
@@ -89,7 +89,7 @@ Recorded synthetic SHA:
 
 Human conflict repair: not attempted, minutes NOT_RUN (not zero). Build/test of Rust code, on/off, range-diff, patch-id, rerere reuse, semantic conflict, performance, rollback of deployed data: NOT_RUN. Only abort and replay mechanism validated. Timings are tiny synthetic process times, not estimates for Serein. Success 2/4 cherry-picks expected; 2 expected conflicts; full upstream PoC not passed.
 
-## C. Actual upstream replay plan (NOT_RUN)
+## C. Actual upstream replay plan (historical, superseded by H/I)
 
 In network-enabled isolated runner with no credentials, no remote write:
     
@@ -151,7 +151,7 @@ Linux/Git 2.47.3。使い捨てrepoで U0→old main (独自patch)、U0→U1→c
 
 別の合成fixture: contract=units=milliseconds、派生consumer=units=milliseconds、上流contractがsecondsへ変更。consumer追加のcherry-pickは成功、contract==consumerのassertは不一致を検出。semantic conflictのnegative testが期待通り失敗したことを確認。実Sereinの意味競合検出率ではない。
 
-## G. 実証残件
+## G. 実証残件（第2次時点の歴史的記録）
 
 完全clone/replayが環境上BLOCKED、実build/OS試験/SDK機能on-off/実修正工数/benchmark/rollback dataはNOT_RUN、他担当もDraftでR06/R09 release blockers未解消。実ハンク投影は前版の完全合成fixtureより具体的な反証だが、Phase 1前の実上流2回replayの代替にはならない。
 

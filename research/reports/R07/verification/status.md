@@ -1,0 +1,24 @@
+# R07-B current evidence index
+
+Observation: 2026-11-29 JST. Latest tested source SHA for broad/extra runs d72c774156bf838af31f20ca9e53f1a5983f57b2; focused trace source 4d5c848ce24b9f40cd1bc3be9930480ca3408ae0. Subsequent documentation-only commits do not alter these scripts. All runs are research-only on the R07 branch.
+
+| Run | Job ID | Job | Status | Conclusion |
+|---:|---:|---|---|---|
+| [46168492059](https://github.com/choko510/Serein-docs/actions/runs/46168492059) | [141051317716](https://github.com/choko510/Serein-docs/actions/runs/46168492059/job/141051317716) | history | completed | success |
+| [46168492059](https://github.com/choko510/Serein-docs/actions/runs/46168492059) | [141051317899](https://github.com/choko510/Serein-docs/actions/runs/46168492059/job/141051317899) | contracts (macos-latest) | in_progress | not yet reported |
+| [46168492059](https://github.com/choko510/Serein-docs/actions/runs/46168492059) | [141051317927](https://github.com/choko510/Serein-docs/actions/runs/46168492059/job/141051317927) | contracts (windows-latest) | in_progress | not yet reported |
+| [46168492059](https://github.com/choko510/Serein-docs/actions/runs/46168492059) | [141051317956](https://github.com/choko510/Serein-docs/actions/runs/46168492059/job/141051317956) | contracts (ubuntu-latest) | in_progress | not yet reported |
+| [46168492059](https://github.com/choko510/Serein-docs/actions/runs/46168492059) | [141051318604](https://github.com/choko510/Serein-docs/actions/runs/46168492059/job/141051318604) | contracts (windows-11-arm) | in_progress | not yet reported |
+| [46168492038](https://github.com/choko510/Serein-docs/actions/runs/46168492038) | [141051317479](https://github.com/choko510/Serein-docs/actions/runs/46168492038/job/141051317479) | evidence (audit) | in_progress | not yet reported |
+| [46168492038](https://github.com/choko510/Serein-docs/actions/runs/46168492038) | [141051317806](https://github.com/choko510/Serein-docs/actions/runs/46168492038/job/141051317806) | evidence (perf) | completed | success |
+| [46168492038](https://github.com/choko510/Serein-docs/actions/runs/46168492038) | [141051317904](https://github.com/choko510/Serein-docs/actions/runs/46168492038/job/141051317904) | evidence (sdk) | in_progress | not yet reported |
+| [46168829104](https://github.com/choko510/Serein-docs/actions/runs/46168829104) | [141052365733](https://github.com/choko510/Serein-docs/actions/runs/46168829104/job/141052365733) | focused (ubuntu-latest) | in_progress | not yet reported |
+| [46168829104](https://github.com/choko510/Serein-docs/actions/runs/46168829104) | [141052365949](https://github.com/choko510/Serein-docs/actions/runs/46168829104/job/141052365949) | focused (macos-latest) | in_progress | not yet reported |
+| [46168829104](https://github.com/choko510/Serein-docs/actions/runs/46168829104) | [141052366093](https://github.com/choko510/Serein-docs/actions/runs/46168829104/job/141052366093) | focused (windows-latest) | in_progress | not yet reported |
+| [46168829104](https://github.com/choko510/Serein-docs/actions/runs/46168829104) | [141052366153](https://github.com/choko510/Serein-docs/actions/runs/46168829104/job/141052366153) | focused (windows-11-arm) | in_progress | not yet reported |
+
+Completed verified old results: original/duplicate full contracts FAIL (16 cache-on failures), original additional SDK/perf/audit PASS (3/3); corrected history PASS 6/6, exact-tree/ancestor/Git tree rollback PASS. All old contract and supplemental artifact hashes checked; corrected history hash checked. See [failure report](r07b-contract-failure.md) for complete fixed SHA, commands and digests. Pending jobs cannot be counted as PASS. For corrected runs final SHA per test, command, artifact ID/digest and log are required before closing.
+
+Focused run reproduces both original failing intervals from exact historical harness commit 882a2531caed49b66347f5961451860009eedbc2 with RUST_BACKTRACE=1; requires exit 101, exact test name, 449/498 and stack trace. It then tests fixed cache baseline/off/on and mutation of deletion visibility. Additional real Rust local provider/consumer probes compile a changed API (expected E0308) and resolve a changed dependency version 1.0.0→1.1.0 (expected exact assertion 8 vs 7); clean cherry-pick independent consumer, recorded lock digests, positive control, expected exit 101. These are local synthetic Rust crates exercising actual compiler/Cargo behavior, not a real Serein API release or dependency upgrade. Real Serein SDK schema mutation belongs to broad run.
+
+Current decision: IN_PROGRESS / Draft. No main merge, upstream write, or implementation repository creation. Pending/failed gates block EVIDENCE_READY. Real UI/GPU/audio/user-profile rollback and R06 release compliance remain unverified; hosted CI does not substitute. Hotspot overlap 2/6=33.3%, a warning requiring ADR before adopting low-cache policy.
