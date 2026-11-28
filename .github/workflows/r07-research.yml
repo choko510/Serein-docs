@@ -1,0 +1,72 @@
+name: R07 research verification
+on:
+  push:
+    branches: [research/r07-upstream-architecture]
+    paths:
+      - '.github/workflows/r07-research.yml'
+      - 'research/reports/R07/verification/**'
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened]
+    paths:
+      - '.github/workflows/r07-research.yml'
+      - 'research/reports/R07/verification/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: r07-research-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: false
+jobs:
+  history:
+    if: github.event_name != 'pull_request' || (github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'research/r07-upstream-architecture')
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Actual history and replay
+        run: python3 research/reports/R07/verification/verify.py --mode history
+      - name: Results
+        if: always()
+        run: |
+          if test -f r07-evidence/results.json; then
+            cat r07-evidence/results.json
+            { echo '## R07 history evidence'; echo '~~~json'; cat r07-evidence/results.json; echo '~~~'; } >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r07-history-evidence
+          path: r07-evidence/
+  contracts:
+    if: github.event_name != 'pull_request' || (github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'research/r07-upstream-architecture')
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest, windows-11-arm]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Linux build dependencies (upstream CI)
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y libgtk-4-dev libwebkitgtk-6.0-dev libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev gstreamer1.0-plugins-base gstreamer1.0-plugins-good gstreamer1.0-libav libxkbcommon-dev libwayland-dev libx11-dev libxi-dev libxrandr-dev libxcursor-dev libvulkan-dev libasound2-dev libpulse-dev cmake libclang-dev python3 dpkg-dev desktop-file-utils xvfb xauth
+      - name: Actual replay and baseline / on / off tests
+        run: python research/reports/R07/verification/verify.py --mode test --native
+      - name: Results
+        if: always()
+        shell: bash
+        run: |
+          if test -f r07-evidence/results.json; then
+            cat r07-evidence/results.json
+            { echo '## R07 contract evidence'; echo '~~~json'; cat r07-evidence/results.json; echo '~~~'; } >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r07-contracts-${{ matrix.os }}
+          path: r07-evidence/
