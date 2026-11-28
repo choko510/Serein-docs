@@ -21,3 +21,25 @@ Prefer upstream existing features; WASM only where existing import-free typed in
 | Input / accessibility | P0 upstream improvements | reduced motion, IME, keyboard focus/contrast, screen-reader labels; no forced animation |
 
 Prioritize upstream reuse (ExpandedRoles/static typing) and low-intrusion fixture prototypes (ClearURLs, visible metadata, reply interaction), not feature count. SDK claims require capability contract proof; none are verified here. R04 source IDs/URLs retained in CSV, alias groups provisional.
+
+## Fixed upstream SDK constraints (R18 continuation)
+
+Source pin: Serein 6d1fa13f776545492a0250ca3973c54890d8a286. [app.rs](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/extensions/sdk/src/app.rs), [message_action.rs](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/extensions/sdk/src/message_action.rs), [interface_ui.rs](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/extensions/sdk/src/interface_ui.rs), [member_details.rs](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/extensions/sdk/src/member_details.rs). Static SDK surface, host authorization/ABI test remains pending.
+
+| Candidate | Concrete limitation / route revision |
+|---|---|
+| MemberCount / MemberCounter | MembersSnapshot items capped (100 app members), truncated flag; MemberDetailsSnapshot capped 20, neither is guild total. GuildSnapshot only id/name/icon. Do not count cached members as total. Native host-provided count if already available, otherwise unavailable. |
+| ServerInfo / ServerDetails | SDK GuildSnapshot basic name/id/icon and bounded visible channels; not a full server info view (owner/creation/count/boost absent from this snapshot). SDK subset or narrow host adapter; unknown remains unknown. |
+| BetterFolders / ServerFolders | ExtendedAppInvocation exposes GuildFoldersSnapshot, interface dock items can have guild_id. A separate SDK panel does not equal native rail replacement. Reuse upstream folder state; local hook only for proven missing affordances. |
+| Translate / Translator | Selected-message reference and composer data available via capability-scoped invocation; output replacement exists. No arbitrary network effect in inspected HostEffect. Explicit provider broker and preview, never automatic message transmission. |
+| PinDMs | SDK has bounded channel directory and Navigate effect, no native ordering effect in inspected HostEffect. A pin panel is a subset; native list ordering requires local hook. |
+| QuickReply / DoubleClickToReply | Message action/menu types and double_clicked field exist; composer target/reply focus behavior must be traced in host. Local hook if existing actions cannot express interaction. Do not auto-send. |
+| ImageZoom / ImageUtilities | Native viewer zoom subset only, not gallery/reverse image search. No raw renderer hooks established by declarative interface API. |
+| MessageLinkEmbeds / PeekMessageLinks | SDK rich message summaries bounded; do not infer access to arbitrary message ID or fetch authority. Local authorized loaded-message lookup only; missing permissions disable preview. |
+| VoiceDownload | AttachmentSnapshot contains metadata (id/name/size/type/spoiler), not raw data or URL. Use existing user-initiated native save path. |
+| VcNarrator | VoiceSnapshot roster cap 128; only loaded visible participants and event scope. OS TTS adapter; no arbitrary process effect in inspected HostEffect. |
+| SpotifyControls | No Spotify playback effect in inspected HostEffect. External official OAuth broker, explicit user actions, no Discord token. |
+| ClearURLs / LinkCleaner | Pure explicit URL transform; signed/auth-bearing URL exact preservation, do not imply all cleaners are equivalent. |
+| ShikiCodeblocks / enhancecodeblocks | Native highlighting, preserve source and bounded memory. Name association only for BD candidate; scope differs. |
+
+Do not promote a feature to SDK-compatible until capability declaration, host data availability, revocation, off-baseline and synthetic host invocation tests are tied to the same upstream SHA. These are route constraints, not product implementation.

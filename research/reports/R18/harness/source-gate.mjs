@@ -54,7 +54,8 @@ function verify(files){
    if(!has(app,'ui.'+f+' = value.'+f+';'))failures.push('restore:'+f);
    const arm=new RegExp('Some\\(Setting::'+variant+'\\)\\s*=>\\s*(?:\\{\\s*)?\\(&mut self\\.'+f+', plugin\\.note\\)');
    if(!arm.test(files[settings]))failures.push('switch:'+f);
-   if(!has(consumer,anchor))failures.push('consumer:'+f);
+   const occurrences=s=>s.split('\n').filter(l=>!l.trim().startsWith('//')&&l.includes(anchor)).length;
+   if(occurrences(files[consumer])!==occurrences(originals[consumer])||!has(consumer,anchor))failures.push('consumer:'+f);
  }
  return failures;
 }
