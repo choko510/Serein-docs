@@ -4280,20 +4280,20 @@ c369a2c380140b41527cbcdf5f805678020bcd03	1	feat(notifications): play push-to-tal
 1beafe8444eccdfa1a2b6a60a4c2872ae632d745	1	fix(ci): resolve hotkeys clippy warnings and macos mkfifoat import (#863)	scanned	2	2	0	0	c597c80b64552079
 805b0155426c6778879d2d7fdac82bd72ce74106	1	fix(ui): truncate long reply preview at word boundary with ellipsis (#836)	scanned	1	1	0	0	8bb533e7f64f29b2
 8e0c4b8cb9a25ac4b78bd5826e60a8e68f585103	1	fix(protocol): support decoding and joining Group DM invite links (#839)	scanned	10	10	0	0	6b149dc1ee9f7f61
-a81d0596ba9e554421f85ebd0c210eb45df7c723	1	fix(ui): do not highlight self-mentions as mentioning the viewer (#833)	pending					
-073ea4fa181c83dc531bee7da45d855be68f0ec3	1	fix(ui): add missing German translations and fall back to English (#837)	pending					
-039f81117a2e6dca83d9e7615f9a5afe314e682f	1	fix(ui): prevent button overlap and localize stats in server invite cards (#838)	pending					
-4df7f7a6808119ec2bc53e20ba4dfb766761f896	1	fix(ui): keep channel and DM rows highlighted while hovering their avatars (#769)	pending					
-65d678e355983db788ee14e3e7a35e04b38ab9fb	1	fix(friends): accept requests Discord treats as strangers (#771)	pending					
-7cd14efe2cd22b59ea8569fb858c6324b5c09a38	1	fix(typing): show the local friend nickname in the typing indicator (#808)	pending					
-b0362558c715903511d0cc2ff80a8facd1aa5d40	1	fix(ui): support animated WebP in embeds and omit zero-byte labels (#841)	pending					
-c7dc4f270ebfb4279911c18220336acc5767a552	1	fix(ui): dynamic width for voice live badge across locales (#832)	pending					
-ee9a746d365f267889a62f4eb1910b5a72aa701b	1	feat(typing): send typing indicators and show typing pills like Discord (#705)	pending					
-e8cd172f01f7cb0ad69f05e1d5ef4e931ae1e14d	1	fix(threads): open an unlisted thread from its chat link (#767)	pending					
-86b76630fa9ca69f054d966b72e99393dfb73402	1	fix(markdown): keep a run's row indent when it ends with a blank line (#830)	pending					
-b7eeb985caeca4170c3c172c9cc60e4020f019a2	1	fix(embeds): show the clip on video link cards without a picture (#831)	pending					
-f2d9509f8ecd893e71b6ff4a2c9e07632881e9e4	1	fix(ui): preserve full resolution for profile effect textures (#840)	pending					
-917548aea303af8f9e28366df4d5d69a688cfac5	1	fix(ui): format custom emoji tokens as names in reply preview (#835)	pending					
+a81d0596ba9e554421f85ebd0c210eb45df7c723	1	fix(ui): do not highlight self-mentions as mentioning the viewer (#833)	scanned	2	2	0	0	a7882282634a1aa7
+073ea4fa181c83dc531bee7da45d855be68f0ec3	1	fix(ui): add missing German translations and fall back to English (#837)	scanned	2	2	0	0	d88c67aac1341f74
+039f81117a2e6dca83d9e7615f9a5afe314e682f	1	fix(ui): prevent button overlap and localize stats in server invite cards (#838)	scanned	2	2	0	0	852342c2f743b938
+4df7f7a6808119ec2bc53e20ba4dfb766761f896	1	fix(ui): keep channel and DM rows highlighted while hovering their avatars (#769)	scanned	4	4	0	0	4f4d4f316f47afef
+65d678e355983db788ee14e3e7a35e04b38ab9fb	1	fix(friends): accept requests Discord treats as strangers (#771)	scanned	2	2	0	0	c2a54e758bb2030c
+7cd14efe2cd22b59ea8569fb858c6324b5c09a38	1	fix(typing): show the local friend nickname in the typing indicator (#808)	scanned	2	2	0	0	e58e773b152e448a
+b0362558c715903511d0cc2ff80a8facd1aa5d40	1	fix(ui): support animated WebP in embeds and omit zero-byte labels (#841)	scanned	5	5	0	0	4edecf47cfce03d2
+c7dc4f270ebfb4279911c18220336acc5767a552	1	fix(ui): dynamic width for voice live badge across locales (#832)	scanned	1	1	0	0	04128060a91148e2
+ee9a746d365f267889a62f4eb1910b5a72aa701b	1	feat(typing): send typing indicators and show typing pills like Discord (#705)	scanned	19	13	6	0	
+e8cd172f01f7cb0ad69f05e1d5ef4e931ae1e14d	1	fix(threads): open an unlisted thread from its chat link (#767)	scanned	8	8	0	0	3aa137b0479ca513
+86b76630fa9ca69f054d966b72e99393dfb73402	1	fix(markdown): keep a run's row indent when it ends with a blank line (#830)	scanned	1	1	0	0	2044ff5fa1c64f77
+b7eeb985caeca4170c3c172c9cc60e4020f019a2	1	fix(embeds): show the clip on video link cards without a picture (#831)	scanned	5	5	0	0	1405fb8e84cd21c8
+f2d9509f8ecd893e71b6ff4a2c9e07632881e9e4	1	fix(ui): preserve full resolution for profile effect textures (#840)	scanned	3	3	0	0	4ec1490248d0c9e6
+917548aea303af8f9e28366df4d5d69a688cfac5	1	fix(ui): format custom emoji tokens as names in reply preview (#835)	scanned	1	1	0	0	83cbad34c60a34ce
 4089261a703e2a5340637ac1c9f4873f206ef6a5	1	fix(activity): match detectable games by executable basename (#754)	pending					
 687ebee5f53e1faf93bc04d9de7a439c02fa712f	1	fix(presence): preserve encoded external artwork references (#867)	pending					
 23010ac7d4fa50afbed654d05b20a3d65617329a	1	feat(voice): stereo Opus mic at 510 kb/s CBR (#663)	pending					
