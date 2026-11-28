@@ -231,3 +231,172 @@ HEAD a9e551e4498f56c03e7017b66204707ea20b833f、147 files (PR metadata)。イベ
 ### 統合・置換の扱い
 
 #1/6/24/25/43 はFFmpegの進化系列、#30→#34はCPU FFmpeg denoise→GPU実装への置換系列、#33/44/49 はhistory/syncの後続fix系列、#29/48/52 はUI系列。#50のvendor更新と#49のmergeを別々の新機能として数えない。これは関連PRによる仮 grouping。git patch-id / range-diff で実質同一patchを判定するまでは重複・supersededを確定しない。
+
+## Follow-up: PR commit endpoint membership
+
+Direct PR commit list is independent of merge-parent ancestry. Each SHA is checked against the 636 fixed fork-exclusive commits; missing may be ancestor, rewritten or unmerged. Pages with 100 entries need pagination. #53 kept separate.
+
+### PR commits 1 page 1
+
+count=7; fork-exclusive=7
+
+```text
+b4c32bb98edbe16e07b60bf8b2d2a138eb536e88
+65811f20a7dea160ba4c78459c63dd339a794a5a
+b6c32b6ddfa3bef63f01bc9b101de5aa20203017
+8cd15690c060f8d2ffde2f04c736ab300d6cba84
+b6a177b94a4b6b2ea0f64f79ce75e488208462fd
+8535c313d41a5d1f17dade22a11e36ffe9f0af24
+cd92b3f86e9390f5bc1c0d0e81c2cc3f570a0990
+```
+
+### PR commits 2 page 1
+
+count=1; fork-exclusive=1
+
+```text
+b9a28702fa20300fb0769e9ecac6a130a457029c
+```
+
+### PR commits 3 page 1
+
+count=4; fork-exclusive=4
+
+```text
+be644d9064e0b53caf6db103037c8a48a5c7baa8
+7768a99c2c9f86d960c5c2ac1213720010a70fc3
+9a33510d3c316a1c6536f2c867eb71a93252bb0e
+36d2b853d5f32e849f2f263959b5030dc951fc0d
+```
+
+### PR commits 4 page 1
+
+count=1; fork-exclusive=1
+
+```text
+8a369cc3c71c18d97065dde8197c16d90970ed0a
+```
+
+### PR commits 5 page 1
+
+count=4; fork-exclusive=4
+
+```text
+6455a69bb881e612941413d491e8538fd0ef51a1
+8d657191bf78ca73e325ef274e7e3cf227925aef
+906b5f89f4ce0e82c184c23a787b6f640261044d
+03664d88acf83556599a3eb67ccc9be7bc72a859
+```
+
+### PR commits 6 page 1
+
+count=22; fork-exclusive=12
+
+```text
+9cbfa1a57a0a05a723a711697d372dd41b028299
+6b68c2128dd13291cf990d07a581ef7fe55e0f5c
+2423f600ad3cdb266c4c5ea8a840b2b2ade4795c
+c02ec38856ed247403a40ffba5ef2bdb1cd6007c
+623ef63514c1b68c516bc4b047503cead6b23511
+94820c4e312079db239bcb21f2a399f7fd2599a2
+7751f92c7bfb9d586f0702e6bac817b6310dd3ae
+73547f666b5a4c377031d4e07877056aa68dec18
+a2a9cab954b43c6c4948f9f815a1dadf20835510
+c1e1514859bddd38ed85fc48c73799aa931c6fcb
+eaf2d71d6a97c504c8ef1081ee2c12adc97a14bf
+76e8940cd0ec750769c160c17cd5d154e0f1e3d2
+efa6416621c126fc9becd75ea22744db4708573a
+79e336066beff5ea6c414268308f1f817c50c2f4
+b1e936586e9761e96b859434b2ed26ccaa529997
+4add822b419b96bb5700699679389f4eac8a3870
+ec75f729b11d5f3acca36b3563ee8db492b220aa
+099c5f257c639fbbcc39a23c0b5b42450f9c03dd
+4fb7110aabb5b5dbdf4c32102f5c5af927801919
+2f1744d80467135971c1ec31a1783564272f7776
+782add7a629017a6bef6d9c6597bb5eef76bd017
+8e49770ca6d512b65cab3b67c51c7e9ed23f5bad
+```
+
+### PR commits 7 page 1
+
+count=3; fork-exclusive=3
+
+```text
+b0b90e6c97b03045276ef23061bf91b684dfe521
+f3abb039b6b4e1501127122be4dcffdd9034f73d
+dc633980cae127e067039c2b03fcc661a4d0792d
+```
+
+### PR commits 8 page 1
+
+count=4; fork-exclusive=4
+
+```text
+8205c36d931b157273bd1871dfe2af5fecb246f3
+cbe5846c47108f0211bcb740ab1edde1d43d5072
+57671163244944ca4a200ce2659d9eccc9c8d686
+78ad8e50a7be6aa22194a88e507c226ba904f0fc
+```
+
+### PR commits 9 page 1
+
+count=10; fork-exclusive=10
+
+```text
+2139384fcb259e504535bd9688c9de6cb2e4a727
+f19c412542b5d981ef913cedf0ea6b04a298a6b9
+3d20f9bb83c3da98dc7b516f38b83dbd336e44d7
+67a1647cf001f2b18ac9c82d677b8e86323d580b
+2ca4e6fb6c2631f4c7834da255ddb6ce7f5c2fa4
+ea9e115fa54972d6f11a5cd7786f108bf2ce7143
+f20be8129e8e09193000916b1ecfbfa4ff11c753
+c023bc28f9affe890aa0726a0c3fa085a444ceae
+b73d1b01a6a67290bbddfeacb6239b43b7ae9cf0
+2d7ad3ff7a7432c77ab9b1938a30b51a4092b310
+```
+
+### PR commits 10 page 1
+
+count=10; fork-exclusive=10
+
+```text
+b1d4805cff3e3877e4224fd5bd632e3005c63d9a
+564d8dd11fcd83571d4e15f6ec775ddcbc7a5b81
+02149d664b464d5030541a7a8c4b7265a6e73031
+1d47c3db714fcc6c14bd1a624c8e3b4fbd7c8267
+5d2910db800d23cdf071242ced5bf7e923223a90
+9895a36573be2cc91a333d54089b434d8369cc59
+ae60697d31b59cb4795ef3d4aed88cccd6ba92f0
+59f1ca1d010ffb3fed55f0e413daaca173ecc38e
+991ddab04ee48ba7a4b2efd2ec03f77d374f0fb1
+1f87c10c75dc32970d318889b3b7a5f6ffe356db
+```
+
+### PR commits 11 page 1
+
+count=3; fork-exclusive=3
+
+```text
+875622627ebea0629a16c62d4db9015f0d599526
+91c95fdda6dd68fcd2c3ec6f10268b9549e1c6aa
+5518d2eafe944cf148dcab6d4223a4d83d3896b3
+```
+
+### PR commits 12 page 1
+
+count=12; fork-exclusive=12
+
+```text
+b0b90e6c97b03045276ef23061bf91b684dfe521
+f3abb039b6b4e1501127122be4dcffdd9034f73d
+4d1e7574efc2abddfd882ed5c723b2c398291402
+62cce33c95f7f7fd8dda08a32056e73ad66784a2
+a94983ab89d1b863bd7da9c3930e6baaed9c1d09
+0762818370be90905715dd10734bea6bf325fc6b
+61ece980cda39ca45b253b3434a7711d1df19baa
+d33105e548740d87ba9231bd479c532a81045fe0
+631699adaa33dc5357349f8e78db0699cab71bb2
+782bb08445f288ab493235bde437c6e4a63a7ccb
+50c87ab14c96ac7a8dfe93ec4ea0cec2d7285c8e
+df0bc2312cb7f1dfe2d27f4f03768b557caab5c2
+```
