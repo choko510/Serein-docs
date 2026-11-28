@@ -4266,20 +4266,20 @@ b32067e587c222602fb42667e50146a58e21967a	1	feat(profile-sidepanel): dock the pro
 140edd2cb3cf35cbb1b46ee5318d687029a3bbda	1	feat(messages): add a New Message picker to the DM list (#811)	scanned	25	24	1	0	
 1b2f8942910436f9a488a0cf0f806776f02a074f	1	fix(accounts): keep the handle apart from the display name in the switcher (#809)	scanned	3	3	0	0	6c6987241bdc9f80
 eba815ee978c2fa9f79bc727c0554dd692b8a70f	1	lang(fr): fix some verb in french (#861)	scanned	1	1	0	0	0c8a59ffdea4d0a1
-d56fac165791546af650069a3d067725b180b62a	1	fix(tray): preserve maximization when showing hidden Windows windows (#860)	pending					
-413670e5f445065a51e4576e710fd5eba75f75e4	1	fix(threads): recover existing thread on error 160004 (#843)	pending					
-5caf787a94a6f6a5d75cf94369b0f4ddf3872715	1	feat(presence): go idle after system inactivity (#859)	pending					
-8d7d186e2608918c94705f057a4abfbf028e5649	1	fix(voice): keep a live call through audio device loss and rejoin properly (#858)	pending					
-943fb35cf40f25a6a27dddf498549acf400e92c4	1	fix(voice): preserve the camera during Gateway resume (#844)	pending					
-7324812659771cd74a6bf36407e61be47cbf832a	1	fix(protocol): propagate live avatar updates from presence events (#842)	pending					
-7b1a6fcb0a2f2db01123506001f0446abc5a4c07	1	feat(ui): open direct messages from the profile preview (#857)	pending					
-c369a2c380140b41527cbcdf5f805678020bcd03	1	feat(notifications): play push-to-talk activate and deactivate cues (#852)	pending					
-8d8d7a934c7c015204e68bc72e665db31f43f401	1	feat(keybinds): add user-defined custom bindings (#851)	pending					
-54512d29858864aa4e578b2e2cf4f1964689be0d	1	feat(diagnostics): add an opt-in bounded local log (#846)	pending					
-5aa2e4861435de656a93571679348a66151f9c1e	1	fix(ui): support symbol keys in shortcuts settings (#834)	pending					
-1beafe8444eccdfa1a2b6a60a4c2872ae632d745	1	fix(ci): resolve hotkeys clippy warnings and macos mkfifoat import (#863)	pending					
-805b0155426c6778879d2d7fdac82bd72ce74106	1	fix(ui): truncate long reply preview at word boundary with ellipsis (#836)	pending					
-8e0c4b8cb9a25ac4b78bd5826e60a8e68f585103	1	fix(protocol): support decoding and joining Group DM invite links (#839)	pending					
+d56fac165791546af650069a3d067725b180b62a	1	fix(tray): preserve maximization when showing hidden Windows windows (#860)	scanned	2	2	0	0	f521e7118ecfd70f
+413670e5f445065a51e4576e710fd5eba75f75e4	1	fix(threads): recover existing thread on error 160004 (#843)	scanned	6	6	0	0	98cb4bef4da20324
+5caf787a94a6f6a5d75cf94369b0f4ddf3872715	1	feat(presence): go idle after system inactivity (#859)	scanned	20	18	2	0	
+8d7d186e2608918c94705f057a4abfbf028e5649	1	fix(voice): keep a live call through audio device loss and rejoin properly (#858)	scanned	5	5	0	0	7895bf52a77dc738
+943fb35cf40f25a6a27dddf498549acf400e92c4	1	fix(voice): preserve the camera during Gateway resume (#844)	scanned	11	9	2	0	
+7324812659771cd74a6bf36407e61be47cbf832a	1	fix(protocol): propagate live avatar updates from presence events (#842)	scanned	7	7	0	0	b184bcef3182f851
+7b1a6fcb0a2f2db01123506001f0446abc5a4c07	1	feat(ui): open direct messages from the profile preview (#857)	scanned	20	17	3	0	
+c369a2c380140b41527cbcdf5f805678020bcd03	1	feat(notifications): play push-to-talk activate and deactivate cues (#852)	scanned	25	21	4	0	
+8d8d7a934c7c015204e68bc72e665db31f43f401	1	feat(keybinds): add user-defined custom bindings (#851)	scanned	30	28	2	0	
+54512d29858864aa4e578b2e2cf4f1964689be0d	1	feat(diagnostics): add an opt-in bounded local log (#846)	scanned	41	39	2	0	
+5aa2e4861435de656a93571679348a66151f9c1e	1	fix(ui): support symbol keys in shortcuts settings (#834)	scanned	2	2	0	0	cc7a2dfa1150894a
+1beafe8444eccdfa1a2b6a60a4c2872ae632d745	1	fix(ci): resolve hotkeys clippy warnings and macos mkfifoat import (#863)	scanned	2	2	0	0	c597c80b64552079
+805b0155426c6778879d2d7fdac82bd72ce74106	1	fix(ui): truncate long reply preview at word boundary with ellipsis (#836)	scanned	1	1	0	0	8bb533e7f64f29b2
+8e0c4b8cb9a25ac4b78bd5826e60a8e68f585103	1	fix(protocol): support decoding and joining Group DM invite links (#839)	scanned	10	10	0	0	6b149dc1ee9f7f61
 a81d0596ba9e554421f85ebd0c210eb45df7c723	1	fix(ui): do not highlight self-mentions as mentioning the viewer (#833)	pending					
 073ea4fa181c83dc531bee7da45d855be68f0ec3	1	fix(ui): add missing German translations and fall back to English (#837)	pending					
 039f81117a2e6dca83d9e7615f9a5afe314e682f	1	fix(ui): prevent button overlap and localize stats in server invite cards (#838)	pending					
