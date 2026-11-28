@@ -2987,3 +2987,784 @@ extensions/test_catalog.py	modified	9	18	complete-lines	24278a06ab49f6d9	-
 fuzz/Cargo.lock	modified	67	58	complete-lines	f12427581d0e53eb	-
 tools/tray-debug/Cargo.toml	modified	1	1	complete-lines	3db7b1a5fea86778	-
 ```
+
+### PR 49 page 1
+
+rows=100; complete-lines=98; partial-lines=0; missing=2
+
+```tsv
+.github/workflows/ci.yml	modified	26	3	complete-lines	1ddd17a096afd563	-
+.github/workflows/nix.yml	modified	1	1	complete-lines	1d3a840b526a923c	-
+Cargo.lock	modified	313	117	complete-lines	5213c8bde839e2cc	-
+Cargo.toml	modified	4	2	complete-lines	3bd9cec9a9578ffa	-
+THIRD_PARTY_NOTICES.md	modified	4	4	complete-lines	f1306fdec8b68005	-
+apps/desktop/Cargo.toml	modified	1	0	complete-lines	8ab97686034e7dea	-
+apps/desktop/examples/profile_preview.rs	modified	115	69	complete-lines	073bd2be95212149	-
+apps/desktop/src/main.rs	modified	1	112	complete-lines	755f2edaaf7cb075	-
+apps/desktop/src/sign_in.rs	modified	9	3	complete-lines	c81d35c3f7333cb2	-
+apps/desktop/src/video.rs	modified	8	1	complete-lines	d20f2de6f39be9dc	-
+apps/desktop/src/video/source.rs	modified	170	65	complete-lines	cd138974d054abf5	-
+apps/desktop/src/video/source/social.rs	added	268	0	complete-lines	5dc940a61fb155b0	-
+apps/desktop/src/voice.rs	modified	28	17	complete-lines	553dd07a4d6c4a35	-
+assets/licenses/dependencies/PROVENANCE.md	modified	7	0	complete-lines	408106d3e8a2f475	-
+assets/licenses/dependencies/hpke-rs-crypto-0.8.0.crate	added	0	0	missing	-	-
+assets/licenses/dependencies/hpke-rs-rust-crypto-0.8.0.crate	added	0	0	missing	-	-
+assets/licenses/dependencies/overrides.json	modified	4	4	complete-lines	7327bd5fcf5f5a9b	-
+crates/client-core/src/commands.rs	modified	1	0	complete-lines	489742f92f86cecf	-
+crates/client-core/src/history.rs	modified	14	1	complete-lines	f9208e242614f7f1	-
+crates/client-core/src/lib.rs	modified	33	0	complete-lines	02dd4c9d72cfd8f8	-
+crates/client-core/src/permissions.rs	modified	11	1	complete-lines	73e0743e3db4b84c	-
+crates/client-core/src/permissions_tests.rs	modified	47	1	complete-lines	dc3acdd379907812	-
+crates/client-core/src/reducer.rs	modified	5	0	complete-lines	65700bea646d0c27	-
+crates/discord-api/src/history.rs	modified	88	13	complete-lines	0edf2d15e0e053f4	-
+crates/discord-gateway/src/voice.rs	modified	19	0	complete-lines	0f48f9393eba267e	-
+crates/discord-protocol/src/attachments.rs	modified	107	13	complete-lines	6cadaaca66c3e473	-
+crates/discord-protocol/src/embeds.rs	modified	48	26	complete-lines	84390dba4536ede3	-
+crates/discord-protocol/src/history.rs	added	389	0	complete-lines	04120f9ca2d7f87b	-
+crates/discord-protocol/src/history/media.rs	added	74	0	complete-lines	d16318ded81cdb95	-
+crates/discord-protocol/src/lib.rs	modified	36	20	complete-lines	d881fa788e7b861a	-
+crates/discord-voice/Cargo.toml	modified	1	1	complete-lines	a3bcca08b5e36183	-
+crates/discord-voice/README.md	modified	2	2	complete-lines	7ce5fdb58ce322be	-
+crates/discord-voice/src/lib.rs	modified	1	3	complete-lines	7bb000a31995d157	-
+crates/discord-voice/src/test_hpke.rs	added	56	0	complete-lines	7c0ebe0438b43e7f	-
+crates/discord-voice/src/test_stream.rs	modified	29	6	complete-lines	3347fc9b7cfa98d9	-
+crates/discord-voice/src/transport.rs	modified	91	32	complete-lines	a30c9bdb4dd17fba	-
+crates/extensions/Cargo.toml	modified	1	1	complete-lines	717867e28ed3b9dc	-
+crates/test-support/src/lib.rs	modified	113	0	complete-lines	caa483f07f3ad9f5	-
+crates/ui/locales/cs/main.ftl	modified	3	1	complete-lines	f5e76d406f40e81a	-
+crates/ui/locales/de/main.ftl	modified	3	1	complete-lines	49da5eb45112161e	-
+crates/ui/locales/en-US/main.ftl	modified	26	2	complete-lines	882e31bda1913484	-
+crates/ui/locales/es/main.ftl	modified	3	1	complete-lines	d8e197d70ce15387	-
+crates/ui/locales/fr/main.ftl	modified	3	1	complete-lines	84eb8d2f9a5494b3	-
+crates/ui/locales/it/main.ftl	modified	3	1	complete-lines	3d7d5814b31774d8	-
+crates/ui/locales/ja/main.ftl	modified	3	1	complete-lines	316c41b7b9b50062	-
+crates/ui/locales/pl/main.ftl	modified	3	1	complete-lines	85a9df1b1b5881ef	-
+crates/ui/locales/pt-BR/main.ftl	modified	3	1	complete-lines	36d1a52c86211107	-
+crates/ui/locales/ru/main.ftl	modified	3	1	complete-lines	0e933a65a58c0c02	-
+crates/ui/locales/tr/main.ftl	modified	3	1	complete-lines	8b5a7c6212080769	-
+crates/ui/locales/zh-CN/main.ftl	modified	3	1	complete-lines	f2c39dbafb68da0f	-
+crates/ui/locales/zh-TW/main.ftl	modified	3	1	complete-lines	7807b2901b53721f	-
+crates/ui/src/account_settings.rs	modified	2	2	complete-lines	3cda9260079a5475	-
+crates/ui/src/archives.rs	modified	1	1	complete-lines	e64961b0e0fc7b84	-
+crates/ui/src/attachments.rs	modified	9	1	complete-lines	52592d4002d6da2e	-
+crates/ui/src/attachments/context_tests.rs	modified	41	0	complete-lines	11a9709e9907afcf	-
+crates/ui/src/browse_channels.rs	modified	1	1	complete-lines	bf758caf045c9b9c	-
+crates/ui/src/categories.rs	modified	3	1	complete-lines	f583ec0fd72b0bdc	-
+crates/ui/src/channel_menu.rs	modified	1	1	complete-lines	e64961b0e0fc7b84	-
+crates/ui/src/channel_permissions.rs	modified	1	1	complete-lines	e64961b0e0fc7b84	-
+crates/ui/src/command_permissions.rs	modified	2	2	complete-lines	1944fd1a51a19bfb	-
+crates/ui/src/community.rs	modified	20	10	complete-lines	fb1420b46ae8049e	-
+crates/ui/src/community_admin.rs	modified	2	2	complete-lines	70f76cb3530761f5	-
+crates/ui/src/contact_editor.rs	modified	1	1	complete-lines	e64961b0e0fc7b84	-
+crates/ui/src/design.rs	modified	110	55	complete-lines	1bccb3d8c90ddc4a	-
+crates/ui/src/design/busy.rs	added	89	0	complete-lines	9be08c80269b823d	-
+crates/ui/src/dialog.rs	modified	1	1	complete-lines	3e969d1d32986429	-
+crates/ui/src/embeds.rs	modified	19	1	complete-lines	7d3e089fee0c9afa	-
+crates/ui/src/emoji_picker.rs	modified	2	2	complete-lines	2b7874126e86fa79	-
+crates/ui/src/extensions_ui.rs	modified	1	1	complete-lines	a4861ddfd7171e84	-
+crates/ui/src/fonts.rs	modified	1	1	complete-lines	e64961b0e0fc7b84	-
+crates/ui/src/friends.rs	modified	5	1	complete-lines	346b31e3d832b30c	-
+crates/ui/src/group_members.rs	modified	1	1	complete-lines	e64961b0e0fc7b84	-
+crates/ui/src/icons.rs	modified	14	5	complete-lines	e1d889e29b8e230d	-
+crates/ui/src/inbox.rs	modified	1	1	complete-lines	e64961b0e0fc7b84	-
+crates/ui/src/lib.rs	modified	2	0	complete-lines	13eeb6523db679ff	-
+crates/ui/src/member_guide.rs	modified	1	1	complete-lines	e64961b0e0fc7b84	-
+crates/ui/src/message_menu.rs	modified	2	1	complete-lines	a261deb2b4b5fd64	-
+crates/ui/src/mfa.rs	modified	1	1	complete-lines	e64961b0e0fc7b84	-
+crates/ui/src/mod_view.rs	modified	5	5	complete-lines	7945bd941f6275d3	-
+crates/ui/src/onboarding.rs	modified	1	1	complete-lines	e64961b0e0fc7b84	-
+crates/ui/src/owned_cosmetics.rs	modified	1	1	complete-lines	101f8684585de096	-
+crates/ui/src/panels.rs	modified	98	55	complete-lines	43191b92a98d9c84	-
+crates/ui/src/privacy_settings.rs	modified	1	1	complete-lines	4c8980d66333d4e4	-
+crates/ui/src/profile_edit.rs	modified	3	3	complete-lines	621c9f8bfcd0c83c	-
+crates/ui/src/profiles.rs	modified	3	3	complete-lines	a359284d65d9acc6	-
+crates/ui/src/reactions.rs	modified	2	2	complete-lines	70f76cb3530761f5	-
+crates/ui/src/reading.rs	modified	58	0	complete-lines	7dca782151a4d5cd	-
+crates/ui/src/recovery_demo.rs	modified	44	17	complete-lines	3788634ef5593d9b	-
+crates/ui/src/registered_games.rs	modified	1	1	complete-lines	e64961b0e0fc7b84	-
+crates/ui/src/server_access.rs	modified	1	1	complete-lines	e64961b0e0fc7b84	-
+crates/ui/src/server_admin.rs	modified	1	1	complete-lines	e64961b0e0fc7b84	-
+crates/ui/src/server_audit_log.rs	modified	1	1	complete-lines	e64961b0e0fc7b84	-
+crates/ui/src/server_automod.rs	modified	1	1	complete-lines	e64961b0e0fc7b84	-
+crates/ui/src/server_integrations.rs	modified	2	2	complete-lines	70f76cb3530761f5	-
+crates/ui/src/server_invites.rs	modified	1	1	complete-lines	e64961b0e0fc7b84	-
+crates/ui/src/server_menu.rs	modified	3	2	complete-lines	89a299279b639877	-
+crates/ui/src/server_moderation.rs	modified	1	1	complete-lines	e64961b0e0fc7b84	-
+crates/ui/src/server_profile.rs	modified	1	1	complete-lines	4c8980d66333d4e4	-
+crates/ui/src/server_roles.rs	modified	3	3	complete-lines	9f341e3a152fb0c6	-
+crates/ui/src/server_settings.rs	modified	24	10	complete-lines	74f75851fb216534	-
+```
+
+### PR 50 page 1
+
+rows=53; complete-lines=51; partial-lines=0; missing=2
+
+```tsv
+.github/workflows/nix.yml	modified	1	1	complete-lines	1d3a840b526a923c	-
+Cargo.lock	modified	304	109	complete-lines	d95578ff7a7f62ad	-
+Cargo.toml	modified	4	2	complete-lines	3bd9cec9a9578ffa	-
+THIRD_PARTY_NOTICES.md	modified	2	2	complete-lines	b5475db2924f7f16	-
+assets/licenses/dependencies/PROVENANCE.md	modified	7	0	complete-lines	408106d3e8a2f475	-
+assets/licenses/dependencies/hpke-rs-crypto-0.8.0.crate	added	0	0	missing	-	-
+assets/licenses/dependencies/hpke-rs-rust-crypto-0.8.0.crate	added	0	0	missing	-	-
+assets/licenses/dependencies/overrides.json	modified	4	4	complete-lines	7327bd5fcf5f5a9b	-
+crates/discord-voice/Cargo.toml	modified	1	1	complete-lines	a3bcca08b5e36183	-
+crates/discord-voice/README.md	modified	2	2	complete-lines	7ce5fdb58ce322be	-
+crates/discord-voice/src/lib.rs	modified	1	3	complete-lines	7bb000a31995d157	-
+crates/discord-voice/src/test_hpke.rs	added	56	0	complete-lines	7c0ebe0438b43e7f	-
+deny.toml	modified	3	3	complete-lines	882a153a96da83b9	-
+docs/threat-model.md	modified	5	7	complete-lines	b431e36237d4c2a9	-
+nix/package.nix	modified	1	1	complete-lines	7a97172f54591e5e	-
+packaging/linux/package.py	modified	1	0	complete-lines	6bde31b6d180e98c	-
+packaging/linux/test_package.py	modified	2	2	complete-lines	09bd64ac3de969ed	-
+tests/license-policy.cjs	modified	1	1	complete-lines	d3077435fe525f5b	-
+tests/xtask-package.cjs	modified	6	0	complete-lines	5048fab137b4207f	-
+tools/xtask/src/main.rs	modified	4	0	complete-lines	1ed82d02199c4271	-
+vendor/davey/Cargo.toml	modified	2	2	complete-lines	e235fa18c7e71fde	-
+vendor/davey/SEREIN-PATCH.md	modified	2	0	complete-lines	46c3469a610d7fe0	-
+vendor/davey/src/signing_key_pair.rs	modified	3	4	complete-lines	1d5c0d4c75ceaaa6	-
+vendor/hpke-rs-0.8/.cargo_vcs_info.json	added	6	0	complete-lines	fc7f2e2b0bba1ff2	-
+vendor/hpke-rs-0.8/Cargo.toml	added	87	0	complete-lines	1cd27d5d340b8463	-
+vendor/hpke-rs-0.8/Cargo.toml.orig	added	91	0	complete-lines	c2b2f2a9bb74e865	-
+vendor/hpke-rs-0.8/LICENSE-MPL-2.0.txt	added	373	0	complete-lines	d80682b7fe67b9c9	-
+vendor/hpke-rs-0.8/Readme.md	added	68	0	complete-lines	3f3d21e350f71ab9	-
+vendor/hpke-rs-0.8/SEREIN-PATCH.md	added	3	0	complete-lines	33c7cdc274a0b0c9	-
+vendor/hpke-rs-0.8/src/dh_kem.rs	added	201	0	complete-lines	b1420d023239362b	-
+vendor/hpke-rs-0.8/src/kdf.rs	added	77	0	complete-lines	3c9bbce1767fe05b	-
+vendor/hpke-rs-0.8/src/kem.rs	added	240	0	complete-lines	6710563e795a00b0	-
+vendor/hpke-rs-0.8/src/lib.rs	added	1290	0	complete-lines	75ee23c195eb3d5c	-
+vendor/hpke-rs-0.8/src/prelude.rs	added	5	0	complete-lines	b1e27d0675871837	-
+vendor/hpke-rs-0.8/src/test_aead.rs	added	128	0	complete-lines	3c38d98e4fdec80d	-
+vendor/hpke-rs-0.8/src/test_kdf.rs	added	26	0	complete-lines	65d9bd921467760b	-
+vendor/hpke-rs-0.8/src/util.rs	added	49	0	complete-lines	6e882b1f47843f02	-
+vendor/openmls_basic_credential/.cargo_vcs_info.json	added	6	0	complete-lines	8eb58cd2ad3f9975	-
+vendor/openmls_basic_credential/Cargo.toml	added	63	0	complete-lines	f66f5d5dffe1a5d9	-
+vendor/openmls_basic_credential/Cargo.toml.orig	added	24	0	complete-lines	5dc1e21750a12f8c	-
+vendor/openmls_basic_credential/LICENSE	added	19	0	complete-lines	9262230d71e379bf	-
+vendor/openmls_basic_credential/README.md	added	6	0	complete-lines	be15f3815834aba9	-
+vendor/openmls_basic_credential/SEREIN-PATCH.md	added	7	0	complete-lines	f8b93d7fb9a5e5ac	-
+vendor/openmls_basic_credential/src/lib.rs	added	197	0	complete-lines	8c2183ff3a5b42d6	-
+vendor/openmls_rust_crypto/.cargo_vcs_info.json	added	6	0	complete-lines	be906ecc8ab550d9	-
+vendor/openmls_rust_crypto/Cargo.toml	added	99	0	complete-lines	04cdc8c326700e12	-
+vendor/openmls_rust_crypto/Cargo.toml.orig	added	37	0	complete-lines	729fa0e10876cc8f	-
+vendor/openmls_rust_crypto/LICENSE	added	19	0	complete-lines	9262230d71e379bf	-
+vendor/openmls_rust_crypto/README.md	added	13	0	complete-lines	71dc4a91866c42e2	-
+vendor/openmls_rust_crypto/SEREIN-PATCH.md	added	7	0	complete-lines	70822e88a53e1182	-
+vendor/openmls_rust_crypto/src/hmac.rs	added	31	0	complete-lines	dbac317666637118	-
+vendor/openmls_rust_crypto/src/lib.rs	added	37	0	complete-lines	356340ab76bcd4b6	-
+vendor/openmls_rust_crypto/src/provider.rs	added	457	0	complete-lines	8b6607d8cb162ed6	-
+```
+
+### PR 51 page 1
+
+rows=91; complete-lines=88; partial-lines=0; missing=3
+
+```tsv
+.github/workflows/ci.yml	modified	26	3	complete-lines	1ddd17a096afd563	-
+Cargo.lock	modified	8	8	complete-lines	b3550f2ceb092003	-
+THIRD_PARTY_NOTICES.md	modified	2	2	complete-lines	f37578f576f8690a	-
+apps/desktop/examples/profile_preview.rs	modified	115	69	complete-lines	073bd2be95212149	-
+apps/desktop/src/main.rs	modified	1	112	complete-lines	755f2edaaf7cb075	-
+apps/desktop/src/sign_in.rs	modified	9	3	complete-lines	c81d35c3f7333cb2	-
+apps/desktop/src/voice.rs	modified	28	17	complete-lines	553dd07a4d6c4a35	-
+crates/discord-gateway/src/voice.rs	modified	19	0	complete-lines	0f48f9393eba267e	-
+crates/discord-voice/src/test_stream.rs	modified	29	6	complete-lines	3347fc9b7cfa98d9	-
+crates/discord-voice/src/transport.rs	modified	91	32	complete-lines	a30c9bdb4dd17fba	-
+crates/extensions/Cargo.toml	modified	1	1	complete-lines	717867e28ed3b9dc	-
+crates/test-support/src/lib.rs	modified	113	0	complete-lines	caa483f07f3ad9f5	-
+crates/ui/locales/cs/main.ftl	modified	3	1	complete-lines	f5e76d406f40e81a	-
+crates/ui/locales/de/main.ftl	modified	3	1	complete-lines	49da5eb45112161e	-
+crates/ui/locales/en-US/main.ftl	modified	4	2	complete-lines	5371d1b7d85060f4	-
+crates/ui/locales/es/main.ftl	modified	3	1	complete-lines	d8e197d70ce15387	-
+crates/ui/locales/fr/main.ftl	modified	3	1	complete-lines	84eb8d2f9a5494b3	-
+crates/ui/locales/it/main.ftl	modified	3	1	complete-lines	3d7d5814b31774d8	-
+crates/ui/locales/ja/main.ftl	modified	3	1	complete-lines	316c41b7b9b50062	-
+crates/ui/locales/pl/main.ftl	modified	3	1	complete-lines	85a9df1b1b5881ef	-
+crates/ui/locales/pt-BR/main.ftl	modified	3	1	complete-lines	36d1a52c86211107	-
+crates/ui/locales/ru/main.ftl	modified	3	1	complete-lines	0e933a65a58c0c02	-
+crates/ui/locales/tr/main.ftl	modified	3	1	complete-lines	8b5a7c6212080769	-
+crates/ui/locales/zh-CN/main.ftl	modified	3	1	complete-lines	f2c39dbafb68da0f	-
+crates/ui/locales/zh-TW/main.ftl	modified	3	1	complete-lines	7807b2901b53721f	-
+crates/ui/src/account_settings.rs	modified	2	2	complete-lines	3cda9260079a5475	-
+crates/ui/src/archives.rs	modified	1	1	complete-lines	e64961b0e0fc7b84	-
+crates/ui/src/attachments.rs	modified	1	1	complete-lines	54050ffbb833f39a	-
+crates/ui/src/browse_channels.rs	modified	1	1	complete-lines	bf758caf045c9b9c	-
+crates/ui/src/categories.rs	modified	3	1	complete-lines	f583ec0fd72b0bdc	-
+crates/ui/src/channel_menu.rs	modified	1	1	complete-lines	e64961b0e0fc7b84	-
+crates/ui/src/channel_permissions.rs	modified	1	1	complete-lines	e64961b0e0fc7b84	-
+crates/ui/src/command_permissions.rs	modified	2	2	complete-lines	1944fd1a51a19bfb	-
+crates/ui/src/community.rs	modified	20	10	complete-lines	fb1420b46ae8049e	-
+crates/ui/src/community_admin.rs	modified	2	2	complete-lines	70f76cb3530761f5	-
+crates/ui/src/contact_editor.rs	modified	1	1	complete-lines	e64961b0e0fc7b84	-
+crates/ui/src/design.rs	modified	110	55	complete-lines	1bccb3d8c90ddc4a	-
+crates/ui/src/design/busy.rs	added	89	0	complete-lines	9be08c80269b823d	-
+crates/ui/src/dialog.rs	modified	1	1	complete-lines	3e969d1d32986429	-
+crates/ui/src/emoji_picker.rs	modified	2	2	complete-lines	2b7874126e86fa79	-
+crates/ui/src/extensions_ui.rs	modified	1	1	complete-lines	a4861ddfd7171e84	-
+crates/ui/src/fonts.rs	modified	1	1	complete-lines	e64961b0e0fc7b84	-
+crates/ui/src/friends.rs	modified	5	1	complete-lines	346b31e3d832b30c	-
+crates/ui/src/group_members.rs	modified	1	1	complete-lines	e64961b0e0fc7b84	-
+crates/ui/src/icons.rs	modified	14	5	complete-lines	e1d889e29b8e230d	-
+crates/ui/src/inbox.rs	modified	1	1	complete-lines	e64961b0e0fc7b84	-
+crates/ui/src/lib.rs	modified	1	0	complete-lines	2de52ac4775ce781	-
+crates/ui/src/member_guide.rs	modified	1	1	complete-lines	e64961b0e0fc7b84	-
+crates/ui/src/message_menu.rs	modified	2	1	complete-lines	a261deb2b4b5fd64	-
+crates/ui/src/mfa.rs	modified	1	1	complete-lines	e64961b0e0fc7b84	-
+crates/ui/src/mod_view.rs	modified	5	5	complete-lines	7945bd941f6275d3	-
+crates/ui/src/onboarding.rs	modified	1	1	complete-lines	e64961b0e0fc7b84	-
+crates/ui/src/owned_cosmetics.rs	modified	1	1	complete-lines	101f8684585de096	-
+crates/ui/src/panels.rs	modified	70	37	complete-lines	dc90e7b43b362075	-
+crates/ui/src/privacy_settings.rs	modified	1	1	complete-lines	4c8980d66333d4e4	-
+crates/ui/src/profile_edit.rs	modified	3	3	complete-lines	621c9f8bfcd0c83c	-
+crates/ui/src/profiles.rs	modified	3	3	complete-lines	a359284d65d9acc6	-
+crates/ui/src/reactions.rs	modified	2	2	complete-lines	70f76cb3530761f5	-
+crates/ui/src/reading.rs	modified	58	0	complete-lines	7dca782151a4d5cd	-
+crates/ui/src/registered_games.rs	modified	1	1	complete-lines	e64961b0e0fc7b84	-
+crates/ui/src/server_access.rs	modified	1	1	complete-lines	e64961b0e0fc7b84	-
+crates/ui/src/server_admin.rs	modified	1	1	complete-lines	e64961b0e0fc7b84	-
+crates/ui/src/server_audit_log.rs	modified	1	1	complete-lines	e64961b0e0fc7b84	-
+crates/ui/src/server_automod.rs	modified	1	1	complete-lines	e64961b0e0fc7b84	-
+crates/ui/src/server_integrations.rs	modified	2	2	complete-lines	70f76cb3530761f5	-
+crates/ui/src/server_invites.rs	modified	1	1	complete-lines	e64961b0e0fc7b84	-
+crates/ui/src/server_menu.rs	modified	3	2	complete-lines	89a299279b639877	-
+crates/ui/src/server_moderation.rs	modified	1	1	complete-lines	e64961b0e0fc7b84	-
+crates/ui/src/server_profile.rs	modified	1	1	complete-lines	4c8980d66333d4e4	-
+crates/ui/src/server_roles.rs	modified	3	3	complete-lines	9f341e3a152fb0c6	-
+crates/ui/src/server_settings.rs	modified	24	10	complete-lines	74f75851fb216534	-
+crates/ui/src/server_sounds.rs	modified	2	2	complete-lines	70f76cb3530761f5	-
+crates/ui/src/server_stickers.rs	modified	1	1	complete-lines	e64961b0e0fc7b84	-
+crates/ui/src/slash_commands.rs	modified	1	1	complete-lines	e64961b0e0fc7b84	-
+crates/ui/src/switcher.rs	modified	2	2	complete-lines	ea95de2b6a2975cd	-
+crates/ui/src/theme_editor.rs	modified	1	1	complete-lines	4c8980d66333d4e4	-
+crates/ui/src/thread_members.rs	modified	1	1	complete-lines	e64961b0e0fc7b84	-
+crates/ui/src/toasts.rs	modified	36	4	complete-lines	8e1283e2148826d2	-
+crates/ui/src/updates.rs	modified	1	1	complete-lines	cb7fa497afc9b8e4	-
+crates/ui/src/user_menu.rs	modified	1	1	complete-lines	e64961b0e0fc7b84	-
+crates/ui/src/video.rs	modified	1	1	complete-lines	5bb5e679feca33de	-
+crates/ui/src/view.rs	modified	151	92	complete-lines	b6580b8fd7cd6218	-
+crates/ui/src/voice.rs	modified	147	19	complete-lines	c5fda22f86be21e7	-
+crates/ui/src/voice_messages.rs	modified	1	1	complete-lines	e64961b0e0fc7b84	-
+docs/design.md	modified	16	0	complete-lines	32795564633172db	-
+docs/discord-compatibility.md	modified	14	0	complete-lines	7aa8ad4149fb403c	-
+docs/pr-evidence/signal-desk-full-pass/README.md	added	521	0	complete-lines	966b17861fad21a4	-
+docs/pr-evidence/signal-desk-full-pass/conversation-narrow-before.png	added	0	0	missing	-	-
+docs/pr-evidence/signal-desk-full-pass/forum-narrow-before.png	added	0	0	missing	-	-
+docs/pr-evidence/signal-desk-full-pass/stage-narrow-before.png	added	0	0	missing	-	-
+scripts/capture-design-gallery.py	added	54	0	complete-lines	bdc27d2fb14313dc	-
+```
+
+### PR 52 page 1
+
+rows=85; complete-lines=82; partial-lines=0; missing=3
+
+```tsv
+.github/workflows/ci.yml	modified	26	3	complete-lines	1ddd17a096afd563	-
+Cargo.lock	modified	8	8	complete-lines	b3550f2ceb092003	-
+THIRD_PARTY_NOTICES.md	modified	2	2	complete-lines	f37578f576f8690a	-
+apps/desktop/examples/profile_preview.rs	modified	115	69	complete-lines	073bd2be95212149	-
+apps/desktop/src/main.rs	modified	1	112	complete-lines	755f2edaaf7cb075	-
+apps/desktop/src/sign_in.rs	modified	9	3	complete-lines	c81d35c3f7333cb2	-
+crates/extensions/Cargo.toml	modified	1	1	complete-lines	717867e28ed3b9dc	-
+crates/test-support/src/lib.rs	modified	113	0	complete-lines	caa483f07f3ad9f5	-
+crates/ui/locales/cs/main.ftl	modified	1	0	complete-lines	40579621486dcb83	-
+crates/ui/locales/de/main.ftl	modified	1	0	complete-lines	d3e632dacaa27cd1	-
+crates/ui/locales/en-US/main.ftl	modified	1	0	complete-lines	d3e632dacaa27cd1	-
+crates/ui/locales/es/main.ftl	modified	1	0	complete-lines	1a5859ed16da543a	-
+crates/ui/locales/fr/main.ftl	modified	1	0	complete-lines	d3e632dacaa27cd1	-
+crates/ui/locales/it/main.ftl	modified	1	0	complete-lines	5253721370d9929a	-
+crates/ui/locales/ja/main.ftl	modified	1	0	complete-lines	742944a166a7f9b9	-
+crates/ui/locales/pl/main.ftl	modified	1	0	complete-lines	56bf45fe406756c2	-
+crates/ui/locales/pt-BR/main.ftl	modified	1	0	complete-lines	0fcfc8502d8e4dde	-
+crates/ui/locales/ru/main.ftl	modified	1	0	complete-lines	ecafd60f7247bb3e	-
+crates/ui/locales/tr/main.ftl	modified	1	0	complete-lines	998ab6db6770d862	-
+crates/ui/locales/zh-CN/main.ftl	modified	1	0	complete-lines	6ec517cb77c76af9	-
+crates/ui/locales/zh-TW/main.ftl	modified	1	0	complete-lines	5c6faccb691205aa	-
+crates/ui/src/account_settings.rs	modified	2	2	complete-lines	3cda9260079a5475	-
+crates/ui/src/archives.rs	modified	1	1	complete-lines	e64961b0e0fc7b84	-
+crates/ui/src/attachments.rs	modified	1	1	complete-lines	54050ffbb833f39a	-
+crates/ui/src/browse_channels.rs	modified	1	1	complete-lines	bf758caf045c9b9c	-
+crates/ui/src/channel_menu.rs	modified	1	1	complete-lines	e64961b0e0fc7b84	-
+crates/ui/src/channel_permissions.rs	modified	1	1	complete-lines	e64961b0e0fc7b84	-
+crates/ui/src/command_permissions.rs	modified	2	2	complete-lines	1944fd1a51a19bfb	-
+crates/ui/src/community.rs	modified	20	10	complete-lines	fb1420b46ae8049e	-
+crates/ui/src/community_admin.rs	modified	2	2	complete-lines	70f76cb3530761f5	-
+crates/ui/src/contact_editor.rs	modified	1	1	complete-lines	e64961b0e0fc7b84	-
+crates/ui/src/design.rs	modified	110	55	complete-lines	1bccb3d8c90ddc4a	-
+crates/ui/src/design/busy.rs	added	89	0	complete-lines	9be08c80269b823d	-
+crates/ui/src/dialog.rs	modified	1	1	complete-lines	3e969d1d32986429	-
+crates/ui/src/emoji_picker.rs	modified	2	2	complete-lines	2b7874126e86fa79	-
+crates/ui/src/extensions_ui.rs	modified	1	1	complete-lines	a4861ddfd7171e84	-
+crates/ui/src/fonts.rs	modified	1	1	complete-lines	e64961b0e0fc7b84	-
+crates/ui/src/friends.rs	modified	5	1	complete-lines	346b31e3d832b30c	-
+crates/ui/src/group_members.rs	modified	1	1	complete-lines	e64961b0e0fc7b84	-
+crates/ui/src/icons.rs	modified	5	4	complete-lines	59908c5320d2b0fc	-
+crates/ui/src/inbox.rs	modified	1	1	complete-lines	e64961b0e0fc7b84	-
+crates/ui/src/lib.rs	modified	1	0	complete-lines	2de52ac4775ce781	-
+crates/ui/src/member_guide.rs	modified	1	1	complete-lines	e64961b0e0fc7b84	-
+crates/ui/src/message_menu.rs	modified	2	1	complete-lines	a261deb2b4b5fd64	-
+crates/ui/src/mfa.rs	modified	1	1	complete-lines	e64961b0e0fc7b84	-
+crates/ui/src/mod_view.rs	modified	5	5	complete-lines	7945bd941f6275d3	-
+crates/ui/src/onboarding.rs	modified	1	1	complete-lines	e64961b0e0fc7b84	-
+crates/ui/src/owned_cosmetics.rs	modified	1	1	complete-lines	101f8684585de096	-
+crates/ui/src/panels.rs	modified	70	37	complete-lines	dc90e7b43b362075	-
+crates/ui/src/privacy_settings.rs	modified	1	1	complete-lines	4c8980d66333d4e4	-
+crates/ui/src/profile_edit.rs	modified	3	3	complete-lines	621c9f8bfcd0c83c	-
+crates/ui/src/profiles.rs	modified	3	3	complete-lines	a359284d65d9acc6	-
+crates/ui/src/reactions.rs	modified	2	2	complete-lines	70f76cb3530761f5	-
+crates/ui/src/reading.rs	modified	58	0	complete-lines	7dca782151a4d5cd	-
+crates/ui/src/registered_games.rs	modified	1	1	complete-lines	e64961b0e0fc7b84	-
+crates/ui/src/server_access.rs	modified	1	1	complete-lines	e64961b0e0fc7b84	-
+crates/ui/src/server_admin.rs	modified	1	1	complete-lines	e64961b0e0fc7b84	-
+crates/ui/src/server_audit_log.rs	modified	1	1	complete-lines	e64961b0e0fc7b84	-
+crates/ui/src/server_automod.rs	modified	1	1	complete-lines	e64961b0e0fc7b84	-
+crates/ui/src/server_integrations.rs	modified	2	2	complete-lines	70f76cb3530761f5	-
+crates/ui/src/server_invites.rs	modified	1	1	complete-lines	e64961b0e0fc7b84	-
+crates/ui/src/server_menu.rs	modified	3	2	complete-lines	89a299279b639877	-
+crates/ui/src/server_moderation.rs	modified	1	1	complete-lines	e64961b0e0fc7b84	-
+crates/ui/src/server_profile.rs	modified	1	1	complete-lines	4c8980d66333d4e4	-
+crates/ui/src/server_roles.rs	modified	3	3	complete-lines	9f341e3a152fb0c6	-
+crates/ui/src/server_settings.rs	modified	24	10	complete-lines	74f75851fb216534	-
+crates/ui/src/server_sounds.rs	modified	2	2	complete-lines	70f76cb3530761f5	-
+crates/ui/src/server_stickers.rs	modified	1	1	complete-lines	e64961b0e0fc7b84	-
+crates/ui/src/slash_commands.rs	modified	1	1	complete-lines	e64961b0e0fc7b84	-
+crates/ui/src/switcher.rs	modified	2	2	complete-lines	ea95de2b6a2975cd	-
+crates/ui/src/theme_editor.rs	modified	1	1	complete-lines	4c8980d66333d4e4	-
+crates/ui/src/thread_members.rs	modified	1	1	complete-lines	e64961b0e0fc7b84	-
+crates/ui/src/toasts.rs	modified	36	4	complete-lines	8e1283e2148826d2	-
+crates/ui/src/updates.rs	modified	1	1	complete-lines	cb7fa497afc9b8e4	-
+crates/ui/src/user_menu.rs	modified	1	1	complete-lines	e64961b0e0fc7b84	-
+crates/ui/src/video.rs	modified	1	1	complete-lines	5bb5e679feca33de	-
+crates/ui/src/view.rs	modified	151	92	complete-lines	b6580b8fd7cd6218	-
+crates/ui/src/voice.rs	modified	6	4	complete-lines	a7457443c8f72ca0	-
+crates/ui/src/voice_messages.rs	modified	1	1	complete-lines	e64961b0e0fc7b84	-
+docs/design.md	modified	16	0	complete-lines	32795564633172db	-
+docs/pr-evidence/signal-desk-full-pass/README.md	added	521	0	complete-lines	966b17861fad21a4	-
+docs/pr-evidence/signal-desk-full-pass/conversation-narrow-before.png	added	0	0	missing	-	-
+docs/pr-evidence/signal-desk-full-pass/forum-narrow-before.png	added	0	0	missing	-	-
+docs/pr-evidence/signal-desk-full-pass/stage-narrow-before.png	added	0	0	missing	-	-
+scripts/capture-design-gallery.py	added	54	0	complete-lines	bdc27d2fb14313dc	-
+```
+
+### PR 53 page 1
+
+rows=100; complete-lines=99; partial-lines=0; missing=1
+
+```tsv
+apps/desktop/examples/profile_preview.rs	modified	67	2	complete-lines	7a40003d9fd21135	-
+apps/desktop/src/avatars.rs	modified	2	0	complete-lines	c5966f8025860bdd	-
+apps/desktop/src/cache.rs	modified	37	0	complete-lines	1ba432f18a132b8a	-
+apps/desktop/src/connection/session.rs	modified	22	5	complete-lines	b8c9c27709096be4	-
+apps/desktop/src/desktop_events.rs	modified	34	0	complete-lines	019cf21ed64aa357	-
+apps/desktop/src/desktop_frame.rs	modified	39	2	complete-lines	aba9d79beb602662	-
+apps/desktop/src/desktop_history.rs	modified	35	0	complete-lines	0065854727c28d47	-
+apps/desktop/src/desktop_presence.rs	modified	18	1	complete-lines	97bcdbce48ef6713	-
+apps/desktop/src/desktop_startup.rs	modified	1	0	complete-lines	de3837857128378f	-
+apps/desktop/src/desktop_window.rs	modified	2	0	complete-lines	6b2743ad6db6928b	-
+apps/desktop/src/downloads.rs	modified	272	11	complete-lines	e3c8a560aa53a60b	-
+apps/desktop/src/extension_app.rs	modified	1	0	complete-lines	d941902cbbb9bf2c	-
+apps/desktop/src/extension_bridge.rs	modified	1	0	complete-lines	d941902cbbb9bf2c	-
+apps/desktop/src/extension_member_details.rs	modified	1	0	complete-lines	d941902cbbb9bf2c	-
+apps/desktop/src/main.rs	modified	11	1	complete-lines	ffa582047cd7123f	-
+apps/desktop/src/sign_in.rs	modified	25	11	complete-lines	a68f9e3af572d009	-
+apps/desktop/src/uploads.rs	modified	196	26	complete-lines	f14cbfe21f46e17b	-
+apps/desktop/src/video.rs	modified	101	55	complete-lines	7037c56584f96586	-
+apps/desktop/src/voice.rs	modified	7	4	complete-lines	7e6f55372121ef4d	-
+apps/desktop/src/watch.rs	modified	33	8	complete-lines	ecea808f49ee4532	-
+apps/desktop/tests/fixtures/video.webm	added	0	0	missing	-	-
+crates/client-core/src/channel_actions.rs	modified	2	0	complete-lines	a7d45659f5b56abb	-
+crates/client-core/src/commands.rs	modified	13	2	complete-lines	e8c98ac72c44f149	-
+crates/client-core/src/community.rs	modified	20	6	complete-lines	03d2b8a436546348	-
+crates/client-core/src/events.rs	modified	2	3	complete-lines	515ae144ba37bdc8	-
+crates/client-core/src/force_sync_apply.rs	modified	13	1	complete-lines	33ae65710107e458	-
+crates/client-core/src/history.rs	modified	18	0	complete-lines	bc1dfb27b18807fd	-
+crates/client-core/src/lib.rs	modified	41	0	complete-lines	83122a02197fb2d0	-
+crates/client-core/src/member_list.rs	modified	143	0	complete-lines	f13aaf7c68d71585	-
+crates/client-core/src/notifications.rs	modified	25	2	complete-lines	060ea986cb7017a2	-
+crates/client-core/src/onboarding.rs	modified	7	0	complete-lines	b8722892dff22a8a	-
+crates/client-core/src/permissions.rs	modified	3	0	complete-lines	022d2863527cf0b2	-
+crates/client-core/src/permissions_tests.rs	modified	67	0	complete-lines	5d991f147cd96a22	-
+crates/client-core/src/presence.rs	modified	1	0	complete-lines	d941902cbbb9bf2c	-
+crates/client-core/src/read_state.rs	modified	66	5	complete-lines	8b314c7ce8410d8a	-
+crates/client-core/src/reducer.rs	modified	1	0	complete-lines	7026333ebfc52399	-
+crates/client-core/src/replies.rs	modified	87	0	complete-lines	3f0f625438c47f95	-
+crates/client-core/src/server_admin.rs	modified	118	1	complete-lines	1fff7a3fe94d7590	-
+crates/client-core/src/server_display.rs	modified	269	1	complete-lines	7ffa6577e0ab428d	-
+crates/client-core/src/soundboard.rs	modified	471	15	complete-lines	7261c844bf5779c1	-
+crates/client-core/src/soundboard_settings.rs	added	400	0	complete-lines	9c7526a2e9937a76	-
+crates/client-core/src/user_actions.rs	modified	339	16	complete-lines	6408c35caa3b466b	-
+crates/client-core/src/voice.rs	modified	1	0	complete-lines	fde689883c892c14	-
+crates/discord-api/src/commands.rs	modified	8	29	complete-lines	7a505aae7bc593eb	-
+crates/discord-api/src/lib.rs	modified	1	0	complete-lines	2e85933c3e151576	-
+crates/discord-api/src/soundboard_settings.rs	added	161	0	complete-lines	103bfc4099e52709	-
+crates/discord-api/src/upload.rs	modified	38	6	complete-lines	acacb23429fdc842	-
+crates/discord-api/src/upload/voice.rs	modified	1	0	complete-lines	fee070df834e4694	-
+crates/discord-api/src/user_actions.rs	modified	28	4	complete-lines	e1e68cfcc719b5e0	-
+crates/discord-gateway/src/channel_events.rs	modified	98	46	complete-lines	df1bd5c1bbf7b777	-
+crates/discord-gateway/src/lib.rs	modified	99	15	complete-lines	2ff9797383e158a7	-
+crates/discord-gateway/src/recovery_tests.rs	modified	4	9	complete-lines	6af36286934294b3	-
+crates/discord-protocol/src/boost_goal.rs	added	403	0	complete-lines	c798ffa01289d4da	-
+crates/discord-protocol/src/lib.rs	modified	193	6	complete-lines	5488d0b5fca935d5	-
+crates/discord-protocol/src/ready.rs	modified	32	1	complete-lines	ded34b825c1e0435	-
+crates/discord-protocol/src/soundboard_settings.rs	added	400	0	complete-lines	5595088928b9f191	-
+crates/discord-protocol/src/thread_members.rs	modified	1	0	complete-lines	d941902cbbb9bf2c	-
+crates/local-store/src/accounts.rs	modified	41	1	complete-lines	0dae49a75d5baf1e	-
+crates/local-store/src/cache_cleanup.rs	modified	1	0	complete-lines	42492d24c653db6d	-
+crates/local-store/src/lib.rs	modified	31	0	complete-lines	d0d2ecc7475aff03	-
+crates/local-store/src/schema.rs	modified	3	0	complete-lines	8ecd130f35495e7d	-
+crates/model/src/lib.rs	modified	1	1	complete-lines	e998408f8162bbb2	-
+crates/model/src/members.rs	modified	9	0	complete-lines	9fdcdc8d01f1840a	-
+crates/model/src/navigation.rs	modified	6	0	complete-lines	31ea3435e6fc2e14	-
+crates/model/src/permissions.rs	modified	2	1	complete-lines	a59bce8ce5279cfb	-
+crates/model/src/soundboard.rs	modified	13	0	complete-lines	dc0efeee3b8839e9	-
+crates/platform/src/tray.rs	modified	70	5	complete-lines	92113e9529b0a2cb	-
+crates/platform/src/video/gst.rs	modified	27	6	complete-lines	8d2a92bb65d87249	-
+crates/test-support/src/lib.rs	modified	27	1	complete-lines	bb7a4e0a3ace4ea0	-
+crates/ui/locales/cs/main.ftl	modified	3	0	complete-lines	0901780c6fa26bc6	-
+crates/ui/locales/de/main.ftl	modified	3	0	complete-lines	58a584fed8df1417	-
+crates/ui/locales/en-US/main.ftl	modified	323	6	complete-lines	87bdc5968807b841	-
+crates/ui/locales/es/main.ftl	modified	3	0	complete-lines	94030d2557cf3870	-
+crates/ui/locales/fr/main.ftl	modified	3	0	complete-lines	43afd345ef4137f4	-
+crates/ui/locales/it/main.ftl	modified	3	0	complete-lines	c3a535c4364cfab6	-
+crates/ui/locales/ja/main.ftl	modified	3	0	complete-lines	fa0d834fcc6bec46	-
+crates/ui/locales/pl/main.ftl	modified	3	0	complete-lines	3cadf5252241d18d	-
+crates/ui/locales/pt-BR/main.ftl	modified	3	0	complete-lines	a838a34c1839d9f7	-
+crates/ui/locales/ru/main.ftl	modified	3	0	complete-lines	517ae06a04a97e69	-
+crates/ui/locales/tr/main.ftl	modified	3	0	complete-lines	a7a16bddd2f6e811	-
+crates/ui/locales/zh-CN/main.ftl	modified	3	0	complete-lines	ede9f7cd7399b6f6	-
+crates/ui/locales/zh-TW/main.ftl	modified	3	0	complete-lines	ef1827efc2f5b226	-
+crates/ui/src/account_settings.rs	modified	30	7	complete-lines	ab8d73ecee3c182a	-
+crates/ui/src/attachments.rs	modified	107	24	complete-lines	22c8d65a7914589d	-
+crates/ui/src/attachments/context_tests.rs	modified	63	2	complete-lines	c31b4aee32cb4fe2	-
+crates/ui/src/avatars.rs	modified	18	0	complete-lines	3a1f74de625004e1	-
+crates/ui/src/avatars/media.rs	modified	30	0	complete-lines	d4c4d7beca5426b6	-
+crates/ui/src/categories.rs	modified	54	20	complete-lines	e1d160bdcf4b0237	-
+crates/ui/src/channel_menu.rs	modified	159	0	complete-lines	38b36ed35c72084b	-
+crates/ui/src/channel_permissions.rs	modified	299	144	complete-lines	ecc2637514a904cd	-
+crates/ui/src/community.rs	modified	1216	301	complete-lines	6479c73924a22ea7	-
+crates/ui/src/composer.rs	modified	334	43	complete-lines	d759b1ef8c421612	-
+crates/ui/src/design.rs	modified	31	7	complete-lines	d4a7b5b7d2dbd6df	-
+crates/ui/src/embeds.rs	modified	2	2	complete-lines	eb1d20adb1c79b8b	-
+crates/ui/src/emoji_picker.rs	modified	25	0	complete-lines	6ca6a3fc724fba23	-
+crates/ui/src/extensions_ui.rs	modified	33	3	complete-lines	456ceec4dab760aa	-
+crates/ui/src/forum.rs	modified	366	54	complete-lines	b01f2e17edb7ccf5	-
+crates/ui/src/friends.rs	modified	670	135	complete-lines	0f30a1bdc2a449a3	-
+crates/ui/src/inbox.rs	modified	199	78	complete-lines	38b364e6b1cea545	-
+crates/ui/src/join_server.rs	modified	3	1	complete-lines	4a4c88e789577530	-
+```
+
+### PR 1 page 2
+
+rows=37; complete-lines=34; partial-lines=0; missing=3
+
+```tsv
+docs/pr-evidence/video-backend-settings/after-stable.png	added	0	0	missing	-	-
+docs/pr-evidence/video-backend-settings/after.png	added	0	0	missing	-	-
+docs/pr-evidence/video-backend-settings/before.png	added	0	0	missing	-	-
+docs/pr-evidence/video-backend-settings/measure.py	added	119	0	complete-lines	6f49d0736cb27720	-
+docs/pr-evidence/video-backend-settings/measurements.json	added	855	0	complete-lines	8425f3e9d52ffb3d	-
+docs/storage-policy.md	modified	47	1	complete-lines	83d8dde07d2e7218	-
+docs/voice.md	modified	82	47	complete-lines	d26a8e834ba0451b	-
+examples/extensions/README.md	modified	7	1	complete-lines	510a32ac1ab764a8	-
+extensions/sdk/src/manifest.rs	modified	1	0	complete-lines	1194f5cc33c50ad2	-
+extensions/sdk/tests/authoring.rs	modified	29	0	complete-lines	360030319a17f980	-
+flake.nix	modified	1	0	complete-lines	05f69ee92fb20aa1	-
+nix/README.md	modified	19	0	complete-lines	3cb83d9fd072338c	-
+nix/package.nix	modified	67	1	complete-lines	c3e55d6b224875f9	-
+packaging/appimage/README.md	modified	11	1	complete-lines	df662385a7193f1b	-
+packaging/ffmpeg/README.md	added	124	0	complete-lines	9ba23a3fcee2a5d5	-
+packaging/ffmpeg/bundle.py	added	73	0	complete-lines	d637c5adbf388b01	-
+packaging/ffmpeg/test_bundle.py	added	438	0	complete-lines	1c2cfeac0c1e9f79	-
+packaging/flatpak/README.md	modified	19	0	complete-lines	fff13019e8b5451f	-
+packaging/flatpak/build.py	modified	12	3	complete-lines	81d7d121d24d4926	-
+packaging/flatpak/cz.viceverse.serein.json	modified	73	2	complete-lines	89b692161c6f9681	-
+packaging/flatpak/test_build.py	modified	35	7	complete-lines	3cb7751147f12f0f	-
+packaging/linux/README.md	modified	20	3	complete-lines	351ac7c3988b24e1	-
+packaging/linux/install-build-deps.sh	modified	8	8	complete-lines	c9c41325ca00cc4b	-
+packaging/linux/package.py	modified	33	6	complete-lines	12d4570e6d98daf4	-
+packaging/linux/test_package.py	modified	45	0	complete-lines	8cf57895d13fb316	-
+packaging/macos/sign-release.sh	modified	6	0	complete-lines	86bffcf09702d8fa	-
+packaging/macos/test_sign_release.sh	modified	13	0	complete-lines	39879bc471cdc437	-
+packaging/repositories/README.md	modified	10	1	complete-lines	7762e39e2cb13192	-
+packaging/repositories/setup.sh	modified	65	18	complete-lines	4244f8d000f07ff9	-
+packaging/repositories/test_setup.py	modified	108	3	complete-lines	5ee1f064237ec1d9	-
+packaging/windows/README.md	modified	34	0	complete-lines	89cf0cfcc1f59ab3	-
+packaging/windows/check_update_archive.py	added	76	0	complete-lines	0f8372e7f3864439	-
+packaging/windows/test_installer.py	modified	15	1	complete-lines	9ce4e71285a5a0af	-
+packaging/windows/test_update_archive.py	added	85	0	complete-lines	b8b7e913f77a7978	-
+scripts/build-ffmpeg.py	added	480	0	complete-lines	8d27be5ce681116f	-
+tests/xtask-package.cjs	added	96	0	complete-lines	eaa78092be2d14cf	-
+tools/xtask/src/main.rs	modified	119	18	complete-lines	422f598c710a0704	-
+```
+
+### PR 6 page 2
+
+rows=61; complete-lines=47; partial-lines=0; missing=14
+
+```tsv
+crates/ui/src/lib.rs	modified	457	33	complete-lines	de0f53b99e09f8e0	-
+crates/ui/src/profiles.rs	modified	44	2	complete-lines	a166eb2de7629169	-
+crates/ui/src/screen.rs	modified	28	10	complete-lines	6e5959985bbcaa95	-
+crates/ui/src/scroll.rs	modified	4	3	complete-lines	0f332a5ac8491034	-
+crates/ui/src/search.rs	modified	4	3	complete-lines	3bf0320f78f305d4	-
+crates/ui/src/server_notification_tests.rs	modified	1	0	complete-lines	fc92da62732085c0	-
+crates/ui/src/settings.rs	modified	10	1	complete-lines	93539e494e5f37f8	-
+crates/ui/src/timeline.rs	modified	44	10	complete-lines	6aadb1405ea0345d	-
+crates/ui/src/updates.rs	modified	16	15	complete-lines	5c51c2b117dff310	-
+crates/ui/src/voice.rs	modified	496	81	complete-lines	4a35ff437a0f535e	-
+docs/design.md	modified	8	1	complete-lines	94ab2110ffcfd408	-
+docs/discord-compatibility.md	modified	27	6	complete-lines	443cd1ce19889d27	-
+docs/performance.md	modified	162	0	complete-lines	972b6a4012eaaba2	-
+docs/pr-evidence/emoticon-review/README.md	added	57	0	complete-lines	442c71f4e96d1720	-
+docs/pr-evidence/emoticon-review/after.png	added	0	0	missing	-	-
+docs/pr-evidence/emoticon-review/before.png	added	0	0	missing	-	-
+docs/pr-evidence/emoticon-review/benchmark.json	added	170	0	complete-lines	2ce1723c068e8974	-
+docs/pr-evidence/emoticon-review/benchmark.py	added	40	0	complete-lines	03c3d7fbd9c70699	-
+docs/pr-evidence/emoticon-review/capture-hooks.py	added	66	0	complete-lines	b07a316177c9ee50	-
+docs/pr-evidence/emoticon-review/measurements.json	added	40	0	complete-lines	899be076a2f30347	-
+docs/pr-evidence/video-8k-resolution/README.md	added	142	0	complete-lines	d19bd89fb34c7e50	-
+docs/pr-evidence/video-8k-resolution/camera-after.png	added	0	0	missing	-	-
+docs/pr-evidence/video-8k-resolution/camera-before.png	added	0	0	missing	-	-
+docs/pr-evidence/video-8k-resolution/camera-narrow-light-after.png	added	0	0	missing	-	-
+docs/pr-evidence/video-8k-resolution/measurements.json	added	212	0	complete-lines	11c20a06cdaf94a1	-
+docs/pr-evidence/video-8k-resolution/native-build-metadata.json	added	66	0	complete-lines	0047d0d25783d7bf	-
+docs/pr-evidence/video-8k-resolution/prepare-preview.py	added	31	0	complete-lines	1465564d9d57afc8	-
+docs/pr-evidence/video-8k-resolution/screen-after.png	added	0	0	missing	-	-
+docs/pr-evidence/video-8k-resolution/screen-before.png	added	0	0	missing	-	-
+docs/pr-evidence/video-8k-resolution/screen-narrow-light-after.png	added	0	0	missing	-	-
+docs/pr-evidence/video-8k-resolution/verification.json	added	39	0	complete-lines	83311b3b26ecd9f3	-
+docs/pr-evidence/video-driver-detection/README.md	added	95	0	complete-lines	5cddb6eadb64f7e4	-
+docs/pr-evidence/video-driver-detection/after.png	added	0	0	missing	-	-
+docs/pr-evidence/video-driver-detection/before-fixture.rs	added	18	0	complete-lines	5af373240eece6df	-
+docs/pr-evidence/video-driver-detection/before.png	added	0	0	missing	-	-
+docs/pr-evidence/video-driver-detection/build-identities.json	added	594	0	complete-lines	f31efda9e24842dc	-
+docs/pr-evidence/video-driver-detection/driver-fixture.rs	added	43	0	complete-lines	892663726f58521d	-
+docs/pr-evidence/video-driver-detection/encoder-test-after.png	added	0	0	missing	-	-
+docs/pr-evidence/video-driver-detection/measure-scans.py	added	88	0	complete-lines	780cdbec8c676673	-
+docs/pr-evidence/video-driver-detection/measurements.json	added	511	0	complete-lines	2bf820063678d17f	-
+docs/pr-evidence/video-driver-detection/narrow-light-after.png	added	0	0	missing	-	-
+docs/pr-evidence/video-driver-detection/narrow-light-before.png	added	0	0	missing	-	-
+docs/pr-evidence/video-driver-detection/prepare-preview.py	added	21	0	complete-lines	e4c168835ac8d698	-
+docs/pr-evidence/video-driver-detection/sample-native.py	added	78	0	complete-lines	66534126b260a64c	-
+docs/pr-evidence/video-driver-detection/scan-build-identities.json	added	379	0	complete-lines	fd88341a46ce4c26	-
+docs/pr-evidence/video-driver-detection/unknown-after.png	added	0	0	missing	-	-
+docs/pr-evidence/video-gpu-routing/README.md	added	136	0	complete-lines	00166d920f88a440	-
+docs/pr-evidence/video-gpu-routing/encoder-bench.c	added	53	0	complete-lines	bbd9ad84f3647312	-
+docs/pr-evidence/video-gpu-routing/measure-encoder.py	added	80	0	complete-lines	428dac4612478651	-
+docs/pr-evidence/video-gpu-routing/measurements.json	added	196	0	complete-lines	0cb08bce7a31d9d5	-
+docs/pr-evidence/video-gpu-routing/native-library-sizes.json	added	18	0	complete-lines	16f8849a8099ced8	-
+docs/pr-evidence/video-gpu-routing/verification.json	added	571	0	complete-lines	ed6d9d6b15fc2b5d	-
+docs/pr-evidence/video-hardware-capabilities/prepare-preview.py	modified	5	0	complete-lines	70a4d7efde4f7599	-
+docs/storage-policy.md	modified	6	0	complete-lines	2133dc0fc4a40501	-
+docs/voice.md	modified	127	60	complete-lines	8387397b5b34cd43	-
+nix/package.nix	modified	7	1	complete-lines	7710a2334c96aae5	-
+packaging/ffmpeg/README.md	modified	36	14	complete-lines	d00acd7a964edd4f	-
+packaging/ffmpeg/test_bundle.py	modified	46	4	complete-lines	41c9a794b03c8ed6	-
+packaging/flatpak/cz.viceverse.serein.json	modified	6	0	complete-lines	bd70246e9fdae19e	-
+packaging/flatpak/test_build.py	modified	4	1	complete-lines	fbf8ad1996b37f85	-
+scripts/build-ffmpeg.py	modified	166	5	complete-lines	874d6b5ada026844	-
+```
+
+### PR 12 page 2
+
+rows=43; complete-lines=40; partial-lines=0; missing=3
+
+```tsv
+crates/ui/src/server_sounds.rs	added	1256	0	complete-lines	7eec2c6866a30fee	-
+crates/ui/src/timeline.rs	modified	29	12	complete-lines	f7139e3bb7b78365	-
+crates/ui/src/video.rs	modified	75	69	complete-lines	fbb6f0578d9e2fcd	-
+crates/ui/src/voice.rs	modified	488	23	complete-lines	219d9e585cc3c306	-
+crates/ui/src/voice_messages.rs	added	343	0	complete-lines	13f5cce76324c540	-
+docs/architecture.md	modified	19	2	complete-lines	f96ec957331f9bf7	-
+docs/design.md	modified	2	0	complete-lines	ed6387ad64c55229	-
+docs/discord-compatibility.md	modified	135	8	complete-lines	171d083cff70a4d0	-
+docs/extension-sdk-actions.md	modified	105	1	complete-lines	2bf76d8f09bb9cbf	-
+docs/extension-sdk-overview.md	modified	6	0	complete-lines	0b63266174462265	-
+docs/extension-sdk-reference.md	modified	28	1	complete-lines	db26f753fcc876c2	-
+docs/extension-sdk-troubleshooting.md	modified	23	5	complete-lines	1bcbb4868d6645a1	-
+docs/extensions.md	modified	38	4	complete-lines	6eba25bbaf89a78a	-
+docs/performance.md	modified	195	0	complete-lines	2ce389aaacc3e349	-
+docs/platform-support.md	modified	13	1	complete-lines	531735aeeb3e5ae1	-
+docs/pr-evidence/desktop-media-parity/README.md	added	112	0	complete-lines	b4321a42451c5c2e	-
+docs/pr-evidence/desktop-media/README.md	added	11	0	complete-lines	12d041684a063764	-
+docs/pr-evidence/desktop-media/after.png	added	0	0	missing	-	-
+docs/pr-evidence/desktop-media/before.png	added	0	0	missing	-	-
+docs/storage-policy.md	modified	76	3	complete-lines	69163d6e2fac106d	-
+docs/voice.md	modified	228	3	complete-lines	9cfb915a381571a5	-
+examples/extensions/README.md	modified	34	1	complete-lines	dce403ebe33b801a	-
+extensions/Cargo.lock	modified	7	0	complete-lines	85b76fe128287472	-
+extensions/Cargo.toml	modified	1	0	complete-lines	4741fe96b5466116	-
+extensions/README.md	modified	5	0	complete-lines	f2a34be98eae132a	-
+extensions/catalog.py	modified	1	1	complete-lines	29f3698454c14f66	-
+extensions/plugins/README.md	modified	12	0	complete-lines	6ac3d8b7a8ba81c5	-
+extensions/plugins/packages/voice-messages.serein-extension	added	1	0	missing	-	-
+extensions/plugins/voice-messages/Cargo.toml	added	12	0	complete-lines	45101385af6f5205	-
+extensions/plugins/voice-messages/README.md	added	36	0	complete-lines	9b796c1cb074d240	-
+extensions/plugins/voice-messages/manifest.json	added	16	0	complete-lines	9e943c9e58b6baa7	-
+extensions/plugins/voice-messages/src/lib.rs	added	201	0	complete-lines	13881c1b9a66bd31	-
+extensions/sdk/src/lib.rs	modified	2	0	complete-lines	48e9977280abf187	-
+extensions/sdk/src/manifest.rs	modified	1	0	complete-lines	37457bfc1d44466c	-
+extensions/sdk/src/voice_messages.rs	added	51	0	complete-lines	0891bb12745c85ac	-
+extensions/test_catalog.py	modified	2	0	complete-lines	6a75a3d54eeea912	-
+fuzz/README.md	modified	3	0	complete-lines	1f0d622e6e1c261b	-
+fuzz/fuzz_targets/decode.rs	modified	17	0	complete-lines	d72b044e463d9353	-
+fuzz/seeds/decode/soundboard-defaults.json	added	1	0	complete-lines	d0444bdc678bb830	-
+fuzz/seeds/decode/soundboard-effect.json	added	1	0	complete-lines	a6f1d994abaa8372	-
+fuzz/seeds/decode/soundboard-guild.json	added	1	0	complete-lines	b615b8163330e22a	-
+packaging/ffmpeg/README.md	modified	4	0	complete-lines	141027898b5e6191	-
+scripts/compare-replay.py	added	139	0	complete-lines	668d657f74832988	-
+```
+
+### PR 20 page 2
+
+rows=65; complete-lines=54; partial-lines=0; missing=11
+
+```tsv
+crates/ui/locales/zh-CN/main.ftl	modified	50	0	complete-lines	4368065546da4eaf	-
+crates/ui/locales/zh-TW/main.ftl	modified	50	0	complete-lines	af09bfe1c3942062	-
+crates/ui/src/account_badge.rs	modified	2	0	complete-lines	9c052aa7f2877a81	-
+crates/ui/src/archives.rs	modified	1	0	complete-lines	40e4641f575c7e76	-
+crates/ui/src/attachments.rs	modified	143	62	complete-lines	2e945b01898d596c	-
+crates/ui/src/attachments/context_tests.rs	modified	67	19	complete-lines	fdedb87f41760470	-
+crates/ui/src/avatars.rs	modified	29	13	complete-lines	0c8f2d4ad26febdb	-
+crates/ui/src/categories.rs	modified	191	20	complete-lines	fcadd082167df399	-
+crates/ui/src/composer_text.rs	modified	1	0	complete-lines	40e4641f575c7e76	-
+crates/ui/src/embeds.rs	modified	13	5	complete-lines	af9a681d87ab8bfc	-
+crates/ui/src/emoji.rs	modified	11	3	complete-lines	1558869a57b7670d	-
+crates/ui/src/emoji_picker.rs	modified	37	4	complete-lines	7a834d6d58908b95	-
+crates/ui/src/forum.rs	modified	81	9	complete-lines	d11498eee014db93	-
+crates/ui/src/gif_favorite_tests.rs	modified	6	1	complete-lines	50e4e631125b3610	-
+crates/ui/src/icons.rs	modified	35	0	complete-lines	95fa5e4242df34d1	-
+crates/ui/src/inbox.rs	modified	5	1	complete-lines	0f2d3e2da4be647a	-
+crates/ui/src/lib.rs	modified	144	37	complete-lines	5165ed1d8dda853d	-
+crates/ui/src/local_time.rs	modified	110	19	complete-lines	47f159fbe032e00b	-
+crates/ui/src/local_time/zone.rs	added	510	0	complete-lines	e1d4f0ed65472c37	-
+crates/ui/src/markdown.rs	modified	49	0	complete-lines	a1244064a563b063	-
+crates/ui/src/mentions.rs	modified	504	42	complete-lines	6da01028ad1df6c6	-
+crates/ui/src/message_menu.rs	added	1150	0	complete-lines	215415bebae40afe	-
+crates/ui/src/notifications.rs	modified	18	12	complete-lines	2b2120b0abecee82	-
+crates/ui/src/profile_edit.rs	modified	1	0	complete-lines	40e4641f575c7e76	-
+crates/ui/src/profiles.rs	modified	5	0	complete-lines	a1eb2e2e02c2b935	-
+crates/ui/src/reactions.rs	modified	57	14	complete-lines	951b6beed78f30a8	-
+crates/ui/src/scroll.rs	modified	1125	21	complete-lines	60aad8b97b2156a8	-
+crates/ui/src/search.rs	modified	3	0	complete-lines	5566266f7effc489	-
+crates/ui/src/search_navigation_tests.rs	modified	2	2	complete-lines	68a3eeb6d90057a8	-
+crates/ui/src/server_admin.rs	modified	2	7	complete-lines	b767d8683d91289a	-
+crates/ui/src/server_integrations.rs	modified	1	0	complete-lines	40e4641f575c7e76	-
+crates/ui/src/server_settings.rs	modified	1	0	complete-lines	ab7f47120ad955a5	-
+crates/ui/src/settings.rs	modified	204	4	complete-lines	350a35c57416ef42	-
+crates/ui/src/switcher.rs	modified	1	0	complete-lines	40e4641f575c7e76	-
+crates/ui/src/timeline.rs	modified	1015	220	complete-lines	0037d8ef107e2d5b	-
+crates/ui/src/typing.rs	modified	4	0	complete-lines	49865034b10d90e5	-
+crates/ui/src/user_menu.rs	modified	49	44	complete-lines	120429c6ac78ec32	-
+crates/ui/src/voice.rs	modified	9	1	complete-lines	70fcdf04eb08ef80	-
+docs/design.md	modified	28	0	complete-lines	4aec778486c7eeaa	-
+docs/discord-compatibility.md	modified	44	0	complete-lines	67a480791f20983d	-
+docs/extensions.md	modified	1	1	complete-lines	2f12ce9341fa2c15	-
+docs/performance.md	modified	414	0	complete-lines	6654bead0e4f8efa	-
+docs/platform-support.md	modified	14	0	complete-lines	1c26b4b33d768e3b	-
+docs/pr-evidence/conversation-qol/README.md	added	279	0	complete-lines	86174cb286c0a37e	-
+docs/pr-evidence/conversation-qol/after-conversation.png	added	0	0	missing	-	-
+docs/pr-evidence/conversation-qol/after-image.png	added	0	0	missing	-	-
+docs/pr-evidence/conversation-qol/after-language.png	added	0	0	missing	-	-
+docs/pr-evidence/conversation-qol/after-link.png	added	0	0	missing	-	-
+docs/pr-evidence/conversation-qol/before-conversation.png	added	0	0	missing	-	-
+docs/pr-evidence/conversation-qol/before-image.png	added	0	0	missing	-	-
+docs/pr-evidence/conversation-qol/before-language.png	added	0	0	missing	-	-
+docs/pr-evidence/conversation-qol/before-link.png	added	0	0	missing	-	-
+docs/pr-evidence/conversation-qol/measurements.json	added	6700	0	missing	-	-
+docs/storage-policy.md	modified	40	3	complete-lines	be512d471066b46c	-
+fuzz/README.md	modified	3	0	complete-lines	ddf359ecf545decb	-
+fuzz/fuzz_targets/decode.rs	modified	12	0	complete-lines	719fbcdad3e7a14a	-
+fuzz/fuzz_targets/state_transitions.rs	modified	77	4	complete-lines	4ae2879f6f035f36	-
+fuzz/seeds/decode/message-reply-preview	added	0	0	missing	-	-
+fuzz/seeds/decode/reaction-frecency	added	1	0	complete-lines	5f43f11fede8dae9	-
+fuzz/seeds/decode/report-menu	added	1	0	complete-lines	c15d1da2c03a2c11	-
+fuzz/seeds/state_transitions/reply-navigation	added	0	0	missing	-	-
+scripts/compare-replay.py	modified	15	5	complete-lines	a4d98ad3438c0b45	-
+scripts/profile-native-ui.py	added	237	0	complete-lines	b4fcd87a42bad2a6	-
+vendor/egui-wgpu/SEREIN-PATCH.md	modified	5	0	complete-lines	d13062ed39c5cbeb	-
+vendor/egui-wgpu/src/renderer.rs	modified	201	9	complete-lines	6c12c23173c9c617	-
+```
+
+### PR 21 page 2
+
+rows=6; complete-lines=5; partial-lines=0; missing=1
+
+```tsv
+fuzz/fuzz_targets/decode.rs	modified	26	0	complete-lines	7f2040fc6ade2107	-
+fuzz/fuzz_targets/state_transitions.rs	modified	61	3	complete-lines	ac3857ab30964b11	-
+fuzz/seeds/decode/channel-preferences	added	1	0	complete-lines	0717fd49f8035b47	-
+fuzz/seeds/decode/server-incident	added	1	0	complete-lines	2621b569718a5e9c	-
+fuzz/seeds/state_transitions/channel-preferences	added	0	0	missing	-	-
+scripts/profile-native-ui.py	modified	24	3	complete-lines	9c2bfe0053857659	-
+```
+
+### PR 33 page 2
+
+rows=49; complete-lines=44; partial-lines=0; missing=5
+
+```tsv
+crates/ui/locales/cs/main.ftl	modified	55	1	complete-lines	c843b344503d2819	-
+crates/ui/locales/de/main.ftl	modified	55	1	complete-lines	39e40cd1f0888076	-
+crates/ui/locales/en-US/main.ftl	modified	56	2	complete-lines	ced3701ed7c1f73c	-
+crates/ui/locales/es/main.ftl	modified	55	1	complete-lines	dd6636879696b638	-
+crates/ui/locales/fr/main.ftl	modified	55	1	complete-lines	8e2595b168fc59e0	-
+crates/ui/locales/it/main.ftl	modified	55	1	complete-lines	598853166f9f20e7	-
+crates/ui/locales/ja/main.ftl	modified	55	1	complete-lines	ea09d457265ca429	-
+crates/ui/locales/pl/main.ftl	modified	55	1	complete-lines	1abacd08a582b677	-
+crates/ui/locales/pt-BR/main.ftl	modified	55	1	complete-lines	c0390d6536a38208	-
+crates/ui/locales/ru/main.ftl	modified	55	1	complete-lines	b09da965a5061e8f	-
+crates/ui/locales/tr/main.ftl	modified	55	1	complete-lines	003431964acad3e7	-
+crates/ui/locales/zh-CN/main.ftl	modified	55	1	complete-lines	84850efd76653abc	-
+crates/ui/locales/zh-TW/main.ftl	modified	55	1	complete-lines	58974ea9a2fc6f8d	-
+crates/ui/src/account_badge.rs	modified	2	0	complete-lines	87c2b8387c3b06c7	-
+crates/ui/src/archives.rs	modified	1	0	complete-lines	ca6daf8f571f4648	-
+crates/ui/src/attachments.rs	modified	1	0	complete-lines	ca6daf8f571f4648	-
+crates/ui/src/avatars.rs	modified	3	0	complete-lines	384d3211ad7c11d9	-
+crates/ui/src/categories.rs	modified	2	0	complete-lines	87c2b8387c3b06c7	-
+crates/ui/src/command_permissions.rs	modified	1	0	complete-lines	ca6daf8f571f4648	-
+crates/ui/src/composer_text.rs	modified	1	0	complete-lines	ca6daf8f571f4648	-
+crates/ui/src/force_sync.rs	added	587	0	complete-lines	8659705a14235929	-
+crates/ui/src/guild_folders.rs	modified	1	0	complete-lines	93ae48a2d05ad09c	-
+crates/ui/src/lib.rs	modified	14	0	complete-lines	992768016cd120c8	-
+crates/ui/src/markdown.rs	modified	3	0	complete-lines	c200746df8c48eb2	-
+crates/ui/src/member_guide.rs	modified	1	0	complete-lines	5db525aeec455dec	-
+crates/ui/src/mentions.rs	modified	51	0	complete-lines	0f6842d1202427b0	-
+crates/ui/src/profile_edit.rs	modified	1	0	complete-lines	ca6daf8f571f4648	-
+crates/ui/src/profiles.rs	modified	5	0	complete-lines	9b26246568591fca	-
+crates/ui/src/search.rs	modified	2	0	complete-lines	87c2b8387c3b06c7	-
+crates/ui/src/server_integrations.rs	modified	1	0	complete-lines	ca6daf8f571f4648	-
+crates/ui/src/server_menu.rs	modified	26	0	complete-lines	716d1621d12bb9eb	-
+crates/ui/src/settings.rs	modified	22	4	complete-lines	53e6fb9652834a74	-
+crates/ui/src/switcher.rs	modified	1	0	complete-lines	ca6daf8f571f4648	-
+crates/ui/src/timeline.rs	modified	7	0	complete-lines	3d1183b137fbb74e	-
+crates/ui/src/typing.rs	modified	6	0	complete-lines	51c534aa6ced97f9	-
+crates/ui/src/view.rs	modified	1	0	complete-lines	f188911081afcddf	-
+crates/ui/src/voice.rs	modified	1	0	complete-lines	ca6daf8f571f4648	-
+crates/ui/tests/own_activity.rs	modified	1	0	complete-lines	5db525aeec455dec	-
+docs/discord-compatibility.md	modified	70	0	complete-lines	28bfb2160a761a7c	-
+docs/performance.md	modified	112	0	complete-lines	1e6290b0418d8819	-
+docs/pr-evidence/force-sync/after-light-narrow.png	added	0	0	missing	-	-
+docs/pr-evidence/force-sync/after.png	added	0	0	missing	-	-
+docs/pr-evidence/force-sync/before-light-narrow.png	added	0	0	missing	-	-
+docs/pr-evidence/force-sync/before.png	added	0	0	missing	-	-
+docs/pr-evidence/force-sync/progress.png	added	0	0	missing	-	-
+docs/storage-policy.md	modified	70	0	complete-lines	abf73cb996ab6ffb	-
+fuzz/fuzz_targets/decode.rs	modified	38	0	complete-lines	af889c7f2543b127	-
+fuzz/fuzz_targets/state_transitions.rs	modified	41	3	complete-lines	a614e5a41c3a8e92	-
+tools/replay-bench/src/main.rs	modified	1	0	complete-lines	5db525aeec455dec	-
+```
+
+### PR 37 page 2
+
+rows=7; complete-lines=6; partial-lines=0; missing=1
+
+```tsv
+packaging/windows/install-notifications.ps1	modified	6	6	complete-lines	60d97788f71a9f2d	-
+packaging/windows/installer.nsi	modified	21	19	complete-lines	9ac6515483f48e2b	-
+packaging/windows/serein.png	modified	0	0	missing	-	-
+packaging/windows/setup.ps1	modified	13	11	complete-lines	53ef7981b3143cf1	-
+packaging/windows/test_installer.py	modified	30	4	complete-lines	33889e796126a40a	-
+tools/generate-brand-assets.py	added	94	0	complete-lines	e869197dd5ef7329	-
+tools/generate-icons.py	modified	1	1	complete-lines	093bb88764e2a34f	-
+```
