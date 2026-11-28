@@ -1205,20 +1205,20 @@ REST actions/runs?head_sha=...&per_page=100. Every workflow record is exact-head
 <!-- pr-ci-ledger:start -->
 ```tsv
 pr	head	state	status	total_runs	run_id:name:event:conclusion
-1	cd92b3f86e9390f5bc1c0d0e81c2cc3f570a0990	merged	pending		
-2	b9a28702fa20300fb0769e9ecac6a130a457029c	merged	pending		
-3	36d2b853d5f32e849f2f263959b5030dc951fc0d	merged	pending		
-4	8a369cc3c71c18d97065dde8197c16d90970ed0a	merged	pending		
-5	03664d88acf83556599a3eb67ccc9be7bc72a859	merged	pending		
-6	8e49770ca6d512b65cab3b67c51c7e9ed23f5bad	merged	pending		
-7	dc633980cae127e067039c2b03fcc661a4d0792d	merged	pending		
-8	78ad8e50a7be6aa22194a88e507c226ba904f0fc	merged	pending		
-9	2d7ad3ff7a7432c77ab9b1938a30b51a4092b310	merged	pending		
-10	1f87c10c75dc32970d318889b3b7a5f6ffe356db	merged	pending		
-11	5518d2eafe944cf148dcab6d4223a4d83d3896b3	merged	pending		
-12	df0bc2312cb7f1dfe2d27f4f03768b557caab5c2	merged	pending		
-13	44ba2d58b1edec4e1c020843e397f88a404f1d30	merged	pending		
-14	17dd6ea6fc9e0e71adef4f1df6a298755ca52754	merged	pending		
+1	cd92b3f86e9390f5bc1c0d0e81c2cc3f570a0990	merged	scanned	3	37299992913:Nix test build:pull_request:success;37299992775:Linux packages:pull_request:success;37299992856:native-client:pull_request:failure
+2	b9a28702fa20300fb0769e9ecac6a130a457029c	merged	scanned	4	37420250581:Windows installers from verified binaries:workflow_dispatch:success;37395802641:Windows installers from verified binaries:workflow_dispatch:success;37312828901:Windows installers from verified binaries:pull_request:success;37312828765:native-client:pull_request:failure
+3	36d2b853d5f32e849f2f263959b5030dc951fc0d	merged	scanned	5	37336804639:native-client:pull_request:success;37336804898:Nix test build:pull_request:success;37336668785:Linux packages:pull_request:success;37336668645:Nix test build:pull_request:cancelled;37336668728:native-client:pull_request:cancelled
+4	8a369cc3c71c18d97065dde8197c16d90970ed0a	merged	scanned	5	37361699093:Nix test build:pull_request:cancelled;37361698642:native-client:pull_request:cancelled;37349589915:Nix test build:pull_request:success;37349589883:Linux packages:pull_request:success;37349589942:native-client:pull_request:success
+5	03664d88acf83556599a3eb67ccc9be7bc72a859	merged	scanned	3	37363031857:native-client:pull_request:failure;37363031864:Linux packages:pull_request:success;37363031845:Nix test build:pull_request:failure
+6	8e49770ca6d512b65cab3b67c51c7e9ed23f5bad	merged	scanned	3	37553901857:Nix test build:pull_request:success;37553901860:native-client:pull_request:success;37553901761:Linux packages:pull_request:success
+7	dc633980cae127e067039c2b03fcc661a4d0792d	merged	scanned	3	39071148586:Nix test build:pull_request:failure;39071148599:Linux packages:pull_request:failure;39071148591:native-client:pull_request:failure
+8	78ad8e50a7be6aa22194a88e507c226ba904f0fc	merged	scanned	2	39071160248:Nix test build:pull_request:failure;39071160260:native-client:pull_request:failure
+9	2d7ad3ff7a7432c77ab9b1938a30b51a4092b310	merged	scanned	2	39077840306:native-client:pull_request:failure;39077840309:Nix test build:pull_request:failure
+10	1f87c10c75dc32970d318889b3b7a5f6ffe356db	merged	scanned	2	39078123597:native-client:pull_request:failure;39078123649:Nix test build:pull_request:failure
+11	5518d2eafe944cf148dcab6d4223a4d83d3896b3	merged	scanned	2	39061584917:Nix test build:pull_request:failure;39061584860:native-client:pull_request:failure
+12	df0bc2312cb7f1dfe2d27f4f03768b557caab5c2	merged	scanned	3	39077837783:Nix test build:pull_request:failure;39077838059:native-client:pull_request:failure;39077837790:Linux packages:pull_request:success
+13	44ba2d58b1edec4e1c020843e397f88a404f1d30	merged	scanned	2	39077841211:native-client:pull_request:failure;39077841301:Nix test build:pull_request:failure
+14	17dd6ea6fc9e0e71adef4f1df6a298755ca52754	merged	scanned	2	39077843617:Nix test build:pull_request:failure;39077843579:native-client:pull_request:failure
 15	98148aace31d9d3318de7a32cd2272112c7421ab	merged	pending		
 16	2902d7bc7a1e91d0f3f962a5c7d5c51853540683	merged	pending		
 17	0f86c389af00e0cc61805561c2313cdbd9acd4d8	merged	pending		
