@@ -1,0 +1,144 @@
+[
+  {
+    "repo": "sanphm/serein",
+    "count": 0,
+    "items": []
+  },
+  {
+    "repo": "MattiaPARRINELLO/Serein",
+    "count": 0,
+    "items": []
+  },
+  {
+    "repo": "Lyra1228/Serein",
+    "count": 0,
+    "items": []
+  },
+  {
+    "repo": "firebendingsquirrel/Serein",
+    "count": 0,
+    "items": []
+  },
+  {
+    "repo": "JCalebBR/Serein",
+    "count": 0,
+    "items": []
+  },
+  {
+    "repo": "mervoreal/Serein",
+    "count": 0,
+    "items": []
+  },
+  {
+    "repo": "TaylorIsBlue/Serein",
+    "count": 0,
+    "items": []
+  },
+  {
+    "repo": "xadips/Serein",
+    "count": 0,
+    "items": []
+  },
+  {
+    "repo": "Undefined3301/Serein",
+    "count": 0,
+    "items": []
+  },
+  {
+    "repo": "arcelo12/Serein",
+    "count": 1,
+    "items": [
+      {
+        "number": 1,
+        "title": "[CI only] feat(voice): show who is watching your screen share",
+        "state": "open",
+        "merged_at": null,
+        "head": "b140077a84d182e48954df9a16bdebbbc43f00ef",
+        "head_repo": "arcelo12/Serein",
+        "url": "https://github.com/arcelo12/Serein/pull/1"
+      }
+    ]
+  },
+  {
+    "repo": "sittiev/Serein",
+    "count": 1,
+    "items": [
+      {
+        "number": 1,
+        "title": "fix: unblock call rejoin and retry history reads",
+        "state": "open",
+        "merged_at": null,
+        "head": "b0361c38fb46eca9785f92b715359a7d3c8a63af",
+        "head_repo": "sittiev/Serein",
+        "url": "https://github.com/sittiev/Serein/pull/1"
+      }
+    ]
+  },
+  {
+    "repo": "Ly-sec/Serein",
+    "count": 0,
+    "items": []
+  },
+  {
+    "repo": "reversesh3ll/Serein",
+    "count": 0,
+    "items": []
+  },
+  {
+    "repo": "mgaux-dev/Serein",
+    "count": 0,
+    "items": []
+  },
+  {
+    "repo": "AnisAbdellatif/Serein",
+    "count": 0,
+    "items": []
+  },
+  {
+    "repo": "MeatyChunks/Serein",
+    "count": 4,
+    "items": [
+      {
+        "number": 4,
+        "title": "feat(extensions): add View Raw message context menu plugin",
+        "state": "open",
+        "merged_at": null,
+        "head": "60e9d406e5003e3a18313affc3b4e8188ef6334f",
+        "head_repo": "MeatyChunks/Serein",
+        "url": "https://github.com/MeatyChunks/Serein/pull/4"
+      },
+      {
+        "number": 3,
+        "title": "fix(profiles): sort profile role chips by role hierarchy",
+        "state": "open",
+        "merged_at": null,
+        "head": "ccc976379e5fd83f611dd8f88579d696a7cdcc06",
+        "head_repo": "MeatyChunks/Serein",
+        "url": "https://github.com/MeatyChunks/Serein/pull/3"
+      },
+      {
+        "number": 2,
+        "title": "feat(embeds): support layoutview component embeds and inline media playback",
+        "state": "open",
+        "merged_at": null,
+        "head": "407978de65168410a3148c7f81a703c68fe7855a",
+        "head_repo": "MeatyChunks/Serein",
+        "url": "https://github.com/MeatyChunks/Serein/pull/2"
+      },
+      {
+        "number": 1,
+        "title": "feat:(ui) add configurable hover highlight for messages",
+        "state": "open",
+        "merged_at": null,
+        "head": "7ab92803d737e38c7e9227975a77c6273ed45ab6",
+        "head_repo": "MeatyChunks/Serein",
+        "url": "https://github.com/MeatyChunks/Serein/pull/1"
+      }
+    ]
+  },
+  {
+    "repo": "orkeilius/Serein",
+    "count": 0,
+    "items": []
+  }
+]
