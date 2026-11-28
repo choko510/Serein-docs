@@ -25,3 +25,17 @@ Build times are NOT comparable (different runner/toolchain). No full desktop bui
 - [YapFast README L52–84](https://github.com/yapfast/yapfast/blob/cfa11e7cad4849dd4b29307ef862ac4216deb6c7/README.md#L52-L84): historical Oct 25/27 idle 30 MB, image 41 MB, call 44 MB, share 113 MB at 1080p30 on RTX3090; whole-machine CPU, separate memory definition. Not fixed HEAD 0.4.1, Windows PWS or 60fps R08.
 
 30–50 MB is an exploratory target; historical Windows working set and YapFast private-like memory are incompatible. No direct percentage gap or proven lower bound. Prioritize P00/P21 measurement, then existing image/allocator/tray lifecycle before changing renderer. 
+
+## Fourth run: offline reducer contract closed
+[Run 46169203227](https://github.com/choko510/Serein-docs/actions/runs/46169203227) all five jobs success. SHA-fixed workflow head 5f2e2dd4ef81b93797526dd74bce95f3a5ce4944. Downloaded all four ZIPs; checked SHA256 against Actions metadata; source-sha.txt equals intended pins, isolation preflight passed, all 60 trials report exit 0, no timeout and native_replay_contract_pass. Raw stdout and samples inspected, not full F1 trace equivalence. All 12 combinations have five trials, no reported missing samples; distinct hosted runner lanes, not matched comparisons. No actual app GPU/audio. 
+
+| Client | Artifact | ZIP SHA256 | Default retained estimate B (trial 1) | Soak passes / visits / inserts (trial 1) |
+|---|---:|---|---|---|
+| Serein | 15272743512 | 88614cf552328879688199f79bdc35fbfc5256a8559925ed5bb8354ee48c9648 | 431992–432477 | 184 / 5888 / 3532800 |
+| NuSerein | 15272539080 | d974bfb88b1e0d74ed5308e14ca78c58134208173dc1ed462d0e75680b9c4b56 | 417492–417977 | 156 / 4992 / 2995200 |
+| Nivra | 15273346153 | 1bbbbd65120229c59920febddd4915b81de76ccb121690588ea21bc05c30073b | 387992–388477 | 206 / 6592 / 3955200 |
+| dsrp | 15272648363 | 2dd5783ab8c07c3e5e9b14532606df9d77fdebe1f367729bc26bb3e0bd918a98 | 331992–332477 | 192 / 6144 / 3686400 |
+
+See core-results.csv for actual per-arm statistics. Sampling misses unsampled peaks: NuSerein wide has only 2–3 samples. wait4 ru_maxrss can inherit parent pre-exec high water and is not a reliable reducer peak: default sampled RSS ~4–5 MB while wait4 maxRSS ~24 MB. Preserve raw values, exclude from rankings. Soak window cap 8 vs 2 and different throughput; CPU/elapsed values not paired. Nivra AWS vs others Azure. The reported PSS maximum is observed lower bound, not exact peak. No 24h or R08 full client evidence. Fourth synthetic artifact 15273555385 SHA256 81ae4bdc84bcb4c165575b6fe2192f4924690b479fe92bfe56e916780b9af435; five pairs reran, 44323840 → 18897920 B median PSS.
+
+Five-client desktop preview workflow launched [46169477670](https://github.com/choko510/Serein-docs/actions/runs/46169477670) at f627db1fdf764f2662b6525a305d9d01bedd6049. Builds in progress; software/Xvfb advisory lane 15s/20s, five repeats, independent native fixtures (not S03), actual semantic parity and device measurements unverified. No claim from pending jobs.

@@ -33,3 +33,6 @@ Ranking is experiment order, not adoption or savings estimate. MEASURED applies 
 | R17 worker teardown PoC | UNVERIFIED | 11 | normal stop, parent death, orphan and CPU |
 
 First P00/P21, then existing P14/P18/P01, repaint P02, retained state P04, texture P06. One toggle per paired experiment, off returns to fixed tree, no GPL copying, local ephemeral patches only; R07 cache-on failure must be resolved before a candidate claim. 10+ paired acceptance and R08 gate, rollback and upstream replay required. 
+
+## Mechanism control update
+Independent synthetic measurements of seven mechanisms (70 trials) are recorded in [mechanism-evidence.md](mechanism-evidence.md). Offscreen eviction, downsample, lazy init, repaint suppression, worker teardown and immutable state sharing show expected directional effects in synthetic lane; allocation reuse did not improve either CPU or PSS. Do not promote any Pxx to client MEASURED. Prioritize existing retention/eviction and allocation profile; blanket scratch reuse is not recommended without call-site evidence. Worker PSS benefit includes interpreter runtime and is not a native forecast; thumbnail MAE is not semantic equality.
