@@ -1,0 +1,271 @@
+name: R13 isolated SDK replay and fuzz smoke
+on:
+  push:
+    branches: ['research/r13-build-verification']
+    paths: ['.github/workflows/r13-isolated-supplement.yml']
+permissions: {}
+jobs:
+  isolated:
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - project: Serein
+            repo: ViceVerse-cz/Serein
+            sha: 6d1fa13f776545492a0250ca3973c54890d8a286
+            toolchain: '1.99.1'
+            lock: 4806023f33a6beeec0e9b7ef2992aad8de6d584a
+          - project: NuSerein
+            repo: MCShotty/NuSerein
+            sha: d63ec3b7055b6a122ea4df469e6c6be82c7fa4e3
+            toolchain: '1.98.1'
+            lock: a9caca7710ebfb0b6695d8099f4973f75f6aa55f
+          - project: Nivra
+            repo: vitorhubdev/Nivra
+            sha: 53f89bf4f7e2a64f3d57093ab505716ac163ae37
+            toolchain: '1.98.1'
+            lock: 7184cbccf2eb2e5f4c7d9f6dcc1915a8c7e738a1
+          - project: dsrp
+            repo: projecthorizon993/dsrp
+            sha: f5a8dfec0dfbfd345ad94dac980251783d90ac61
+            toolchain: '1.98.1'
+            lock: 1d3fbe09e28dac25e4f836a61f49359d1abf5208
+    env:
+      PROJECT: ${{ matrix.project }}
+      TARGET_REPO: ${{ matrix.repo }}
+      TARGET_SHA: ${{ matrix.sha }}
+      TOOLCHAIN: ${{ matrix.toolchain }}
+      EXPECTED_LOCK: ${{ matrix.lock }}
+      GIT_CONFIG_NOSYSTEM: '1'
+      GIT_CONFIG_GLOBAL: /dev/null
+      GIT_TERMINAL_PROMPT: '0'
+    steps:
+      - name: Acquire fixed source and trusted runner tooling
+        shell: bash
+        run: |
+          set -euo pipefail
+          root="$RUNNER_TEMP/r13-supplement"
+          mkdir -p "$root"/{source,cargo,target,evidence,fuzz-tool}
+          printf 'run=%s\nattempt=%s\nrepo=%s\nsha=%s\n' "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" "$TARGET_REPO" "$TARGET_SHA" > "$root/evidence/identity.txt"
+          uname -a >> "$root/evidence/identity.txt"
+          git init -q "$root/source"
+          git -C "$root/source" -c core.hooksPath=/dev/null -c protocol.file.allow=never fetch --no-tags --depth=1 "https://github.com/$TARGET_REPO.git" "$TARGET_SHA" > "$root/evidence/source.log" 2>&1
+          test "$(git -C "$root/source" rev-parse FETCH_HEAD)" = "$TARGET_SHA"
+          test "$(git -C "$root/source" rev-parse FETCH_HEAD:Cargo.lock)" = "$EXPECTED_LOCK"
+          git -C "$root/source" -c core.hooksPath=/dev/null -c submodule.recurse=false checkout --detach FETCH_HEAD >> "$root/evidence/source.log" 2>&1
+          git -C "$root/source" ls-tree -r HEAD > "$root/evidence/tree.txt"
+          sha256sum "$root/source/Cargo.lock" > "$root/evidence/root-lock.sha256"
+          rustup toolchain install "$TOOLCHAIN" --profile minimal --component clippy --component rustfmt > "$root/evidence/toolchain.log" 2>&1
+          rustup run "$TOOLCHAIN" rustc -vV >> "$root/evidence/toolchain.log"
+          rustup run "$TOOLCHAIN" cargo -V >> "$root/evidence/toolchain.log"
+          rustup run "$TOOLCHAIN" cargo clippy -V >> "$root/evidence/toolchain.log"
+          rustup target add --toolchain "$TOOLCHAIN" wasm32-unknown-unknown >> "$root/evidence/toolchain.log" 2>&1
+          rustup toolchain install nightly-2026-09-09 --profile minimal >> "$root/evidence/toolchain.log" 2>&1
+          # No credentials or host environment are passed to project containers.
+          if [ "$PROJECT" = YapFast ]; then
+            base=ubuntu:26.04
+            native='nasm protobuf-compiler libasound2-dev libpulse-dev libfontconfig1-dev libfreetype6-dev libglib2.0-dev libxkbcommon-dev libxkbcommon-x11-dev libssl-dev libwayland-dev libgl1-mesa-dev libx11-dev libxcursor-dev libxi-dev libxrandr-dev libxcb1-dev libpipewire-0.3-dev libdrm-dev libgbm-dev libxfixes-dev libxdamage-dev libxcomposite-dev libxext-dev ffmpeg'
+          else
+            base=ubuntu:24.04
+            native='libgtk-4-dev libwebkitgtk-6.0-dev libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev gstreamer1.0-plugins-base gstreamer1.0-plugins-good gstreamer1.0-libav libxkbcommon-dev libwayland-dev libx11-dev libxi-dev libxrandr-dev libxcursor-dev libvulkan-dev libasound2-dev libpulse-dev xvfb xauth nasm'
+          fi
+          docker pull "$base" > "$root/evidence/image-pull.log" 2>&1
+          image_ref="$(docker image inspect --format '{{index .RepoDigests 0}}' "$base")"
+          printf '%s\n' "$image_ref" > "$root/evidence/base-image.txt"
+          mkdir "$root/image"
+          cat > "$root/image/Dockerfile" <<'DOCKER'
+          ARG BASE
+          FROM ${BASE}
+          ARG NATIVE
+          RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends ca-certificates git build-essential cmake clang libclang-dev pkg-config python3 ninja-build libssl-dev $NATIVE && rm -rf /var/lib/apt/lists/*
+          DOCKER
+          docker build --build-arg "BASE=$image_ref" --build-arg "NATIVE=$native" -t r13-native:local "$root/image" > "$root/evidence/image-build.log" 2>&1
+          docker image inspect --format '{{.Id}}' r13-native:local > "$root/evidence/image-id.txt"
+          docker run --rm --network none r13-native:local dpkg-query -W > "$root/evidence/native-packages.txt"
+      - name: Fetch locked dependencies and execute offline in non-root containers
+        shell: bash
+        run: |
+          set -euo pipefail
+          root="$RUNNER_TEMP/r13-supplement"
+          evidence="$root/evidence"
+          rust_dir="$(dirname "$(dirname "$(rustup which --toolchain "$TOOLCHAIN" rustc)")")"
+          nightly_dir="$(dirname "$(dirname "$(rustup which --toolchain nightly-2026-09-09 rustc)")")"
+          uid="$(id -u)"
+          gid="$(id -g)"
+          printf 'test\tstatus\texit\tseconds\tcommand\n' > "$evidence/results.tsv"
+          # Review every lock that this job will fetch. Only crates.io and the
+          # exact GitHub git origins previously inspected in R13 are allowed.
+          cat > "$root/check-lock.py" <<'PY'
+          import pathlib, re, sys, tomllib
+          p = pathlib.Path(sys.argv[1])
+          allowed = {
+              "https://github.com/emilk/egui",
+              "https://github.com/0x676e67/btls",
+              "https://github.com/0x676e67/wreq",
+              "https://github.com/0x676e67/wreq-util",
+              "https://github.com/Rikorose/DeepFilterNet",
+              "https://github.com/jplatte/const_panic",
+              "https://github.com/element-hq/matrix-rust-rtc",
+              "https://github.com/matrix-org/matrix-rust-sdk",
+          }
+          packages = tomllib.loads(p.read_text())["package"]
+          for item in packages:
+              source = item.get("source", "")
+              if not source:
+                  continue
+              if source == "registry+https://github.com/rust-lang/crates.io-index":
+                  if not re.fullmatch(r"[0-9a-f]{64}", item.get("checksum", "")):
+                      raise SystemExit("missing registry checksum")
+              elif source.startswith("git+"):
+                  origin = source[4:].split("?", 1)[0].split("#", 1)[0]
+                  if origin not in allowed or not re.search(r"#[0-9a-f]{40}$", source):
+                      raise SystemExit("unreviewed git source: " + source)
+              else:
+                  raise SystemExit("unreviewed source: " + source)
+          print(p.name, len(packages), "lock sources accepted")
+          PY
+          container() {
+            local net="$1" name="$2"; shift 2
+            docker run --rm --name "$name" --network "$net" --cap-drop ALL --security-opt no-new-privileges --user "$uid:$gid" --pids-limit 512 --memory 6g --cpus 2 --read-only \
+              --tmpfs /tmp:rw,exec,nosuid,nodev,size=1024m \
+              --tmpfs "/home/r13:rw,exec,nosuid,nodev,uid=$uid,gid=$gid,mode=0700" \
+              --mount "type=bind,src=$root/source,dst=/src,readonly" \
+              --mount "type=bind,src=$root/cargo,dst=/cargo" \
+              --mount "type=bind,src=$root/target,dst=/target" \
+              --mount "type=bind,src=$rust_dir,dst=/opt/rust,readonly" \
+              --mount "type=bind,src=$nightly_dir,dst=/opt/nightly,readonly" \
+              --mount "type=bind,src=$root/fuzz-tool,dst=/fuzz-tool,readonly" \
+              --workdir /src --env HOME=/home/r13 --env CARGO_HOME=/cargo --env CARGO_TARGET_DIR=/target \
+              --env PATH=/opt/rust/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin \
+              --env CARGO_BUILD_JOBS=2 --env CARGO_INCREMENTAL=0 --env CARGO_PROFILE_DEV_DEBUG=0 --env CARGO_PROFILE_TEST_DEBUG=0 \
+              --env GIT_CONFIG_NOSYSTEM=1 --env GIT_CONFIG_GLOBAL=/dev/null --env GIT_TERMINAL_PROMPT=0 \
+              r13-native:local "$@"
+          }
+          # The only network-enabled project command is cargo fetch, which
+          # does not run build scripts, tests or proc macros. Runtime/build
+          # invocations use --network none. No Docker socket is mounted.
+          if ! python3 "$root/check-lock.py" "$root/source/Cargo.lock" > "$evidence/lock-review.log" 2>&1; then
+            printf 'dependency-fetch\tBLOCKED\t-\t0\tunreviewed lock source\n' >> "$evidence/results.tsv"
+            exit 1
+          fi
+          start=$SECONDS
+          if container bridge r13-fetch cargo fetch --locked > "$evidence/dependency-fetch.log" 2>&1; then
+            printf 'dependency-fetch\tPASS\t0\t%s\tcargo fetch --locked\n' "$((SECONDS-start))" >> "$evidence/results.tsv"
+          else
+            rc=$?
+            printf 'dependency-fetch\tFAIL_OR_BLOCKED\t%s\t%s\tcargo fetch --locked\n' "$rc" "$((SECONDS-start))" >> "$evidence/results.tsv"
+            exit 1
+          fi
+          failed=0
+          run_test() {
+            local label="$1" limit="$2"; shift 2
+            local name="r13-$label" start="$SECONDS" rc=0 status=EXIT_0_REVIEW
+            local args=("$@")
+            export -f container
+            # timeout is enforced by the runner and cleanup is explicit.
+            container none "$name" "$@" > "$evidence/$label.log" 2>&1 &
+            local pid=$!
+            ( sleep "$limit"; docker rm -f "$name" >/dev/null 2>&1 || true; ) &
+            local timer=$!
+            wait "$pid" || rc=$?
+            kill "$timer" >/dev/null 2>&1 || true
+            wait "$timer" 2>/dev/null || true
+            docker rm -f "$name" >/dev/null 2>&1 || true
+            if [ "$rc" -ne 0 ]; then status=FAIL_OR_BLOCKED; failed=1; fi
+            printf '%s\t%s\t%s\t%s\t%s\n' "$label" "$status" "$rc" "$((SECONDS-start))" "${args[*]}" >> "$evidence/results.tsv"
+            grep -E 'test result:|Summary .*tests run|^running [0-9]+ tests' "$evidence/$label.log" > "$evidence/$label-counts.txt" || true
+            df -h "$root" >> "$evidence/disk.txt"
+            return "$rc"
+          }
+          # Isolate each suite: desktop SDK failure does not suppress core replay.
+          for manifest in examples/extensions/Cargo.toml extensions/Cargo.toml fuzz/Cargo.toml; do
+            if [ ! -f "$root/source/$manifest" ]; then
+              printf 'fetch-%s\tNOT_RUN\t-\t0\tmanifest absent\n' "$manifest" >> "$evidence/results.tsv"
+              continue
+            fi
+            lock="${manifest%Cargo.toml}Cargo.lock"
+            key="$(printf '%s' "$manifest" | tr / -)"
+            if python3 "$root/check-lock.py" "$root/source/$lock" >> "$evidence/lock-review.log" 2>&1 && container bridge "r13-fetch-$key" cargo fetch --locked --manifest-path "$manifest" > "$evidence/fetch-$key.log" 2>&1; then
+              printf 'fetch-%s\tPASS\t0\t0\tcargo fetch --locked\n' "$manifest" >> "$evidence/results.tsv"
+            else
+              printf 'fetch-%s\tFAIL_OR_BLOCKED\t-\t0\tlock or fetch failed\n' "$manifest" >> "$evidence/results.tsv"
+              failed=1
+            fi
+          done
+          run_test replay 900 cargo run --locked --offline --release -p replay-bench -- || true
+          soak=5
+          if [ "$PROJECT" = NuSerein ]; then
+            soak=120
+            run_test replay-loading 900 cargo run --locked --offline --release -p replay-bench -- --loading || true
+          fi
+          run_test soak 900 cargo run --locked --offline --release -p replay-bench -- --soak "$soak" || true
+          run_test sdk-examples 900 cargo test --locked --offline --manifest-path examples/extensions/Cargo.toml --workspace --target-dir /target/sdk-examples || true
+          run_test sdk-examples-wasm 900 cargo build --locked --offline --release --target wasm32-unknown-unknown --manifest-path examples/extensions/Cargo.toml --workspace --target-dir /target/sdk-examples || true
+          if [ "$PROJECT" != Nivra ] && [ -f "$root/source/extensions/Cargo.toml" ]; then
+            run_test sdk-extensions 900 cargo test --locked --offline --manifest-path extensions/Cargo.toml --workspace --target-dir /target/sdk-extensions || true
+            run_test sdk-extensions-wasm 900 cargo build --locked --offline --release --target wasm32-unknown-unknown --manifest-path extensions/Cargo.toml --workspace --target-dir /target/sdk-extensions || true
+          fi
+          run_test sdk-contract 900 cargo test --locked --offline -p extensions --test app_contract --example manifest_check || true
+          # Acquire the versioned tool's crate and validate the registry checksum
+          # without executing its source. Compilation and fuzzing are offline.
+          if python3 - "$root/fuzz-tool" > "$evidence/fuzz-tool-acquire.log" 2>&1 <<'PY'
+          import hashlib, io, json, pathlib, sys, tarfile, urllib.request
+          root = pathlib.Path(sys.argv[1])
+          def read(url, max_bytes):
+              with urllib.request.urlopen(url, timeout=60) as f:
+                  data = f.read(max_bytes + 1)
+              if len(data) > max_bytes:
+                  raise ValueError("download bound exceeded")
+              return data
+          records = [json.loads(line) for line in read("https://index.crates.io/ca/rg/cargo-fuzz", 8_000_000).splitlines()]
+          record = next(r for r in records if r["vers"] == "0.13.2")
+          assert not record["yanked"]
+          archive = read("https://static.crates.io/crates/cargo-fuzz/cargo-fuzz-0.13.2.crate", 16_000_000)
+          assert hashlib.sha256(archive).hexdigest() == record["cksum"]
+          print("cargo-fuzz", record["vers"], record["cksum"])
+          with tarfile.open(fileobj=io.BytesIO(archive), mode="r:gz") as tf:
+              for m in tf.getmembers():
+                  parts = pathlib.PurePosixPath(m.name).parts
+                  assert parts and parts[0] == "cargo-fuzz-0.13.2" and ".." not in parts
+                  assert m.isfile() or m.isdir()
+                  target = root.joinpath(*parts[1:])
+                  if m.isdir():
+                      target.mkdir(parents=True, exist_ok=True)
+                  elif m.isfile():
+                      target.parent.mkdir(parents=True, exist_ok=True)
+                      target.write_bytes(tf.extractfile(m).read())
+          assert (root / "Cargo.lock").is_file()
+          PY
+          then
+            if python3 "$root/check-lock.py" "$root/fuzz-tool/Cargo.lock" >> "$evidence/lock-review.log" 2>&1 && container bridge r13-fetch-fuzz-tool cargo fetch --locked --manifest-path /fuzz-tool/Cargo.toml > "$evidence/fuzz-tool-fetch.log" 2>&1 && run_test fuzz-tool-build 900 cargo build --locked --offline --release --manifest-path /fuzz-tool/Cargo.toml --target-dir /target/fuzz-tool; then
+              # Same targets, bounds and nightly as the reviewed upstream xtask.
+              # Run directly to keep committed corpus/source read-only.
+              for target in decode state-transitions; do
+                seed=decode; maxlen=4194306
+                if [ "$target" = state-transitions ]; then seed=state_transitions; maxlen=16384; fi
+                run_test "fuzz-$target" 900 bash -c 'set -euo pipefail; export PATH="/opt/nightly/bin:/target/fuzz-tool/release:$PATH" CARGO_NET_OFFLINE=true CARGO_TARGET_DIR=/target/fuzz; mkdir -p "/target/corpus-$1"; cp -R "fuzz/seeds/$2/." "/target/corpus-$1/"; cargo-fuzz --version; rustc -vV; cargo fuzz run "$1" "/target/corpus-$1" -- -max_total_time=30 -runs=1000000 -timeout=5 -rss_limit_mb=512 "-max_len=$3" "-exact_artifact_path=/target/$1.crash"' _ "$target" "$seed" "$maxlen" || true
+              done
+            else
+              printf 'fuzz\tBLOCKED\t-\t0\tcargo-fuzz tool or dependencies not ready\n' >> "$evidence/results.tsv"
+              failed=1
+            fi
+          else
+            printf 'fuzz\tBLOCKED\t-\t0\tcargo-fuzz acquisition failed\n' >> "$evidence/results.tsv"
+            failed=1
+          fi
+          find "$root/target" -maxdepth 1 -type f -name '*.crash' -exec cp {} "$evidence/" \;
+          test "$(git -C "$root/source" rev-parse HEAD)" = "$TARGET_SHA"
+          git -C "$root/source" status --porcelain > "$evidence/source-after.txt"
+          test ! -s "$evidence/source-after.txt"
+          exit "$failed"
+      - name: Save isolated build evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: r13-supplement-${{ matrix.project }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/r13-supplement/evidence
+          if-no-files-found: error
+          retention-days: 14
