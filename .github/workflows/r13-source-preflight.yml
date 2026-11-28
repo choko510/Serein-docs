@@ -42,8 +42,6 @@ jobs:
       TARGET_SHA: ${{ matrix.sha }}
       TOOLCHAIN: ${{ matrix.toolchain }}
       EXPECTED_LOCK: ${{ matrix.lock }}
-      EVIDENCE: ${{ runner.temp }}/r13-evidence
-      SOURCE: ${{ runner.temp }}/r13-source
       GIT_CONFIG_NOSYSTEM: '1'
       GIT_CONFIG_GLOBAL: /dev/null
       GIT_TERMINAL_PROMPT: '0'
@@ -52,6 +50,8 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          EVIDENCE="$RUNNER_TEMP/r13-evidence"
+          SOURCE="$RUNNER_TEMP/r13-source"
           mkdir -p "$EVIDENCE" "$SOURCE"
           printf 'run=%s\nattempt=%s\njob=%s\nrepo=%s\nsha=%s\n' "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" "$GITHUB_JOB" "$TARGET_REPO" "$TARGET_SHA" > "$EVIDENCE/identity.txt"
           uname -a >> "$EVIDENCE/identity.txt"
@@ -68,6 +68,8 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          EVIDENCE="$RUNNER_TEMP/r13-evidence"
+          SOURCE="$RUNNER_TEMP/r13-source"
           echo 'command=cargo fmt --all -- --check' >> "$EVIDENCE/results.txt"
           if ! rustup toolchain install "$TOOLCHAIN" --profile minimal --component rustfmt > "$EVIDENCE/toolchain-install.log" 2>&1; then
             echo 'fmt=BLOCKED toolchain acquisition' >> "$EVIDENCE/results.txt"
