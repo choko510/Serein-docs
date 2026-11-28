@@ -4294,20 +4294,20 @@ e8cd172f01f7cb0ad69f05e1d5ef4e931ae1e14d	1	fix(threads): open an unlisted thread
 b7eeb985caeca4170c3c172c9cc60e4020f019a2	1	fix(embeds): show the clip on video link cards without a picture (#831)	scanned	5	5	0	0	1405fb8e84cd21c8
 f2d9509f8ecd893e71b6ff4a2c9e07632881e9e4	1	fix(ui): preserve full resolution for profile effect textures (#840)	scanned	3	3	0	0	4ec1490248d0c9e6
 917548aea303af8f9e28366df4d5d69a688cfac5	1	fix(ui): format custom emoji tokens as names in reply preview (#835)	scanned	1	1	0	0	83cbad34c60a34ce
-4089261a703e2a5340637ac1c9f4873f206ef6a5	1	fix(activity): match detectable games by executable basename (#754)	pending					
-687ebee5f53e1faf93bc04d9de7a439c02fa712f	1	fix(presence): preserve encoded external artwork references (#867)	pending					
-23010ac7d4fa50afbed654d05b20a3d65617329a	1	feat(voice): stereo Opus mic at 510 kb/s CBR (#663)	pending					
-6a0562b75a26926c95923269b522c18abe184457	1	perf(gpu): prefer a real GPU over a software rasterizer (#824)	pending					
-9a13160e7cb07733650f9a14b84450dd4e237d84	1	feat(voice): add full Discord stream playback support, including Nitro (#743)	pending					
-f0e4996cb464fecf2026a7e84651623a7596f494	1	fix(guild-folders): hide voice badge on collapsed folder when not in call (#768)	pending					
-1bbc79ef5d8a550951b6aea5c38ac0acd7fcda08	1	feat(ui): dock the recipient's profile beside one-to-one DMs (#649)	pending					
-cbf5f544fb6ede833a668fe177abf6a2caaa2e76	1	docs(agents): require fresh review after PR updates (#870)	pending					
-7e71af5a21365f82550f8229e87cd803c72a4721	1	fix(ui): double-click the title bar to maximize on macOS and Linux	pending					
-91ba644931553e0e6376a8a5414d9d19ffbbc896	1	fix(ui): show the last reply and connector in thread cards (#880)	pending					
-d57433c723b78fe92819aa885f3db1ff9183769b	1	fix(voice): play screen-share cues in private calls and on stop (#883)	pending					
-2b593b15576a47390b3d76cf23ce41e75426f1eb	1	fix(desktop): stop per-move repaints during Windows window drags (#893)	pending					
-37dd2a9716863b83061ffd5a616e421fb9d9e536	1	feat(voice): add 1440p and 2160p screen-share presets (#898)	pending					
-6bc5ad82a94ae2b29ed6f980fc72e21f2702364e	1	fix(desktop): add a steady refresh rate setting for VRR displays (#891)	pending					
+4089261a703e2a5340637ac1c9f4873f206ef6a5	1	fix(activity): match detectable games by executable basename (#754)	scanned	1	1	0	0	a10411c550ce2a7b
+687ebee5f53e1faf93bc04d9de7a439c02fa712f	1	fix(presence): preserve encoded external artwork references (#867)	scanned	9	5	4	0	
+23010ac7d4fa50afbed654d05b20a3d65617329a	1	feat(voice): stereo Opus mic at 510 kb/s CBR (#663)	scanned	2	2	0	0	99fe3d857e1bb9ed
+6a0562b75a26926c95923269b522c18abe184457	1	perf(gpu): prefer a real GPU over a software rasterizer (#824)	scanned	3	3	0	0	f7f2afe0fce37950
+9a13160e7cb07733650f9a14b84450dd4e237d84	1	feat(voice): add full Discord stream playback support, including Nitro (#743)	scanned	40	40	0	0	3a721c4b2000f20d
+f0e4996cb464fecf2026a7e84651623a7596f494	1	fix(guild-folders): hide voice badge on collapsed folder when not in call (#768)	scanned	2	2	0	0	06b96aff8052d639
+1bbc79ef5d8a550951b6aea5c38ac0acd7fcda08	1	feat(ui): dock the recipient's profile beside one-to-one DMs (#649)	scanned	19	17	2	0	
+cbf5f544fb6ede833a668fe177abf6a2caaa2e76	1	docs(agents): require fresh review after PR updates (#870)	scanned	1	1	0	0	e238171d0c3c9ca0
+7e71af5a21365f82550f8229e87cd803c72a4721	1	fix(ui): double-click the title bar to maximize on macOS and Linux	scanned	2	2	0	0	80cb40c61b07efd8
+91ba644931553e0e6376a8a5414d9d19ffbbc896	1	fix(ui): show the last reply and connector in thread cards (#880)	scanned	10	8	2	0	
+d57433c723b78fe92819aa885f3db1ff9183769b	1	fix(voice): play screen-share cues in private calls and on stop (#883)	scanned	15	14	1	0	
+2b593b15576a47390b3d76cf23ce41e75426f1eb	1	fix(desktop): stop per-move repaints during Windows window drags (#893)	scanned	19	18	1	0	
+37dd2a9716863b83061ffd5a616e421fb9d9e536	1	feat(voice): add 1440p and 2160p screen-share presets (#898)	scanned	5	5	0	0	169202d9c7bff1d1
+6bc5ad82a94ae2b29ed6f980fc72e21f2702364e	1	fix(desktop): add a steady refresh rate setting for VRR displays (#891)	scanned	23	21	2	0	
 8d5db0c189234a94eb93a5574389bd4e19abded4	1	fix(ui): filter small icons before the GPU samples them (#679)	pending					
 a0e72cccb0727142b0bbb40bdd6eaa897476c4ca	1	feat(screen): offer display quality and a sharp local preview (#687)	pending					
 0c0a0587616717811abc0c09f955397e5269c3f5	1	feat(linux): add a GTK 4 style custom title bar	pending					
