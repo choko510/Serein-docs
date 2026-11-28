@@ -1,0 +1,247 @@
+{
+  "database": "3eebb903ba6c43f60c57dc0e15fa61eef06231d1",
+  "start": 252,
+  "end": 266,
+  "records": [
+    {
+      "path": "crates/smallvec/RUSTSEC-2019-0012.md",
+      "title": "Memory corruption in SmallVec::grow()",
+      "patched": [
+        ">= 0.6.10"
+      ],
+      "unaffected": [
+        "< 0.6.3"
+      ],
+      "informational": null,
+      "withdrawn": null,
+      "cvss": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "aliases": [
+        "CVE-2019-15554",
+        "GHSA-69gw-hgj3-45m7"
+      ]
+    },
+    {
+      "path": "crates/spin/RUSTSEC-2019-0013.md",
+      "title": "Wrong memory orderings in RwLock potentially violates mutual exclusion",
+      "patched": [
+        ">= 0.5.2"
+      ],
+      "unaffected": null,
+      "informational": null,
+      "withdrawn": null,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "aliases": [
+        "CVE-2019-16137",
+        "GHSA-hv7x-f3pv-gpwr"
+      ]
+    },
+    {
+      "path": "crates/spin/RUSTSEC-2019-0031.md",
+      "title": "spin is no longer actively maintained",
+      "patched": [],
+      "unaffected": [
+        ">= 0"
+      ],
+      "informational": "unmaintained",
+      "withdrawn": "\"2020-10-08\"",
+      "cvss": null,
+      "aliases": []
+    },
+    {
+      "path": "crates/string-interner/RUSTSEC-2019-0023.md",
+      "title": "Cloned interners may read already dropped strings",
+      "patched": [
+        "^0.6.4",
+        ">= 0.7.1"
+      ],
+      "unaffected": null,
+      "informational": null,
+      "withdrawn": null,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+      "aliases": [
+        "CVE-2019-16882",
+        "GHSA-49fq-pw77-6qxj"
+      ]
+    },
+    {
+      "path": "crates/libpulse-binding/RUSTSEC-2018-0020.md",
+      "title": "Possible use-after-free with `proplist::Iterator`",
+      "patched": [
+        ">= 2.5.0"
+      ],
+      "unaffected": [
+        "< 1.0.5"
+      ],
+      "informational": null,
+      "withdrawn": null,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:H/A:N",
+      "aliases": [
+        "CVE-2018-25001",
+        "GHSA-6gvc-4jvj-pwq4",
+        "GHSA-f56g-chqp-22m9"
+      ]
+    },
+    {
+      "path": "crates/libpulse-binding/RUSTSEC-2018-0021.md",
+      "title": "Use-after-free with objects returned by `Stream`'s `get_format_info` and `get_context` methods",
+      "patched": [
+        ">= 1.2.1"
+      ],
+      "unaffected": null,
+      "informational": null,
+      "withdrawn": null,
+      "cvss": null,
+      "aliases": [
+        "CVE-2018-25027",
+        "CVE-2018-25028",
+        "GHSA-ghpq-vjxw-ch5w",
+        "GHSA-hxjf-h2mh-r6hj",
+        "GHSA-jqpv-jm4m-86j9"
+      ]
+    },
+    {
+      "path": "crates/smallvec/RUSTSEC-2018-0003.md",
+      "title": "Possible double free during unwinding in SmallVec::insert_many",
+      "patched": [
+        ">= 0.6.3",
+        "^0.3.4",
+        "^0.4.5",
+        "^0.5.1"
+      ],
+      "unaffected": [
+        "< 0.3.2"
+      ],
+      "informational": null,
+      "withdrawn": null,
+      "cvss": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "aliases": [
+        "CVE-2018-20991",
+        "GHSA-rxr4-x558-x7hw"
+      ]
+    },
+    {
+      "path": "crates/smallvec/RUSTSEC-2018-0018.md",
+      "title": "smallvec creates uninitialized value of any type",
+      "patched": [
+        ">= 0.6.13"
+      ],
+      "unaffected": null,
+      "informational": "unsound",
+      "withdrawn": null,
+      "cvss": null,
+      "aliases": [
+        "CVE-2018-25023",
+        "GHSA-55m5-whcv-c49c",
+        "GHSA-66p5-j55p-32r9"
+      ]
+    },
+    {
+      "path": "crates/tar/RUSTSEC-2018-0002.md",
+      "title": "Links in archives can overwrite any existing file",
+      "patched": [
+        ">= 0.4.16"
+      ],
+      "unaffected": [],
+      "informational": null,
+      "withdrawn": null,
+      "cvss": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N",
+      "aliases": [
+        "CVE-2018-20990",
+        "GHSA-2367-c296-3mp2"
+      ]
+    },
+    {
+      "path": "crates/untrusted/RUSTSEC-2018-0001.md",
+      "title": "An integer underflow could lead to panic",
+      "patched": [
+        ">= 0.6.2"
+      ],
+      "unaffected": [],
+      "informational": null,
+      "withdrawn": null,
+      "cvss": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "aliases": [
+        "CVE-2018-20989",
+        "GHSA-wq8f-46ww-6c2h"
+      ]
+    },
+    {
+      "path": "crates/base64/RUSTSEC-2017-0004.md",
+      "title": "Integer overflow leads to heap-based buffer overflow in encode_config_buf",
+      "patched": [
+        ">= 0.5.2"
+      ],
+      "unaffected": null,
+      "informational": null,
+      "withdrawn": null,
+      "cvss": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "aliases": [
+        "CVE-2017-1000430",
+        "GHSA-x67x-vg9m-65c3"
+      ]
+    },
+    {
+      "path": "crates/cookie/RUSTSEC-2017-0005.md",
+      "title": "Large cookie Max-Age values can cause a denial of service",
+      "patched": [
+        "< 0.6.0",
+        "^0.6.2",
+        ">= 0.7.6"
+      ],
+      "unaffected": null,
+      "informational": null,
+      "withdrawn": null,
+      "cvss": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "aliases": [
+        "CVE-2017-18589",
+        "GHSA-vjrq-cg9x-rfjp"
+      ]
+    },
+    {
+      "path": "crates/hyper/RUSTSEC-2017-0002.md",
+      "title": "headers containing newline characters can split messages",
+      "patched": [
+        ">= 0.10.2",
+        "< 0.10.0, >= 0.9.18"
+      ],
+      "unaffected": null,
+      "informational": null,
+      "withdrawn": null,
+      "cvss": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
+      "aliases": [
+        "CVE-2017-18587",
+        "GHSA-q89x-f52w-6hj2"
+      ]
+    },
+    {
+      "path": "crates/security-framework/RUSTSEC-2017-0003.md",
+      "title": "Hostname verification skipped when custom root certs used",
+      "patched": [
+        ">= 0.1.12"
+      ],
+      "unaffected": null,
+      "informational": null,
+      "withdrawn": null,
+      "cvss": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
+      "aliases": [
+        "CVE-2017-18588",
+        "GHSA-jqqr-c2r2-9cvr"
+      ]
+    },
+    {
+      "path": "crates/hyper/RUSTSEC-2016-0002.md",
+      "title": "HTTPS MitM vulnerability due to lack of hostname verification",
+      "patched": [
+        ">= 0.9.4"
+      ],
+      "unaffected": null,
+      "informational": null,
+      "withdrawn": null,
+      "cvss": "CVSS:3.0/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:L/A:N",
+      "aliases": [
+        "CVE-2016-10932",
+        "GHSA-9xjr-m6f3-v5wm"
+      ]
+    }
+  ]
+}
