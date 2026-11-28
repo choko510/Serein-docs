@@ -4406,20 +4406,20 @@ acccd59e0d39d8d94133836cd8e6dab73c017ad4	1	feat(livestream): add ability to join
 9f2fd70ea9f6376415b2f9e0901f6b2d02f9002f	1	fix(packaging): stop Linux packages pulling in a desktop environment	scanned	5	5	0	0	b92b15cace49a472
 4dcf34bf73f6c2ec61b7d5cbed119833cc31377a	1	fix(auth): save logins to a private file only when no OS keyring exists	scanned	18	18	0	0	8ab1ce6930649e9b
 171f116e8914083a225da81c853dda8fe29f8aa0	1	fix(profile): stop board games falling back to "Game <id>"	scanned	2	2	0	0	2a91635ae8c24d9d
-5a1bb3d5070c6615d75a2ce0e7cfa439c2cfb75e	1	fix(windows): keep window corners square when visual styles are off	pending					
-905eb45737d941a2920bfbfd095c0d4fed685e8f	1	test(presence): poll the sync future without the futures macro	pending					
-c3d09b7f00a4f3fd6c2be50118866cd390aace77	1	fix(auth): keep tokens out of plain files when a keyring exists	pending					
-5ab79d4b241387d91ce0295e11340bdc731aabc0	1	fix(auth): require confirmed keyring absence for the plaintext fallback	pending					
-d81262eb1f7448e077d7da41873b0504e4f09165	1	fix(auth): decide keyring absence in one check, including KWallet	pending					
-abef23ff3ecdb9fa8e40ebadf6773663829d1c5a	1	fix(network): refresh host identity and serialize rate-limit admission (#988)	pending					
-536766bd10798b011b7ba35203d1c0ca2dd80a19	1	fix(auth): report which response ended an expired session	pending					
-38b2fb63a53d21adb5419e2323c364c8ee59a38a	1	fix(auth): keep invite codes out of expiry route labels	pending					
-29a390ce212342fe5c566ae7bf10ce9067c55cfa	1	fix(captcha): solve challenges on the discord.com host	pending					
-134a4b02edf1905c3d7d31f74fa05cfecd749fe0	1	fix(ci): complete Korean catalog and bump rustix past RUSTSEC-2026-0486	pending					
-92c7712b8a52980785deaa72cbd465c34aa69bfc	1	feat(network): keep Discord's device state and warn before in-app captchas	pending					
-9f074dca20c4224fd6b954c0c9a1354caa7b7e40	1	fix(xtask): skip absent source folders in the cookie policy check	pending					
-0eaf77c57e238d71d36006a07e7ac2eefb57fb16	1	fix(voice): show channel user limits and stop failed joins blocking later calls	pending					
-500a232c568aa5560fc913cb8d9665bc32f80deb	1	feat(ui): timeout, kick and ban members from the user menu (#998)	pending					
+5a1bb3d5070c6615d75a2ce0e7cfa439c2cfb75e	1	fix(windows): keep window corners square when visual styles are off	scanned	3	3	0	0	3cc68b1babadd036
+905eb45737d941a2920bfbfd095c0d4fed685e8f	1	test(presence): poll the sync future without the futures macro	scanned	1	1	0	0	f83e8f895d807044
+c3d09b7f00a4f3fd6c2be50118866cd390aace77	1	fix(auth): keep tokens out of plain files when a keyring exists	scanned	2	2	0	0	b942a835a36a6cda
+5ab79d4b241387d91ce0295e11340bdc731aabc0	1	fix(auth): require confirmed keyring absence for the plaintext fallback	scanned	3	3	0	0	2c6b8cf9c83e1f6d
+d81262eb1f7448e077d7da41873b0504e4f09165	1	fix(auth): decide keyring absence in one check, including KWallet	scanned	2	2	0	0	ab5b952d2f02e3b8
+abef23ff3ecdb9fa8e40ebadf6773663829d1c5a	1	fix(network): refresh host identity and serialize rate-limit admission (#988)	scanned	7	7	0	0	62703f5f2362b875
+536766bd10798b011b7ba35203d1c0ca2dd80a19	1	fix(auth): report which response ended an expired session	scanned	4	4	0	0	771993dd39896943
+38b2fb63a53d21adb5419e2323c364c8ee59a38a	1	fix(auth): keep invite codes out of expiry route labels	scanned	1	1	0	0	eefc00a68d262a83
+29a390ce212342fe5c566ae7bf10ce9067c55cfa	1	fix(captcha): solve challenges on the discord.com host	scanned	12	12	0	0	712c6ce9bbe2316d
+134a4b02edf1905c3d7d31f74fa05cfecd749fe0	1	fix(ci): complete Korean catalog and bump rustix past RUSTSEC-2026-0486	scanned	3	3	0	0	275cd9677cfa7c5f
+92c7712b8a52980785deaa72cbd465c34aa69bfc	1	feat(network): keep Discord's device state and warn before in-app captchas	scanned	27	27	0	0	804c67943a74b644
+9f074dca20c4224fd6b954c0c9a1354caa7b7e40	1	fix(xtask): skip absent source folders in the cookie policy check	scanned	1	1	0	0	38ca58fd49fa65d4
+0eaf77c57e238d71d36006a07e7ac2eefb57fb16	1	fix(voice): show channel user limits and stop failed joins blocking later calls	scanned	56	56	0	0	a82209339ea10e9e
+500a232c568aa5560fc913cb8d9665bc32f80deb	1	feat(ui): timeout, kick and ban members from the user menu (#998)	scanned	31	27	4	0	
 ccc0a8b0e153532667ff152b5284b33212bc0e28	1	fix(ui): order profile roles by server hierarchy (#1001)	pending					
 97779e0be04568c8160e01f6b436499808d2bc5c	1	fix(voice): start COSMIC screen shares with a CPU-scaled encoder (#1004)	pending					
 a81d41716d1eb9a8b44cea56015901aa3db2afc7	1	fix(composer): paste clipboard images up to 16 million pixels	pending					
