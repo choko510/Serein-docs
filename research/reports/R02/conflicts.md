@@ -4336,20 +4336,20 @@ c4a5cd6443aa1ddebdcf2b4322c72273a5da3649	1	feat(ui): Discord-style select boxes 
 fd55d43b9260b3b3e547926c85a173dc9c4ba143	1	fix(voice): quieter device popups and settings	scanned	18	18	0	0	9a94253a39987192
 12924d3b827a633c359d276c84d415cdc534b359	1	fix(composer): match the read-only bar to the composer's height	scanned	1	1	0	0	8cc163c5e0514a0c
 e98189c9536170091d16ebe23e88b9e360d6f9d4	1	feat(setup): primary colour and a desktop step	scanned	3	3	0	0	f1c7907fc79bc5a9
-1a5aca4b401c3a5c3b2eb43365eeeb9caddbd208	1	feat(cosmetics): a switch to hide server tags	pending					
-058cdd9dbeb78201ad389b232ad7acb0416fbb41	1	fix(profiles): steady badge details and a bounded full profile	pending					
-6204e24df763e0402458eaa977cfb1cd18cd64f5	1	feat(video): Discord-style player controls and 4K inline playback	pending					
-9ac52aaea564a54a9200a6e655b213884705cca0	1	feat(invites): Discord-style server and voice channel invite cards	pending					
-77bdddaef6098dc05608e78281421bf1224f5070	1	fix(desktop): request the placement save wake from logic (#895)	pending					
-6bf07ae87fb75dffe4a12c695bfd7c1b0ffd7729	1	test(video): expect 4K inline samples in the GStreamer bounds test	pending					
-354d033b31e89079e50c16684852fd2b039c225a	1	fix(video): scale high-resolution attachment sources for playback (#909)	pending					
-62df2c92f839c4329cc9e7d05052afa599a61bb5	1	fix(read-state): preserve pending reads across stale Gateway ACKs (#908)	pending					
-a3ae6385e84d1ad58c5ac04c58bfd026fd2d4352	1	fix(hotkeys): register host app ID before Wayland GlobalShortcuts session (#906)	pending					
-1d192c184b8d55d62fd8e31678fe31adaed4ad42	1	feat(composer): add silent and timestamp shortcuts (#911)	pending					
-21872e4a3b9008c6cdcd591f50d66c2b56fec563	1	fix(emoji): keep picker search focus and return to the draft after a pick	pending					
-1a7a0979835a0166fafe4c80c838abb81b121c55	1	fix(voice): keep Linux screen shares flowing on Hyprland (#881)	pending					
-0e5bdd1d36a045b28f2bf3fca05b3f6d5b19c794	1	fix(viewer): Discord-style image viewer toolbar and immersive zoom	pending					
-ce612330748d8d44573ac3001addb71e7ec40330	1	feat(settings): add a graphics API picker (#910)	pending					
+1a5aca4b401c3a5c3b2eb43365eeeb9caddbd208	1	feat(cosmetics): a switch to hide server tags	scanned	6	6	0	0	10a7a2d24ab6ff29
+058cdd9dbeb78201ad389b232ad7acb0416fbb41	1	fix(profiles): steady badge details and a bounded full profile	scanned	2	2	0	0	d862eaccbb4cf7e6
+6204e24df763e0402458eaa977cfb1cd18cd64f5	1	feat(video): Discord-style player controls and 4K inline playback	scanned	7	7	0	0	b4d5c6a546e775c7
+9ac52aaea564a54a9200a6e655b213884705cca0	1	feat(invites): Discord-style server and voice channel invite cards	scanned	11	11	0	0	6a2920a2b41f667e
+77bdddaef6098dc05608e78281421bf1224f5070	1	fix(desktop): request the placement save wake from logic (#895)	scanned	4	4	0	0	0027b9cf0f313be6
+6bf07ae87fb75dffe4a12c695bfd7c1b0ffd7729	1	test(video): expect 4K inline samples in the GStreamer bounds test	scanned	1	1	0	0	6d4934bdc9629467
+354d033b31e89079e50c16684852fd2b039c225a	1	fix(video): scale high-resolution attachment sources for playback (#909)	scanned	12	11	1	0	
+62df2c92f839c4329cc9e7d05052afa599a61bb5	1	fix(read-state): preserve pending reads across stale Gateway ACKs (#908)	scanned	7	7	0	0	d42d5a60484144cf
+a3ae6385e84d1ad58c5ac04c58bfd026fd2d4352	1	fix(hotkeys): register host app ID before Wayland GlobalShortcuts session (#906)	scanned	2	2	0	0	ca6f574b18d9a0be
+1d192c184b8d55d62fd8e31678fe31adaed4ad42	1	feat(composer): add silent and timestamp shortcuts (#911)	scanned	13	13	0	0	4e6c0fea148c120f
+21872e4a3b9008c6cdcd591f50d66c2b56fec563	1	fix(emoji): keep picker search focus and return to the draft after a pick	scanned	2	2	0	0	037289fd8671ba2b
+1a7a0979835a0166fafe4c80c838abb81b121c55	1	fix(voice): keep Linux screen shares flowing on Hyprland (#881)	scanned	2	2	0	0	799eac6ccbd12ea6
+0e5bdd1d36a045b28f2bf3fca05b3f6d5b19c794	1	fix(viewer): Discord-style image viewer toolbar and immersive zoom	scanned	4	4	0	0	fdf59f0b6eb03ea3
+ce612330748d8d44573ac3001addb71e7ec40330	1	feat(settings): add a graphics API picker (#910)	scanned	20	15	5	0	
 d02aef70839cb167927dabeca1127763d48c166d	1	fix(memory): return freed glibc arena memory periodically on Linux	pending					
 93dd4dfe75dbdde20788ee496743dd2b2526a24d	1	feat(api): enable HTTP/2 and browser-shaped REST transport	pending					
 20ba31d883bb1f1ee99318cfe1b6816096f7387f	1	feat(extensions): give message actions the selected message's IDs (#926)	pending					
