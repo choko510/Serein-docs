@@ -4434,20 +4434,20 @@ a0364204d24535b9e928a23b3da564869a6aef69	1	feat(ui): show loading skeletons inst
 b3cf08adf8079a54723ed8795cb9ac24618d3739	1	feat(model): carry channel slowmode and server banners	scanned	65	65	0	0	b3b5fb474b8ab913
 8eae6247bd43a3ebebd816e44eda4221bdfdb734	1	feat(chat): show slowmode countdown above the composer	scanned	17	17	0	0	b3c64da5c10aaef4
 a8a8640af1d871b571bcb4b95753f1a388f3b66f	1	feat(ui): show server banners behind the channel list header	scanned	5	5	0	0	b7abf6aa23a1690d
-cb63c8a4a113d929fec73565cb464395cae5fdd9	1	feat(reactions): open a reactor's full profile from who-reacted	pending					
-7ac4544c999f8d132118d26030264db307d296d0	1	feat(media): step through image gallery with A and D	pending					
-668fb2f8847caa4e7b663e0a7f74ef3f7656080f	1	fix(voice): follow a channel move instead of dropping the call	pending					
-7f4d358f8e739df3240ae217bec6508e96ff5f68	1	feat(tray): add account, call, mute, deafen and disconnect to the tray	pending					
-95c36327530ccd1d205df038074a0413e20e6fd4	1	fix(packaging): install Serein on Arch without a partial upgrade	pending					
-b7d1c43907b9a6f530df603be3430abd78d567af	1	fix(ui): keep chat name colors on the role hue (#1032)	pending					
-8f7a84234e45605ac2677856fd6bf4044f86de52	1	fix(tray): let Plasma recolor the Linux tray icon	pending					
-789d83008789b22c736d48a8275a834406188d1a	1	feat(composer): ask to delete a message when its edit is saved empty	pending					
-97d5a193d6bcda6180b8c39f23157bc1670b0f97	1	fix(ci): restore fuzz, Linux Clippy and Arch setup checks	pending					
-ef618b8379ab24adcd39e1446ceaac958409e661	1	fix(auth): let the Gateway judge a token the pre-READY status read rejects	pending					
-a2c7dff2328f9d2d698150415a423160e9aab980	1	fix(gateway): recover unreadable traffic after READY instead of ending the session	pending					
-c8aab45fd0853f67697a4a361213c2dea7fb9a61	1	fix(voice): replace the speaker with a lock when joining is denied (#1049)	pending					
-a89da93a8d77577f3b22249c7aebe0e13b5c9c09	1	fix(screen): keep a larger share's aspect ratio instead of letterboxing it into 16:9	pending					
-e4bff682d3a52fe95b8edd66bc90557177519716	1	fix(pt-BR): use the correct word (#1055)	pending					
+cb63c8a4a113d929fec73565cb464395cae5fdd9	1	feat(reactions): open a reactor's full profile from who-reacted	scanned	2	2	0	0	d0ac82d8e21db703
+7ac4544c999f8d132118d26030264db307d296d0	1	feat(media): step through image gallery with A and D	scanned	1	1	0	0	62dc0547c705be79
+668fb2f8847caa4e7b663e0a7f74ef3f7656080f	1	fix(voice): follow a channel move instead of dropping the call	scanned	3	3	0	0	3aab3dbef587145f
+7f4d358f8e739df3240ae217bec6508e96ff5f68	1	feat(tray): add account, call, mute, deafen and disconnect to the tray	scanned	5	5	0	0	71a084ef4b4312b5
+95c36327530ccd1d205df038074a0413e20e6fd4	1	fix(packaging): install Serein on Arch without a partial upgrade	scanned	1	1	0	0	a1db838733e21d3
+b7d1c43907b9a6f530df603be3430abd78d567af	1	fix(ui): keep chat name colors on the role hue (#1032)	scanned	7	5	2	0	
+8f7a84234e45605ac2677856fd6bf4044f86de52	1	fix(tray): let Plasma recolor the Linux tray icon	scanned	2	2	0	0	fa3d098b3fe2c211
+789d83008789b22c736d48a8275a834406188d1a	1	feat(composer): ask to delete a message when its edit is saved empty	scanned	1	1	0	0	bc7def3d6892dc96
+97d5a193d6bcda6180b8c39f23157bc1670b0f97	1	fix(ci): restore fuzz, Linux Clippy and Arch setup checks	scanned	3	3	0	0	8c59d5495f76e19
+ef618b8379ab24adcd39e1446ceaac958409e661	1	fix(auth): let the Gateway judge a token the pre-READY status read rejects	scanned	3	3	0	0	e4fd2f30799c3813
+a2c7dff2328f9d2d698150415a423160e9aab980	1	fix(gateway): recover unreadable traffic after READY instead of ending the session	scanned	7	7	0	0	d716e37fb98b088d
+c8aab45fd0853f67697a4a361213c2dea7fb9a61	1	fix(voice): replace the speaker with a lock when joining is denied (#1049)	scanned	3	3	0	0	7247b83e58d916d3
+a89da93a8d77577f3b22249c7aebe0e13b5c9c09	1	fix(screen): keep a larger share's aspect ratio instead of letterboxing it into 16:9	scanned	4	4	0	0	ca674ddf5c5c07c4
+e4bff682d3a52fe95b8edd66bc90557177519716	1	fix(pt-BR): use the correct word (#1055)	scanned	1	1	0	0	3d8a58c16de4d9c1
 054286cade72e39838c20a5236b51e4838613dc3	1	feat(chat): copy hyperlink destinations from the context menu (#1058)	pending					
 09eca3ccc7becce94440790ed23945c3e9712047	1	style: apply pinned rustfmt to screen sharing files	pending					
 ba448f57701cf646b7c750f35b217b4a20c79200	1	feat(chat): search users in slash command arguments (#1059)	pending					
