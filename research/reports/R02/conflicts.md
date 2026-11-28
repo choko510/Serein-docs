@@ -4364,20 +4364,20 @@ c028eee6cac2ff8c8ca5ab7e48d80ea6b69f1914	1	revert(voice): drop the whole-output 
 1143a8e502dde9ac12913da5c0112171611131fc	1	fix(windows): support screen-share audio on Windows 10 builds before 20348 (#901)	scanned	23	23	0	0	6af778e6af80d7af
 975f45adcab5c01de180d6ad2400832f3a8472d2	1	fix(voice): show participants in hidden voice channels (#947)	scanned	5	5	0	0	97aba5a934cbfe0f
 90e35849ba9b1bd33d23d7dc5a74922de954b0cd	1	fix(ci): clear Windows Clippy lints and bump rusqlite for RUSTSEC-2026-0459	scanned	3	3	0	0	d9eed859b0c3e3c0
-3abae434ebd9545fdbed044613653f917a27c19f	1	feat(ui): match Discord message actions and add safe extension tools (#937)	pending					
-830d15ffc627d80919fbaa8fa6bd996e645c9ef6	1	chore(extensions): pin catalog to 3abae434ebd9	pending					
-805b78b964542cd2e4bdd18f3a499d684c1822e5	1	build(toolchain): upgrade Rust to 1.99.1 and nixpkgs to Rust 1.99.1	pending					
-197f6caf9014a504b3624393ffe717fdbc9ed44c	1	build(deps): move egui to 0.37 main through a patched vendored fork	pending					
-9b92cc12d1bae386fe3d5d75d2afd7274d1694ae	1	fix(ui): lay out Arabic and Hebrew messages in logical order	pending					
-873c637c6e55e037de9f771c9d1ccc861c9ddc5e	1	fix(ui): render emoji from a color font when text fonts also have them	pending					
-440b62fc2e8c5975a28f57c89d2a4b432aba6c47	1	fix(deps): give right-to-left runs one glyph per char in the egui fork	pending					
-225101801c7644a0b0cf06425fa348f425f24fd1	1	fix(ui): lay out Arabic and Hebrew drafts in the composer in reading order	pending					
-7ac78fef0235c09d27b4d8cb8c327cf670dd9911	1	fix(ui): colour Twemoji symbols in channel names like messages	pending					
-a236afc93d5ff2c87313a37c09ee4133118c4995	1	fix(deps): keep a label's wrap indentation across paragraphs in the egui fork	pending					
-df21b0ecb78c614f4176aad7816f766005042b64	1	fix(ui): stop message text after a channel chip overlapping a heading	pending					
-3d2961c7e8e2e655c02222ffd0d4038746c7f477	1	fix(voice): elide long voice channel names (#949)	pending					
-74a18218e9cd1431b8cdfd87bb4b7d6c73def9fc	1	fix(ui): clip profile effects to the card's rounded corners	pending					
-8babeff999d61b8986379867e54511d320bf9e15	1	refactor(voice): keep remote decoder state in one record per participant	pending					
+3abae434ebd9545fdbed044613653f917a27c19f	1	feat(ui): match Discord message actions and add safe extension tools (#937)	scanned	80	69	11	0	
+830d15ffc627d80919fbaa8fa6bd996e645c9ef6	1	chore(extensions): pin catalog to 3abae434ebd9	scanned	1	1	0	0	b18c0ce7e21e9117
+805b78b964542cd2e4bdd18f3a499d684c1822e5	1	build(toolchain): upgrade Rust to 1.99.1 and nixpkgs to Rust 1.99.1	scanned	19	19	0	0	f18dcb827483ecab
+197f6caf9014a504b3624393ffe717fdbc9ed44c	1	build(deps): move egui to 0.37 main through a patched vendored fork	page1-needs-more	100	91	9	0	
+9b92cc12d1bae386fe3d5d75d2afd7274d1694ae	1	fix(ui): lay out Arabic and Hebrew messages in logical order	scanned	22	22	0	0	f57226bf8a0a43e2
+873c637c6e55e037de9f771c9d1ccc861c9ddc5e	1	fix(ui): render emoji from a color font when text fonts also have them	scanned	31	29	2	0	
+440b62fc2e8c5975a28f57c89d2a4b432aba6c47	1	fix(deps): give right-to-left runs one glyph per char in the egui fork	scanned	4	4	0	0	31cc1841f204a847
+225101801c7644a0b0cf06425fa348f425f24fd1	1	fix(ui): lay out Arabic and Hebrew drafts in the composer in reading order	scanned	4	4	0	0	9750a5c3cdf154a2
+7ac78fef0235c09d27b4d8cb8c327cf670dd9911	1	fix(ui): colour Twemoji symbols in channel names like messages	scanned	2	2	0	0	245657b821c239fe
+a236afc93d5ff2c87313a37c09ee4133118c4995	1	fix(deps): keep a label's wrap indentation across paragraphs in the egui fork	scanned	3	3	0	0	888dfefe8e7b30b3
+df21b0ecb78c614f4176aad7816f766005042b64	1	fix(ui): stop message text after a channel chip overlapping a heading	scanned	1	1	0	0	39694e2bdb1a0e6f
+3d2961c7e8e2e655c02222ffd0d4038746c7f477	1	fix(voice): elide long voice channel names (#949)	scanned	4	2	2	0	
+74a18218e9cd1431b8cdfd87bb4b7d6c73def9fc	1	fix(ui): clip profile effects to the card's rounded corners	scanned	2	2	0	0	b62b6c366dca0557
+8babeff999d61b8986379867e54511d320bf9e15	1	refactor(voice): keep remote decoder state in one record per participant	scanned	1	1	0	0	77562a9d2f71c39d
 a7d57c6846c3eef41ecd8825b08bb413464b3309	1	 fix(ui): hide the hour in voice call time under an hour (#951)	pending					
 00f37de6c0306ad429f118d53498d30a79358151	1	feat(camera): add selectable 15/30 fps modes (#936)	pending					
 e1131feb28783314d55f31875b4084a465c4d1b0	1	fix(ci): build bundled AWS-LC under Nix and allow egui 0.37 fonts (#954)	pending					
