@@ -70,3 +70,23 @@ Added scoped Linux build workflow with a network-enabled locked fetch stage (no 
 - Nivra: [job 141052751199](https://github.com/choko510/Serein-docs/actions/runs/46168953745/job/141052751199)
 - dsrp: [job 141052751230](https://github.com/choko510/Serein-docs/actions/runs/46168953745/job/141052751230)
 - YapFast: [job 141052751278](https://github.com/choko510/Serein-docs/actions/runs/46168953745/job/141052751278)
+
+## Independent verification update — 2026-11-29 JST
+
+All 20 Windows x64/ARM64 and macOS x64/ARM64 host/source/root-lock/fmt checks passed in [46169339708](https://github.com/choko510/Serein-docs/actions/runs/46169339708). Together with Linux preflight, all 25 project/host combinations passed non-executing checks. Actual toolchains: Serein 1.99.1 (58cf8f9c3), NuSerein/Nivra/dsrp 1.98.1 (48a229cea), YapFast 1.100.1 (20ddd0171; declared channel 1.100). Per-job artifact IDs are in the CSV. These results do not establish native product execution.
+
+- [Linux build/test 46168953745](https://github.com/choko510/Serein-docs/actions/runs/46168953745): NuSerein core-only model/client-core/discord-gateway debug/release/clippy PASS; 683 tests passed, 2 ignored, zero failures; doc command exit 0 but no doctests selected. YapFast locked build exit 101 (unstaged WebRTC SDK download attempted in egress-denied container). Remaining Serein/Nivra/dsrp jobs active at this observation.
+- [SDK/replay/soak/fuzz 46169339756](https://github.com/choko510/Serein-docs/actions/runs/46169339756): Nivra and dsrp replay/5s soak PASS; Nivra examples 11 and app contract 17 tests passed, dsrp examples 5, extensions 12 and contract 16 passed; corresponding WASM builds passed. SDK host checks not yet complete. Both initial fuzz jobs failed at read-only artifact directory, not a product crash. NuSerein/Serein jobs active. [Fuzz retry 46169897302](https://github.com/choko510/Serein-docs/actions/runs/46169897302) mounts only generated artifact path writable; original inputs remain read-only.
+- [Native SDK retry 46169699044](https://github.com/choko510/Serein-docs/actions/runs/46169699044): pinned FFmpeg sources for NuSerein; checksum-verified WebRTC release archive for YapFast. Acquisition and offline execution separate; no result yet.
+- [RustSec audit 46169516465](https://github.com/choko510/Serein-docs/actions/runs/46169516465) job 141054511493 artifact 15273187537: cargo-audit 0.22.2, advisory DB 3eebb903ba6c43f60c57dc0e15fa61eef06231d1; 16 lockfiles; five root strict gates FAIL. Offline yank lookup incomplete. [Registry audit 46169988649](https://github.com/choko510/Serein-docs/actions/runs/46169988649) job 141055992424 artifact 15273197857 verified 4,933 registry records across 1,097 crate names: 4,919 OK, 14 yanked, zero missing versions/checksum mismatch/retrieval failures. No reachability assessment; no ignore overrides.
+- [Native gateway attempt 46169833042](https://github.com/choko510/Serein-docs/actions/runs/46169833042): macOS staging ownership error, Windows child env cleanup error; no product code executed. [macOS retry 46170048412](https://github.com/choko510/Serein-docs/actions/runs/46170048412): both native hosts reached an external endpoint despite attempted sandbox, so fail-closed gate correctly blocked execution. Need demonstrably effective VM/network isolation; do not bypass. Windows env cleanup retry committed b3b2fe4; product results pending.
+
+| Root lock | Advisories | Unmaintained warnings | Unsound warnings | Registry yanked | Strict gate |
+|---|---:|---:|---:|---:|---|
+| Serein | 1 | 4 | 0 | 3 | FAIL |
+| NuSerein | 0 | 4 | 0 | 0 | FAIL |
+| Nivra | 7 | 6 | 11 | 3 | FAIL |
+| dsrp | 19 | 4 | 2 | 4 | FAIL |
+| YapFast | 17 | 12 | 1 | 0 | FAIL |
+
+Remaining: active run artifacts, independently isolated native product runs, SDK host verification, offline/demo and worker/fixture repeats, candidate Nivra E0310 reproduction, dependency chains/reachability, all executable-closure review. Do not label complete or merge-ready. No production source modifications.

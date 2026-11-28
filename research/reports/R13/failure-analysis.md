@@ -23,3 +23,9 @@
 ## Common classification
 
 Environment: SDK/runner/toolchain unavailable; dependency acquisition: network/checksum/registry failures; compilation: compiler/linker errors after prerequisites; product: reproducible assertion in product logic; fixture: invalid synthetic inputs/clock/host; flaky: observed differing results across equivalent attempts, not a root cause. Cancellation or no log = NOT_RUN/BLOCKED, not fabricated FAIL. Security findings distinct. Preserve all raw logs as artifacts, never commit massive logs or credentials.
+
+## Independent follow-up
+- F02: fixed NuSerein core commands independently passed (683/0/2); full native remains blocked until staged FFmpeg run.
+- F04: all five root locks fail strict cargo-audit gate on the pinned DB; dsrp has 19 advisory entries. Offline registry warning coverage incomplete; separate registry scan verifies root yanked counts Serein 3, Nivra 3, dsrp 4, others 0, plus four Serein/dsrp SDK lock occurrences. Counts are lock occurrences, not distinct affected packages. No evidence of exploitability or runtime reachability.
+- F05: YapFast offline build attempted WebRTC download, exit 101; SDK acquisition prerequisite, not a demonstrated product defect. Follow-up checks exact release archive digest before offline build.
+- Harness: initial Nivra/dsrp fuzz failures are read-only output path errors, not fuzz crash. Retry writable artifact-only mount. macOS retry canary found actual external connectivity; isolation BLOCKED, never run product under this failed gate. Windows original attempt failed before canary because env deletion was not robust; retry uses process environment snapshot and checks residual keys. Preserve original failed runs.
