@@ -58,3 +58,25 @@ manifest本文と原版/patchの権利調査を区別。全vendorのpatch差分/
 
 ## 6. リリース判定
 R06はIN_PROGRESSのまま。未取得の全依存grant/脆弱性DB・成果物、全file headerと全patch作者のgrant、NivraのAPI応答不整合、厳密lock parser、実際の配布build、SBOM/署名/codec特許/モデル原本・法務確認が残る。新規機能の採用・実装・ライセンス変更・mainマージは行わない。証拠を追加したことと配布可を区別する。
+
+## 7. RustSec 独立照合
+RustSec/advisory-db の [main固定SHA 3eebb903ba6c43f60c57dc0e15fa61eef06231d1](https://github.com/RustSec/advisory-db/tree/3eebb903ba6c43f60c57dc0e15fa61eef06231d1) の recursive tree (1566 advisory entries, non-truncated) を取得。5つのroot Cargo.lockをcrate名で照合した [rustsec-candidates.csv](rustsec-candidates.csv)。949 repo/version/advisory ペア（267固有 advisory）。name-only は脆弱性判定ではない。撤回、affected ranges、実際の到達性、target、feature、native/JS は別。
+| repo | lock entries with advisory name | candidate pairs |
+|---|---:|---:|
+| Serein | 95 | 152 |
+| NuSerein | 106 | 181 |
+| Nivra | 110 | 182 |
+| dsrp | 103 | 179 |
+| YapFast | 150 | 255 |
+ignore config に出現した15固有 advisory の本文とpatched/unaffected範囲を独立取得し、全5repoのroot lockへ照合した [rustsec-targeted-review.csv](rustsec-targeted-review.csv)（79行、未収録crate行も含む）。
+| repo | affected version range (到達性未判定) |
+|---|---|
+| Serein | crypto-bigint 0.5.5 (ignored) |
+| NuSerein | 対象15件に限り affected rangeなし。未監査advisoryあり |
+| Nivra | crypto-bigint 0.5.5, memmap2 0.5.10, tract-nnef 0.19.16 (全てignored) |
+| dsrp | crypto-bigint 0.5.5, ctutils 0.4.2, pulldown-cmark 0.13.4, rustls-webpki 0.103.15, tokio 1.53.1, webpki-root-certs 1.0.9, webpki-roots 1.0.9 |
+| YapFast | crypto-bigint 0.5.5 |
+12該当行。CVE重複あり、実際の攻撃可能性ではない。pulldown-cmark は wikilinks option の有効性、memmap2/tokio は関数到達性、crypto-bigint は使用する秘密演算・compiler/CPU、tract-nnef はモデル入力の出所を精査。webpki 3 crateは同一CVE-2026-111943であり個別CVE件数として合算しない。
+Sereinのctutils 0.4.6、pulldown-cmark 0.13.6、tokio 1.54.1 は対象advisoryの修正範囲内、rustls-webpki/webpki-root-certs/webpki-rootsはroot lockに存在しないがignoreが残る。これらはroot lockに限った古いignore候補で、他workspaceの監査で不要か確認するまで削除確定しない。Nivraのmemmap2 0.9.11は修正済みだが0.5.10が残り同じignoreを機械的に削除できない。ttf-parser、zbus_names、zvariant、zvariant_derive、paste、anymap2 は保守終了のinformationalであり脆弱性と区別。
+NuSereinでcrypto-bigint 0.7.11等へ更新されている事実はupstreamに提案可能な候補（依存API・テスト・暗号互換の検証必須）。
+15件に限定したversion照合であり cargo-audit の実行や267全本文の確認ではない。残り252 advisoryのversion範囲、各補助workspace、JS/native/モデルは未検証。R09へ引継ぎ。
