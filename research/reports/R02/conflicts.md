@@ -4514,3 +4514,127 @@ c37716c7f5876cf6dfcf2d1fafcf71c6def2c9d7	1	fix(ui): keep the profile card open b
 6d1fa13f776545492a0250ca3973c54890d8a286	1	fix(ui): draw emoji in display names with Twemoji, as in chat (#1161)	scanned	6	3	3	0	
 ```
 <!-- upstream-patch-ledger:end -->
+
+## Follow-up: merge result path screening against every parent
+
+For each merge commit, compare the result against each parent. Candidate paths changed relative to **all** parents are upper bounds on possible merge resolution work, not proof of manual resolution: automatic merges of edits in different hunks of the same file also qualify. Renames expand to both old/new paths. GitHub compare file limit 300: a 300-file result is NOT terminal; use full recursive trees for that case. This does not replace local git show --remerge-diff or combined diff. No remote branch writes.
+
+<!-- merge-parent-ledger:start -->
+```tsv
+sha	parents	subject	status	parent1_paths	parent2_paths	all_parent_different	candidate_paths
+f87aa5db9df9acb3eedbe288e2b2ef1c2a5d8740	6313e271e9c34b39069eb20787afb1476741b21c;cd92b3f86e9390f5bc1c0d0e81c2cc3f570a0990	Merge pull request #1: FFmpeg video backends and regression fixes	pending				
+325314faf85c51bf9b8276f265b762bfc622fb71	f87aa5db9df9acb3eedbe288e2b2ef1c2a5d8740;ca5cef52ba3f32f08953e925d65130197d0f23f1	Merge latest ViceVerse-cz/Serein main into fork	pending				
+9a33510d3c316a1c6536f2c867eb71a93252bb0e	7768a99c2c9f86d960c5c2ac1213720010a70fc3;325314faf85c51bf9b8276f265b762bfc622fb71	Merge synced fork main into video encoder PR	pending				
+a08d5a7b6fef26959166708b690378bfd1e3da6c	325314faf85c51bf9b8276f265b762bfc622fb71;36d2b853d5f32e849f2f263959b5030dc951fc0d	Merge pull request #3 from MCShotty/fix/video-encoder-tuning	pending				
+134ee4b23e2f548e418257128d48c6cc7bce4f8c	a08d5a7b6fef26959166708b690378bfd1e3da6c;8a369cc3c71c18d97065dde8197c16d90970ed0a	Merge hardware video codec capability detection (#4)	pending				
+b72f3ca9d588d3f8df226ca394213e5d7f3dc332	134ee4b23e2f548e418257128d48c6cc7bce4f8c;03664d88acf83556599a3eb67ccc9be7bc72a859	Merge codebase bug hunt fixes (#5)	pending				
+5a8bb2e6118b1de697775c15abd3f9bd6dc29173	3f81b354134ad73e8243a6dca1b3edcd2b195c58;efa6416621c126fc9becd75ea22744db4708573a	chore(repo): merge upstream main and resolve PR conflicts	pending				
+79e336066beff5ea6c414268308f1f817c50c2f4	73547f666b5a4c377031d4e07877056aa68dec18;efa6416621c126fc9becd75ea22744db4708573a	chore(repo): merge upstream main and resolve PR conflicts	pending				
+f42c2a2166c9bca345fe7320b24a5fb8f23ffab2	a8acb6fcc3304a55b686473e441ca46b50b2e637;ec75f729b11d5f3acca36b3563ee8db492b220aa	chore(repo): merge upstream UI update and repair CI targets	pending				
+4fb7110aabb5b5dbdf4c32102f5c5af927801919	4add822b419b96bb5700699679389f4eac8a3870;ec75f729b11d5f3acca36b3563ee8db492b220aa	chore(repo): merge upstream UI update and repair CI targets	pending				
+27e8d6a4dfcf5ab2d039bad2fa0cf531602994cb	f42c2a2166c9bca345fe7320b24a5fb8f23ffab2;099c5f257c639fbbcc39a23c0b5b42450f9c03dd	chore(repo): merge upstream emoticon settings and align UI checks	pending				
+2f1744d80467135971c1ec31a1783564272f7776	4fb7110aabb5b5dbdf4c32102f5c5af927801919;099c5f257c639fbbcc39a23c0b5b42450f9c03dd	chore(repo): merge upstream emoticon settings and align UI checks	pending				
+737756718e5a675413bc0b33cf97087c429cc927	2816cffebdf513b9dfc0be7c49e164d8c07be07d;38d919d74054b885b992ce607f0bfa93ab449696	chore(repo): sync PR 567 with main	pending				
+8003ae068679fecb67cd02c4bc5e6fbedf37ffee	92c15e47ef9c723546ad406732618f24620a0eea;1fecb68523fb186c60416517a78e584f4448d1b7	chore(repo): sync encoder fix with current main	pending				
+efbf811bc7da6cc336384f84ac8bfb3585d8fff0	11abe5a3700cfe0ec734808931d3791922d98b12;20230cb91b0117fe4c888d70867fa600704dcad4	chore(merge): resolve PR 567 conflicts with upstream main	pending				
+00e39d6d6ed90b313a1c98a7daadb2cdd2f9d49e	efbf811bc7da6cc336384f84ac8bfb3585d8fff0;a76e030d749ef558e687bbff6dc592a7dddec244	chore(merge): incorporate upstream documentation cleanup	pending				
+eefa0fe5671331e564ac51bb09583df070c11fb7	6451d97c49ddc6d69203fe20e3d1a28708b4da6e;1b3e4a7b08b5357c2a98f26815f503886ad0f624	chore(video): integrate current main into FFmpeg branch	pending				
+82bbbd0b790673711001d35cc12eb9cc95a3b06d	06db678e8dd40de71a900f47e1d1adce3da998f3;2164f52eeab3383078cef50730d1cb1e25dba94d	chore(ci): reconcile FFmpeg checks with current main	pending				
+d5d6bd5b8fa4c30f6744ac8a238cc86b877c6fab	631ed6bebc0e306909d550e0c69fe2afdd8f34f9;12bd1d839de8783494267188842d2e3959aae907	chore(sync): resolve upstream performance evidence conflict	pending				
+b6d608bbc9ed94baf435b41ad9daba9063535237	d5d6bd5b8fa4c30f6744ac8a238cc86b877c6fab;481a0c41cb0c79eef8deca636a77f6cb913f3e23	chore(sync): reconcile upstream preview and verification fixes	pending				
+f473059596093d03c1f7008ff6dd09ff74e8d12c	b6d608bbc9ed94baf435b41ad9daba9063535237;0d9c677229d525b22d56af4cdbd765da5708d8e0	fix(uploads): preserve picker capacity and next-message removal	pending				
+817acdfda398b96850d4ff70a794dfbb8dc1227b	f473059596093d03c1f7008ff6dd09ff74e8d12c;c1f7eb259e0b7a9af6a1f2eb76fdbb3fc8158b09	refactor(pr567): retain video scope and extract independent fixes	pending				
+faa9660761a2099cf2e6f5b748cf48bfa6871b63	817acdfda398b96850d4ff70a794dfbb8dc1227b;cc0987e2d4505bdfb780045327bb14c3b0c0928e	merge: synchronize retained video work with latest parent main	pending				
+4e01c7c9526d17da292485e108abf18621dd5ae2	b8524df88c5e69bc9d00d90419d21f6d8452d89e;cc0987e2d4505bdfb780045327bb14c3b0c0928e	merge: synchronize independent fixes with latest parent main	pending				
+c9aceac74c6b353c4e3c4148bc66a4edd189dd3f	e5e15fbc218f9992442552e2d749479c83c9fae0;178bde35620a0eb6594aa22ce33aa4a8ca47ae0f	fix(video): integrate upstream posters and HE-AAC playback	pending				
+422e7ade65b00b10d8e118c78c333d8d2d55e643	c8ef075a896042db5520ee3f5ad2055e41bb183b;ee93c1d0fa3b1e640366d67a52cc799ac48d2be1	merge: sync bug-fix PR with upstream main	pending				
+c47036c32a8a4da5a883ee4c52b2ed514cbcd071	aa8a09a0aefe126349ddcd484ba5c7f39c0a9858;61337f331c88a9610aee8d39e87ab8b8a8ef7929	fix(video): integrate upstream native video rendering	pending				
+d5313b42eb65304e4fbf7f333cf3520a4ca57081	463abd7c147b9b4c1db3bbcc62fdab45ecc38bfc;9433275fa339a5a609ec8d0ed59c22e0494ec2d4	fix(qol): preserve current recovery and media fixtures in backlog integration	pending				
+1ce7b201fa4362a951ede2efbe3544b40a297dc7	39724057c88ad45c014d67c2b8dcfba550049dbb;b6f96c7a99be969bec3f292f2a113b9129bdcb0a	fix(video): resolve upstream merge conflicts	pending				
+4102589fd95f994e20784988fdd0c05393ea4986	1ce7b201fa4362a951ede2efbe3544b40a297dc7;c84b5998d8f148db6604c2b74c036271e6a2886c	fix(video): resolve latest upstream preview and evidence conflicts	pending				
+e51b4eea58b4b3647617b164a6882f16ceec0f77	311636bf9aa188c9c1a28bee62b0cb0edeb21982;5f83077e33e10971159ec7dd56b5c7f21a9902b8	fix: reconcile reliability fixes with upstream sign-in refactor	pending				
+1473d40802fa11dd7d1292774c8c6beb1dd5c4bd	31f79c0de53f164d355b55f334f4f4b1c982000b;1dfeaf3646c85f7eebd9eabfb2eb6354f759d183	chore(video): resolve upstream integration conflicts	pending				
+99f41fa274287a4b2c5e632f6a6bfb84945a0b7e	31491731f7f3c11030bec3f54d7e60dc48abf897;1473d40802fa11dd7d1292774c8c6beb1dd5c4bd	merge(video): integrate PR #567 with latest parent main	pending				
+767adc86a82b0321802ad448c4c3b1974d229166	99f41fa274287a4b2c5e632f6a6bfb84945a0b7e;4806c9bb4a0f2646bf3e43e048e08796843705b8	merge(reliability): integrate PR #620 and preserve upstream fixes	pending				
+c0885d4539d40384fe96d91d81201fc5b3b524fb	767adc86a82b0321802ad448c4c3b1974d229166;b72f3ca9d588d3f8df226ca394213e5d7f3dc332	merge(history): retain fork history with current PR implementations	pending				
+b1748a3bbdb1ed4d037e2790b9296a494e6be488	f9e39f792b2fe0af02f2c1e791e1516147084824;9895a36573be2cc91a333d54089b434d8369cc59	chore(integration): include application command parity	pending				
+7e3a2b2cd19a0cdc31021fdafe5d9613b299df4f	b1748a3bbdb1ed4d037e2790b9296a494e6be488;dc633980cae127e067039c2b03fcc661a4d0792d	chore(integration): include FFmpeg playback decoding	pending				
+c0c9c5d288ef776a24261d5af04d0ea079150984	7e3a2b2cd19a0cdc31021fdafe5d9613b299df4f;78ad8e50a7be6aa22194a88e507c226ba904f0fc	chore(integration): include personal notification controls	pending				
+977e7aa8bcce58c57b4a9b5749e400aae4b81cb3	c0c9c5d288ef776a24261d5af04d0ea079150984;d33105e548740d87ba9231bd479c532a81045fe0	chore(integration): include voice and media parity	pending				
+33ab205f8eba8b3277ee2ae01a0158f43230230e	977e7aa8bcce58c57b4a9b5749e400aae4b81cb3;631699adaa33dc5357349f8e78db0699cab71bb2	Merge branch 'feat/desktop-media-parity' into integration/desktop-parity-20261017	pending				
+463537ba9fa137cc3e82f5ca6f559ab869c61321	33ab205f8eba8b3277ee2ae01a0158f43230230e;ae60697d31b59cb4795ef3d4aed88cccd6ba92f0	Merge branch 'feat/application-command-parity' into integration/desktop-parity-20261017	pending				
+f6870a21dbef131784e42eaa2fdf34831d296b86	463537ba9fa137cc3e82f5ca6f559ab869c61321;f347f406062ee4c1832b0ea7868bc82319dbad56	chore(integration): include native profiles and account settings	pending				
+53cd505fbba4f6b03da9507bdbbfaf88f0f3d568	f6870a21dbef131784e42eaa2fdf34831d296b86;c5c3cc3f930f1854b3b83b63d42781fd833028b2	chore(integration): include native community setup and moderation	pending				
+e4747d0d283e02fff087c2fd86167fcd28cdec62	53cd505fbba4f6b03da9507bdbbfaf88f0f3d568;59f1ca1d010ffb3fed55f0e413daaca173ecc38e	Merge branch 'feat/application-command-parity' into integration/desktop-parity-20261017	pending				
+3bd61feacd7c3ae746326a878535279f37c80028	e4747d0d283e02fff087c2fd86167fcd28cdec62;f7ac9e47e10c53fb5b28848dc811eb8a86d08901	chore(integration): include scheduled events and Stage channels	pending				
+d9ff40074fd45f4cb1310ffdb974bc55188068fa	3bd61feacd7c3ae746326a878535279f37c80028;62c835ca1c10dedef6ade6e1202d658a01494c1e	Merge branch 'feat/desktop-profiles-settings-parity' into integration/desktop-parity-20261017	pending				
+8876c0375df5e7d2f15107bd5787387d12ffeb37	d9ff40074fd45f4cb1310ffdb974bc55188068fa;ea9e115fa54972d6f11a5cd7786f108bf2ce7143	chore(integration): include messaging and conversation management	pending				
+a4dab721e8a3824968837cb0d20cc664566c7022	8876c0375df5e7d2f15107bd5787387d12ffeb37;9a5e55b2fbd7407a471c825079e7816c496d10be	Merge branch 'feat/desktop-community-parity' into integration/desktop-parity-20261017	pending				
+aa391a22158a78988853f1b49463dae229796ff8	4da17372ede1d80ebd7baddb0c5b1c3ba6298248;f20be8129e8e09193000916b1ecfbfa4ff11c753	Merge branch 'feat/desktop-parity-messaging' into integration/desktop-parity-20261017	pending				
+02ef7c2efede357173421753db1554c1be0ec0d9	aa391a22158a78988853f1b49463dae229796ff8;c45aaaf391bb6ca651767d47f5e6fe1da05ea625	Merge branch 'feat/desktop-community-parity' into integration/desktop-parity-20261017	pending				
+79ea95cedeec78eb1288f866c499cbfab4556b7f	02ef7c2efede357173421753db1554c1be0ec0d9;223b27cfe1da6bdd49618955d7003554f8a0b145	Merge branch 'feat/desktop-profiles-settings-parity' into integration/desktop-parity-20261017	pending				
+1883851625d058e85c23a5faa94cb887d541f0fc	79ea95cedeec78eb1288f866c499cbfab4556b7f;baf646d260f751a43eb5329a3ab54e8e1679914e	chore(integration): finish Guide and voice channel controls	pending				
+ec0e52a17fec709048d2fc8ffafb337af349df16	1883851625d058e85c23a5faa94cb887d541f0fc;1beec75053b6e0c54d8803e88c0ebfe6ebd7c509	Merge branch 'feat/desktop-community-parity' into integration/desktop-parity-20261017	pending				
+9cce6cf910320ae44f70874c9159587cb6190866	ec0e52a17fec709048d2fc8ffafb337af349df16;782bb08445f288ab493235bde437c6e4a63a7ccb	Merge branch 'feat/desktop-media-parity' into integration/desktop-parity-20261017	pending				
+4c6ebb45e0695d5481f26be3d0b472f1efffa007	9cce6cf910320ae44f70874c9159587cb6190866;61ad3e88b0017dc114268bb4674f77097e072614	chore(integration): validate demo-only community wiring	pending				
+4329ed3d2a7a1dca80b324666bc3e4616b168f4b	4c6ebb45e0695d5481f26be3d0b472f1efffa007;50c87ab14c96ac7a8dfe93ec4ea0cec2d7285c8e	Merge branch 'feat/desktop-media-parity' into integration/desktop-parity-20261017	pending				
+bb299969719c8a1394c008be32961e8ba7068004	1f89d032012c09642bec99cc48fcf68493153863;b73d1b01a6a67290bbddfeacb6239b43b7ae9cf0	chore(integration): refresh delivered parity inventory	pending				
+89069e6e659187397592d01760e87f3b2f4a87e3	cce570e01f74f5b8da184fb36fe94ebe4eb85be5;1f87c10c75dc32970d318889b3b7a5f6ffe356db	chore(integration): include final commands review evidence	pending				
+f859e5c2055fcdade82cfb197bfa8c4237729c61	89069e6e659187397592d01760e87f3b2f4a87e3;df0bc2312cb7f1dfe2d27f4f03768b557caab5c2	chore(integration): include final media review evidence	pending				
+fec2ba954d77054acee5eff180eacc4ae4249704	f859e5c2055fcdade82cfb197bfa8c4237729c61;2d7ad3ff7a7432c77ab9b1938a30b51a4092b310	chore(integration): include final messaging review evidence	pending				
+028518d00904b512ad10a74a5dd899d7035553a3	fec2ba954d77054acee5eff180eacc4ae4249704;44ba2d58b1edec4e1c020843e397f88a404f1d30	chore(integration): include final profiles review evidence	pending				
+e3f1056716e8612f2e245601108fef8da9867970	028518d00904b512ad10a74a5dd899d7035553a3;17dd6ea6fc9e0e71adef4f1df6a298755ca52754	chore(integration): include final onboarding review evidence	pending				
+343e4f87d71ebac0ae15b9fe15eec8659bc9a47d	e3f1056716e8612f2e245601108fef8da9867970;98148aace31d9d3318de7a32cd2272112c7421ab	chore(integration): include final community review evidence	pending				
+3d1acc7968e228c64fbe683b0e13aa9cd0804502	4806c9bb4a0f2646bf3e43e048e08796843705b8;d9d87471f0ea2190da3f90db815e115045461703	merge(reliability): resolve conflicts with current upstream main	pending				
+38e77125a3b00564c4d6fd30a1edb9742bab1d28	f9e39f792b2fe0af02f2c1e791e1516147084824;75f9878c2481ff2f9dc455ddfa7da4633ac734f7	merge(sync): retain fork features with latest parent main	pending				
+5af6adb381c6192ca11e55b5a400da2a8465789e	38e77125a3b00564c4d6fd30a1edb9742bab1d28;ae8908edf4fa17ae058cda6a3ade9fd1799445c1	merge(parity): integrate fork feature pull requests 7 through 15	pending				
+d31af6a6a15ad146fc630d369ece7eeeffe8d603	5af6adb381c6192ca11e55b5a400da2a8465789e;b9a28702fa20300fb0769e9ecac6a130a457029c	merge(packaging): integrate verified installer workflow from PR 2	pending				
+35f31bdd32328fb3f3d5deb1c1daa215d60e3027	b515ed93dab7afa5fac5441dc45bab6e972842fc;8e49770ca6d512b65cab3b67c51c7e9ed23f5bad	merge(video): retain the superseding implementation for PR 6	pending				
+4b222963d857e1b5d83982b249d448710de08b7e	da97a14f9edee868e0773c01e110eaab0eb07649;2902d7bc7a1e91d0f3f962a5c7d5c51853540683	merge(voice): integrate call diagnostics, statuses and LavaSRv2 from PR 16	pending				
+3e92017215b98ccfac70b9288352a5a7671c6ff3	4b222963d857e1b5d83982b249d448710de08b7e;0f86c389af00e0cc61805561c2313cdbd9acd4d8	merge(chat): integrate GIF ordering and server emoji fixes from PR 17	pending				
+c0846c91b15658ce0a6b051511d893b11df6117d	3e92017215b98ccfac70b9288352a5a7671c6ff3;f89a7fccb6a932a0f124c77a63ddc7004bb6205e	merge(ui): integrate chat typography and embedded media fixes from PR 18	pending				
+bc35a629eeed1d80708baf66152bbb0a91005989	5775101829dde47d3319228ed711f3c5ff485d5d;62a21c313bf3b7c4a6496a9c2650b1817b6e2d9c	Merge pull request #19 from MCShotty/fix/inline-embed-playback	pending				
+55f48f57389f3792d7a064368b79749fb83160b4	bc35a629eeed1d80708baf66152bbb0a91005989;c7968095aadebe16078f698e8211a470b66caafd	Merge pull request #20 from MCShotty/feat/conversation-qol	pending				
+90cb0cbe69f4b3624d438344f8727cab376b13a2	55f48f57389f3792d7a064368b79749fb83160b4;30d3437ffe6a3b5d06ecd2ae67c7d2f1c76cd28b	Merge pull request #21 from MCShotty/feat/server-controls-and-moderation	pending				
+6d71c738d6e4d48bb91599658e0f1048b74656be	90cb0cbe69f4b3624d438344f8727cab376b13a2;be2f6eca4136bee3a88207c17c8bf76bdb99f599	Merge pull request #22 from MCShotty/fix/windows-capture-overhead	pending				
+149644aa3b755ab7282783c11a394aec12b059ef	6d71c738d6e4d48bb91599658e0f1048b74656be;6a4b84a7a5c5c53ed154c5fee2035c3f81870b63	Merge pull request #23 from MCShotty/refactor/codebase-simplification	pending				
+2f8ddba0c378d04c4189490d3491050b8712ee96	149644aa3b755ab7282783c11a394aec12b059ef;dd69b7bc6211cc2a287206914fd7b34ad952a9b2	Merge pull request #24 from MCShotty/fix/streaming-regression	pending				
+70ef19d2b9364b8c448ca9368ba2ca3c3d319ad3	2f8ddba0c378d04c4189490d3491050b8712ee96;c0075c9687d248cb4eadef810fb68670482a26e8	Merge pull request #25 from MCShotty/fix/ffmpeg-source-download	pending				
+1c2de8d4f09c6ffd3623c372c0bf1edc2fbfb248	70ef19d2b9364b8c448ca9368ba2ca3c3d319ad3;d11d2aee92225474731809320e958218fac28df2	Merge pull request #26 from MCShotty/fix/stream-buffering-shutdown	pending				
+1c906127b5cac8efd79215f26b0638cfd1f7f131	1c2de8d4f09c6ffd3623c372c0bf1edc2fbfb248;e73bb7b0af3b2c902c96f66f50ea7e0cb3007dc9	Merge pull request #27 from MCShotty/fix/channel-preferences-and-browser	pending				
+2eada56b2ab5a221bbdc314c0365be6161134753	1c906127b5cac8efd79215f26b0638cfd1f7f131;3e4b854b54694d4a080770785dcf18557a0fa202	Merge pull request #28 from MCShotty/fix/gateway-recovery-and-application-audio	pending				
+d1fb20e3a9beccbf8cdff4d3abe6572ae62efde4	2eada56b2ab5a221bbdc314c0365be6161134753;c991521bbf34b2ecd83887db9198d983b4fe3687	Merge pull request #29 from MCShotty/feat/desktop-ui-polish	pending				
+c5adaa9be56b4b471fb248bdcdf06b614a420a90	d1fb20e3a9beccbf8cdff4d3abe6572ae62efde4;dff256ff43c3f4321e42e1ee6e3d9809980fefba	Merge pull request #30 from MCShotty/feat/webcam-denoising	pending				
+c65193f7ae57d66809bf3f205efe18c68ef4811f	c5adaa9be56b4b471fb248bdcdf06b614a420a90;af8653089d0324741a2f4027f4a0d447ef0f2016	Merge pull request #31 from MCShotty/fix/discord-connection-reliability	pending				
+39060d31760b0889a44ca53163a8815de8b52455	c65193f7ae57d66809bf3f205efe18c68ef4811f;4e7c2aa7ca81c71319c5e3f437f5f8d7b5d89be8	Merge pull request #32 from MCShotty/fix/chat-member-loading	pending				
+64760a3fa2078fc2f60d1b0c96725a7657dfc5b5	39060d31760b0889a44ca53163a8815de8b52455;0d3d57dfd3ba675ebf819b489dffa030832bbdc0	Merge pull request #33 from MCShotty/feat/force-sync-cache	pending				
+4a4d299375517d80c526e03c7b267fd17d7295cb	bb743489c27b126a8a3fca078ccd5035240237b1;64760a3fa2078fc2f60d1b0c96725a7657dfc5b5	Merge fork main into webcam filter branch	pending				
+52a9b3aeee7e1546df47f998ccfcbf64c329a15f	64760a3fa2078fc2f60d1b0c96725a7657dfc5b5;4a4d299375517d80c526e03c7b267fd17d7295cb	Merge pull request #34 from MCShotty/fix/webcam-filter-toggle	pending				
+9fd017f7ba6264fe013dbb02eb6460e4566499c5	52a9b3aeee7e1546df47f998ccfcbf64c329a15f;cc5dc66f2f9a819921d46b9cc6a6af536996bb83	Merge pull request #35 from MCShotty/fix/app-reliability-20261031	pending				
+7677ecbc1ebf0a8967b12f1a773be697d2913a14	9fd017f7ba6264fe013dbb02eb6460e4566499c5;a029f30e803eb212eb39777c79c61dcf2aa765f2	Merge pull request #36 from MCShotty/refactor/measured-performance-20261031	pending				
+1e8123c0f9028e90500993b01314a97c7a91dc5c	7677ecbc1ebf0a8967b12f1a773be697d2913a14;0b2bcace296bab48669da8451487f734ec7b4726	Merge pull request #37 from MCShotty/feat/nuserein-brand-20261031	pending				
+287182f3a4d1c258b2ab7eb2c51b3d0b616bf14c	1e8123c0f9028e90500993b01314a97c7a91dc5c;ebe068eaa3a41cc2e7d39e4814b0a518df052bc2	Merge pull request #38 from MCShotty/fix/systematic-bug-audit-20261101	pending				
+2f09b9d7f6b13b325cfae61ff39f41ccbcfe36cf	287182f3a4d1c258b2ab7eb2c51b3d0b616bf14c;94696f7cb328c91c6e6b8e26f8f6712531bf8943	Merge pull request #39 from MCShotty/fix/mention-identity-20261102	pending				
+a692f2bae12ac134f5d7584c5f19a5b5cfd6df37	2f09b9d7f6b13b325cfae61ff39f41ccbcfe36cf;ee03deee965b0208db27c0dd94de0def459cf8b9	Merge pull request #40 from MCShotty/fix/nuserein-app-icons-20261102	pending				
+b07f9b314db01ca745ad2dafe3855bd7abdacd37	a692f2bae12ac134f5d7584c5f19a5b5cfd6df37;7c21d2706f7762d05c0164ac0c6fcffbe0b7d140	Merge pull request #41 from MCShotty/fix/nix-package-builds-20261108	pending				
+76d038ad5a56a760ca24c8fcf28038420bb6a2c0	b07f9b314db01ca745ad2dafe3855bd7abdacd37;7c8cfa64ae22332d9fef7cc2dfe3dfe458c4a0cf	Merge pull request #42 from MCShotty/fix/windows-warp-test-isolation-20261108	pending				
+26c12a4bedaf84ee8ca5ac2990e223b72c965fb6	76d038ad5a56a760ca24c8fcf28038420bb6a2c0;cafb61dfd96b6203459c0b1b0d3d3e7068b37bad	Merge pull request #43 from MCShotty/fix/nix-amf-runtime-discovery-20261109	pending				
+b490844ebfd4650a7082d497f1cee759803d62f8	146bd4c430176447acb8cb00435fa4735050be6e;26c12a4bedaf84ee8ca5ac2990e223b72c965fb6	Merge fork main into bug-hunt branch	pending				
+42ad076871757225fe50a4d8e4b3ab8bc5cfef30	26c12a4bedaf84ee8ca5ac2990e223b72c965fb6;b490844ebfd4650a7082d497f1cee759803d62f8	Merge pull request #44 from MCShotty/fix/app-bug-hunt-20261116	pending				
+5e21524c0cbfc256edc7772bf58175fc57960829	42ad076871757225fe50a4d8e4b3ab8bc5cfef30;15bce037e3e007a63aa70264815406fc0f5b145c	Merge pull request #45: composer editing and cached nickname lookup	pending				
+17dad1263da827da89a2fc896c0796ca7c2c43af	5e21524c0cbfc256edc7772bf58175fc57960829;c85e506f957b852907c83fd61d1add6d1cade790	Fix mentions, embeds, and desktop reliability (#46)	pending				
+dde41b5f617105fc6b7a6ce34e6ffaf019313d9e	c64eca25d853f0ef166dab7e6d08aae22daaa97c;7f627a6e09c2541100dd92efdb9044d13d277ed8	Merge pull request #47: Fix chat interactions and Gateway reconnect recovery	pending				
+c491383cae3432193215afe9c23f355243a9908b	dde41b5f617105fc6b7a6ce34e6ffaf019313d9e;552e5d8d3273ef430e5d965f837b2c8cd583d8cc	Merge pull request #48 from MCShotty/design/signal-desk	pending				
+1bec145128888d0e529a22531546bf534c87899d	0d833362b5c678cfeda7ba1d56b45e2e140c0cc2;0a0685c41e3d248a4a125e0bf6ad4cd6709d5636	Merge branch 'fix/history-colors-media' into fix/voice-crypto-provider	pending				
+75366ae9a78797e89a2a662cf6164acd65a53079	1bec145128888d0e529a22531546bf534c87899d;db455399b0627db8b1991073d1c1dba3f0c43569	Merge branch 'fix/history-colors-media' into fix/voice-crypto-provider	pending				
+8383d62c64677196c5b14a99f1dbe0f218fd3229	75366ae9a78797e89a2a662cf6164acd65a53079;4e9a9a5d90334e8539140832d9d550f4c4ba3beb	Merge branch 'fix/history-colors-media' into fix/voice-crypto-provider	pending				
+2f88109a5642e42e67b3435eda920427039dae41	8383d62c64677196c5b14a99f1dbe0f218fd3229;90413ce1a057f31d01aef5a15f6521569e21ee0c	Merge branch 'fix/history-colors-media' into fix/voice-crypto-provider	pending				
+fbfe28e9721379d91e1bf1d816405e17cb2c6bb2	2f88109a5642e42e67b3435eda920427039dae41;f83e90146418004c6ec3a10a4f61947395cb1afd	Merge branch 'fix/history-colors-media' into fix/voice-crypto-provider	pending				
+1b34841b1ea011d0c72e742f9e682c1cf3754b58	fbfe28e9721379d91e1bf1d816405e17cb2c6bb2;5f003380a181b24a16552ac15c5506faed821c40	Merge branch 'fix/history-colors-media' into fix/voice-crypto-provider	pending				
+c06f8015063e37c67702ec00ea011deb9ebf6cad	5f003380a181b24a16552ac15c5506faed821c40;1b34841b1ea011d0c72e742f9e682c1cf3754b58	Merge pull request #50 from MCShotty/fix/voice-crypto-provider	pending				
+c4c0e2b69c8c92e0d22a5632a94bb0c1c884a0df	adb9fc69f1943960bfde3c8644bd4ba57b2965e1;d177e80ee618aebbcda3ddb39f7b23d9f3bda9b9	chore(voice): include the history probe in the Windows test build	pending				
+85c4199220d5817c776bdb41d2b82aa8944aee37	c4c0e2b69c8c92e0d22a5632a94bb0c1c884a0df;c562507e732b7055ec7d6d700289a14d9bb188c4	Merge pull request #52 from MCShotty/design/signal-desk-full-pass	pending				
+d6f2aecbadeec2aed561ee8b6ec9c3a790915e85	e158d709e00891d13a7421ddc7122e61d3b989cf;85c4199220d5817c776bdb41d2b82aa8944aee37	Merge pull request #51 from MCShotty/fix/voice-join-watch-icons	pending				
+d63ec3b7055b6a122ea4df469e6c6be82c7fa4e3	c491383cae3432193215afe9c23f355243a9908b;d6f2aecbadeec2aed561ee8b6ec9c3a790915e85	Merge pull request #49 from MCShotty/fix/history-colors-media	pending				
+```
+<!-- merge-parent-ledger:end -->
