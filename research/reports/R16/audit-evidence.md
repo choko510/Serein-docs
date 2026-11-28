@@ -11,7 +11,7 @@
 | NuSerein | extensions | 0 | 0 |
 | NuSerein | fuzz | 0 | 0 |
 | Nivra | root | 7 | 5 |
-| Nivra | extensions | 0 | 0 |
+| Nivra | examples/extensions | 0 | 0 |
 | Nivra | fuzz | 0 | 0 |
 | dsrp | root | 19 | 19 |
 | dsrp | examples/extensions | 1 | 1 |
@@ -25,3 +25,5 @@ Total 50/47 vulnerability occurrences across 16 locks; duplicates across locks, 
 - dsrp 19 root findings and YapFast 17 root findings unchanged by policy. Serein/dsrp auxiliary URL 0592 findings remain. The dsrp webpki-root-certs lock finding has no match in tested graph; do not equate it to runtime.
 - First cargo-deny invocation failed for all 16 locks: fetch subcommand unexpected --config, check unexpected --disable-fetch. Strict deny advisory check not executed. Whole job conclusion failure. No clean deny claim; retry uses global --config and --offline, with pinned database and explicit dependency prefetch. See retry artifact and status separately.
 - Cargo-audit is lock-level evidence only. Vendor, native libraries, binary package, OS-specific builds, model/asset grants and runtime reachability remain gates.
+
+Per-finding machine-readable extract: [audit-findings.csv](audit-findings.csv) (50 strict vulnerability occurrences, 3 suppressed). Warnings remain in raw JSON and summary above. [Deny retry run](https://github.com/choko510/Serein-docs/actions/runs/46169210928) started, result pending at this checkpoint.
