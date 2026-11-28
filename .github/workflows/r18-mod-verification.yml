@@ -1,0 +1,38 @@
+name: R18 research harness
+on:
+  pull_request:
+    paths:
+      - 'research/reports/R18/**'
+      - '.github/workflows/r18-mod-verification.yml'
+permissions:
+  contents: read
+jobs:
+  synthetic-and-original:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2025]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Synthetic receipt negative tests
+        run: node research/reports/R18/harness/receipt-test.mjs
+      - name: Read-only disposable source checkout
+        shell: bash
+        run: |
+          git init dsrp-r18
+          git -C dsrp-r18 remote add origin https://github.com/projecthorizon993/dsrp.git
+          git -C dsrp-r18 fetch --depth=1 origin f5a8dfec0dfbfd345ad94dac980251783d90ac61
+          git -C dsrp-r18 checkout --detach FETCH_HEAD
+      - name: Observe original harness and mutations
+        run: node research/reports/R18/harness/probe-original.mjs dsrp-r18 r18-results
+      - name: Evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: r18-${{ matrix.os }}
+          path: r18-results/
+          if-no-files-found: warn
