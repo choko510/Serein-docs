@@ -8,7 +8,7 @@
 | direct touched files | git diff --name-status U..candidate、upstream に元からある path (rename/delete/modify) を unique count | ≤15 / 16–30 / >30 |
 | direct churn | git diff --numstat U..candidate、upstream 既存 path の added+deleted。binary は別 count/bytes | ≤1000 / 1001–2000 / >2000 |
 | patch count | active manifest logical ID、stack commits は別表示 | ≤10 / 11–20 / >20 |
-| hotspot overlap | H=直近90日 commit-file frequency 上位10% (最低10)、P=独自直接変更 path。|P∩H|/|P|、件数と H も保存 | ≤10% / >10–25% / >25% (P=0 は0、H 不明は UNKNOWN) |
+| hotspot overlap | H=直近90日 commit-file frequency 上位10% (最低10)、P=独自直接変更 path。count(P∩H)/count(P)、件数と H も保存 | ≤10% / >10–25% / >25% (P=0 は0、H 不明は UNKNOWN) |
 | sync effort | 人が競合/semantic fix/再確認に費やした active minutes、elapsed/CI wait 別 | ≤60m / 61–120m / >120m per sync |
 | conflict | conflicted logical patches / attempted patches と unmerged paths、semantic findings 別 | 0 / 1–2 patches / ≥3 or unresolved security |
 | security delay | applicable upstream fix first observed/published → verified patched build / shipped (別計測) | critical ≤24h / ≤48h / >48h; high ≤72h / ≤7d / >7d |
