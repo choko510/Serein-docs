@@ -4504,13 +4504,13 @@ ff1de3b8dfa4ad99746bccf3c694c69886021fc0	1	feat(voice): add a setting to skip th
 28154240857f5e12e599b0453701be5b9f3bc783	1	feat(sidebar): show unread channels in collapsed categories (#1129)	scanned	3	3	0	0	94d0c06ee9181953
 5879d6ca36153a3938efd69eda767395b8bef5d6	1	feat(sidebar): reorder pinned direct messages (#1127)	scanned	3	3	0	0	17cf4076f6afdcc0
 279a1b9c8d481b4d67bf4b6ab0a95860f8080ff0	1	fix(windows): use native title bar on Intel OpenGL (#1138)	scanned	15	13	2	0	
-0c1c281c59f73ee58bb7c58f4d91578a8bdb7889	1	fix(linux): let Close exit where Wayland minimize is ignored (niri, Sway) (#1112)	pending					
-d3e6b8884af739f5ad825903b4fb58d467a3e2f3	1	fix(screen): keep sharing through gateway reconnects and resend undelivered stops (#1093)	pending					
-83e02e74ffc722c7f5340fc0058ebcffbcf2b76e	1	fix(presence): ignore executable names several games claim (#1146)	pending					
-380d133a9f0cec53ef0e5b450a0aedec45db8860	1	feat(voice): color voice participant names by their highest role (#1154)	pending					
-0859ea8813db2e887f8d4dfb1cd643a9457101f2	1	feat(keybinds): lone side-modifier voice keybinds (#1173)	pending					
-f8ecd3a8f513390cbf9cefd1362d60556b4a99a6	1	feat(ui): filter favorite GIFs locally in the GIF picker (#1166)	pending					
-c37716c7f5876cf6dfcf2d1fafcf71c6def2c9d7	1	fix(ui): keep the profile card open behind its image viewer (#1163)	pending					
-6d1fa13f776545492a0250ca3973c54890d8a286	1	fix(ui): draw emoji in display names with Twemoji, as in chat (#1161)	pending					
+0c1c281c59f73ee58bb7c58f4d91578a8bdb7889	1	fix(linux): let Close exit where Wayland minimize is ignored (niri, Sway) (#1112)	scanned	6	6	0	0	d4af13c4ffcd56b
+d3e6b8884af739f5ad825903b4fb58d467a3e2f3	1	fix(screen): keep sharing through gateway reconnects and resend undelivered stops (#1093)	scanned	3	3	0	0	735ebe29eff0ce33
+83e02e74ffc722c7f5340fc0058ebcffbcf2b76e	1	fix(presence): ignore executable names several games claim (#1146)	scanned	1	1	0	0	eafa9c5aaf454cc
+380d133a9f0cec53ef0e5b450a0aedec45db8860	1	feat(voice): color voice participant names by their highest role (#1154)	scanned	4	2	2	0	
+0859ea8813db2e887f8d4dfb1cd643a9457101f2	1	feat(keybinds): lone side-modifier voice keybinds (#1173)	scanned	11	9	2	0	
+f8ecd3a8f513390cbf9cefd1362d60556b4a99a6	1	feat(ui): filter favorite GIFs locally in the GIF picker (#1166)	scanned	9	6	3	0	
+c37716c7f5876cf6dfcf2d1fafcf71c6def2c9d7	1	fix(ui): keep the profile card open behind its image viewer (#1163)	scanned	7	3	4	0	
+6d1fa13f776545492a0250ca3973c54890d8a286	1	fix(ui): draw emoji in display names with Twemoji, as in chat (#1161)	scanned	6	3	3	0	
 ```
 <!-- upstream-patch-ledger:end -->
