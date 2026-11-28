@@ -114,3 +114,7 @@ vendor inventory highlights: Serein local eframe/egui/egui-wgpu/egui-winit/epain
 - not run: cargo metadata/tree/deny/audit, npm/pnpm/bun audit, ScanCode, SBOM generation, build, package, source rebuild, binary inspection, license file checksum verification, Git history blame, all-feature target resolution, full third-party SPDX verification. No security/redistribution pass claimed.
 - R04: dsrp 各 port の exact upstream SHA とカタログ元を照合。R05: GPL 表現を転写しない。R09: protect/worker/asset remote fetch。R07: lock 更新 gate。R11/R12: A/C選択と例外整理、専門家承認。
 - 補助資料: [matrix](R06/license-matrix.csv), [inventory](R06/dependency-inventory.csv), [assets/models](R06/assets-and-models.md), [distribution](R06/distribution-compliance.md)。成果物は調査のみ、採用確定/実装/マージなし。
+
+
+## 第二次監査追補
+[実装・台帳の反証](R06/second-pass-audit.md) を参照。補助lock 15件・2407 entries、ファイル候補1430件、notice override 304件、vendor manifest 38件、CI/audit configの追加確認。初回root inventoryの合計は変更せず、追加台帳は別。release承認は未完了。
