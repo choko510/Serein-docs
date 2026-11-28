@@ -1,0 +1,247 @@
+{
+  "database": "3eebb903ba6c43f60c57dc0e15fa61eef06231d1",
+  "start": 36,
+  "end": 53,
+  "records": [
+    {
+      "path": "crates/libcrux-chacha20poly1305/RUSTSEC-2026-0124.md",
+      "title": "Potential Panic on Overlong Ciphertext Buffer",
+      "patched": [
+        ">= 0.0.8"
+      ],
+      "unaffected": null,
+      "informational": null,
+      "withdrawn": null,
+      "cvss": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N",
+      "aliases": [
+        "GHSA-hc3c-63hc-2r9f"
+      ]
+    },
+    {
+      "path": "crates/libcrux-ecdh/RUSTSEC-2026-0023.md",
+      "title": "X25519 secret validation did not check buffer length or clamping",
+      "patched": [
+        ">= 0.0.6"
+      ],
+      "unaffected": null,
+      "informational": null,
+      "withdrawn": null,
+      "cvss": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:N/SC:N/SI:N/SA:N",
+      "aliases": [
+        "CVE-2026-76234",
+        "GHSA-435g-fcv3-8j26"
+      ]
+    },
+    {
+      "path": "crates/libcrux-kem/RUSTSEC-2026-0330.md",
+      "title": "Hybrid Encapsulation from Seed Panics on Short Seed",
+      "patched": [
+        ">= 0.0.10"
+      ],
+      "unaffected": null,
+      "informational": null,
+      "withdrawn": null,
+      "cvss": "CVSS:4.0/AV:L/AC:L/AT:P/PR:H/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N",
+      "aliases": []
+    },
+    {
+      "path": "crates/libcrux-kem/RUSTSEC-2026-0331.md",
+      "title": "Panic on Decoding Short Hybrid Keys",
+      "patched": [
+        ">= 0.0.10"
+      ],
+      "unaffected": null,
+      "informational": null,
+      "withdrawn": null,
+      "cvss": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N",
+      "aliases": []
+    },
+    {
+      "path": "crates/libcrux-poly1305/RUSTSEC-2026-0073.md",
+      "title": "Panic in Standalone MAC Operations",
+      "patched": [
+        ">= 0.0.5 "
+      ],
+      "unaffected": null,
+      "informational": null,
+      "withdrawn": null,
+      "cvss": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N",
+      "aliases": [
+        "GHSA-pv9v-5j35-xwcr"
+      ]
+    },
+    {
+      "path": "crates/libcrux-secrets/RUSTSEC-2026-0212.md",
+      "title": "Potentially Incorrect Output of Constant-Time Swap/Select on Aarch64",
+      "patched": [
+        ">= 0.0.6 "
+      ],
+      "unaffected": null,
+      "informational": null,
+      "withdrawn": null,
+      "cvss": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N",
+      "aliases": []
+    },
+    {
+      "path": "crates/libcrux-sha3/RUSTSEC-2026-0074.md",
+      "title": "Incorrect Output of Incremental Portable SHAKE API",
+      "patched": [
+        ">= 0.0.8 "
+      ],
+      "unaffected": null,
+      "informational": null,
+      "withdrawn": null,
+      "cvss": null,
+      "aliases": [
+        "GHSA-q29p-9pfr-j652"
+      ]
+    },
+    {
+      "path": "crates/libcrux-sha3/RUSTSEC-2026-0207.md",
+      "title": "Incorrect Output of Incremental Portable SHAKE API on Multiple Squeeze Calls",
+      "patched": [
+        ">= 0.0.10 "
+      ],
+      "unaffected": null,
+      "informational": null,
+      "withdrawn": null,
+      "cvss": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N",
+      "aliases": []
+    },
+    {
+      "path": "crates/libcrux-sha3/RUSTSEC-2026-0208.md",
+      "title": "Potential Panic in AVX2 SHAKE-256",
+      "patched": [
+        ">= 0.0.10 "
+      ],
+      "unaffected": null,
+      "informational": null,
+      "withdrawn": null,
+      "cvss": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N",
+      "aliases": []
+    },
+    {
+      "path": "crates/libsqlite3-sys/RUSTSEC-2026-0459.md",
+      "title": "`libsqlite3-sys` via C SQLite CVE-2026-119375",
+      "patched": [
+        ">= 0.39.0"
+      ],
+      "unaffected": [
+        "< 0.6.0"
+      ],
+      "informational": null,
+      "withdrawn": null,
+      "cvss": "CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:P/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N",
+      "aliases": [
+        "CVE-2026-119375",
+        "GHSA-72w2-rjgg-q729"
+      ]
+    },
+    {
+      "path": "crates/lru/RUSTSEC-2026-0002.md",
+      "title": "`IterMut` violates Stacked Borrows by invalidating internal pointer",
+      "patched": [
+        ">= 0.16.3"
+      ],
+      "unaffected": [
+        "< 0.9.0"
+      ],
+      "informational": "unsound",
+      "withdrawn": null,
+      "cvss": null,
+      "aliases": [
+        "GHSA-rhfx-m35p-ff5j"
+      ]
+    },
+    {
+      "path": "crates/lru/RUSTSEC-2026-0253.md",
+      "title": "Potential use-after-free due to lack of panic safety in `LruCache::pop()`",
+      "patched": [
+        ">= 0.18.2"
+      ],
+      "unaffected": [],
+      "informational": "unsound",
+      "withdrawn": null,
+      "cvss": null,
+      "aliases": []
+    },
+    {
+      "path": "crates/matrix-sdk-crypto/RUSTSEC-2026-0159.md",
+      "title": "Sender-binding gaps in to-device messages",
+      "patched": [
+        ">= 0.16.1"
+      ],
+      "unaffected": [
+        "< 0.12.0"
+      ],
+      "informational": null,
+      "withdrawn": null,
+      "cvss": null,
+      "aliases": [
+        "CVE-2026-45056",
+        "GHSA-wfq4-36m3-9g42"
+      ]
+    },
+    {
+      "path": "crates/matrix-sdk-crypto/RUSTSEC-2026-0318.md",
+      "title": "Sending custom to-device messages may panics",
+      "patched": [
+        ">= 0.19.0"
+      ],
+      "unaffected": null,
+      "informational": null,
+      "withdrawn": null,
+      "cvss": null,
+      "aliases": [
+        "GHSA-45pr-7vv7-f64m"
+      ]
+    },
+    {
+      "path": "crates/matrix-sdk-ui/RUSTSEC-2026-0158.md",
+      "title": "Incomplete message edit validation in matrix-sdk-ui",
+      "patched": [
+        ">= 0.16.1"
+      ],
+      "unaffected": null,
+      "informational": null,
+      "withdrawn": null,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:N/I:H/A:N",
+      "aliases": [
+        "GHSA-h97m-27fx-42rx",
+        "CVE-2026-45057"
+      ]
+    },
+    {
+      "path": "crates/memmap2/RUSTSEC-2026-0186.md",
+      "title": "Unchecked pointer offset in crate `memmap2`",
+      "patched": [
+        ">= 0.9.11"
+      ],
+      "unaffected": null,
+      "informational": "unsound",
+      "withdrawn": null,
+      "cvss": null,
+      "aliases": []
+    },
+    {
+      "path": "crates/pin-utils/RUSTSEC-2026-0441.md",
+      "title": "`pin-utils` is unmaintained",
+      "patched": [],
+      "unaffected": null,
+      "informational": "unmaintained",
+      "withdrawn": null,
+      "cvss": null,
+      "aliases": []
+    },
+    {
+      "path": "crates/proc-macro-error2/RUSTSEC-2026-0173.md",
+      "title": "proc-macro-error2 is unmaintained",
+      "patched": [],
+      "unaffected": null,
+      "informational": "unmaintained",
+      "withdrawn": null,
+      "cvss": null,
+      "aliases": []
+    }
+  ]
+}
