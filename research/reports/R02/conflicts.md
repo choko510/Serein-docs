@@ -4462,20 +4462,20 @@ bad4e64549b64f65da63ecf7ac04e3824edd298b	1	style: apply rustfmt to i18n test and
 39c7c49bbcb1d6b642ff4ce066445d8bc56ff46d	1	fix(i18n): add Vietnamese strings for the native sign-in form	scanned	1	1	0	0	4cdd757bbcb260bc
 d3222e0ccb493d05ac42100df0990a4aa11afe83	1	fix(tray): exit on logout through the portal session monitor	scanned	6	6	0	0	d956a6b0f23de82a
 f72925e507db5aaf706f4db040cdbc8d627a0ab6	1	feat(gateway): identify and heartbeat as the desktop client does	scanned	16	16	0	0	3aa41cda28cfcab4
-c01b98864650d86ec8aeb632ff09fd67690de462	1	feat(extensions): SDK for plugin layouts and start screens (interface_ui, start_screen) (#1042)	pending					
-7aad1fad13d11e3e6ad5575b85f8a5657bc7834e	1	feat(keybinds): global single-key voice binds, navigation shortcuts and push-to-talk release delay	pending					
-f8b49a5681510ccf05f575d2d303bba636c74292	1	fix(ui): keep chat text selected while scrolling and scroll a selection drag	pending					
-9840ff456af7b712f0661e13059c09336e805900	1	feat(composer): open a staged image full size from its thumbnail (#1081)	pending					
-ee0c4b7ead8af73ab0b43fdac0ed6198244b5226	1	feat(voice): add native DeepFilterNet suppression with automatic selection	pending					
-e1d0cc5904844389c55cb1d01fdaf92700edf391	1	fix(forwards): show forwarded text in search and link each forward to its source	pending					
-10e128a850605e9edd96ccc906805dbe40496985	1	fix(camera): skip unsupported input-priority preset on macOS (#1080)	pending					
-80dfd1e13828bcf0c610e4810574406439215ca5	1	readme: grammar and repeated words (#1075)	pending					
-058e3357b251bf22f53fda4a387c22fd956790f9	1	fix(ci): add forward fields to demo search hits and the fuzz message fixture	pending					
-471f37e6f2131fc50f9c525b921eb650969fa723	1	fix(downloads): retry a reset download connection (#1109)	pending					
-ebdbf4ac50001bf6f6e509a41e4846faae2b8304	1	fix(attachments): star an animated webp attachment as a GIF (#1105)	pending					
-e2523b176844c736d05b36b5591d087654a4e66c	1	fix(video): accept WebM attachments on Linux (#1074)	pending					
-276fd9eb3e839bf562466555547048d3115053f6	1	docs: state the pins result slot's 256 KiB budget (#1102)	pending					
-4faf0af0c89f85e307dff66d64ab192982c3fc6d	1	fix(voice): keep the active AirPods output format on macOS (#1104)	pending					
+c01b98864650d86ec8aeb632ff09fd67690de462	1	feat(extensions): SDK for plugin layouts and start screens (interface_ui, start_screen) (#1042)	scanned	51	51	0	0	ab53c6c1752a333c
+7aad1fad13d11e3e6ad5575b85f8a5657bc7834e	1	feat(keybinds): global single-key voice binds, navigation shortcuts and push-to-talk release delay	scanned	12	12	0	0	744cb32c956735fe
+f8b49a5681510ccf05f575d2d303bba636c74292	1	fix(ui): keep chat text selected while scrolling and scroll a selection drag	scanned	11	10	0	1	
+9840ff456af7b712f0661e13059c09336e805900	1	feat(composer): open a staged image full size from its thumbnail (#1081)	scanned	24	24	0	0	af55906a87d3124
+ee0c4b7ead8af73ab0b43fdac0ed6198244b5226	1	feat(voice): add native DeepFilterNet suppression with automatic selection	scanned	32	30	2	0	
+e1d0cc5904844389c55cb1d01fdaf92700edf391	1	fix(forwards): show forwarded text in search and link each forward to its source	scanned	31	31	0	0	ebc64b5144e341b9
+10e128a850605e9edd96ccc906805dbe40496985	1	fix(camera): skip unsupported input-priority preset on macOS (#1080)	scanned	1	1	0	0	70d90b5dc2431801
+80dfd1e13828bcf0c610e4810574406439215ca5	1	readme: grammar and repeated words (#1075)	scanned	1	1	0	0	cdb95b79bc1e2970
+058e3357b251bf22f53fda4a387c22fd956790f9	1	fix(ci): add forward fields to demo search hits and the fuzz message fixture	scanned	2	2	0	0	5cfb6ad62bb4e14a
+471f37e6f2131fc50f9c525b921eb650969fa723	1	fix(downloads): retry a reset download connection (#1109)	scanned	1	1	0	0	5f4633c9efcbba06
+ebdbf4ac50001bf6f6e509a41e4846faae2b8304	1	fix(attachments): star an animated webp attachment as a GIF (#1105)	scanned	3	3	0	0	21fd4ec29cfab602
+e2523b176844c736d05b36b5591d087654a4e66c	1	fix(video): accept WebM attachments on Linux (#1074)	scanned	3	2	1	0	
+276fd9eb3e839bf562466555547048d3115053f6	1	docs: state the pins result slot's 256 KiB budget (#1102)	scanned	1	1	0	0	22a7fdfab4a66d8d
+4faf0af0c89f85e307dff66d64ab192982c3fc6d	1	fix(voice): keep the active AirPods output format on macOS (#1104)	scanned	2	2	0	0	4eae3268219d0e69
 ab3d9c270f55e7371e08386917b83ba2454d0713	1	fix(packaging): avoid build-host version floors in Arch dependencies (#1106)	pending					
 475315fc21d73c8b09d273f850f63dacabcedd7d	1	fix(composer): preserve draft undo checkpoints (#1108)	pending					
 3f7da1d481b8973c48f1b5b231072c96d33b2f7d	1	feat(ui): add friends to existing group DMs (#1100)	pending					
