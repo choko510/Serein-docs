@@ -1247,16 +1247,16 @@ pr	head	state	status	total_runs	run_id:name:event:conclusion
 40	ee03deee965b0208db27c0dd94de0def459cf8b9	merged	scanned	2	41401550330:Nix test build:pull_request:failure;41401550310:native-client:pull_request:failure
 41	7c21d2706f7762d05c0164ac0c6fcffbe0b7d140	merged	scanned	3	42482627305:native-client:pull_request:failure;42482627252:Nix test build:pull_request:failure;42482432092:Nix test build:workflow_dispatch:failure
 42	7c8cfa64ae22332d9fef7cc2dfe3dfe458c4a0cf	merged	scanned	2	42481782844:native-client:pull_request:failure;42481782861:Nix test build:pull_request:failure
-43	cafb61dfd96b6203459c0b1b0d3d3e7068b37bad	merged	pending		
-44	b490844ebfd4650a7082d497f1cee759803d62f8	merged	pending		
-45	15bce037e3e007a63aa70264815406fc0f5b145c	merged	pending		
-46	c85e506f957b852907c83fd61d1add6d1cade790	merged	pending		
-47	7f627a6e09c2541100dd92efdb9044d13d277ed8	merged	pending		
-48	552e5d8d3273ef430e5d965f837b2c8cd583d8cc	merged	pending		
-49	d6f2aecbadeec2aed561ee8b6ec9c3a790915e85	merged	pending		
-50	1b34841b1ea011d0c72e742f9e682c1cf3754b58	merged	pending		
-51	85c4199220d5817c776bdb41d2b82aa8944aee37	merged	pending		
-52	c562507e732b7055ec7d6d700289a14d9bb188c4	merged	pending		
-53	a9e551e4498f56c03e7017b66204707ea20b833f	open	pending		
+43	cafb61dfd96b6203459c0b1b0d3d3e7068b37bad	merged	scanned	3	42691681873:native-client:pull_request:failure;42691682224:Nix test build:pull_request:failure;42691681968:Linux packages:pull_request:success
+44	b490844ebfd4650a7082d497f1cee759803d62f8	merged	scanned	3	43901295288:Nix test build:pull_request:failure;43901295354:Linux packages:pull_request:success;43901295486:native-client:pull_request:failure
+45	15bce037e3e007a63aa70264815406fc0f5b145c	merged	scanned	2	43933359253:native-client:pull_request:cancelled;43933359003:Nix test build:pull_request:cancelled
+46	c85e506f957b852907c83fd61d1add6d1cade790	merged	scanned	3	44254359413:Linux packages:pull_request:cancelled;44254358081:native-client:pull_request:cancelled;44254358048:Nix test build:pull_request:cancelled
+47	7f627a6e09c2541100dd92efdb9044d13d277ed8	merged	scanned	2	44904232313:native-client:pull_request:failure;44904232324:Nix test build:pull_request:success
+48	552e5d8d3273ef430e5d965f837b2c8cd583d8cc	merged	scanned	3	45052165014:Nix test build:pull_request:success;45052165040:Linux packages:pull_request:success;45052164946:native-client:pull_request:failure
+49	d6f2aecbadeec2aed561ee8b6ec9c3a790915e85	merged	scanned	3	45589302557:Nix test build:pull_request:cancelled;45589302527:native-client:pull_request:cancelled;45589302731:Linux packages:pull_request:cancelled
+50	1b34841b1ea011d0c72e742f9e682c1cf3754b58	merged	scanned	3	45355853036:Linux packages:pull_request:success;45355853164:Nix test build:pull_request:success;45355853091:native-client:pull_request:success
+51	85c4199220d5817c776bdb41d2b82aa8944aee37	merged	scanned	3	45589204641:native-client:pull_request:cancelled;45589204626:Nix test build:pull_request:cancelled;45589204631:Linux packages:pull_request:cancelled
+52	c562507e732b7055ec7d6d700289a14d9bb188c4	merged	scanned	2	45560137150:native-client:pull_request:success;45560137068:Nix test build:pull_request:success
+53	a9e551e4498f56c03e7017b66204707ea20b833f	open	scanned	2	46121797767:Nix test build:pull_request:success;46121797786:native-client:pull_request:success
 ```
 <!-- pr-ci-ledger:end -->
