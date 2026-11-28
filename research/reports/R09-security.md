@@ -95,3 +95,9 @@ A/Bを優先。ライセンスはR06の承認までコード採用不可。性�
 ## Round 2 — 追加監査 (2026-11-28)
 
 [詳細証拠 E25–E55・経路別監査](R09/source-path-review.md) / [全ツリー比較・精査残量](R09/coverage.md) / [候補ソース台帳](R09/source-inventory.csv)。同じ固定HEADを使用。RustSec DBを固定し15 advisory IDを手動照合（D06）。NuSerein・Nivraのmerge-base取得。Nivraの主要transport call-siteとupdaterの別経路、NuSereinのfallback opt-in条件、SereinのNoStore限定、WASM grant実行境界、診断stderr経路、YapFast cache/署名更新を追加確認。28 findings（R09-19〜28追加）。初回の記述は履歴として保持、D06と追加報告を最新判定とする。全履歴/全行/全advisory/実行試験は未完了。外部投稿・実装・マージなし。IN_PROGRESSを維持。
+
+## Round 2 extension — dependency and supply-chain closure
+
+D07 now covers all 16 tracked Cargo.lock files, 267 unique RustSec advisories (entire pinned DB exact-name intersection, all retrieved), with machine-readable version ranges and identity correction. Root non-informational affected range counts Serein 1 / NuSerein 0 / Nivra 7 / dsrp 19 / YapFast 17; all Rust locks unique IDs 2 / 0 / 7 / 19 / 17. These are conditional version-range matches, not confirmed exploits or independent CVEs. Informational notices remain separate. No local Cargo runtime; cargo-audit/deny and target graph verification not run. See [dependency-security.md](R09/dependency-security.md#d07--all-tracked-rust-locks--full-name-matched-rustsec-metadata) and [advisory-results.csv](R09/advisory-results.csv).
+
+All 35 GitHub workflow files retrieved and static scan archived; 291 mutable external action refs, 6 full SHA refs and 7 local refs. E56–E62 in [supply-chain-audit.md](R09/supply-chain-audit.md). NuSerein and Serein CI audit but no explicit dedicated security job dependency in inspected release YAML; Nivra explicit audit gate; YapFast cargo-audit block commented. External rulesets, scripts and actual runs not proven. 37 findings total (R09-29–37 added, some overlap); 62 source evidence IDs plus dependency records. Do not promote R09 to EVIDENCE_READY before remaining source and offline validation. All changes are documents; no fixes, external posting or merge.

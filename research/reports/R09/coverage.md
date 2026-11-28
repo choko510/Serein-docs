@@ -31,3 +31,9 @@ Total blobs 12547; source/config candidates 3275; selected security-path invento
 | publication | DOCUMENTATION ONLY | draft PR, no external write or merge |
 
 Blockers: local shell GitHub DNS failure; cargo/cargo-audit unavailable; connector allows source reads but not execution or complete git checkout. Do not mislabel not-run as success. Scope includes all 8 requested topics but full audit not closed. R09 IN_PROGRESS; independent review R12 and accepted ADR still required. Continue on research/r09-security; do not change other task files.
+
+## Round 2 extended coverage update
+
+- Rust lock inventory and fixed DB exact-name candidate acquisition: COMPLETE for all 16 tracked Cargo.lock files; 267 IDs, 267 metadata records, 109 non-root matched occurrences. Version screen complete for stable versions, raw workspace-model collision corrected. Actual audit command, git/path provenance, target reachability, native and JS advisories remain PARTIAL.
+- GitHub Actions: all 35 workflow files (5480 lines) retrieved and line-scanned; evidence JSON and supply-chain-audit.md. Semantic workflow execution, referenced scripts, settings/rulesets, actual signed binaries and installer execution remain PARTIAL.
+- R09 findings 37. R09 IN_PROGRESS, not EVIDENCE_READY. Earlier ledger is historical where superseded by D07 and E56–E62.

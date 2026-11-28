@@ -43,3 +43,7 @@ PRごとに固定SHA/OS/toolchain/fixture seed/lock hash/advisory DB SHA、実�
 | G11-A | upstream fix lineage using fixed merge-base and HEAD, feature-off | security fix retained by source and regression test, or remove patch |
 
 Acceptance requires actual offline fixture results; not-run gates cannot be marked PASS. The candidate fixtures are plans only, not test execution or code changes.
+
+## D07/E56–E62 additions
+
+G09: enumerate every tracked Cargo.lock and every other lock type; pin advisory DB, source/registry identity, resolve vendor/git lineage, compare exceptions with no-exception baseline; do not count workspace-name collisions or withdrawn entries; separate informational unsound from vulnerability IDs. G10: release publish requires mandatory security checks for exact source+lock digests and artifact; all tag/dispatch/nightly routes, verify no mutable action references, minimal write permissions, signer/attestation, no stale CI success. G11: source patch provenance, not version label alone. Actual execution NOT RUN.

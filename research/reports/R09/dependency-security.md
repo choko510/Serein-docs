@@ -79,3 +79,44 @@ Database: [rustsec/advisory-db @ 3eebb903ba6c43f60c57dc0e15fa61eef06231d1](https
 - YapFast: crypto-bigint range affected, tract-nnef 0.23.10 meets patched range, memmap2 0.9.12 meets patched range. Informational entries remain. Its audit configuration and full pipeline are not established.
 
 The DB access blocker from Round 1 is partially resolved. Full audit still requires all lockfiles, complete advisory ranges, target graph, native SBOM, git/vendor source, exception-free run and reproducible report. No actual audit/deny run. Local shell cannot resolve GitHub DNS and has no cargo/audit binaries. Do not run untrusted build scripts without isolation. Prior hypothesis table remains historical; D06 supersedes it for these 15 root-lock comparisons.
+
+## D07 — all tracked Rust locks / full name-matched RustSec metadata
+
+D06 was restricted to 15 exception-related IDs. D07 expands to the **entire pinned advisory database tree**, exact crate-name intersection, all 16 tracked Cargo.lock files across the five repositories (5 root + 11 non-root). DB commit 3eebb903ba6c43f60c57dc0e15fa61eef06231d1, tree 2655 entries, recursive API truncated=false. Root lock packages: Serein 889, NuSerein 909, Nivra 914, dsrp 881, YapFast 1021 (4614 package occurrences). Non-root 551 additional occurrences. 267 unique advisory files across 141 matching crate names, all 267 fetched without metadata errors, 15 batches. Non-root matches 22 of the same 267 IDs, no additional IDs. Files:
+
+- [advisory-candidates.json](advisory-candidates.json): all root name matches, SHA, source and locked version.
+- [advisory-metadata/](advisory-metadata/): extracted advisory title, ranges, informational, withdrawn, aliases, CVSS when present, original pinned path. 267 unique records.
+- [advisory-results.csv](advisory-results.csv): 267 rows with per-repository aggregate and per-version/source results.
+- [nonroot-advisory-candidates.json](nonroot-advisory-candidates.json) and [nonroot-advisory-results.csv](nonroot-advisory-results.csv): all 11 non-root locks, 109 version/advisory/lock occurrences.
+
+### Root lock range-screening result
+
+| Repo | Non-informational affected IDs | Informational affected (raw) | Patched/unaffected range | Unknown (raw) | Withdrawn | Exact name absent |
+|---|---:|---:|---:|---:|---:|---:|
+| Serein | 1 | 5 | 131 | 0 | 4 | 126 |
+| NuSerein | 0 | 4 | 159 | 1 | 5 | 98 |
+| Nivra | 7 | 18 | 135 | 0 | 5 | 102 |
+| dsrp | 19 | 7 | 135 | 0 | 5 | 101 |
+| YapFast | 17 | 13 | 197 | 0 | 6 | 34 |
+
+Raw rows sum to 267 per repo. Range match is not reachability, runtime exploit or independent CVE count. Informational unsound findings (such as tokio AsyncFd) remain important; do not omit from remediation. D06 included informational unsound in its smaller affected-range count, whereas D07 separates them. **Zero non-informational range matches for NuSerein is not proof of no vulnerabilities.**
+
+### Source identity correction
+
+RUSTSEC-2020-0140 applies to a registry crate named model, not automatically to each client workspace's own model crate. Verified path manifests: [Serein/crates/model/Cargo.toml:1-L9](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/model/Cargo.toml#L1-L9), [NuSerein/crates/model/Cargo.toml:1-L9](https://github.com/MCShotty/NuSerein/blob/d63ec3b7055b6a122ea4df469e6c6be82c7fa4e3/crates/model/Cargo.toml#L1-L9), [Nivra/crates/model/Cargo.toml:1-L9](https://github.com/vitorhubdev/Nivra/blob/53f89bf4f7e2a64f3d57093ab505716ac163ae37/crates/model/Cargo.toml#L1-L9), [dsrp/crates/model/Cargo.toml:1-L9](https://github.com/projecthorizon993/dsrp/blob/f5a8dfec0dfbfd345ad94dac980251783d90ac61/crates/model/Cargo.toml#L1-L9); root manifests point at crates/model. Preserve raw evidence, disposition WORKSPACE_NAME_COLLISION (not applicable to local package identity). Corrected informational counts 4/4/17/6/13; NuSerein raw unknown becomes one source-identity rejection rather than unresolved version. No correction to the non-informational affected-range counts. Remaining nonregistry 24 root advisory/repo rows are nominally patched/unaffected, but source verification pending: vendored hpke-rs, git-pinned Matrix SDK, path tungstenite. Root manifest references [Serein/Cargo.toml:229-L235](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/Cargo.toml#L229-L235), [NuSerein/Cargo.toml:190-L203](https://github.com/MCShotty/NuSerein/blob/d63ec3b7055b6a122ea4df469e6c6be82c7fa4e3/Cargo.toml#L190-L203), [Nivra/Cargo.toml:284-L291](https://github.com/vitorhubdev/Nivra/blob/53f89bf4f7e2a64f3d57093ab505716ac163ae37/Cargo.toml#L284-L291), [dsrp/Cargo.toml:192-L201](https://github.com/projecthorizon993/dsrp/blob/f5a8dfec0dfbfd345ad94dac980251783d90ac61/Cargo.toml#L192-L201). No assertion that declared package version proves the patch is present.
+
+### All non-root lock results
+
+109 matched occurrences: 99 patched range, 6 affected range, 3 informational raw, 1 unknown raw. The 4 model entries are the same workspace-name collision. The six affected entries are one ID RUSTSEC-2026-0592 (url 2.5.8), in Serein and dsrp each of examples/extensions/Cargo.lock, extensions/Cargo.lock, fuzz/Cargo.lock. Scope may be development/test/SDK only; actual dependency graph and binary inclusion unproven. Do not add the six occurrences to distinct root IDs. Across all tracked Rust locks, unique non-informational matched IDs per repo: Serein 2 (root crypto-bigint + non-root url), NuSerein 0, Nivra 7, dsrp 19 (url already counted root), YapFast 17. All four other tracked lockfiles are .github/release/bun.lock (Serein/NuSerein/dsrp same blob 2d522e61a1c24ca85fd6ad8014141c36ab0ec8d0; Nivra 5ac269d5f34561454bf74482a0ea07c6f41af12a). JS advisories not covered by RustSec.
+
+### Remediation priority (version-screen findings)
+
+- Serein: crypto-bigint 0.5.5 and non-root url 2.5.8. Maintain upstream-first; narrow dependency patches and require crypto/SDK/fuzz tests.
+- NuSerein: nominally no non-informational matches; 4 informational notices and vendor/identity provenance still matter. Use targeted dependency changes, not lockfile wholesale copy.
+- Nivra: seven root IDs across cookie, crypto-bigint, libsqlite3-sys, pulldown-cmark, tract-nnef, url, zip. Unsound/informational exceptions separate. E.g. inspect cookie feature/call site, SQLite build/source, Markdown flags, archive extraction and parser reachability. Existing exceptions not remediation.
+- dsrp: 19 root IDs, including crypto-bigint/ctutils, cookie, SQLite, Markdown, QUIC, TLS trust family, url and zip. Require all matched ranges re-evaluated before taking older dependency graph.
+- YapFast: 17 root IDs, including crypto-bigint, libcrux family, SQLite, ZIP and rsa. Matrix/Discord feature reachability distinct. Prefer isolated performance or update design imports over its dependency graph.
+
+### Method and reproducibility limitation
+
+The connector retrieved metadata from pinned files; a conservative JS SemVer screen used comma AND within each version requirement and OR across patched/unaffected lists, numeric stable versions, explicit inequality/exact/caret/tilde/wildcard comparators. Pre-release input or unrecognized syntax is UNKNOWN, not treated safe. Patched and unaffected ranges evaluated before informational and affected classification; withdrawn recorded separately. This was a custom static screen, not the actual RustSec crate or cargo-audit; independent reproduction with cargo audit, DB commit, all target features, actual sources and cargo tree is mandatory. No build, fuzz, external services or exploits executed. Full RustSec metadata collection and exact-name lock version screening are complete at this snapshot; native libraries, Bun/JS, vendor backports, transitive feature reachability, yanked checks and runtime/CI results remain open.
