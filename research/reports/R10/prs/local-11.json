@@ -1,0 +1,126 @@
+[
+  {
+    "repo": "projecthorizon993/Serein",
+    "count": 1,
+    "items": [
+      {
+        "number": 1,
+        "title": "Make OLED the default preset and add a local entitlement override",
+        "state": "open",
+        "merged_at": null,
+        "head": "c3524ebd5e73086090751a90444e7673850b1fc7",
+        "head_repo": "projecthorizon993/Serein",
+        "url": "https://github.com/projecthorizon993/Serein/pull/1"
+      }
+    ]
+  },
+  {
+    "repo": "ELUSlVE/Serein",
+    "count": 0,
+    "items": []
+  },
+  {
+    "repo": "oAnshull/Serein",
+    "count": 2,
+    "items": [
+      {
+        "number": 2,
+        "title": "fix(ui): align message and channel spacing",
+        "state": "open",
+        "merged_at": null,
+        "head": "7c9fa0917b868b01f7584e9b46f5e7626c2ed05f",
+        "head_repo": "oAnshull/Serein",
+        "url": "https://github.com/oAnshull/Serein/pull/2"
+      },
+      {
+        "number": 1,
+        "title": "feat(ui): render Discord role gradients",
+        "state": "closed",
+        "merged_at": null,
+        "head": "1dab498b744e65d2f616edb2567ef02da903c419",
+        "head_repo": "oAnshull/Serein",
+        "url": "https://github.com/oAnshull/Serein/pull/1"
+      }
+    ]
+  },
+  {
+    "repo": "BryanZaneee/Serein",
+    "count": 0,
+    "items": []
+  },
+  {
+    "repo": "sk3lt0r141/Serein",
+    "count": 1,
+    "items": [
+      {
+        "number": 1,
+        "title": "feat(screen): preserve native ultrawide screen sharing",
+        "state": "open",
+        "merged_at": null,
+        "head": "d70b99d9211f2fa101905ac065de5324c18a9e79",
+        "head_repo": "sk3lt0r141/Serein",
+        "url": "https://github.com/sk3lt0r141/Serein/pull/1"
+      }
+    ]
+  },
+  {
+    "repo": "MCPEngu/Serein",
+    "count": 0,
+    "items": []
+  },
+  {
+    "repo": "blacktoz/Serein",
+    "count": 0,
+    "items": []
+  },
+  {
+    "repo": "KirobotDev/Serein",
+    "count": 0,
+    "items": []
+  },
+  {
+    "repo": "jaggedsoft/Serein",
+    "count": 0,
+    "items": []
+  },
+  {
+    "repo": "bangtony/Serein",
+    "count": 0,
+    "items": []
+  },
+  {
+    "repo": "MalinoizXD/Serein",
+    "count": 0,
+    "items": []
+  },
+  {
+    "repo": "kevinmel2000/Serein",
+    "count": 0,
+    "items": []
+  },
+  {
+    "repo": "amdelulu/Serein",
+    "count": 0,
+    "items": []
+  },
+  {
+    "repo": "fasteteg/Serein",
+    "count": 0,
+    "items": []
+  },
+  {
+    "repo": "invokestring/Serein",
+    "count": 0,
+    "items": []
+  },
+  {
+    "repo": "ItsPotatoTime/Serein",
+    "count": 0,
+    "items": []
+  },
+  {
+    "repo": "Xylzlol/Serein",
+    "count": 0,
+    "items": []
+  }
+]
