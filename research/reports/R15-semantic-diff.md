@@ -15,7 +15,7 @@
 - dsrp: [固定ソース](https://github.com/projecthorizon993/dsrp/tree/f5a8dfec0dfbfd345ad94dac980251783d90ac61) `f5a8dfec0dfbfd345ad94dac980251783d90ac61`
 共通祖先はR02 d9d87471f0ea2190da3f90db815e115045461703、R03 56ad4471ab81fd2003f19e1feb5880b18da89a0c、R04 0d9c677229d525b22d56af4cdbd765da5708d8e0 の既存報告値。独立Git merge-baseで3件とも再確認済み。R10の追加forkは選択証拠のみ、全fork censusはR14。Nu PR #53 openの17 commitは固定main台帳外でありこの1196に混ぜない。
 
-## 台帳の整合と限界
+## 初回台帳の整合と限界（後続分類で更新）
 
 | fork | 元commit行 | SHA重複 | patch欠落出現数（既存台帳） | 部分patch出現 | 上流SHA完全一致 | 選択判定行 | 未分類候補 |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -41,7 +41,7 @@
 ## 成果物・証拠
 - [change-groups.csv](R15/change-groups.csv): 契約候補、候補行数、推奨比較先、hook/依存、必要試験。上流への移植行数は未計測。
 - [commit-to-feature.csv](R15/commit-to-feature.csv): 全1196行を元SHA/親/既存台帳へリンク。元台帳のハッシュはGit patch-idではない。
-- [equivalence-matrix.csv](R15/equivalence-matrix.csv): 55比較記録（うち31はR04継承）。同一機能数ではない。
+- [equivalence-matrix.csv](R15/equivalence-matrix.csv): 76比較記録（うち31はR04継承）。同一機能数ではない。
 - [supersession.csv](R15/supersession.csv): 7追跡関係（候補含む）。
 - [port-candidates.md](R15/port-candidates.md): 比較優先順・低侵襲性・テスト。
 - [git-evidence.py](R15/git-evidence.py): 完全履歴での再現取得用。GitHub Actionsで2回success。
@@ -84,3 +84,20 @@ R11は同じ契約を一機能として比較、R12は未判定行や反証を�
 AST/逆遷移/現行HEAD比較の補足CI: [46169415011](https://github.com/choko510/Serein-docs/actions/runs/46169415011)（結果未確認）。
 
 全27重複群60行のSHAとpath数、親子blob遷移完全一致フラグをgit-patch-matches.csvに固定。歴史的重複を表すだけで、後続修正や現行機能の等価性は未確定。
+
+### OTHERの残存一覧（13件）
+- NuSerein [325314fa](https://github.com/MCShotty/NuSerein/commit/325314faf85c51bf9b8276f265b762bfc622fb71): Merge latest ViceVerse-cz/Serein main into fork (merge)
+- NuSerein [463537ba](https://github.com/MCShotty/NuSerein/commit/463537ba9fa137cc3e82f5ca6f559ab869c61321): Merge branch 'feat/application-command-parity' into integration/desktop-parity-20261017 (merge)
+- NuSerein [9cce6cf9](https://github.com/MCShotty/NuSerein/commit/9cce6cf910320ae44f70874c9159587cb6190866): Merge branch 'feat/desktop-media-parity' into integration/desktop-parity-20261017 (merge)
+- NuSerein [4329ed3d](https://github.com/MCShotty/NuSerein/commit/4329ed3d2a7a1dca80b324666bc3e4616b168f4b): Merge branch 'feat/desktop-media-parity' into integration/desktop-parity-20261017 (merge)
+- NuSerein [bb299969](https://github.com/MCShotty/NuSerein/commit/bb299969719c8a1394c008be32961e8ba7068004): chore(integration): refresh delivered parity inventory (merge)
+- NuSerein [4a63bd46](https://github.com/MCShotty/NuSerein/commit/4a63bd46de4a59c52540e16aaead5ab6ab734cdf): perf(core): skip edit-only lookups when no edit is pending (rust_paths_only)
+- Nivra [612eee64](https://github.com/vitorhubdev/Nivra/commit/612eee647c259c2f4f91c5729ce1b0d0176c923f): merge fix/audit-model-bounds into main (R20) (merge)
+- Nivra [87e272ea](https://github.com/vitorhubdev/Nivra/commit/87e272eaf7befc646f8872965568c6eff592ce4a): merge fix/audit-platform-tooling into main (R20) (merge)
+- Nivra [eefb1c4d](https://github.com/vitorhubdev/Nivra/commit/eefb1c4d6da1e6e0bed91397cc135a57730ad4eb): merge fix/audit-state-wipes into main (R20) (merge)
+- Nivra [ebe92fcf](https://github.com/vitorhubdev/Nivra/commit/ebe92fcf3de5ca497e8773e261d85c2d8104b168): merge fix/audit-transport-session into main (R20) (merge)
+- Nivra [56c34398](https://github.com/vitorhubdev/Nivra/commit/56c34398ee73a1da95d3f39c0f6e923db4bcc95f): merge perf/audit-hot-paths into main (R20) (merge)
+- Nivra [8df5f354](https://github.com/vitorhubdev/Nivra/commit/8df5f35462829dcefb681da7c20c86e6c838850f): merge fix/audit-critical-panics into main (R20) (merge)
+- dsrp [4d3087fc](https://github.com/projecthorizon993/dsrp/commit/4d3087fc9c4fb0d2523a9cf2514a934349444cd3): Log why a rejected request failed (rust_paths_only)
+
+全27 stable patch-id群の54 fork memberと6 upstream memberをSHAで追跡し、fork台帳にgroup IDを追加。内部重複21群をequivalence-matrixへ追記。same patchは後続のrevert・再適用・mergeで意味が変わり得るため、現行機能と同一とはしない。
