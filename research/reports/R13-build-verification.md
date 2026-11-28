@@ -1,6 +1,6 @@
 # R13 — Cross-project Build and Runtime Verification
 
-Status: **IN_PROGRESS / BLOCKED for executable build/runtime; no independent build/test success claimed.** Observed 2026-11-29 JST. Docs base c321cce7e4d43b47a4ad2f8b11134ea1d1dadfec. R13 branch only. No external repo writes, production implementation, or merge.
+Status: **IN_PROGRESS / partial independent evidence.** Observed 2026-11-29 JST. Docs base c321cce7e4d43b47a4ad2f8b11134ea1d1dadfec. R13 branch only. No external repo writes, production implementation, or merge.
 
 ## Inputs
 Read README, AGENTS, charter, upstream strategy, research README, template; inspected all ten report PRs and their primary reports (selected relevant sections, not all attachments). All ten were open at observation. Pinned references:
@@ -31,7 +31,7 @@ The R01–05, R06, R08, R09 fixed identities agree. Toolchain declarations are n
 - INDEPENDENT_TEST: a new R13 run against verified unmodified source, with command, toolchain, runner, run/job/attempt, exit status and logs. Pending rows are deliberately not PASS. No run IDs or test counts invented.
 - Local environment probe: git 2.47.3 available; cargo, rustc, docker absent; git ls-remote Serein failed DNS (Could not resolve host: github.com).
 - [build matrix](R13/build-matrix.csv), [test results](R13/test-results.csv), [failure analysis](R13/failure-analysis.md), [reproduction guide](R13/reproduction-guide.md).
-- Workflow `.github/workflows/r13-source-preflight.yml` is scoped to the R13 push branch. It checks out no management repo and never executes upstream workflows/build scripts/tests. It retrieves exact source and validates root lock identity and attempts check-only rustfmt after installing the declared toolchain. Logs are uploaded as artifacts. Native builds remain blocked pending executable dependency review and an isolated test runner. Workflow itself has not yet been observed running at report creation.
+- Workflow `.github/workflows/r13-source-preflight.yml` is scoped to the R13 push branch. It checks out no management repo and never executes upstream workflows/build scripts/tests. It retrieves exact source and validates root lock identity and attempts check-only rustfmt after installing the declared toolchain. Logs are uploaded as artifacts. Native builds remain blocked pending executable dependency review and an isolated test runner. Initial workflow validation failed before jobs (run 46168673055); runner paths fixed. Corrected run 46168700815 completed 5/5 successfully.
 
 ## Historical findings
 
@@ -44,3 +44,19 @@ The R01–05, R06, R08, R09 fixed identities agree. Toolchain declarations are n
 | YapFast | 2137 nextest pass, 137 skipped; fake 92 pass including 1 flaky, 1 skipped; nightly Linux/Windows success | Worker fixture failure must remain visible; GPU/hardware not demonstrated |
 
 All requested independent native target/feature combinations are tracked, including macOS x64/ARM64 separately. Upstream macos-latest architecture not inferred. R11/R12 must not treat R13 as EVIDENCE_READY or choose a release baseline from this report alone.
+
+## Independent execution update — 2026-11-29 JST
+
+[Run 46168700815](https://github.com/choko510/Serein-docs/actions/runs/46168700815): five source/lock identity and format-only jobs PASS, five artifacts confirmed. The workflow requires zero fmt exit and unchanged source. No native build is implied.
+
+| Project | Job | Artifact | Root packages / registry / missing checksum |
+|---|---:|---:|---:|
+| Serein | 141051967033 | 15272865768 | 889 / 850 / 0 |
+| NuSerein | 141051967196 | 15273235340 | 909 / 875 / 0 |
+| Nivra | 141051967273 | 15273215032 | 914 / 881 / 0 |
+| dsrp | 141051967260 | 15272374318 | 881 / 850 / 0 |
+| YapFast | 141051967329 | 15273010391 | 1021 / 992 / 0 |
+
+Root dependency lock acquisition review: all registry entries have 64-digit checksum; only crates.io registry and fixed GitHub Git refs (egui, btls, wreq, wreq-util, DeepFilterNet, const_panic, matrix-rust-sdk, matrix-rust-rtc) observed. Non-vendor build scripts fetched and screened for subprocess, file, native compiler and download paths; NuSerein FFmpeg recipe reviewed for source URLs/checksums and native prerequisites, not full execution closure. Transitive code remains untrusted, not an audited safe dependency set.
+
+Added scoped Linux build workflow with a network-enabled locked fetch stage (no compilation), then offline non-root Docker execution, no capabilities, no Docker socket, source/toolchain read-only, no account credentials, bounded resources. Docker base image digest and apt inventory recorded per job, not predetermined immutable apt snapshot. NuSerein tests only model/client-core/discord-gateway; full native remains BLOCKED on pinned FFmpeg. Other four attempt workspace build/test/doc/clippy/release. This is a new isolated experiment, not full upstream CI parity. Source/network isolation is enforced at container boundary, not a claim of complete dependency semantic review. Runtime hardware, fake Discord, SDK, replay/fuzz/soak, other OS native runs remain pending. Results must be collected from completed run artifacts before claims of native PASS.
