@@ -28,3 +28,8 @@ OS権限: loopbackと通常UDPで構築。管理者権限不要という設計�
 P0 (未証明の保証): host所有のHTTP/Gateway/UDP/voice session/embedded webview/extensionの全egress inventory、scope分類、route変更のbarrier、古い接続の停止を確認。in-flight DNS/TCP/UDP/HTTPが切替後に直接送信しないことを合成loopback試験で立証。直接接続はユーザーが明示的に選んだ非保護scopeのみ。保護中の故障は拒否、reserveも同scope。DNS bootstrapを明示し、無効化の確認・credentials削除・session restartを設計。endpoint DNS、OS DNS、IPv6、proxy失敗、disconnect、rekey、timeout、poison、同時Apply、cancel、startup crashを検証。特定のサービス制限の回避は非目標。
 P1: DNS固定resolver、秘密のコピー、keyring部分書込、queue/buffer上限、CPU idle wakeup、長時間rehandshake/UDP負荷。期限・容量・cancel・所有権の契約を作る。
 提案: A: engine/inlet/DNS; B: route policy adapter, keyring adapter; C: host hook REST/Gateway/voice+stream UDP/media、session retirement。追加の汎用拡張層は作らない。feature offは起動前に明示選択、保護セッションを自動directに降格しない。撤回はプロファイル削除、再接続、hook削除を試験してから。PR [#136](https://github.com/vitorhubdev/Nivra/pull/136) はclosed unmergedだがHEAD実装あり。PR報告の試験・実provider結果を再検証していない。実Discord利用なし。
+
+
+## 第2次精査追補
+
+[詳細監査 §2](deep-audit.md) に固定SHA・行証拠とP0/P1候補を追加。起動マーカー参照失敗をfalse扱いするstartup_enabled、epoch検査後のsend競合、子session終了確認、UDP関連付け、DNS応答照合、設定書込失敗、PSK寿命、canaryを採用前に検証。CompleteのWebView/updater/catalog等の明示対象外を全通信保護と誤認しない。実packet capture・障害fixtureは未実施。

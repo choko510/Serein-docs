@@ -12,3 +12,8 @@ PR #64 crossfade、#69 jitter/rekey、#72 deadline follow-up、#97 bounded auto-
 [固定SHAの内部監査文書](https://github.com/vitorhubdev/Nivra/blob/53f89bf4f7e2a64f3d57093ab505716ac163ae37/docs/streaming-performance-audit-1.0.22.md#L7-L79) はH.264/Opus、Windows CPU readback→変換→encode、hidden software decode conversion削減を説明 (DOC, 2026-10-29, 未実測)。ハードウェアdecode/encode全分岐は未検証。GPU native zero-copyは別課題。NuSereinのstream_sync/video_bitstream/denoiseパスは確認、Sereinにもstream_syncあり（tree確認）。実装比較はR02/R01と共同。
 ## 移植案
 PiP B/C（viewport adapter）、複数視聴 C/D（上流が同等機能を持つなら不要、なければsession registryのみ）、visibility C（差分テスト）、音声B（既存上流processor接口）、DAVE/transport C（安全fixのみ独立）。off時に追加worker/texture/modelが残らないこと。1/2/4 streams 1080p60、表示/非表示/PiP/minimized/終了後60秒、private bytes/working set/VRAM/CPU/p95 frame latency/audio underrunを5回、上流比較。RAM/VRAM数値未取得。ライセンスは workspace MIT/Apache、model/vendor別監査R06。
+
+
+## 第2次精査追補
+
+[詳細監査 §3](deep-audit.md)。同時watchは最大4、streamごとのtexture・pending/lives・primary切替あり。共有visibility flagによりPiPのみ表示時も他streamに処理が残る可能性。software H264はRGBA変換省略、hardwareは別経路。上流I420/SizedTexture系と整合するadapterを先に検証。#50/#51/#52/#69には上流同等部分がある。1.0.23候補CIはDeepFilterNet E0310で失敗、回帰試験skip。性能・品質実測なし。

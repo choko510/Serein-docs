@@ -55,3 +55,10 @@ Nivra は独自履歴477件、Serein 側604件、NuSerein側952件。比較API�
 [Cargo.toml:6–10](https://github.com/vitorhubdev/Nivra/blob/53f89bf4f7e2a64f3d57093ab505716ac163ae37/Cargo.toml#L6-L10) は MIT OR Apache-2.0。BoringTun BSD-3-Clause、smoltcp 0BSD の notice パス存在。ライセンス本文・モデル・vendor/配布物の全監査は R06。lockfile、SBOM、cargo audit/deny、nextest、feature-off、同期replay、実測は not run。PR #136の試験報告は報告者の主張であり現HEADの実行結果ではない。
 ## 未解決・引継ぎ
 R01/R02/R06/R07/R08/R09/R11へ: patch-id、range-diff、全477 patch と138 PRの意味分類、後続修正・重複・上流取り込み、未分類46件、全egress、PiP複数視聴 lifecycle、ライセンス、実測を解消してからEVIDENCE_READY。現時点は IN_PROGRESS。実装・マージ・外部書き込みなし。
+
+
+## 第2次精査（2026-11-28）
+
+[詳細監査](R03/deep-audit.md) が旧暫定取得範囲を更新する。477/477コミット・138/138 PRの実ファイル差分を取得・機械走査、ページ上限を補完。925変更パスの最終blob照合、604/952比較先履歴、Cargo.lock比較、egui vendor差分、候補CIの失敗ログを追加した。全hunkの意味レビューと実機検証は未完。IN_PROGRESSを維持。
+
+最優先はPROTECTの起動マーカー参照エラーをfalseに潰す経路（P0候補）、切替世代と送信終了の保証、Completeの明示的対象外。映像は4同時視聴を確認したが、PiP時の全stream共有visibilityは性能課題候補。#70/#127/#126は上流の局所修正候補。1.0.23候補CIはE0310で失敗し、現行HEAD全体の失敗とは区別する。上流保持・独立crate優先の方針は変更しない。
