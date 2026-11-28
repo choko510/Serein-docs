@@ -65,3 +65,5 @@ H（90日全path上位10%）はまだUNKNOWN、選択10件の順位で代替し�
 
 direct churnは追加ファイルへ既存コードを移動した場合、rename前後のoriginを追い実質変更を併記。独自crateの総LOC、依存数、binary/resource増加、release artifact数、API/ABI surface countも別計測。単なる行数削減のためのprivate facade追加を拒否。初期60/120分のactive修正閾値は今回の数msのGit操作から校正しない。実保守者の作業時間、再実行、CI待ち、失敗/撤回を別記録する。security lagが閾値超過する場合は派生機能freezeと最小安全なupstream releaseを優先する。
 
+## 第3次校正 — 実上流全path集計
+[第3次実証](verification/actions-evidence.md) の実ログ/検証済みZIPに基づき、90日Hは244/2440 paths（first-parent、nonmergeとも）。試験候補のP=4、共通1=25%で警戒。2区間のreplayは全6patch成功、競合修正0分。ただし単純probeのみで、60/120分の閾値校正や実機の性能合格を意味しない。実装選定後に同じ算出方法で再測定し、rename/関数レベルは別指標として記録。

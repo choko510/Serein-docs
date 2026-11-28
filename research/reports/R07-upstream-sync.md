@@ -1,6 +1,6 @@
 # R07 — Upstream-first Maintainability Architecture
 
-- 状態: IN_PROGRESS / 第2次精査・実ハンク投影試験追加、完全上流 replay 未完了。採用・実装・マージ未承認。
+- 状態: IN_PROGRESS / 第2次精査・実ハンク投影試験追加、実上流 Git replay 2区間成功・契約試験未確定。採用・実装・マージ未承認。
 - 観測日: 2026-11-28 JST / R07 調査担当
 - 設計 repo: [main 固定 SHA c321cce7e4d43b47a4ad2f8b11134ea1d1dadfec](https://github.com/choko510/Serein-docs/tree/c321cce7e4d43b47a4ad2f8b11134ea1d1dadfec)
 - 上流: [ViceVerse-cz/Serein main 6d1fa13f776545492a0250ca3973c54890d8a286](https://github.com/ViceVerse-cz/Serein/commit/6d1fa13f776545492a0250ca3973c54890d8a286)、観測時の最新 HEAD (2026-11-27 16:05:36 UTC)。
@@ -98,3 +98,5 @@ stack manifest が自身のcommit SHAを含むと自己参照になる。stack/l
 
 設計項目は7文書すべて記述、静的実証を追加。完全な実上流replay 2回、各OS build/test、feature-on/off、R06/R09承認、R08同条件実測、実修正時間が未達。EVIDENCE_READY/採用確定/merge-readyは主張しない。
 
+## 第3次精査（GitHub Actions）
+実上流の履歴取得・2区間3patchずつのreplay・Git tree rollback・90日全path集計を完了。非マージ1196 commits、2440変更path、6/6 replay成功、競合0、修正0分（競合修正のみ）。[第3次実証](R07/verification/actions-evidence.md) に固定run/job/ZIP digest・patch SHA・scopeを記録。R07の実上流clone NOT_RUN、90日全path未取得、実replay未実施との旧記載は歴史的観測に読み替える。ビルド/機能on-off・SDK host・依存監査・反復性能は実行結果確認まで未確定。研究用workflowを追加（利用者承認済み）、本家・main・実装repoに変更なし。状態 IN_PROGRESS。

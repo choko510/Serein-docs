@@ -155,3 +155,5 @@ Linux/Git 2.47.3。使い捨てrepoで U0→old main (独自patch)、U0→U1→c
 
 完全clone/replayが環境上BLOCKED、実build/OS試験/SDK機能on-off/実修正工数/benchmark/rollback dataはNOT_RUN、他担当もDraftでR06/R09 release blockers未解消。実ハンク投影は前版の完全合成fixtureより具体的な反証だが、Phase 1前の実上流2回replayの代替にはならない。
 
+## H. 第3次精査（実上流 GitHub Actions）
+従来のclone制限はActions上で解消。actual upstream replay 2区間×3 patch PASS、90日全path集計PASS、Git tree rollback PASS。証拠は[第3次実証](verification/actions-evidence.md)。旧NOT_RUNは当時の記録。契約・ビルド・性能・安全性は別jobの結果を要求。
