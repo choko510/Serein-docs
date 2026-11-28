@@ -20,3 +20,9 @@
 ## 上流同期ゲート
 
 既存SDK API差分を検出、固定HEADと次のHEADでadapter契約fixture、feature-off比較、patch count/直接変更ファイル/競合と工数、リプレイ2回。上流同等は独自patchを削除。Serein-docsの警戒線（30ファイル/2000行、遅延7日）を超える場合はADR。新規hookがセキュリティ更新をブロックするなら無効化・撤回。実測/実装なし。
+
+## 今回の反証から決める境界
+
+上流に同等のExpandedRolesと静的タイピング機能があるため、これらの独自設定を追加しない方向を優先。既存composerとchannel-listのタイピング表示、詳細ダイアログとインラインavatarは別契約。feature IDを表示名から独立させ、入力/対象/出力/権限/既存APIを定義する。
+
+clipboard/menu、timestamp/markdownの純粋表示変換、候補フィルタリングを最初の低侵襲fixtureとする。保存値はアカウントまたはウィンドウの明示スコープでimmutable snapshotとして渡す。process-global flagと毎frameの重複処理を抑制する。対象範囲の広いUI追加はhookを追加する前に上流へ設計提案する。外部通信・管理操作・音声追加はR08/R09、ライセンス由来はR06の審査に従い、SDK未対応は直ちに内部API公開の理由としない。

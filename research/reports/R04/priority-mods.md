@@ -12,3 +12,9 @@
 | 除外 | entitlement/hidden channel、監視logger、Spotify制限回避、権限回避 | reject | 正規権限・ユーザーのプライバシー、回避なし |
 
 各候補は上流既存性・仕様一致・テスト・設定永続化・権限・ライセンス・同期コストを確認してから個別ADR。名前による分類のみの外部候補を採用決定しない。先に薄いadapterと既存SDKだけで成立する代表3件を検証し、上流同期2回を通す。全候補の個別機能評価は未完。
+
+## 追加精査後の順序
+
+P0にAlwaysExpandRolesを追加（上流に機能・テストあり）。静的タイピングとchannel-list typingは別物なので後者は独立要求の再検討。WhoReacted、RevealAllSpoilers、ImageFilenameはカタログと仕様の不一致があり、初期実装から外す。read-allは既存操作・確認UI・部分失敗の確認まで延期。4Kは性能審査に移管。CopyStickerLinksは現行Vencord由来を証明できないため由来を再調査し、独立要件として扱う。
+
+外部491 blobの字句分類結果は937行台帳に統合。341 native再実装レビュー、118 capability/policyレビュー、17 SDK/nativeレビュー、15 hold。数値は実現性確定件数ではない。優先候補の証拠receipt・機能契約・license・upstream equivalent・侵襲度をレビューし、実装開始の承認を個別に得る。未検証のBetterDiscord名だけで順位を上げない。

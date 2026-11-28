@@ -26,3 +26,11 @@ run.mjs は status/verify/propose/scaffold/regenerate を仲介。AGENT_PLAN.md 
 7. CI: PR required job（変更パス対象）、scheduleでは新規source inventory差分だけreport、pinned action/deps、read-only token、ネットなしfixture、Windows/Linux、feature-off baseline、同期候補で再検証。個別Mod失敗を全機能の不可用にしない。自動マージなし。
 
 成果物は lock.json, inventory.jsonl, capabilities.json, evidence receipts, decision manifest, deterministic catalog。実装コードのライセンスは別審査。実行未検証。R07で2回のreplay比較、R09で権限・sandbox試験、R06でprovenanceを確認。
+
+## 監査結果から追加する受入基準
+
+- 550 source paths / 491 blobsをfixtureにし、blob共有は取得の重複排除にのみ使う。名前衝突や異なる依存グラフを同一Modにしない。core/target suffix/renamed/deletedを保持し、実AST出力と候補パスとの差を明示。
+- evidence receiptの段階: INVENTORIED → SOURCE_READ → CONTRACT_REVIEWED → CODE_OBSERVED → TEST_EXECUTED → MEASURED。policy rejectは別軸で永続化、unknownやnot runを成功に昇格させない。ライセンス不明の候補は実装生成前に停止。
+- 31 dsrp claimを回帰fixtureにする。特にAlwaysExpandRoles、WhoReacted、TypingIndicator、RevealAllSpoilersは同名だが仕様の異なる負例。CopyStickerLinksのように対応source欠落も許容し、由来を捏造しない。
+- 設定10件はUI→保存→再起動→挙動→offで基準一致を一連のfixtureにする。設定名のみ存在、保存経路切断、hook no-op、全windowへの漏洩、誤った証拠SHA、入力件数増減で検証が必ず失敗するようにする。
+- CIは実装PRと上流同期PRで同一ゲートを適用。scheduleは候補情報更新だけ。調査段階ではこのharnessの実装や実行は行わない。

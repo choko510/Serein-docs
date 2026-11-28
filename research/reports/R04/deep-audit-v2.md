@@ -13,3 +13,7 @@ Generator-aligned inventory replaces earlier raw directory counts: 174 Vencord +
 ## License handoff
 
 Vencord/Equicord root LICENSE GPL-3.0; source headers can specify GPL-3.0-or-later. Serein/dsrp Cargo.toml MIT OR Apache-2.0. BetterDiscord framework LICENSE Apache-2.0, not blanket license for independently published store plugins. Do not copy code/descriptions/assets; independent implementation, license and attribution gate, R06 decision before distribution. All URLs pinned in generator-aligned-inventory.md. No final license decision.
+
+## Revision 3
+
+All 491 distinct external entrypoint blobs fetched and SHA-matched, 550 paths joined, integrated 937-row catalog. See coverage-stats.json and R04-dsrp.md. This supersedes earlier inventory scope; all dependency/semantic/runtime caveats remain.
