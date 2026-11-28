@@ -45,6 +45,5 @@ SINCE=2026-08-29T16:05:36Z、Hの到達可能履歴。first-parent + first-paren
 
 候補の既存変更path P=4, H∩P=1 (session-cache/src/lib.rs)、overlap=25%（双方の集計で一致）。警戒上限。新規pathを分母に混ぜない。90日母集団は明示した2モードで取得済み。差分のrename追跡・関数単位は未実施。
 
-## 実行中・未達
-
-4 OSの契約/ビルドの結果は history 成功時点で未確定。別の追加SDK/依存監査/性能ジョブを用意。全ゲートがPASSでない限り EVIDENCE_READY/merge-ready としない。R08ネイティブGUI/GPU/audioの同条件実測、R09の全機能権限・実配布・profile rollback、R06の素材/モデル配布ライセンス判断はこの研究用probeの範囲外/別途必要。GitHub ActionsはホストされたVMでありWindows実機やGPUを保証しない。今回の設計成果は調査用、採用未決定。
+## 後続調査
+旧runは完了し、history PASS、4 OS contracts FAIL、追加SDK/perf/audit PASS。詳細と新しい修正runは [R07-B failure investigation](r07b-contract-failure.md) を参照。この文書の旧候補SHA/overlapは歴史的証拠。

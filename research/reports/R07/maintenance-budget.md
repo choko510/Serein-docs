@@ -67,3 +67,6 @@ direct churnは追加ファイルへ既存コードを移動した場合、renam
 
 ## 第3次校正 — 実上流全path集計
 [第3次実証](verification/actions-evidence.md) の実ログ/検証済みZIPに基づき、90日Hは244/2440 paths（first-parent、nonmergeとも）。試験候補のP=4、共通1=25%で警戒。2区間のreplayは全6patch成功、競合修正0分。ただし単純probeのみで、60/120分の閾値校正や実機の性能合格を意味しない。実装選定後に同じ算出方法で再測定し、rename/関数レベルは別指標として記録。
+
+## R07-B 変更コスト補正
+試験fixtureの追随が必要となり、既存変更pathは4→6、hotspot交差1→2、33.3%（暫定上限25%を超過）。replay-bench main rank182/183、soak rank249、cache lib rank66。新規path除外。Git競合0でも契約調整と試験コストが生じる実例。上流既定値500と派生450は別契約で、単純なSDK/独立crateより高侵襲。採用前にADRで再評価。

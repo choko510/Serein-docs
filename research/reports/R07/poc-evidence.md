@@ -157,3 +157,6 @@ Linux/Git 2.47.3。使い捨てrepoで U0→old main (独自patch)、U0→U1→c
 
 ## H. 第3次精査（実上流 GitHub Actions）
 従来のclone制限はActions上で解消。actual upstream replay 2区間×3 patch PASS、90日全path集計PASS、Git tree rollback PASS。証拠は[第3次実証](verification/actions-evidence.md)。旧NOT_RUNは当時の記録。契約・ビルド・性能・安全性は別jobの結果を要求。
+
+## I. R07-B semantic contract failure
+実replay成功でもcache-onは全4 OSで失敗した。旧結果と修正後履歴の証拠、追加の負試験は[契約違反調査](verification/r07b-contract-failure.md)参照。修正後の実行結果は同文書を優先する。

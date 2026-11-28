@@ -1,6 +1,6 @@
 # R07 — Upstream-first Maintainability Architecture
 
-- 状態: IN_PROGRESS / 第2次精査・実ハンク投影試験追加、実上流 Git replay 2区間成功・契約試験未確定。採用・実装・マージ未承認。
+- 状態: IN_PROGRESS / R07-B: actual history replay PASS, original contract FAIL (4 OS×2 cycles, repeated), corrected candidate verification running at observation. Draft; adoption not authorized.
 - 観測日: 2026-11-28 JST / R07 調査担当
 - 設計 repo: [main 固定 SHA c321cce7e4d43b47a4ad2f8b11134ea1d1dadfec](https://github.com/choko510/Serein-docs/tree/c321cce7e4d43b47a4ad2f8b11134ea1d1dadfec)
 - 上流: [ViceVerse-cz/Serein main 6d1fa13f776545492a0250ca3973c54890d8a286](https://github.com/ViceVerse-cz/Serein/commit/6d1fa13f776545492a0250ca3973c54890d8a286)、観測時の最新 HEAD (2026-11-27 16:05:36 UTC)。
@@ -42,7 +42,7 @@
 
 ライセンス・帰属は R06 を通過してから。SDK が許すこととプロジェクトが許すことは別。非公開データ保持、権限回避、自動大量操作は対象外。上記候補のテスト、off/rollback、採用条件は各子文書に記載。
 
-## 初回時点の依存関係と未解決（歴史的観測、最新は第2次精査）
+## 初回時点の依存関係と未解決（歴史的観測、最新はR07-B）
 
 取得時 main の reports は README のみ。R01 branch は main と同一で、R01 報告書は未取得。R02 branch 87432144b090e70cb0fe3175759c13c1c1f6e280 に commits.csv、R03 branch 2ac37670486df8e6fd8b1f40e336680469b93c09 に commits.csv/prs.csv を確認したが、完成報告は未確認であり inventory の内容は採用判断に使用していない。R04/R05/R08 branch は観測時 main と同一。R06/R09/R10 は main に報告なし、観測時 branch 一覧にもなし。並行調査で変動するため不存在の恒久的主張ではない。
 
@@ -100,3 +100,6 @@ stack manifest が自身のcommit SHAを含むと自己参照になる。stack/l
 
 ## 第3次精査（GitHub Actions）
 実上流の履歴取得・2区間3patchずつのreplay・Git tree rollback・90日全path集計を完了。非マージ1196 commits、2440変更path、6/6 replay成功、競合0、修正0分（競合修正のみ）。[第3次実証](R07/verification/actions-evidence.md) に固定run/job/ZIP digest・patch SHA・scopeを記録。R07の実上流clone NOT_RUN、90日全path未取得、実replay未実施との旧記載は歴史的観測に読み替える。ビルド/機能on-off・SDK host・依存監査・反復性能は実行結果確認まで未確定。研究用workflowを追加（利用者承認済み）、本家・main・実装repoに変更なし。状態 IN_PROGRESS。
+
+## R07-B 契約違反と再検証（2026-11-29 JST）
+旧4 OSの両同期区間でcandidate-cache-onのみFAIL、11 pass / 1 fail、449 vs 498。旧追加SDK/perf/auditは3/3 PASS、ただし別gateであり契約FAILを覆さない。[失敗原因・修正・証拠](R07/verification/r07b-contract-failure.md)。修正HEAD d72c774156bf838af31f20ca9e53f1a5983f57b2、actual replay 6/6・exact-tree・Git rollback PASS。旧「実行中/未確定」は当時の状態で、旧runは終了済み。修正後4 OS・追加runの結果は確認まで未確定。R07は保守設計・試験であり製品採用ではない。
