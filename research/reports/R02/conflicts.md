@@ -4392,20 +4392,20 @@ d56bdf5dc2fe0c597760219bca9011ddbb4a7737	1	fix: spoiler, typing, shortcode and w
 c9e8e5dfddb2af9adfa5bb5b7227528d34343986	1	ci: keep pull request runs to checks and tests (#964)	scanned	3	3	0	0	79fdc088291acf44
 cf6a097eec9a83ebef6fc169bc982b08615d6614	1	fix(typing): keep merged DM typists within the eight-typist cap	scanned	1	1	0	0	a71376bc88d06eae
 6ca305eca593fc17458684ba56703739aee4c3f7	1	fix(packaging): accept Fedora-based distributions in repository setup	scanned	2	2	0	0	ddecc71222aa4e5a
-09bee5a069f15f3ec7cb617ef8dd8694ed10be31	1	fix(tray): let a session close of a hidden window exit in the logic pass	pending					
-dd528f1827c635e15f4f22ebb85f69f520983e22	1	docs(compat): describe the shared client identity instead of denying it (#977)	pending					
-5a11f95be9588e5b45cefdc2e019a1f8e4edde18	1	fix(tray): Advertise the host symbolic icon on Linux (#975)	pending					
-e727f2ffe7d1ca66caf4c039cb0e9a4e70ad7960	1	fix(timeline): keep the hover toolbar off right-aligned RTL text	pending					
-0715e4b623e5bad84b303ea419fd8e8b99f9a54c	1	fix(desktop): keep attachment audio playing while the window is minimized (#974)	pending					
-36c3db1fc4535a63dcba0cce677b034f8f13f24d	1	feat(i18n): add Korean interface translations (#980)	pending					
-dad25e0848a8a4703b6b52ded12e36d67ecde49f	1	fix(network): correct attachment verification and stop blocked traffic retries (#978)	pending					
-b72c73f2480441b478942091141ef37c710d2573	1	feat(voice): show connection ping and RTT history (#982)	pending					
-8f6645d2142dfdb3c8126860e0c8db0cde4e1d4a	1	feat(desktop): offer the steady refresh rate when G-SYNC is detected (#970)	pending					
-418ca96e085f480fed030c2f86a6799ca4cb6abe	1	feat(ui): join a friend's voice channel from their profile (#971)	pending					
-acccd59e0d39d8d94133836cd8e6dab73c017ad4	1	feat(livestream): add ability to join livestream via preview, add current stream section and fix ui icons (#968)	pending					
-9f2fd70ea9f6376415b2f9e0901f6b2d02f9002f	1	fix(packaging): stop Linux packages pulling in a desktop environment	pending					
-4dcf34bf73f6c2ec61b7d5cbed119833cc31377a	1	fix(auth): save logins to a private file only when no OS keyring exists	pending					
-171f116e8914083a225da81c853dda8fe29f8aa0	1	fix(profile): stop board games falling back to "Game <id>"	pending					
+09bee5a069f15f3ec7cb617ef8dd8694ed10be31	1	fix(tray): let a session close of a hidden window exit in the logic pass	scanned	2	2	0	0	78ff0ff69732fb0b
+dd528f1827c635e15f4f22ebb85f69f520983e22	1	docs(compat): describe the shared client identity instead of denying it (#977)	scanned	1	1	0	0	1914f5e41dad4547
+5a11f95be9588e5b45cefdc2e019a1f8e4edde18	1	fix(tray): Advertise the host symbolic icon on Linux (#975)	scanned	1	1	0	0	ff2415e5a518cc3e
+e727f2ffe7d1ca66caf4c039cb0e9a4e70ad7960	1	fix(timeline): keep the hover toolbar off right-aligned RTL text	scanned	1	1	0	0	6f9eb97ccbea2dad
+0715e4b623e5bad84b303ea419fd8e8b99f9a54c	1	fix(desktop): keep attachment audio playing while the window is minimized (#974)	scanned	3	3	0	0	3be2e38c48cf7c34
+36c3db1fc4535a63dcba0cce677b034f8f13f24d	1	feat(i18n): add Korean interface translations (#980)	scanned	3	2	1	0	
+dad25e0848a8a4703b6b52ded12e36d67ecde49f	1	fix(network): correct attachment verification and stop blocked traffic retries (#978)	scanned	26	26	0	0	b5e50f98e9338929
+b72c73f2480441b478942091141ef37c710d2573	1	feat(voice): show connection ping and RTT history (#982)	scanned	15	13	2	0	
+8f6645d2142dfdb3c8126860e0c8db0cde4e1d4a	1	feat(desktop): offer the steady refresh rate when G-SYNC is detected (#970)	scanned	27	24	3	0	
+418ca96e085f480fed030c2f86a6799ca4cb6abe	1	feat(ui): join a friend's voice channel from their profile (#971)	scanned	20	18	2	0	
+acccd59e0d39d8d94133836cd8e6dab73c017ad4	1	feat(livestream): add ability to join livestream via preview, add current stream section and fix ui icons (#968)	scanned	18	12	6	0	
+9f2fd70ea9f6376415b2f9e0901f6b2d02f9002f	1	fix(packaging): stop Linux packages pulling in a desktop environment	scanned	5	5	0	0	b92b15cace49a472
+4dcf34bf73f6c2ec61b7d5cbed119833cc31377a	1	fix(auth): save logins to a private file only when no OS keyring exists	scanned	18	18	0	0	8ab1ce6930649e9b
+171f116e8914083a225da81c853dda8fe29f8aa0	1	fix(profile): stop board games falling back to "Game <id>"	scanned	2	2	0	0	2a91635ae8c24d9d
 5a1bb3d5070c6615d75a2ce0e7cfa439c2cfb75e	1	fix(windows): keep window corners square when visual styles are off	pending					
 905eb45737d941a2920bfbfd095c0d4fed685e8f	1	test(presence): poll the sync future without the futures macro	pending					
 c3d09b7f00a4f3fd6c2be50118866cd390aace77	1	fix(auth): keep tokens out of plain files when a keyring exists	pending					
