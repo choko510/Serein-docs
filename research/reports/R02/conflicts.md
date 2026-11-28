@@ -4322,20 +4322,20 @@ a8e0c0001a74b7993c448f0ac0378b1188e076fa	1	fix(ui): send on Enter passed on by K
 3773f364b1faeb1fa9bb693832945ad54d9fcb7c	1	fix(clipboard): paste images on native Wayland without data-control	scanned	15	15	0	0	25fa5a49f83a1735
 90fd2020af1802e8c6948b5846dfbebadf554071	1	fix(notifications): request macOS badge permission	scanned	3	3	0	0	8e2f1eebce0cef1c
 9f7ce4b2fd4acd9f038e9097942c78737f932345	1	fix(timeline): align compact authors under a fixed-width time column	scanned	2	2	0	0	c884c69a6f2cbd97
-4e11e93d36cb07ffc93ad2bb7bf859bfb648acfa	1	feat(ui): quieter sign-in and a first-run setup for common settings	pending					
-a53648156a5b4b4e75ad9dc59ca2f4b71a2992eb	1	test: update stale IME edit and setup preference expectations	pending					
-38e4d74dfed8a7d5b527d7c1aede053ba5a1d0a1	1	feat(emoji): frequently used emoji in the composer picker	pending					
-b9d2d68e2b6c3407066ec9dbcef4131f3af24f77	1	docs(readme): refresh the preview screenshot	pending					
-3b606451a8f1da203e26540a25c1297fbd643709	1	fix(voice): keep sign-in alive when the voice roster is over its bound	pending					
-e3553e5f03b02ac54f5604986da3c3126782d4c4	1	fix(session): skip the leave warning for drafts that survive a switch	pending					
-8b3cd52d0f10baf02b6b05eb9d0b677c594a24e0	1	fix(composer): stop stacked actions clipping the draft's first line	pending					
-5aba94eaae628df8d4696152a17b820805ef18ad	1	feat(protocol): read and save the account's emoji frecency rankings	pending					
-974f23e9d574bd930e5345a6714b71aaeafaacd6	1	feat(emoji): sync frequently used emoji and reactions with the account	pending					
-8a857879e4542fc0ed1be4001f7c56fb6768912b	1	feat(voice): join a guild voice channel by double-clicking its row (#907)	pending					
-c4a5cd6443aa1ddebdcf2b4322c72273a5da3649	1	feat(ui): Discord-style select boxes everywhere	pending					
-fd55d43b9260b3b3e547926c85a173dc9c4ba143	1	fix(voice): quieter device popups and settings	pending					
-12924d3b827a633c359d276c84d415cdc534b359	1	fix(composer): match the read-only bar to the composer's height	pending					
-e98189c9536170091d16ebe23e88b9e360d6f9d4	1	feat(setup): primary colour and a desktop step	pending					
+4e11e93d36cb07ffc93ad2bb7bf859bfb648acfa	1	feat(ui): quieter sign-in and a first-run setup for common settings	scanned	22	22	0	0	cda7f165466a0fff
+a53648156a5b4b4e75ad9dc59ca2f4b71a2992eb	1	test: update stale IME edit and setup preference expectations	scanned	2	2	0	0	346f840505c708cc
+38e4d74dfed8a7d5b527d7c1aede053ba5a1d0a1	1	feat(emoji): frequently used emoji in the composer picker	scanned	2	2	0	0	0b9f7de25284df48
+b9d2d68e2b6c3407066ec9dbcef4131f3af24f77	1	docs(readme): refresh the preview screenshot	scanned	1	0	1	0	
+3b606451a8f1da203e26540a25c1297fbd643709	1	fix(voice): keep sign-in alive when the voice roster is over its bound	scanned	4	4	0	0	1ec7cc8749e34e23
+e3553e5f03b02ac54f5604986da3c3126782d4c4	1	fix(session): skip the leave warning for drafts that survive a switch	scanned	1	1	0	0	96c5d21e6cc16154
+8b3cd52d0f10baf02b6b05eb9d0b677c594a24e0	1	fix(composer): stop stacked actions clipping the draft's first line	scanned	1	1	0	0	cd827ab7face24ae
+5aba94eaae628df8d4696152a17b820805ef18ad	1	feat(protocol): read and save the account's emoji frecency rankings	scanned	4	4	0	0	cc89cd6dae7c57ab
+974f23e9d574bd930e5345a6714b71aaeafaacd6	1	feat(emoji): sync frequently used emoji and reactions with the account	scanned	11	11	0	0	b18cf56c9139e62f
+8a857879e4542fc0ed1be4001f7c56fb6768912b	1	feat(voice): join a guild voice channel by double-clicking its row (#907)	scanned	3	3	0	0	e07a001bf77496f3
+c4a5cd6443aa1ddebdcf2b4322c72273a5da3649	1	feat(ui): Discord-style select boxes everywhere	scanned	23	23	0	0	e2a01ee3ffc0bcb8
+fd55d43b9260b3b3e547926c85a173dc9c4ba143	1	fix(voice): quieter device popups and settings	scanned	18	18	0	0	9a94253a39987192
+12924d3b827a633c359d276c84d415cdc534b359	1	fix(composer): match the read-only bar to the composer's height	scanned	1	1	0	0	8cc163c5e0514a0c
+e98189c9536170091d16ebe23e88b9e360d6f9d4	1	feat(setup): primary colour and a desktop step	scanned	3	3	0	0	f1c7907fc79bc5a9
 1a5aca4b401c3a5c3b2eb43365eeeb9caddbd208	1	feat(cosmetics): a switch to hide server tags	pending					
 058cdd9dbeb78201ad389b232ad7acb0416fbb41	1	fix(profiles): steady badge details and a bounded full profile	pending					
 6204e24df763e0402458eaa977cfb1cd18cd64f5	1	feat(video): Discord-style player controls and 4K inline playback	pending					
