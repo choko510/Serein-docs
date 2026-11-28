@@ -1,4 +1,4 @@
-# R19 — Test plan / NOT_RUN
+# R19 — Test plan / native matrix NOT_RUN
 
 ## 環境・証拠
 固定SHA、合成fixture、実アカウントなし。Windows native（WSL不可）Microsoft IME/Google日本語入力、Linux X11/Wayland IBus/Fcitx5+Mozc、macOS日本語入力。OS/build、IME版、locale、display server、DPI、renderer/features、font inventory、event順を記録。合成event、実IME、性能を別receipt。ログはsynthetic textのみ、秘密・実メッセージ・clipboard内容を保存しない。hosted CIを実IME合格にしない。
@@ -44,3 +44,6 @@ Python unicodedata UCD 15.1.0 / regex 2026.5.9。NFC/NFKC equality:
 ## 第三次精査の実行済み範囲
 [run 46169480119](https://github.com/choko510/Serein-docs/actions/runs/46169480119) SUCCESS、6 Fluent AST・共通8087 IDのsignature・TTC decompression/10 face/cmap検査。zip checksum照合済み。クライアント実行ではないため420件native IME matrixは全てNOT_RUNを維持。
 追加: macOS Kotoeri source変更中commit (#4808)、再変換/surrounding delete (#4785)、emoji picker/dictation (#4748/#4749)、Wayland seat capabilities増減/Fcitx5再接続 (#4747)、macOS未マーク句読点とsurrogate/選択範囲（#4576/#4596/#4494）。IMEの本文・候補はログに保存しない。synthetic eventとnative compositionの結果を分離。
+
+## 第四次精査の実行済み範囲
+[CI 46169876887](https://github.com/choko510/Serein-docs/actions/runs/46169876887) 5/5成功、全5 artifact ZIP hash一致、2945 first-party Rust blob検査、13325 lexical候補。実クライアント起動やnative IME操作ではない。native matrixの420件は変更せず全NOT_RUN、test planに従う。
