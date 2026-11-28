@@ -49,7 +49,7 @@
 ## 独立完全履歴取得（第2次、成功）
 [run 46168784610](https://github.com/choko510/Serein-docs/actions/runs/46168784610) の artifact 15273140530（sha256:0498e55f1b12f65b014b2bd2ecb0b716b49973706fe2e8ba78a50fa4141e09ef）を実際にダウンロードし、CSVを解析。Git 2.56.1、errors.csv はheaderのみ。後続 [run 46168861158](https://github.com/choko510/Serein-docs/actions/runs/46168861158) もsuccess（ZIP内部未比較）。取得した完全履歴は Serein 1215、Nu 636、Nivra 477、dsrp 83 = 2411。fork 3件のSHA集合差0、merge-baseはすべて既存報告と一致。親子blob 45599記録、宣言cue 41626（ASTではない）、2-parent remerge-diff 155件exit 0。ルートcommitは親がなく初回スクリプトではdiff未取得、空patchはroot/emptyを区別する必要がある。
 
-stable patch-id 重複 27群60行、すべて同一変更path/status集合、18群は全親子blob遷移一致、9群はcontext差あり。6群が上流対fork（5 Nivra, 1 dsrp）、NuSereinと他repoの完全patch-id一致なし。これは歴史時点の証拠で、現行HEAD・動作等価性は別。27群の全SHAはartifact、6群の証拠はequivalence-matrix。追加のHEAD/逆遷移/AST調査は別runで検証する。
+stable patch-id 重複 27群60行、すべて同一変更path/status集合、18群は全親子blob遷移一致、9群はcontext差あり。6群が上流対fork（5 Nivra, 1 dsrp）、NuSereinと他repoの完全patch-id一致なし。これは歴史時点の証拠で、現行HEAD・動作等価性は別。27群の全SHAは[git-patch-matches.csv](R15/git-patch-matches.csv)、6群の証拠はequivalence-matrix。追加のHEAD/逆遷移/AST調査は別runで検証する。
 
 | 歴史的重複 | fork | 親子blob | 変更path | 採用案 |
 |---|---|---|---:|---|
@@ -82,3 +82,5 @@ R11は同じ契約を一機能として比較、R12は未判定行や反証を�
 現行上流で owner delete（server_actions.rs L392–426,911–916）、SDK queries（extension_app.rs L944–945）、UDP recovery（transport.rs L147–153,767,1787,2531）、Hyprland restore（tray_window.rs L76–88）、adaptive rate/RTX（video.rs L29,65–89,122,286）を固定HEADの実ファイルで確認。Cargo.lock blob 4806023f33a6beeec0e9b7ef2992aad6d584a ではrustlsパッケージ定義が見つからず rustls-pki-types のみ。歴史上の更新を現在の依存修正として再適用しない。R06でtarget/feature graphを確認する。
 
 AST/逆遷移/現行HEAD比較の補足CI: [46169415011](https://github.com/choko510/Serein-docs/actions/runs/46169415011)（結果未確認）。
+
+全27重複群60行のSHAとpath数、親子blob遷移完全一致フラグをgit-patch-matches.csvに固定。歴史的重複を表すだけで、後続修正や現行機能の等価性は未確定。
