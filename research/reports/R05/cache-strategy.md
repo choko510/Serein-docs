@@ -27,3 +27,7 @@ NuSerein: [crates/model/src/cache_preferences.rs:4-14](https://github.com/MCShot
 バックプレッシャー: fetch/decode/uploadごとに予約、最大 decoded bytes を入力前に checked arithmetic、取消時RAII返却、古い generation の result discard、ディスククリーンアップは bounded batch。global budget を超える active items は preview 低解像度化/遅延、UI に無制限で溜めない。履歴は Serein resident windows を維持。disk migration は additive/versioned、機能停止時旧データを破壊せず既存経路へ戻す。暗号/削除/権限は同等以上、ログに URL/ID/内容を出さない。
 
 Gate: cold/warm 画像100枚＋GIF別、100回スクロール/切替、DPI変更、同一asset多表示、large decode rejection、同時fetch/cancel、logout、ディスクfull/corrupt、24h soak。heap + OS + GPU、disk bytes、cache hit、再表示p95、CPU/FPS を比較。実行 not run。
+
+## 第二次精査: 既存budgetの重複排除
+
+D17/D19/D22/D24を[反証台帳](deep-audit.md)参照。YapFast disk AEAD 64KiB streaming chunkを確認。Serein ui avatarsは animation128MiB、textures64MiB、emoji16MiB、source48MiB、fit16MiB、idle5s/60sを定義しrelease_idleを持つ。候補は既存のeviction policyの改善とaggregate accountingであって新cache導入ではない。NuSerein SQL page最大500、cleanup128 rows/4MiBはRAMとdisk容量分離の根拠。Nivra callback D3D11 staging reuseも同等機能確認の対象。

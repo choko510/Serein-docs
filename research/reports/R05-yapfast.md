@@ -58,3 +58,7 @@ Serein 自体が resident 履歴、byte budget、仮想表示、フォント/tex
 CSVの順に、P0 計測/fixture、P1 画素とキューの生存期間・非表示停止・フォント、P2 状態・ディスク・GPU予算、P3 worker、P4 CPU renderer PoC を推奨。設計参照の独立実装を基本とし、GPLコード直接移植は提案しない。GPLv3 の配布条件（対応ソース提供、notice、ライセンス等）と Apache-2.0/MIT の組み合わせは R06 で個別確認。IPCだけで派生物問題が解消するとは判断しない。R08 に測定仕様、R09 に worker threat model、R07 に同期 replay を引き継ぐ。全候補は未承認・実装なし。採用は ADR。詳細: [rendering](R05/rendering.md), [memory ownership](R05/memory-ownership.md), [process](R05/process-architecture.md), [cache](R05/cache-strategy.md), [candidates](R05/optimization-candidates.csv), [benchmark](R05/benchmark-evidence.md)。
 
 未解決: full dependency/allocator、vendor patch 実コード、全 task/IPC の終了経路、全 fork の最新差分・実測、完全なライセンス台帳、Windows/macOS GPU・日本語/IME、release fixture 実行。いずれも not run または未確認。
+
+## 第二次精査（追補）
+
+[反証台帳 D01–D25](R05/deep-audit.md) と [全依存集計](R05/dependency-audit.md) を追加。4リポジトリの最新main再確認でSHA変化なし。YapFast blob数は6,154（tree entries6,347）と確定。全4 repoの11,323 blobsをtree inventory化し、Cargo.lock全3,733 entriesを記録。これは内容読了ではない。重要な修正: Sereinは既にLinux/glibc allocator tuning、画像/texture idle eviction、GPU video in-place更新、media thread teardownを持つ。NuSereinは既にLavaSR process supervisorを持つ。YapFast workerの停止期限はpipe書込み/mutex取得を含まない。worker自身のTLSは初期化される。候補の採用はこれらの重複と異常終了リスクの反証を踏まえて再評価する。ローカル cargo/rustcなし、GitHub DNS失敗を実際に確認。実測/全ソース監査は未完了のため IN_PROGRESS。

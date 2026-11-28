@@ -30,3 +30,7 @@ Framebuffer 仮説: 1920×1080×4 byte = 8,294,400 B (7.91 MiB) / 1面。2/3面�
 ## Gate
 
 既存 memory report に low-cardinality category (font, atlas, still, anim, video, staging) を追加する案。resize 100回、DPI 100/150/200%、日本語IME、スクロール、GIF 100件、minimize/tray 5分、復帰、通知/VC維持、GPU失敗・device loss を fixture 化。frame p95、入力p95、CPU時間、電力（可能なら）、private/commit/GPU の A/B 比較。feature-off は現行 eframe 経路に戻す。上流へ汎用診断/改善を提案し採用後 patch 削除。試験・同期 replay: not run。
+
+## 第二次精査: vendor実コード
+
+D01–D05, D15, D19–D20, D24を[反証台帳](deep-audit.md)参照。tiny-skiaのnative pixel path、damage age、optional backdrop、glyph cacheのentry制限（byte制限ではない）を確認。wgpu atlas2048² RGBA8は理論16MiB/layer、GL初期2層32MiB。atlas grow中の旧新重複・GPU fenceを測る。Sereinの既存GPU video in-place更新と次フレームfreeを維持する。YapFastのtrayはwindowを破棄するがSereinはhide/minimize経路を持つため、後者のresource evictionを先に測定してからwindow destroy PoCを検討。Nivraのbounded CJK scanを参考に日本語のglyph/page faultを測る。

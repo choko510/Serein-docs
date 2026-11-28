@@ -23,3 +23,7 @@ Windows: job object kill-on-close + handle allowlist、private ACL、親終了/r
 ## Gate
 
 synthetic frame/audio、codec 切替、stop while busy、IPC flood/oversized、child crash、parent kill、permission revoke、100回 start/stop、配信終了60秒後の子数・私有/共有メモリ・GPU回復を計測。合計 process tree を比較し、子だけのメモリ削減を成功としない。通常VC fallback が無音/切断を生まない。終了不能 workerは feature off。R09/R08/R07 と共同 ADR。試験 not run。
+
+## 第二次精査: 終了境界とNuSerein既存worker
+
+D07–D14/D20/D21を[反証台帳](deep-audit.md)参照。workerの通常UI/runtime起動はないが自身でTLSを開始する。spawn後の初期化失敗でRAII Workerがまだ存在しない経路、stop書込み/mutexが2秒期限外、unbounded report/control、shared index validationが重要な反証。現時点では脆弱性の実証ではない。独立実装のacceptanceに spawn failure / pipe stall / poison / corrupt map / parent hard kill / child crash / stale report を追加。Serein既存media-thread accountingと5秒待ち、GPU更新/解放の残余を測る。NuSerein LavaSRのProcess guard・bounded channels・generation・deadlineを参考比較に格上げし、新規AI worker基盤の重複を避ける。

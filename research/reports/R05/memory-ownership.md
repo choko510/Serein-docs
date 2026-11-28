@@ -21,3 +21,7 @@
 提案: lossless reliable event は既存 byte budget + bounded producer backpressure、typing/presence/preview は latest/coalesced policy、critical mutation は順序保持。overflow 時に無言で drop せず resync/retry。UI スレッドで blocking queue reserve をしない。snapshot/Arc の導入より先に所有権表 (producer→queue→consumer→evict) と counters を作る。feature-off は既存 events/state。変更が client-core 全体に波及する場合 defer。上流の resident budget 調整/診断を優先して還元。
 
 試験: synthetic 1000 messages、100 guilds、10k member roster、rapid switch、edit/delete/reconnect、slow UI、logout+relogin、24h soak、heap allocation sampling と OS private/commit。同一 workload / flags / build。試験 not run、削減量 unknown。
+
+## 第二次精査: allocator・network・pool
+
+D06/D12/D13/D16/D18/D23を[反証台帳](deep-audit.md)参照。SereinはLinux/glibcに限定しmmap threshold256KiB、4 arenas、THP disable、30秒/要求時malloc_trimの専用threadを持つ。既存tuningは保持、Windowsへの一般化や追加allocatorは測定後。Gateway圧縮pending bufferは128KiBに戻す既存処理がある。YapFastのWS frame bufferの縮小とは別層で、比較時にdictionary/fragmentation/remaining bytesを維持する。YapFast encoded poolは3本を保持するが貸出分追加allocation可能、Feedは4 buffers。総in-flightのbyte chargeが必要。Nivraの2 resident windowsとSerein8を同じfixtureで比較し、window数変更の価値を実測する。

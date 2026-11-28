@@ -40,3 +40,7 @@ x264 software encoding は作者報告126 MB/2.5%。screen worker 約73 MB、NVE
 ## 目標
 
 idle 30–50 MB / 通常100MB以下は aspirational。まず metricをWindows private working set・Private BytesとLinux PSS/privateに分け、lite/full profile、viewport、子プロセス/GPU別予算をADR化。合格値ではない。上流 baseline 未測定のため差分 unknown。回帰10%警戒（絶対差/ノイズも確認）、機能正当性・FPS/latency・CPU/電力・音声 quality 同時合格を要求。結果の生データは匿名 fixture のみ、測定単位を明示。環境未提供のため全新規実測・build/test not run。
+
+## 第二次精査: harnessの差と実行可能性
+
+[反証台帳D25](deep-audit.md) の通り scripts/measure-process は単一PIDでCPU one-core基準、公開表の全process/whole CPUとは異なる。testing/measure_scroll.pyはbuffer submit count（present FPSではない）。testing/measure_tray.pyはwindow open/close/reopen、anon+swap、glibc heap。Serein tools/replay-bench は --soak / --navigation / --wide-channels / --ack-reconciliation を持つ。既存fixtureを活用するがapp全体のRAM/GPU試験とは別。YapFast manifest release thin LTO/codegen1/strip、measureはcodegen256/LTO off/strip false。絶対値比較は release、診断は別profile。Sereinはrelease fat LTO。コンテナで rustc/cargo未導入、git ls-remote DNS失敗。release build、測定、test、sync replayは not run。
