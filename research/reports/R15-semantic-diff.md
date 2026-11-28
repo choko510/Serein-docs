@@ -81,7 +81,7 @@ R11は同じ契約を一機能として比較、R12は未判定行や反証を�
 
 現行上流で owner delete（server_actions.rs L392–426,911–916）、SDK queries（extension_app.rs L944–945）、UDP recovery（transport.rs L147–153,767,1787,2531）、Hyprland restore（tray_window.rs L76–88）、adaptive rate/RTX（video.rs L29,65–89,122,286）を固定HEADの実ファイルで確認。Cargo.lock blob 4806023f33a6beeec0e9b7ef2992aad6d584a ではrustlsパッケージ定義が見つからず rustls-pki-types のみ。歴史上の更新を現在の依存修正として再適用しない。R06でtarget/feature graphを確認する。
 
-AST/逆遷移/現行HEAD比較の補足CI: [46169415011](https://github.com/choko510/Serein-docs/actions/runs/46169415011)（結果未確認）。
+AST/逆遷移/現行HEAD比較の補足CI: [46169415011](https://github.com/choko510/Serein-docs/actions/runs/46169415011)（success、以下第4次を参照）。
 
 全27重複群60行のSHAとpath数、親子blob遷移完全一致フラグをgit-patch-matches.csvに固定。歴史的重複を表すだけで、後続修正や現行機能の等価性は未確定。
 
@@ -101,3 +101,51 @@ AST/逆遷移/現行HEAD比較の補足CI: [46169415011](https://github.com/chok
 - dsrp [4d3087fc](https://github.com/projecthorizon993/dsrp/commit/4d3087fc9c4fb0d2523a9cf2514a934349444cd3): Log why a rejected request failed (rust_paths_only)
 
 全27 stable patch-id群の54 fork memberと6 upstream memberをSHAで追跡し、fork台帳にgroup IDを追加。内部重複21群をequivalence-matrixへ追記。same patchは後続のrevert・再適用・mergeで意味が変わり得るため、現行機能と同一とはしない。
+
+
+## 第4次：構文・HEAD・逆遷移の独立検証
+[run 46169415011](https://github.com/choko510/Serein-docs/actions/runs/46169415011) success。artifact 15273382143（sha256:5e7a1c4d05f3ff413c1d25cf350d7cba44973b50726408d0e60478abbfe68e81）をダウンロードし、7ファイルを実解析。run対象docs HEAD 7ca6085fe345c9b33ed998af14588fd7f17e76b9。対象ソース4 SHAは同じ。root treeのdiffを追加したため親子path記録45600（前回45599）。tree-sitter 0.25.2 / Rust grammar 0.24.0。対象コードは実行していない。
+
+|項目|結果|
+|---|---:|
+|コミット|2411|
+|親子path/blob記録|45600|
+|現在のforkと上流HEADのpath差分出現|4886|
+|Rust親子比較|25998|
+|Rust blob|12655|
+|構文エラーを含むRust blob|238|
+|宣言差分行|196963|
+|Rust pair例外|0|
+|2-parent merge|155|
+|remerge差分非空|66|
+|remerge exit error|0|
+|exact inverse path/blob ancestry候補|2（上流のみ）|
+
+Rust構文の238 error blobを含む行は完全解析と扱わない。エラー側を含む宣言行はSerein 1242、Nu 8953、Nivra 1501、dsrp 2。宣言hashは原文のhashであり意味等価・型解決ではない。同名symbolの衝突やmacro展開、cfg、call graphは別。parse errorなしも意味監査済みではない。
+
+|fork|HEADのpath差分 A/M/D|自fork HEADに同じafter blob|同じbefore blob|変更済み|同じafter blobが上流HEAD|同じbefore blobが上流HEAD|上流HEADと異なる|
+|---|---|---:|---:|---:|---:|---:|---:|
+|NuSerein|521 / 552 / 592|8882|2352|14775|2281|8566|15162|
+|Nivra|504 / 498 / 988|2163|23|3022|42|999|4167|
+|dsrp|42 / 463 / 726|203|2|219|1|91|332|
+
+path差分は両HEADの直比較で上流側のみの変更も含む。実際の移植LOCではない。歴史parent-path出現数の集計であり、機能数でもファイルunique数でもない。before/afterが存在しない側の一致も含む。後続変更ありをrevertや欠落と断定しない。
+
+### 宣言単位のcross-repo重複・競合候補
+artifactのRust AST CSVをローカルで追加集計。parsed/absentのみ、crates/・apps/desktop/src/・extensions/、vendor/test/examplesとtest名を除外、function/struct/enum/type/trait宣言のpath・qualified symbol・before/after hash組を比較。絞込後38516 distinct transitions、同じ遷移を複数repoで観測2537、同一path+qualified symbolで異なる歴史遷移集合2791。これは完全同義性の判定ではなく候補索引。mergeの親比較も含む。独立機能数に換算しない。
+
+|repo組合せ|exact declaration transition候補|
+|---|---:|
+|NuSerein + Serein|1809|
+|Nivra + Serein|713|
+|dsrp + Serein|1|
+|Nivra + NuSerein + Serein|8|
+|Nivra + NuSerein（上流の取得履歴に同じ遷移なし）|6|
+
+例: 両forkの apply_member_presence、update_roster、queue_abandonment、navigable、RenderingDemo、SurfaceSample。R11では両forkの現行symbol、callsite、依存、error/permission contractを個別確認。上流側一致例はPacerに限らずvideo_encode_windows::force_keyframe_value、avatars/media::Surface::point_limit、audio::Audio::set_ready等。厳密な再現手順は analyze-ast-overlap.py（CI artifactを入力）。
+
+### 残りOTHERの仕分け
+13件のうち11件はmerge。10件はremerge空、Nivra 8df5f354は723 bytes差分で解消内容の意味確認が必要。merge自体を独立機能に数えない。残り2件はpatch本文を確認：Nu 4a63bd46はedit_pending時のみtimeline lookups/observe_content、dsrp 4d3087fcはHTTPエラーとbulk ack failureの診断追加（path/Failureの機密情報・ログ上限レビュー必須）。全1196行に候補groupを付与したが、未判定を意味的確定に昇格させていない。MERGE-INTEGRATIONを新設し34候補bucket（OTHERは0、非機能bucket含む）。remerge非空はNu48/Nivra8/dsrp0、空はNu66/Nivra13/dsrp1。上流非空10/空9。全136 fork mergeの判定はmechanicalのみ、非空56件の全hunk精読は未完。
+
+### 完了境界
+完全履歴・merge-base・patch-id・range-diff・cherry-pick・全parent blob比較・Rust構文走査は実行済み。全コミットを独立機能と数えない。AST結果・現行HEAD比較・逆遷移候補は取得済み。ただし全hunk意味等価性、238 parse error blob、全依存・ライセンス、逆遷移以外のrevert/置換、移植案ごとの実適用LOCとテストは未完。R11/R12で決定を行うための候補・反証証拠であり、採用確定なし。状態 PARTIAL / FULL_GIT_ACQUIRED / AST_INDEXED_WITH_ERRORS / SELECTED_SEMANTIC_REVIEW。
