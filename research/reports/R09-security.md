@@ -1,10 +1,10 @@
 # R09 — Security, Privacy and Reliability Audit
 
-- 状態: IN_PROGRESS / 部分的な静的監査（EVIDENCE_READYではない）
+- 状態: IN_PROGRESS / 拡張静的監査済み・実行検証未実施（EVIDENCE_READYではない）
 - 担当 / 日付: R09 / 2026-11-28 JST
 - 管理repo基準: c321cce7e4d43b47a4ad2f8b11134ea1d1dadfec
-- 共通祖先: 未取得。YapFastは別系統。fork全履歴や修正継承は未証明。
-- 範囲: GitHub APIのrecursive tree（5件、すべてtruncated=false）、固定HEADの選択したソース/設定、5 root Cargo.lock、設計規約。全ファイル精読・全PR監査・ビルド・実行・advisory DB照合は未実施。
+- 共通祖先: NuSerein/Nivraは取得、dsrpは比較API 404。YapFastは別系統。fork全履歴や修正継承は未証明。
+- 範囲: 5固定HEADの全ツリー、304優先パスの静的スクリーニング（172882 split-line records）、16 Cargo.lock、267 RustSec advisory、35 workflows、個別CODE証拠69件。全ソース精読・全PR監査・ビルド・実行・正式cargo-auditは未実施。
 - 使用ツール: GitHub connector get_repo, fetch(branches/main, git/trees/<SHA>?recursive=1), fetch_file(ref=<SHA>), search_branches, fetch(pulls/issues)。行番号は取得したテキスト由来。TEST/MEASUREDなし。
 - 関連: R01/R02/R03/R04/R05（実装経路）、R06（配布）、R07（同期）、R08（予算）、R11/R12（採否・反証）。
 
@@ -17,8 +17,8 @@
 | YapFast | [yapfast/yapfast](https://github.com/yapfast/yapfast) | main | `cfa11e7cad4849dd4b29307ef862ac4216deb6c7` | 6347 |
 
 ## 要約
-優先順位は上流追従 > 安定性・セキュリティ > 軽量化 > 機能。確認済みは設計/設定上の観測であり、実サービスへの攻撃可能性を実証したものではない。P0の確認済み脆弱性は0件（未検出は不存在を意味しない）。findings.csvには18件の設計観測・設定差・未実証仮説を記録。P1は採用ゲートの優先度であり、仮説を確定脆弱性として数えない。
-- NuSereinのcrypto-bigint 0.7.11、hpke-rs 0.8.1、wasmi 2.0.3は依存改善の有力候補。ただしadvisory照合、vendor差分、DAVE相互運用が必要。
+優先順位は上流追従 > 安定性・セキュリティ > 軽量化 > 機能。確認済みは設計/設定上の観測であり、実サービスへの攻撃可能性を実証したものではない。P0の確認済み脆弱性は0件（未検出は不存在を意味しない）。findings.csvには38件の設計観測・設定差・未実証仮説等を記録（初回18件から拡張）。P1は採用ゲートの優先度であり、仮説を確定脆弱性として数えない。
+- NuSereinのcrypto-bigint 0.7.11、hpke-rs 0.8.1、wasmi 2.0.3は依存改善の有力候補。D07でバージョン範囲を照合済み。ただしvendor差分、DAVE相互運用が必要。
 - NivraのPROTECTはscope epoch、起動時fail closed、ローカルWireGuard、bounded workerを持つ候補。完全経路証明が未完了。IPv4限定、固定DNS、endpoint DNS例外を設計要件として明示。
 - SereinのWasm import拒否とfuel/limitを保全。dsrpのnative built-inには同じ隔離を仮定しない。
 - YapFastの署名済み更新メタデータは設計参考。Linux private file fallbackを既定の資格情報保存として移植しない。
@@ -84,7 +84,7 @@ A/Bを優先。ライセンスはR06の承認までコード採用不可。性�
 
 ## 未解決・反証
 - merge-base、全履歴、既知修正commitとbackport比較が未完。R01–R05/R07に固定SHAで依頼。
-- root lock差のみでは到達性・CVE修正判定不可。R06とvendor/配布物確認。advisory DB未取得。
+- root lock差のみでは到達性・CVE修正判定不可。R06とvendor/配布物確認。D07の固定DB照合は完了、実行到達性と正式cargo-auditは未検証。
 - PROTECT scopeに含まれるすべてのtransportの証明なし。R03でcall graph、Phase 7前にG04。
 - 設定/コメント/カタログを実証と混同しない。未調査領域を安全判定しない。
 - R12に独立反証を依頼。未確認P1はrelease blockであって確定脆弱性ではない。
@@ -101,3 +101,7 @@ A/Bを優先。ライセンスはR06の承認までコード採用不可。性�
 D07 now covers all 16 tracked Cargo.lock files, 267 unique RustSec advisories (entire pinned DB exact-name intersection, all retrieved), with machine-readable version ranges and identity correction. Root non-informational affected range counts Serein 1 / NuSerein 0 / Nivra 7 / dsrp 19 / YapFast 17; all Rust locks unique IDs 2 / 0 / 7 / 19 / 17. These are conditional version-range matches, not confirmed exploits or independent CVEs. Informational notices remain separate. No local Cargo runtime; cargo-audit/deny and target graph verification not run. See [dependency-security.md](R09/dependency-security.md#d07--all-tracked-rust-locks--full-name-matched-rustsec-metadata) and [advisory-results.csv](R09/advisory-results.csv).
 
 All 35 GitHub workflow files retrieved and static scan archived; 291 mutable external action refs, 6 full SHA refs and 7 local refs. E56–E62 in [supply-chain-audit.md](R09/supply-chain-audit.md). NuSerein and Serein CI audit but no explicit dedicated security job dependency in inspected release YAML; Nivra explicit audit gate; YapFast cargo-audit block commented. External rulesets, scripts and actual runs not proven. 37 findings total (R09-29–37 added, some overlap); 62 source evidence IDs plus dependency records. Do not promote R09 to EVIDENCE_READY before remaining source and offline validation. All changes are documents; no fixes, external posting or merge.
+
+## Round 2 priority-source screen and targeted closure
+
+[Source-screen summary](R09/source-screen-summary.md), [17 JSON evidence batches](R09/source-scan/): 304/304 paths, 172882 split-line records, 0 retrieval errors; inventory identity/order matched. Lexical only, not full semantic audit. E63–E69 added to [source-path-review.md](R09/source-path-review.md), including existing archive bounds, voice nonce exhaustion and identity zeroize, dsrp existing-install notice/license check relaxation (R09-38), YapFast worker stop path. 38 findings/observations total, 69 source evidence IDs plus D01–D07; not 38 verified vulnerabilities. The report remains IN_PROGRESS. All changes are research documentation, no production implementation or merge. Runtime gates G01–G11 remain NOT RUN; full repository semantic/history audit, native/JS dependencies, actual signed artifact and offline fixtures remain open. Earlier round-specific counts are historical, not current totals.

@@ -36,3 +36,4 @@
 "R09-35","P2","CODE","CONFIRMED_CONFIG","all","E62","35 workflowsに291 mutable external refs","外部Action tag変更による供給網リスク","SHA pinと最小権限lint","commit固定＋定期更新","G10","write jobは追加レビュー"
 "R09-36","P2","DOC+CODE","REFUTED_NAME_MATCH","Serein/NuSerein/Nivra/dsrp","D07","workspace modelとregistry modelの同名一致を確認","機械照合の偽陽性","manifest/source identity確認","registry/git/pathの区別を強制","G09","name-only findingsを確定しない"
 "R09-37","P1","DOC+CODE","HYPOTHESIS","all","D07","vendored hpke-rs・git Matrix SDK等のversion範囲だけでは実修正未証明","改変sourceやbackport差による修正喪失","vendor diff、commit lineage、regression tests","source hashとupstream fix lineageを記録","G09/G11","名目versionのみでsecurity patch採用不可"
+"R09-38","P2","CODE","CONFIRMED_CONFIG","dsrp","E68","既存Windowsインストールのnotice/license欠損を警告のみへ変更","既存配布物の完全性確認がbaselineより弱い。新規stageの確認は残る","隔離された仮想インストールディレクトリの欠損fixture","portable例外を明示承認しbaseline検査維持","G10/R06","既存配布物の検証緩和をそのまま移植しない"

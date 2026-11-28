@@ -37,3 +37,9 @@ Blockers: local shell GitHub DNS failure; cargo/cargo-audit unavailable; connect
 - Rust lock inventory and fixed DB exact-name candidate acquisition: COMPLETE for all 16 tracked Cargo.lock files; 267 IDs, 267 metadata records, 109 non-root matched occurrences. Version screen complete for stable versions, raw workspace-model collision corrected. Actual audit command, git/path provenance, target reachability, native and JS advisories remain PARTIAL.
 - GitHub Actions: all 35 workflow files (5480 lines) retrieved and line-scanned; evidence JSON and supply-chain-audit.md. Semantic workflow execution, referenced scripts, settings/rulesets, actual signed binaries and installer execution remain PARTIAL.
 - R09 findings 37. R09 IN_PROGRESS, not EVIDENCE_READY. Earlier ledger is historical where superseded by D07 and E56–E62.
+
+## Priority-source screen closure
+
+- 304/304 selected paths retrieved and screened, 172882 split-line records, 0 errors. Inventory identity/order matched; source blob SHA not independently recomputed. 17 JSON batches and summary: COMPLETE for selected lexical screening, not semantic audit.
+- E63–E69 targeted manual code observations: archive defenses (four related clients), voice crypto safeguards (four), dsrp existing-install validation difference, YapFast worker stop. All remain static; follow-up tests required.
+- Current findings 38 / source evidence 69 + D01–D07. G01–G11 NOT RUN. Overall IN_PROGRESS, not EVIDENCE_READY. Full semantic and history review / vendor, native, JS, actual release audit / offline fixture execution remain unresolved.

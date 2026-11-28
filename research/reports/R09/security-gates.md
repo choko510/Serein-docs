@@ -47,3 +47,7 @@ Acceptance requires actual offline fixture results; not-run gates cannot be mark
 ## D07/E56–E62 additions
 
 G09: enumerate every tracked Cargo.lock and every other lock type; pin advisory DB, source/registry identity, resolve vendor/git lineage, compare exceptions with no-exception baseline; do not count workspace-name collisions or withdrawn entries; separate informational unsound from vulnerability IDs. G10: release publish requires mandatory security checks for exact source+lock digests and artifact; all tag/dispatch/nightly routes, verify no mutable action references, minimal write permissions, signer/attestation, no stale CI success. G11: source patch provenance, not version label alone. Actual execution NOT RUN.
+
+## Priority-source follow-up (E63–E69)
+
+G03: preserve explicit nonce-exhaustion error and signing identity zeroization; test synthetic key epochs, reconnect, packet reorder/replay and DAVE interop. G06: ensure worker subprocess and reports-thread retirement under cancellation/error, including descendants and bounded IPC. G10: preserve custom archive size/count/cancel/symlink checks; verify all archive paths, stage containment, trust metadata and rollback under fault injection; existing-install notice/license exceptions require explicit R06 approval. 304-file lexical scan is NOT a gate result. All these fixtures NOT RUN.
