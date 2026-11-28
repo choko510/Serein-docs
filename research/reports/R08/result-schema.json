@@ -92,12 +92,26 @@
           "pattern": "^[0-9a-f]{40}$"
         },
         "binary_sha256": {
-          "type": "string",
-          "pattern": "^[0-9a-f]{64}$"
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
         },
         "lock_sha256": {
-          "type": "string",
-          "pattern": "^[0-9a-f]{64}$"
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
         },
         "toolchain": {
           "type": "string",
@@ -150,12 +164,26 @@
           "type": "integer"
         },
         "manifest_sha256": {
-          "type": "string",
-          "pattern": "^[0-9a-f]{64}$"
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
         },
         "adapter_sha256": {
-          "type": "string",
-          "pattern": "^[0-9a-f]{64}$"
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
         },
         "network_mode": {
           "enum": [
@@ -178,8 +206,15 @@
       "additionalProperties": false,
       "properties": {
         "fingerprint_sha256": {
-          "type": "string",
-          "pattern": "^[0-9a-f]{64}$"
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
         },
         "os": {
           "type": "string",
@@ -314,8 +349,15 @@
           "minLength": 1
         },
         "sha256": {
-          "type": "string",
-          "pattern": "^[0-9a-f]{64}$"
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
         },
         "clock": {
           "type": "string",
@@ -377,7 +419,10 @@
               "startup_sync_ms",
               "worker_count",
               "retained_estimate_bytes",
-              "handle_count"
+              "handle_count",
+              "private_resident_slope_bytes_per_hour",
+              "gpu_dedicated_slope_bytes_per_hour",
+              "gpu_shared_slope_bytes_per_hour"
             ]
           },
           "unit": {
@@ -386,7 +431,8 @@
               "ms",
               "percent",
               "fps",
-              "count"
+              "count",
+              "B/hour"
             ]
           },
           "scope": {
@@ -436,8 +482,7 @@
             "type": [
               "number",
               "null"
-            ],
-            "minimum": 0
+            ]
           },
           "sample_count": {
             "type": "integer",
@@ -474,8 +519,7 @@
             "then": {
               "properties": {
                 "value": {
-                  "type": "number",
-                  "minimum": 0
+                  "type": "number"
                 },
                 "sample_count": {
                   "minimum": 1
@@ -912,6 +956,41 @@
                 }
               }
             }
+          },
+          {
+            "if": {
+              "properties": {
+                "id": {
+                  "enum": [
+                    "private_resident_slope_bytes_per_hour",
+                    "gpu_dedicated_slope_bytes_per_hour",
+                    "gpu_shared_slope_bytes_per_hour"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "unit": {
+                  "const": "B/hour"
+                },
+                "statistic": {
+                  "const": "slope"
+                }
+              }
+            },
+            "else": {
+              "properties": {
+                "value": {
+                  "minimum": 0
+                },
+                "statistic": {
+                  "not": {
+                    "const": "slope"
+                  }
+                }
+              }
+            }
           }
         ]
       }
@@ -1174,6 +1253,93 @@
                 "status": {
                   "const": "pass"
                 }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "enum": [
+              "not_run",
+              "unsupported"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "started_utc": {
+            "type": "null"
+          },
+          "elapsed_seconds": {
+            "type": "null"
+          },
+          "metrics": {
+            "items": {
+              "properties": {
+                "status": {
+                  "enum": [
+                    "not_run",
+                    "unsupported"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "completed"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "build": {
+            "properties": {
+              "binary_sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "lock_sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              }
+            }
+          },
+          "fixture": {
+            "properties": {
+              "manifest_sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "adapter_sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              }
+            }
+          },
+          "host": {
+            "properties": {
+              "fingerprint_sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              }
+            }
+          },
+          "collector": {
+            "properties": {
+              "sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
               }
             }
           }
