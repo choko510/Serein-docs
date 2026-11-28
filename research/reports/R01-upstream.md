@@ -1,15 +1,33 @@
 # R01 — Serein Upstream Architecture Audit
 
-- 状態: IN_PROGRESS（一次静的監査、Draft。未完了項目あり）
+- 状態: IN_PROGRESS（非vendor Rust全件台帳・全履歴ID・依存台帳完了。独立試験とrelease阻害の再現は未完。Draft）
 - 担当 / 日付: R01 / 2026-11-28 JST
 - 対象: https://github.com/ViceVerse-cz/Serein / main / [6d1fa13f776545492a0250ca3973c54890d8a286](https://github.com/ViceVerse-cz/Serein/commit/6d1fa13f776545492a0250ca3973c54890d8a286)
 - 管理側基準: [c321cce7e4d43b47a4ad2f8b11134ea1d1dadfec](https://github.com/choko510/Serein-docs/commit/c321cce7e4d43b47a4ad2f8b11134ea1d1dadfec)
 - 比較 base / merge-base: fork比較なし（R01は上流単体）。履歴窓の下端親は 8b2c993b9b6a504926c0048a7d2ddc74869489de。
-- 範囲: recursive tree（truncated=false）、主要crate manifest、主要実装の型・関数および選択範囲、直近30コミットの変更ファイル集計（2026-11-23〜27 UTC）。全ソースの逐行監査、全履歴・関数単位の頻度集計、解決済みCargo依存グラフ、試験は未完。
-- 方法: GitHub API GET branches/main, git/trees/<tree>?recursive=1, commits?sha=<HEAD>&per_page=30, commits/<SHA> および SHA 指定のファイル取得。行番号は取得したUTF-8ソースを改行分割し1始まりで計数。ローカル git ls-remote は DNS 解決失敗、clone/buildなし。実行環境はChatGPTのGitHub接続とLinux作業環境。
+- 範囲: 固定tree 1908 blobs、非vendor Rust 606/606 の取得/SHA照合・機械走査、全47 manifests/4 locks、到達可能1215 commit metadata、17主要path履歴、直近30commit差分、全6 workflows・上流CI結果、31 egui patches、主要実装のコード精査。全関数の意味論監査・全履歴差分・target解決・独立試験は未完。
+- 方法: GitHub API GET branches/main, git/trees/<tree>?recursive=1, commits?sha=<HEAD> の全ページ、path別履歴の全ページ、直近30 commits/<SHA>、SHA指定のファイル取得、Actions runs/jobs/logs確認。行番号は取得したUTF-8ソースを改行分割し1始まりで計数。ローカル git ls-remote は DNS 解決失敗、clone/buildなし。実行環境はChatGPTのGitHub接続とLinux作業環境。
 - 関連: F01/F02/F10/F17–F23、R02–R09/R11。管理側README、AGENTS、docs/01–04、research/README・features・reports/README、templates/research、PR template確認。開始時Issue/PRなし、書き込み直前にはR02/R03のブランチあり、R01重複なし。
 
-## 要約
+## 追加精査（最新版・以降の一次報告に優先）
+
+**[R01 audit-v2.md](R01/audit-v2.md)** に、全件台帳・長期churn・メディア/OS・SDK信頼境界・CI実績を統合した。一次報告の未確認記述は当時の記録として残すが、現在の到達範囲・判断はaudit-v2および以下を参照する。
+
+- [全非vendor Rust走査](R01/source-scan/README.md): 606/606、blob SHA不一致・欠落0、408206 split lines、15164宣言候補。意味論・AST完全性は未証明。
+- [固定tree](R01/inventory.md) / [ファイル台帳](R01/file-inventory.csv): 1908 blobs、926 Rust（vendor 320を含む）、735対象pathを台帳化。
+- [全コミットID](R01/upstream-commits.csv): 1215、merge 19。全差分取得ではない。
+- [90日主要path](R01/churn-90d.md) / [続頁](R01/churn-pagination.md) / [最終頁](R01/churn-final-pages.md): UI lib 414、desktop main 337、timeline 220、core lib 190、REST lib 115、Gateway lib 103。17 pathでページネーション完了。
+- [関数候補](R01/function-hotspots.md): 直近30commit・182 Rust file/commit pairs、608 diff hunks、426は関数名なし。ASTによる正確な全履歴頻度は未完。
+- [通信](R01/communication-symbols.md)、[SDK](R01/extension-symbols.md)、[信頼境界](R01/trust-boundaries.md)、[メディア](R01/media-symbols.md): 主要経路の精査を拡張。SDKのApply再認可、storage/取消、media終了、OS別credentialを記載。
+- [manifest](R01/manifests-root.md) / [追加](R01/manifests-extra.md) / [plugin](R01/manifests-plugins.md) / [lock](R01/lock-analysis.md): 全47 Cargo.toml、4 lock。root lock 889 packages、2976 literal refs。extensions hostのSDKはdev-dependencyであり実行時直接リンクではない。
+- [vendor由来](R01/vendor-notes.md)、[egui patch 1](R01/vendor-egui-patches-1.md)、[egui patch 2](R01/vendor-egui-patches-2.md): 31 patchを取得/SHA照合、由来・対象・削除条件を記録。再適用未実施。
+- [CI構成](R01/quality-platform-index.md)、[CI実績](R01/ci-observed.md)、[release阻害](R01/ci-release-blocker.md): 固定SHAの通常CIとNixは成功、nightlyはmacOS Gateway recovery合成テスト1件失敗。前日同一SHAでは成功。原因・独立再現は未確定。release-readyとはしない。
+
+**採否案**: SDK/theme、狭いadapter、汎用上流PRの順。UI/Core/transport/vendor全面差替えを避ける。複数視聴は単一active.watching・lifetime・権限・予算の構造変更として別ADR。上流のLinux allocator tuning・GPU memory hint・画像/描画予算・memory diagnosticsを先に再利用し、性能改善は独立実測で判定する。
+
+**残課題**: ローカルGit DNSエラーのため独立build/test/fuzz/replay/soak/計測・全履歴AST差分・target/feature解決は未実施。全vendor第三者Rust逐行・全関数の意味論・ライセンスclosureは未完。Discord liveは未承認につき実施しない。R01はIN_PROGRESS、Draft維持。上流CI既存結果をR01の自前試験成功に読み替えない。
+
+## 要約（一次報告）
 
 **事実**: Rust/egui/eframeのデスクトップホストがCoreの状態を所有し、REST/Gatewayは独立crate、永続化はSQLite、OS統合はplatformに配置される。ただしUIはCoreの可変参照を直接受け取るため、完全なUI/Core独立ではない。SDKは別workspaceにあり、Wasmiによるimportなしの使い捨て実行を行う。既存の画像予算、描画のみのパス、RAM履歴上限、replay/fuzzが存在する。
 
@@ -17,7 +35,7 @@
 
 ## 証拠台帳・全体構造
 
-DOC=上流説明、CODE=ソース確認（選択範囲）、TEST=実行結果、MEASURED=実測。本監査にTEST/MEASUREDはない。以下のリンクは全て固定SHA。
+DOC=上流説明、CODE=ソース確認（選択範囲）、LEXICAL=機械走査、HISTORY=API履歴、UPSTREAM CI=本家既存runの観測、TEST=独立実行結果、MEASURED=独立実測。本監査で独立TEST/MEASUREDはない。以下のソースリンクは固定SHA。
 
 | ID | 根拠・symbol | 確認事項 | 水準 |
 |---|---|---|---|
@@ -266,7 +284,7 @@ packaging tree: Windows/macOS、Linux appimage/aur/flatpak/nix/repositories等�
 
 最小案: upstream source layoutとCargo.lockを維持し、別workspaceのSDK pluginsを同一ABIでbuild、配布のみ独自化（A）。Native必要時は小さいhookを上流に提案し、専用crateで機能を保持（B/C）。UI全面交換・新transport・DB刷新（D）は、上流同期の競合、権限/履歴再実装、OS互換、IMEを同時に抱えるため当面保留。Aで実現できない機能がある点が代償。SDK契約試験で古いpackageとの互換、revocation、scope、storage、invalid outputを確認し、適用できない場合は停止する。
 
-## 試験と再現手順
+## 試験と再現手順（独立実行。上流既存実績は追加精査を参照）
 
 | 検証 | 再現・期待 | 今回 |
 |---|---|---|
@@ -284,7 +302,7 @@ packaging tree: Windows/macOS、Linux appimage/aur/flatpak/nix/repositories等�
 
 上流のテストsymbol存在例: [crates/discord-gateway/src/lib.rs:3461](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-gateway/src/lib.rs#L3461) local_socket_identify_ack_drop_resume_and_invalid_session、[crates/discord-api/src/lib.rs:4051](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-api/src/lib.rs#L4051) rate_limited_sends_wait_and_resend_with_the_same_nonce、[apps/desktop/src/extensions.rs:1990](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/extensions.rs#L1990) message_event_worker_requires_grants_serializes_storage_and_rejects_cancelled_jobs。存在のみ確認、passを主張しない。
 
-## 未解決・反証
+## 未解決・反証（一次報告時点。現在の範囲は追加精査を参照）
 
 - ローカルgit/DNS不可。全履歴/関数単位のchurn、全Cargo metadata、全API/symbol台帳、全vendor workspace、license closure未完。短期間30件は活動量・偏りの参考で長期安定性の証明ではない。
 - architecture.mdにはgeneric pluginなしとの古い記述（[docs/architecture.md:23](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/architecture.md#L23)）がある一方、現行SDK/Wasmiコードは存在する。preview文言も残る。文書と実装を同一視しない。
