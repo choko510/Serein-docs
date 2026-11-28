@@ -1,0 +1,261 @@
+name: R13 native SDK staged Linux follow-up
+on:
+  push:
+    branches: ['research/r13-build-verification']
+    paths: ['.github/workflows/r13-native-sdk-linux.yml']
+permissions: {}
+jobs:
+  isolated:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - project: NuSerein
+            repo: MCShotty/NuSerein
+            sha: d63ec3b7055b6a122ea4df469e6c6be82c7fa4e3
+            toolchain: '1.98.1'
+            lock: a9caca7710ebfb0b6695d8099f4973f75f6aa55f
+          - project: YapFast
+            repo: yapfast/yapfast
+            sha: cfa11e7cad4849dd4b29307ef862ac4216deb6c7
+            toolchain: '1.100'
+            lock: 8e757e25f603c5e1da2c9fe6d5379e6021c1ec72
+    env:
+      PROJECT: ${{ matrix.project }}
+      TARGET_REPO: ${{ matrix.repo }}
+      TARGET_SHA: ${{ matrix.sha }}
+      TOOLCHAIN: ${{ matrix.toolchain }}
+      EXPECTED_LOCK: ${{ matrix.lock }}
+      GIT_CONFIG_NOSYSTEM: '1'
+      GIT_CONFIG_GLOBAL: /dev/null
+      GIT_TERMINAL_PROMPT: '0'
+    steps:
+      - name: Acquire fixed source and trusted runner tooling
+        shell: bash
+        run: |
+          set -euo pipefail
+          root="$RUNNER_TEMP/r13-sdk-linux"
+          mkdir -p "$root"/{source,cargo,target,evidence,native}
+          printf 'run=%s\nattempt=%s\nrepo=%s\nsha=%s\n' "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" "$TARGET_REPO" "$TARGET_SHA" > "$root/evidence/identity.txt"
+          uname -a >> "$root/evidence/identity.txt"
+          git init -q "$root/source"
+          git -C "$root/source" -c core.hooksPath=/dev/null -c protocol.file.allow=never fetch --no-tags --depth=1 "https://github.com/$TARGET_REPO.git" "$TARGET_SHA" > "$root/evidence/source.log" 2>&1
+          test "$(git -C "$root/source" rev-parse FETCH_HEAD)" = "$TARGET_SHA"
+          test "$(git -C "$root/source" rev-parse FETCH_HEAD:Cargo.lock)" = "$EXPECTED_LOCK"
+          git -C "$root/source" -c core.hooksPath=/dev/null -c submodule.recurse=false checkout --detach FETCH_HEAD >> "$root/evidence/source.log" 2>&1
+          git -C "$root/source" ls-tree -r HEAD > "$root/evidence/tree.txt"
+          sha256sum "$root/source/Cargo.lock" > "$root/evidence/root-lock.sha256"
+          rustup toolchain install "$TOOLCHAIN" --profile minimal --component clippy --component rustfmt > "$root/evidence/toolchain.log" 2>&1
+          rustup run "$TOOLCHAIN" rustc -vV >> "$root/evidence/toolchain.log"
+          rustup run "$TOOLCHAIN" cargo -V >> "$root/evidence/toolchain.log"
+          rustup run "$TOOLCHAIN" cargo clippy -V >> "$root/evidence/toolchain.log"
+          # No credentials or host environment are passed to project containers.
+          if [ "$PROJECT" = YapFast ]; then
+            base=ubuntu:26.04
+            native='nasm protobuf-compiler libasound2-dev libpulse-dev libfontconfig1-dev libfreetype6-dev libglib2.0-dev libxkbcommon-dev libxkbcommon-x11-dev libssl-dev libwayland-dev libgl1-mesa-dev libx11-dev libxcursor-dev libxi-dev libxrandr-dev libxcb1-dev libpipewire-0.3-dev libdrm-dev libgbm-dev libxfixes-dev libxdamage-dev libxcomposite-dev libxext-dev ffmpeg'
+          else
+            base=ubuntu:24.04
+            native='libgtk-4-dev libwebkitgtk-6.0-dev libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev gstreamer1.0-plugins-base gstreamer1.0-plugins-good gstreamer1.0-libav libxkbcommon-dev libwayland-dev libx11-dev libxi-dev libxrandr-dev libxcursor-dev libvulkan-dev libasound2-dev libpulse-dev xvfb xauth nasm meson patchelf libva-dev libdrm-dev python3-pip'
+          fi
+          docker pull "$base" > "$root/evidence/image-pull.log" 2>&1
+          image_ref="$(docker image inspect --format '{{index .RepoDigests 0}}' "$base")"
+          printf '%s\n' "$image_ref" > "$root/evidence/base-image.txt"
+          mkdir "$root/image"
+          cat > "$root/image/Dockerfile" <<'DOCKER'
+          ARG BASE
+          FROM ${BASE}
+          ARG NATIVE
+          RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends ca-certificates git build-essential cmake clang libclang-dev pkg-config python3 ninja-build libssl-dev $NATIVE && rm -rf /var/lib/apt/lists/*
+          DOCKER
+          docker build --build-arg "BASE=$image_ref" --build-arg "NATIVE=$native" -t r13-native:local "$root/image" > "$root/evidence/image-build.log" 2>&1
+          docker image inspect --format '{{.Id}}' r13-native:local > "$root/evidence/image-id.txt"
+          docker run --rm --network none r13-native:local dpkg-query -W > "$root/evidence/native-packages.txt"
+          # Fetch only pinned native artifacts before the offline build stage.
+          python3 - "$root/native" "$PROJECT" > "$root/evidence/native-acquire.log" 2>&1 <<'PY'
+          import hashlib, pathlib, sys, urllib.request, zipfile, stat
+          root, project = pathlib.Path(sys.argv[1]), sys.argv[2]
+          def acquire(name, url, digest, limit, exact=None):
+              path = root / name
+              h = hashlib.sha256()
+              total = 0
+              with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent":"R13-native-sdk"}), timeout=120) as src, path.open("wb") as out:
+                  while block := src.read(1024 * 1024):
+                      total += len(block)
+                      if total > limit: raise ValueError("archive exceeds bound")
+                      h.update(block)
+                      out.write(block)
+              if exact is not None: assert total == exact
+              assert h.hexdigest() == digest, (name,h.hexdigest())
+              print(name, total, digest, flush=True)
+              return path
+          if project == "YapFast":
+              path = acquire("webrtc.zip", "https://github.com/livekit/rust-sdks/releases/download/webrtc-51ef663/webrtc-linux-x64-release.zip", "dce9d9414cd8e2cc9a471c054481851b257ad2a879112ce5be56369b4fefdaed", 160_000_000, 149683670)
+              with zipfile.ZipFile(path) as z:
+                  assert sum(x.file_size for x in z.infolist()) <= 2_000_000_000
+                  for member in z.infolist():
+                      p = pathlib.PurePosixPath(member.filename)
+                      assert not p.is_absolute() and ".." not in p.parts and "\\" not in member.filename
+                      assert not stat.S_ISLNK(member.external_attr >> 16)
+                  z.extractall(root / "sdk")
+              sdk = root / "sdk/linux-x64-release"
+              assert (sdk / "webrtc.ninja").is_file() and (sdk / "desktop_capture.ninja").is_file()
+              assert (sdk / "include").is_dir() and (sdk / "lib/libwebrtc.a").is_file()
+          else:
+              for name, url, digest, limit in [
+                  ("dav1d-1.5.1.tar.xz", "https://downloads.videolan.org/pub/videolan/dav1d/1.5.1/dav1d-1.5.1.tar.xz","401813f1f89fa8fd4295805aa5284d9aed9bc7fc1fdbe554af4292f64cbabe21",134217728),
+                  ("ffmpeg-7.1.5.tar.xz","https://distfiles.macports.org/ffmpeg/ffmpeg-7.1.5.tar.xz","de668509caf9e35e3cd162473441fdb29538c6d96ed080292b3cf9e6fc5d558f",134217728),
+                  ("openh264-2.6.0.tar.gz","https://codeload.github.com/cisco/openh264/tar.gz/refs/tags/v2.6.0","558544ad358283a7ab2930d69a9ceddf913f4a51ee9bf1bfb9e377322af81a69",134217728),
+                  ("nv-codec-headers-12.2.72.0.tar.gz","https://codeload.github.com/FFmpeg/nv-codec-headers/tar.gz/refs/tags/n12.2.72.0","dbeaec433d93b850714760282f1d0992b1254fc3b5a6cb7d76fc1340a1e47563",134217728),
+                  ("AMF-1.4.36.tar.gz","https://codeload.github.com/GPUOpen-LibrariesAndSDKs/AMF/tar.gz/refs/tags/v1.4.36","240a42033babc7920e5476506d5ac0c5628f67908833168e746406808d0ef146",201326592),
+                  ("libvpl-2.14.0.tar.gz","https://codeload.github.com/intel/libvpl/tar.gz/refs/tags/v2.14.0","7c6bff1c1708d910032c2e6c44998ffff3f5fdbf06b00972bc48bf2dd9e5ac06",134217728),
+                  ("Vulkan-Headers-1.3.290.tar.gz","https://codeload.github.com/KhronosGroup/Vulkan-Headers/tar.gz/refs/tags/v1.3.290","f38a653bf93cab7a2a229a53d2d53b1cba9a2819e4c0a7de13c54085bde9bcf5",134217728),
+              ]:
+                  acquire(name,url,digest,limit)
+          PY
+
+      - name: Fetch locked dependencies and execute offline in non-root containers
+        shell: bash
+        run: |
+          set -euo pipefail
+          root="$RUNNER_TEMP/r13-sdk-linux"
+          evidence="$root/evidence"
+          rust_dir="$(dirname "$(dirname "$(rustup which --toolchain "$TOOLCHAIN" rustc)")")"
+          uid="$(id -u)"
+          gid="$(id -g)"
+          printf 'test\tstatus\texit\tseconds\tcommand\n' > "$evidence/results.tsv"
+          # Review every lock that this job will fetch. Only crates.io and the
+          # exact GitHub git origins previously inspected in R13 are allowed.
+          cat > "$root/check-lock.py" <<'PY'
+          import pathlib, re, sys, tomllib
+          p = pathlib.Path(sys.argv[1])
+          allowed = {
+              "https://github.com/emilk/egui",
+              "https://github.com/0x676e67/btls",
+              "https://github.com/0x676e67/wreq",
+              "https://github.com/0x676e67/wreq-util",
+              "https://github.com/Rikorose/DeepFilterNet",
+              "https://github.com/jplatte/const_panic",
+              "https://github.com/element-hq/matrix-rust-rtc",
+              "https://github.com/matrix-org/matrix-rust-sdk",
+          }
+          packages = tomllib.loads(p.read_text())["package"]
+          for item in packages:
+              source = item.get("source", "")
+              if not source:
+                  continue
+              if source == "registry+https://github.com/rust-lang/crates.io-index":
+                  if not re.fullmatch(r"[0-9a-f]{64}", item.get("checksum", "")):
+                      raise SystemExit("missing registry checksum")
+              elif source.startswith("git+"):
+                  origin = source[4:].split("?", 1)[0].split("#", 1)[0]
+                  if origin not in allowed or not re.search(r"#[0-9a-f]{40}$", source):
+                      raise SystemExit("unreviewed git source: " + source)
+              else:
+                  raise SystemExit("unreviewed source: " + source)
+          print(p.name, len(packages), "lock sources accepted")
+          PY
+          container() {
+            local net="$1" name="$2"; shift 2
+            docker run --rm --name "$name" --network "$net" --cap-drop ALL --security-opt no-new-privileges --user "$uid:$gid" --pids-limit 512 --memory 6g --cpus 2 --read-only \
+              --tmpfs /tmp:rw,exec,nosuid,nodev,size=1024m \
+              --tmpfs "/home/r13:rw,exec,nosuid,nodev,uid=$uid,gid=$gid,mode=0700" \
+              --mount "type=bind,src=$root/source,dst=/src,readonly" \
+              --mount "type=bind,src=$root/cargo,dst=/cargo" \
+              --mount "type=bind,src=$root/target,dst=/target" \
+              --mount "type=bind,src=$rust_dir,dst=/opt/rust,readonly" \
+              --mount "type=bind,src=$root/native,dst=/native" \
+              --env LK_CUSTOM_WEBRTC=/native/sdk/linux-x64-release --env FFMPEG_DIR=/native/prefix --env LD_LIBRARY_PATH=/native/prefix/lib \
+              --workdir /src --env HOME=/home/r13 --env CARGO_HOME=/cargo --env CARGO_TARGET_DIR=/target \
+              --env PATH=/opt/rust/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin \
+              --env CARGO_BUILD_JOBS=2 --env CARGO_INCREMENTAL=0 --env CARGO_PROFILE_DEV_DEBUG=0 --env CARGO_PROFILE_TEST_DEBUG=0 \
+              --env GIT_CONFIG_NOSYSTEM=1 --env GIT_CONFIG_GLOBAL=/dev/null --env GIT_TERMINAL_PROMPT=0 \
+              r13-native:local "$@"
+          }
+          # The only network-enabled project command is cargo fetch, which
+          # does not run build scripts, tests or proc macros. Runtime/build
+          # invocations use --network none. No Docker socket is mounted.
+          if ! python3 "$root/check-lock.py" "$root/source/Cargo.lock" > "$evidence/lock-review.log" 2>&1; then
+            printf 'dependency-fetch\tBLOCKED\t-\t0\tunreviewed lock source\n' >> "$evidence/results.tsv"
+            exit 1
+          fi
+          start=$SECONDS
+          if container bridge r13-fetch cargo fetch --locked > "$evidence/dependency-fetch.log" 2>&1; then
+            printf 'dependency-fetch\tPASS\t0\t%s\tcargo fetch --locked\n' "$((SECONDS-start))" >> "$evidence/results.tsv"
+          else
+            rc=$?
+            printf 'dependency-fetch\tFAIL_OR_BLOCKED\t%s\t%s\tcargo fetch --locked\n' "$rc" "$((SECONDS-start))" >> "$evidence/results.tsv"
+            exit 1
+          fi
+          failed=0
+          run_test() {
+            local label="$1" limit="$2"; shift 2
+            local name="r13-$label" start="$SECONDS" rc=0 status=EXIT_0_REVIEW
+            local args=("$@")
+            export -f container
+            # timeout is enforced by the runner and cleanup is explicit.
+            container none "$name" "$@" > "$evidence/$label.log" 2>&1 &
+            local pid=$!
+            ( sleep "$limit"; docker rm -f "$name" >/dev/null 2>&1 || true; ) &
+            local timer=$!
+            wait "$pid" || rc=$?
+            kill "$timer" >/dev/null 2>&1 || true
+            wait "$timer" 2>/dev/null || true
+            docker rm -f "$name" >/dev/null 2>&1 || true
+            if [ "$rc" -ne 0 ]; then status=FAIL_OR_BLOCKED; failed=1; fi
+            printf '%s\t%s\t%s\t%s\t%s\n' "$label" "$status" "$rc" "$((SECONDS-start))" "${args[*]}" >> "$evidence/results.tsv"
+            grep -E 'test result:|Summary .*tests run|^running [0-9]+ tests' "$evidence/$label.log" > "$evidence/$label-counts.txt" || true
+            df -h "$root" >> "$evidence/disk.txt"
+            return "$rc"
+          }
+          scope=(--workspace)
+          if [ "$PROJECT" = NuSerein ]; then
+            if ! run_test native-ffmpeg-build 3600 python3 /src/scripts/build-ffmpeg.py --offline --prefix /native/prefix --cache-dir /native --work-dir /native/build --jobs 2; then
+              printf 'full-native\tBLOCKED\t-\t0\tpinned FFmpeg build failed\n' >> "$evidence/results.tsv"
+              exit 1
+            fi
+            cp "$root/native/prefix/share/serein-ffmpeg/build.json" "$evidence/ffmpeg-build.json"
+            cp "$root/native/prefix/share/serein-ffmpeg/configure.json" "$evidence/ffmpeg-configure.json"
+          fi
+          # Record the exact binaries provided to the product compilation.
+          if [ "$PROJECT" = YapFast ]; then
+            sha256sum "$root/native/sdk/linux-x64-release/lib/libwebrtc.a" > "$evidence/native-library.sha256"
+          else
+            find "$root/native/prefix/lib" -maxdepth 1 -type f -exec sha256sum {} + > "$evidence/native-library.sha256"
+          fi
+          if run_test locked-build 1800 cargo build --locked --offline "${scope[@]}"; then
+            run_test workspace-tests 1500 cargo test --locked --offline "${scope[@]}" || true
+            run_test doc-tests 600 cargo test --locked --offline "${scope[@]}" --doc || true
+            if [ "$PROJECT" = YapFast ]; then
+              run_test clippy 1200 cargo clippy --locked --offline --profile fast "${scope[@]}" --all-targets -- -D warnings || true
+            else
+              run_test clippy 1200 cargo clippy --locked --offline "${scope[@]}" --all-targets -- -D warnings || true
+            fi
+            run_test release-build 2100 cargo build --locked --offline "${scope[@]}" --release || true
+          else
+            for label in workspace-tests doc-tests clippy release-build; do
+              printf '%s\tBLOCKED\t-\t0\tlocked-build prerequisite failed\n' "$label" >> "$evidence/results.tsv"
+            done
+          fi
+          if [ "$PROJECT" = YapFast ]; then
+            run_test worker-tests 1200 cargo test --locked --offline -p yapfast-core stream_worker::tests -- --nocapture || true
+          fi
+          if [ "$PROJECT" = NuSerein ]; then
+            run_test offline-ffmpeg-query 600 python3 crates/discord-voice/tests/native/test_video_queries.py --prefix /native/prefix || true
+            run_test offline-ffmpeg-bundle 600 python3 packaging/ffmpeg/test_bundle.py || true
+          fi
+          # No live Discord test, GUI/device test, publish, or release packaging.
+          # Separate SDK / fuzz / soak and nextest jobs require additional review.
+          test "$(git -C "$root/source" rev-parse HEAD)" = "$TARGET_SHA"
+          git -C "$root/source" status --porcelain > "$evidence/source-after.txt"
+          test ! -s "$evidence/source-after.txt"
+          exit "$failed"
+      - name: Save isolated build evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: r13-sdk-staged-${{ matrix.project }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/r13-sdk-linux/evidence
+          if-no-files-found: error
+          retention-days: 14
