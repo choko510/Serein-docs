@@ -4490,20 +4490,20 @@ a2f4344aafbee2af07c32289122dfbfe096ef17b	1	fix(clipboard): paste delivered text 
 cd87f150295e42f157071f3fb6c11c03dd7e01b6	1	fix(downloads): let copied images use the paste pixel budget (#1107)	scanned	2	2	0	0	6fc992af98cdecc2
 fd92226e971051d8f43dc2b48b1fc641e90075ba	1	fix(composer): attach a screenshot whose file path is copied beside it (#1090)	scanned	4	3	0	1	
 dcd1f2185081d1b76a06890ddcbe4e7cb1b76f0b	1	feat(profiles): add roles from the profile card and keep the role menu open (#1144)	scanned	20	18	2	0	
-e5fe9f0b58a53237a338aca36351d6325420199e	1	feat(search): match message authors by username (#1128)	pending					
-278680229771c081b203d09d6cec8852c65e86e1	1	fix(ui): level the Friends button with Find conversation (#1176)	pending					
-a8a3fed77fed3e35d754a864cfea52c454d91a34	1	fix(ui): ramp text coverage by the contrast of text on its fill (#1177)	pending					
-c7b6ff2127900c52c8a902d149a6899d8a484fc5	1	fix(ui): rank slash command suggestions by relevance (#1170)	pending					
-6f24b471987201e5bfcdbcf0368ef0c3b08e91f7	1	perf(linux): reduce Vulkan memory, paint-only animations, and video/font overhead (#1175)	pending					
-80930055f043c5e938a05898ad7df3c9b7342c12	1	fix(cache): keep cached history across gateway resyncs (#1167)	pending					
-4fbe4f35f24fde12f6d656a3afe2777685ac6a28	1	fix(voice): avoid double pacing Windows screen shares (#1168)	pending					
-ff1de3b8dfa4ad99746bccf3c694c69886021fc0	1	feat(voice): add a setting to skip the call switch confirmation (#1162)	pending					
-55e10045330e4aa8f971d1cb61e05ef00ba62392	1	fix(macos): avoid strong imports of Sonoma camera types (#1153)	pending					
-4ffd198af0ae67afbe74538ca55de523c8516814	1	build(linux): move copy bundled symbols to build.rs instead (#1135)	pending					
-674e2d42771c8621d3d5c31af4b8ea1fa8c8949e	1	fix(mentions): use the server nickname outside the loaded member window (#1133)	pending					
-28154240857f5e12e599b0453701be5b9f3bc783	1	feat(sidebar): show unread channels in collapsed categories (#1129)	pending					
-5879d6ca36153a3938efd69eda767395b8bef5d6	1	feat(sidebar): reorder pinned direct messages (#1127)	pending					
-279a1b9c8d481b4d67bf4b6ab0a95860f8080ff0	1	fix(windows): use native title bar on Intel OpenGL (#1138)	pending					
+e5fe9f0b58a53237a338aca36351d6325420199e	1	feat(search): match message authors by username (#1128)	scanned	59	57	2	0	
+278680229771c081b203d09d6cec8852c65e86e1	1	fix(ui): level the Friends button with Find conversation (#1176)	scanned	8	4	4	0	
+a8a3fed77fed3e35d754a864cfea52c454d91a34	1	fix(ui): ramp text coverage by the contrast of text on its fill (#1177)	scanned	29	22	6	1	
+c7b6ff2127900c52c8a902d149a6899d8a484fc5	1	fix(ui): rank slash command suggestions by relevance (#1170)	scanned	3	1	2	0	
+6f24b471987201e5bfcdbcf0368ef0c3b08e91f7	1	perf(linux): reduce Vulkan memory, paint-only animations, and video/font overhead (#1175)	scanned	18	18	0	0	6099edca8fff6613
+80930055f043c5e938a05898ad7df3c9b7342c12	1	fix(cache): keep cached history across gateway resyncs (#1167)	scanned	2	2	0	0	649ab02449ea8554
+4fbe4f35f24fde12f6d656a3afe2777685ac6a28	1	fix(voice): avoid double pacing Windows screen shares (#1168)	scanned	4	4	0	0	51dedd19e3e8ad26
+ff1de3b8dfa4ad99746bccf3c694c69886021fc0	1	feat(voice): add a setting to skip the call switch confirmation (#1162)	scanned	24	22	2	0	
+55e10045330e4aa8f971d1cb61e05ef00ba62392	1	fix(macos): avoid strong imports of Sonoma camera types (#1153)	scanned	5	5	0	0	c12e9493be750ce5
+4ffd198af0ae67afbe74538ca55de523c8516814	1	build(linux): move copy bundled symbols to build.rs instead (#1135)	scanned	2	2	0	0	7e9108f0ff30a961
+674e2d42771c8621d3d5c31af4b8ea1fa8c8949e	1	fix(mentions): use the server nickname outside the loaded member window (#1133)	scanned	1	1	0	0	23f432b76d90cb6f
+28154240857f5e12e599b0453701be5b9f3bc783	1	feat(sidebar): show unread channels in collapsed categories (#1129)	scanned	3	3	0	0	94d0c06ee9181953
+5879d6ca36153a3938efd69eda767395b8bef5d6	1	feat(sidebar): reorder pinned direct messages (#1127)	scanned	3	3	0	0	17cf4076f6afdcc0
+279a1b9c8d481b4d67bf4b6ab0a95860f8080ff0	1	fix(windows): use native title bar on Intel OpenGL (#1138)	scanned	15	13	2	0	
 0c1c281c59f73ee58bb7c58f4d91578a8bdb7889	1	fix(linux): let Close exit where Wayland minimize is ignored (niri, Sway) (#1112)	pending					
 d3e6b8884af739f5ad825903b4fb58d467a3e2f3	1	fix(screen): keep sharing through gateway reconnects and resend undelivered stops (#1093)	pending					
 83e02e74ffc722c7f5340fc0058ebcffbcf2b76e	1	fix(presence): ignore executable names several games claim (#1146)	pending					
