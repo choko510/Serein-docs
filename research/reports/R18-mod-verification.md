@@ -27,3 +27,6 @@ Two upstream reuse decisions are supported by R04 static comparisons (expanded r
 
 ## Closure
 The local environment cannot resolve github.com (git ls-remote failed); GitHub connector supports source reads but not a shell. Synthetic JS tests executed independently; actual dsrp status/verify/propose/selftest/generator, Rust/GUI/restart, semantic full-catalog review, BD remaining source and R06/R09 gates remain open. See harness results. No merge, external writes, real account or credentials. R11 should consume provisional candidates, not treat them as verified ports.
+
+## Continuation (2026-11-29 JST)
+First Actions run completed on both OS: original commands ran successfully, but all four negative mutations were false passes on both OS. Reconstructed generator output is identical across both OS, not identical to original. See [execution logs and new gates](R18/harness-test-results.md). Source gate and actual SQLite/UI test jobs added; results pending. Product runtime remains NOT VERIFIED, all 31 original ledger runtime statuses remain unchanged. Static unindent UTF-8 and highlight-offset defect candidate; test-only duplicate helper cannot certify real renderer. No new product implementation or adoption.
