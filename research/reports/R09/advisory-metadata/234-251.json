@@ -1,0 +1,319 @@
+{
+  "database": "3eebb903ba6c43f60c57dc0e15fa61eef06231d1",
+  "start": 234,
+  "end": 251,
+  "records": [
+    {
+      "path": "crates/ordered-float/RUSTSEC-2020-0082.md",
+      "title": "ordered_float:NotNan may contain NaN after panic in assignment operators",
+      "patched": [
+        "^1.1.1",
+        ">= 2.0.1"
+      ],
+      "unaffected": [
+        "< 0.2.2"
+      ],
+      "informational": null,
+      "withdrawn": null,
+      "cvss": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H",
+      "aliases": [
+        "CVE-2020-35923",
+        "GHSA-566x-hhrf-qf8m"
+      ]
+    },
+    {
+      "path": "crates/prost/RUSTSEC-2020-0002.md",
+      "title": "Parsing a specially crafted message can result in a stack overflow",
+      "patched": [
+        ">= 0.6.1"
+      ],
+      "unaffected": null,
+      "informational": null,
+      "withdrawn": null,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "aliases": [
+        "CVE-2020-35858",
+        "GHSA-gv73-9mwv-fwgq"
+      ]
+    },
+    {
+      "path": "crates/rgb/RUSTSEC-2020-0029.md",
+      "title": "Allows viewing and modifying arbitrary structs as bytes",
+      "patched": [
+        ">= 0.8.20"
+      ],
+      "unaffected": [
+        "< 0.5.4"
+      ],
+      "informational": "unsound",
+      "withdrawn": null,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N",
+      "aliases": [
+        "CVE-2020-25016",
+        "GHSA-g4rw-8m5q-6453"
+      ]
+    },
+    {
+      "path": "crates/rusqlite/RUSTSEC-2020-0014.md",
+      "title": "Various memory safety issues",
+      "patched": [
+        ">= 0.23.0"
+      ],
+      "unaffected": null,
+      "informational": null,
+      "withdrawn": null,
+      "cvss": null,
+      "aliases": [
+        "CVE-2020-35866",
+        "CVE-2020-35867",
+        "CVE-2020-35868",
+        "CVE-2020-35869",
+        "CVE-2020-35870",
+        "CVE-2020-35871",
+        "CVE-2020-35872",
+        "CVE-2020-35873",
+        "GHSA-28ph-f7gx-fqj8",
+        "GHSA-3cgf-9m6x-pwwr",
+        "GHSA-6q5w-m3c5-rv95",
+        "GHSA-8h4j-vm3r-vcq3",
+        "GHSA-8r7q-r9mx-35rh",
+        "GHSA-g4w7-3qr8-5623",
+        "GHSA-q3cc-7p7g-392c",
+        "GHSA-rjh8-p66p-jrh5"
+      ]
+    },
+    {
+      "path": "crates/socket2/RUSTSEC-2020-0079.md",
+      "title": "`socket2` invalidly assumes the memory layout of std::net::SocketAddr",
+      "patched": [
+        ">= 0.3.16"
+      ],
+      "unaffected": null,
+      "informational": "unsound",
+      "withdrawn": null,
+      "cvss": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H",
+      "aliases": [
+        "CVE-2020-35919",
+        "CVE-2020-35920",
+        "GHSA-458v-4hrf-g3m4",
+        "GHSA-c79c-gwph-gqfm"
+      ]
+    },
+    {
+      "path": "crates/time/RUSTSEC-2020-0071.md",
+      "title": "any Unix-like OS",
+      "patched": [
+        ">= 0.2.23"
+      ],
+      "unaffected": [
+        "=0.2.0",
+        "=0.2.1",
+        "=0.2.2",
+        "=0.2.3",
+        "=0.2.4",
+        "=0.2.5",
+        "=0.2.6"
+      ],
+      "informational": null,
+      "withdrawn": null,
+      "cvss": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "aliases": [
+        "CVE-2020-26235",
+        "GHSA-wcg3-cvx6-7396"
+      ]
+    },
+    {
+      "path": "crates/tokio-rustls/RUSTSEC-2020-0019.md",
+      "title": "tokio-rustls reads may cause excessive memory usage",
+      "patched": [
+        ">= 0.12.3, < 0.13.0",
+        ">= 0.13.1"
+      ],
+      "unaffected": [
+        "< 0.12"
+      ],
+      "informational": null,
+      "withdrawn": null,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "aliases": [
+        "CVE-2020-35875",
+        "GHSA-2jfv-g3fh-xq3v"
+      ]
+    },
+    {
+      "path": "crates/blake2/RUSTSEC-2019-0019.md",
+      "title": "HMAC-BLAKE2 algorithms compute incorrect results",
+      "patched": [
+        ">= 0.8.1"
+      ],
+      "unaffected": null,
+      "informational": null,
+      "withdrawn": null,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "aliases": [
+        "CVE-2019-16143",
+        "GHSA-4x25-pvhw-5224"
+      ]
+    },
+    {
+      "path": "crates/chacha20/RUSTSEC-2019-0029.md",
+      "title": "ChaCha20 counter overflow can expose repetitions in the keystream",
+      "patched": [
+        ">= 0.2.3"
+      ],
+      "unaffected": null,
+      "informational": null,
+      "withdrawn": null,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+      "aliases": [
+        "CVE-2019-25005",
+        "GHSA-j2r6-2m5c-vgh5"
+      ]
+    },
+    {
+      "path": "crates/generator/RUSTSEC-2019-0020.md",
+      "title": "fix unsound APIs that could lead to UB",
+      "patched": [
+        ">= 0.6.18"
+      ],
+      "unaffected": null,
+      "informational": null,
+      "withdrawn": null,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "aliases": [
+        "CVE-2019-16144",
+        "GHSA-6c65-xcf5-299x"
+      ]
+    },
+    {
+      "path": "crates/http/RUSTSEC-2019-0033.md",
+      "title": "Integer Overflow in HeaderMap::reserve() can cause Denial of Service",
+      "patched": [
+        ">= 0.1.20"
+      ],
+      "unaffected": null,
+      "informational": null,
+      "withdrawn": null,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "aliases": [
+        "CVE-2019-25008",
+        "CVE-2020-25574",
+        "GHSA-x7vr-c387-8w57",
+        "GHSA-xvc9-xwgj-4cq9"
+      ]
+    },
+    {
+      "path": "crates/http/RUSTSEC-2019-0034.md",
+      "title": "HeaderMap::Drain API is unsound",
+      "patched": [
+        ">= 0.1.20"
+      ],
+      "unaffected": null,
+      "informational": null,
+      "withdrawn": null,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "aliases": [
+        "CVE-2019-25009",
+        "GHSA-6rhx-hqxm-8p36"
+      ]
+    },
+    {
+      "path": "crates/image/RUSTSEC-2019-0014.md",
+      "title": "Flaw in interface may drop uninitialized instance of arbitrary types",
+      "patched": [
+        ">= 0.21.3"
+      ],
+      "unaffected": [
+        "< 0.10.2"
+      ],
+      "informational": null,
+      "withdrawn": null,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "aliases": [
+        "CVE-2019-16138",
+        "GHSA-m2pf-hprp-3vqm"
+      ]
+    },
+    {
+      "path": "crates/libpulse-binding/RUSTSEC-2019-0038.md",
+      "title": "Fix for UB in failure to catch panics crossing FFI boundaries",
+      "patched": [
+        ">= 2.6.0"
+      ],
+      "unaffected": null,
+      "informational": "unsound",
+      "withdrawn": null,
+      "cvss": null,
+      "aliases": [
+        "CVE-2019-25055",
+        "GHSA-wcxc-jf6c-8rx9",
+        "GHSA-xvcg-2q82-r87j"
+      ]
+    },
+    {
+      "path": "crates/memoffset/RUSTSEC-2019-0011.md",
+      "title": "Flaw in offset_of and span_of causes SIGILL, drops uninitialized memory of arbitrary type on panic in client code",
+      "patched": [
+        ">= 0.5.0"
+      ],
+      "unaffected": null,
+      "informational": "unsound",
+      "withdrawn": null,
+      "cvss": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+      "aliases": [
+        "CVE-2019-15553",
+        "GHSA-rh89-x75f-rh3c"
+      ]
+    },
+    {
+      "path": "crates/once_cell/RUSTSEC-2019-0017.md",
+      "title": "Panic during initialization of Lazy<T> might trigger undefined behavior",
+      "patched": [
+        ">= 1.0.1"
+      ],
+      "unaffected": [
+        "< 0.2.5"
+      ],
+      "informational": null,
+      "withdrawn": null,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "aliases": [
+        "CVE-2019-16141",
+        "GHSA-7j44-fv4x-79g9"
+      ]
+    },
+    {
+      "path": "crates/rand_core/RUSTSEC-2019-0035.md",
+      "title": "Unaligned memory access",
+      "patched": [
+        "^ 0.3.1",
+        ">= 0.4.2"
+      ],
+      "unaffected": null,
+      "informational": "unsound",
+      "withdrawn": null,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "aliases": [
+        "GHSA-mmc9-pwm7-qj5w",
+        "CVE-2020-25576"
+      ]
+    },
+    {
+      "path": "crates/smallvec/RUSTSEC-2019-0009.md",
+      "title": "Double-free and use-after-free in SmallVec::grow()",
+      "patched": [
+        ">= 0.6.10"
+      ],
+      "unaffected": [
+        "< 0.6.5"
+      ],
+      "informational": null,
+      "withdrawn": null,
+      "cvss": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "aliases": [
+        "CVE-2019-15551",
+        "GHSA-mm7v-vpv8-xfc3"
+      ]
+    }
+  ]
+}
