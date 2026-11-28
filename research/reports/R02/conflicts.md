@@ -4634,7 +4634,7 @@ fbfe28e9721379d91e1bf1d816405e17cb2c6bb2	2f88109a5642e42e67b3435eda920427039dae4
 c06f8015063e37c67702ec00ea011deb9ebf6cad	5f003380a181b24a16552ac15c5506faed821c40;1b34841b1ea011d0c72e742f9e682c1cf3754b58	Merge pull request #50 from MCShotty/fix/voice-crypto-provider	screened	53	0	0	
 c4c0e2b69c8c92e0d22a5632a94bb0c1c884a0df	adb9fc69f1943960bfde3c8644bd4ba57b2965e1;d177e80ee618aebbcda3ddb39f7b23d9f3bda9b9	chore(voice): include the history probe in the Windows test build	screened	7	21	2	crates/ui/locales/en-US/main.ftl;docs/discord-compatibility.md
 85c4199220d5817c776bdb41d2b82aa8944aee37	c4c0e2b69c8c92e0d22a5632a94bb0c1c884a0df;c562507e732b7055ec7d6d700289a14d9bb188c4	Merge pull request #52 from MCShotty/design/signal-desk-full-pass	screened	85	0	0	
-d6f2aecbadeec2aed561ee8b6ec9c3a790915e85	e158d709e00891d13a7421ddc7122e61d3b989cf;85c4199220d5817c776bdb41d2b82aa8944aee37	Merge pull request #51 from MCShotty/fix/voice-join-watch-icons	pending				
-d63ec3b7055b6a122ea4df469e6c6be82c7fa4e3	c491383cae3432193215afe9c23f355243a9908b;d6f2aecbadeec2aed561ee8b6ec9c3a790915e85	Merge pull request #49 from MCShotty/fix/history-colors-media	pending				
+d6f2aecbadeec2aed561ee8b6ec9c3a790915e85	e158d709e00891d13a7421ddc7122e61d3b989cf;85c4199220d5817c776bdb41d2b82aa8944aee37	Merge pull request #51 from MCShotty/fix/voice-join-watch-icons	screened	91	8	2	crates/ui/locales/en-US/main.ftl;docs/discord-compatibility.md
+d63ec3b7055b6a122ea4df469e6c6be82c7fa4e3	c491383cae3432193215afe9c23f355243a9908b;d6f2aecbadeec2aed561ee8b6ec9c3a790915e85	Merge pull request #49 from MCShotty/fix/history-colors-media	screened	164	0	0	
 ```
 <!-- merge-parent-ledger:end -->
