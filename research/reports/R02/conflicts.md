@@ -4522,13 +4522,13 @@ For each merge commit, compare the result against each parent. Candidate paths c
 <!-- merge-parent-ledger:start -->
 ```tsv
 sha	parents	subject	status	parent1_paths	parent2_paths	all_parent_different	candidate_paths
-f87aa5db9df9acb3eedbe288e2b2ef1c2a5d8740	6313e271e9c34b39069eb20787afb1476741b21c;cd92b3f86e9390f5bc1c0d0e81c2cc3f570a0990	Merge pull request #1: FFmpeg video backends and regression fixes	pending				
-325314faf85c51bf9b8276f265b762bfc622fb71	f87aa5db9df9acb3eedbe288e2b2ef1c2a5d8740;ca5cef52ba3f32f08953e925d65130197d0f23f1	Merge latest ViceVerse-cz/Serein main into fork	pending				
-9a33510d3c316a1c6536f2c867eb71a93252bb0e	7768a99c2c9f86d960c5c2ac1213720010a70fc3;325314faf85c51bf9b8276f265b762bfc622fb71	Merge synced fork main into video encoder PR	pending				
-a08d5a7b6fef26959166708b690378bfd1e3da6c	325314faf85c51bf9b8276f265b762bfc622fb71;36d2b853d5f32e849f2f263959b5030dc951fc0d	Merge pull request #3 from MCShotty/fix/video-encoder-tuning	pending				
-134ee4b23e2f548e418257128d48c6cc7bce4f8c	a08d5a7b6fef26959166708b690378bfd1e3da6c;8a369cc3c71c18d97065dde8197c16d90970ed0a	Merge hardware video codec capability detection (#4)	pending				
-b72f3ca9d588d3f8df226ca394213e5d7f3dc332	134ee4b23e2f548e418257128d48c6cc7bce4f8c;03664d88acf83556599a3eb67ccc9be7bc72a859	Merge codebase bug hunt fixes (#5)	pending				
-5a8bb2e6118b1de697775c15abd3f9bd6dc29173	3f81b354134ad73e8243a6dca1b3edcd2b195c58;efa6416621c126fc9becd75ea22744db4708573a	chore(repo): merge upstream main and resolve PR conflicts	pending				
+f87aa5db9df9acb3eedbe288e2b2ef1c2a5d8740	6313e271e9c34b39069eb20787afb1476741b21c;cd92b3f86e9390f5bc1c0d0e81c2cc3f570a0990	Merge pull request #1: FFmpeg video backends and regression fixes	screened	137	0	0	
+325314faf85c51bf9b8276f265b762bfc622fb71	f87aa5db9df9acb3eedbe288e2b2ef1c2a5d8740;ca5cef52ba3f32f08953e925d65130197d0f23f1	Merge latest ViceVerse-cz/Serein main into fork	screened	6	137	2	docs/discord-compatibility.md;docs/platform-support.md
+9a33510d3c316a1c6536f2c867eb71a93252bb0e	7768a99c2c9f86d960c5c2ac1213720010a70fc3;325314faf85c51bf9b8276f265b762bfc622fb71	Merge synced fork main into video encoder PR	screened	6	30	0	
+a08d5a7b6fef26959166708b690378bfd1e3da6c	325314faf85c51bf9b8276f265b762bfc622fb71;36d2b853d5f32e849f2f263959b5030dc951fc0d	Merge pull request #3 from MCShotty/fix/video-encoder-tuning	screened	43	0	0	
+134ee4b23e2f548e418257128d48c6cc7bce4f8c	a08d5a7b6fef26959166708b690378bfd1e3da6c;8a369cc3c71c18d97065dde8197c16d90970ed0a	Merge hardware video codec capability detection (#4)	screened	39	0	0	
+b72f3ca9d588d3f8df226ca394213e5d7f3dc332	134ee4b23e2f548e418257128d48c6cc7bce4f8c;03664d88acf83556599a3eb67ccc9be7bc72a859	Merge codebase bug hunt fixes (#5)	screened	41	0	0	
+5a8bb2e6118b1de697775c15abd3f9bd6dc29173	3f81b354134ad73e8243a6dca1b3edcd2b195c58;efa6416621c126fc9becd75ea22744db4708573a	chore(repo): merge upstream main and resolve PR conflicts	screened	19	264	8	apps/desktop/Cargo.toml;crates/discord-voice/src/screen/capture_windows.rs;crates/ui/src/avatars.rs;crates/ui/src/lib.rs;crates/ui/src/voice.rs;docs/discord-compatibility.md;docs/storage-policy.md;docs/voice.md
 79e336066beff5ea6c414268308f1f817c50c2f4	73547f666b5a4c377031d4e07877056aa68dec18;efa6416621c126fc9becd75ea22744db4708573a	chore(repo): merge upstream main and resolve PR conflicts	pending				
 f42c2a2166c9bca345fe7320b24a5fb8f23ffab2	a8acb6fcc3304a55b686473e441ca46b50b2e637;ec75f729b11d5f3acca36b3563ee8db492b220aa	chore(repo): merge upstream UI update and repair CI targets	pending				
 4fb7110aabb5b5dbdf4c32102f5c5af927801919	4add822b419b96bb5700699679389f4eac8a3870;ec75f729b11d5f3acca36b3563ee8db492b220aa	chore(repo): merge upstream UI update and repair CI targets	pending				
