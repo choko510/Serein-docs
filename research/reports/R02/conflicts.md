@@ -4420,20 +4420,20 @@ abef23ff3ecdb9fa8e40ebadf6773663829d1c5a	1	fix(network): refresh host identity a
 9f074dca20c4224fd6b954c0c9a1354caa7b7e40	1	fix(xtask): skip absent source folders in the cookie policy check	scanned	1	1	0	0	38ca58fd49fa65d4
 0eaf77c57e238d71d36006a07e7ac2eefb57fb16	1	fix(voice): show channel user limits and stop failed joins blocking later calls	scanned	56	56	0	0	a82209339ea10e9e
 500a232c568aa5560fc913cb8d9665bc32f80deb	1	feat(ui): timeout, kick and ban members from the user menu (#998)	scanned	31	27	4	0	
-ccc0a8b0e153532667ff152b5284b33212bc0e28	1	fix(ui): order profile roles by server hierarchy (#1001)	pending					
-97779e0be04568c8160e01f6b436499808d2bc5c	1	fix(voice): start COSMIC screen shares with a CPU-scaled encoder (#1004)	pending					
-a81d41716d1eb9a8b44cea56015901aa3db2afc7	1	fix(composer): paste clipboard images up to 16 million pixels	pending					
-bedb57c0c8def62e736e8a4f03e0a5d248b22126	1	fix(storage): open the local store once per launch and reopen it after a failed open	pending					
-f139b6da6def11c9d57910ba63a1b73df7949655	1	fix(fuzz): give the synthetic channel its user limit (#1018)	pending					
-774c8bfd9b49286be770949e0d2b79657321bccf	1	fix(activity): match Windows games by full path, not bare image name (#1016)	pending					
-bf0c11fdd59d4f5659d7f5cee9147ace3bd4c396	1	feat(chat): add local blocked and ignored message filter (#994)	pending					
-facfabf3640a2e1ff9752443fcad1368f536d3d3	1	feat(extensions): add plugin details and native settings page (#1010)	pending					
-b5de505b3f7ebf49e7b4a79e424ca0958b1edaa4	1	feat(ui): add Browse Channels and Remove from Channel List (#1008)	pending					
-a0364204d24535b9e928a23b3da564869a6aef69	1	feat(ui): show loading skeletons instead of spinners and blank panels (#1007)	pending					
-05d4b33fc2e77e2e47d644ef031d21dc8bda2553	1	build(deps): update egui fork to upstream c61b45f6	pending					
-b3cf08adf8079a54723ed8795cb9ac24618d3739	1	feat(model): carry channel slowmode and server banners	pending					
-8eae6247bd43a3ebebd816e44eda4221bdfdb734	1	feat(chat): show slowmode countdown above the composer	pending					
-a8a8640af1d871b571bcb4b95753f1a388f3b66f	1	feat(ui): show server banners behind the channel list header	pending					
+ccc0a8b0e153532667ff152b5284b33212bc0e28	1	fix(ui): order profile roles by server hierarchy (#1001)	scanned	7	5	2	0	
+97779e0be04568c8160e01f6b436499808d2bc5c	1	fix(voice): start COSMIC screen shares with a CPU-scaled encoder (#1004)	scanned	3	3	0	0	17bf97a1832665c4
+a81d41716d1eb9a8b44cea56015901aa3db2afc7	1	fix(composer): paste clipboard images up to 16 million pixels	scanned	2	2	0	0	46ba376c6c85db05
+bedb57c0c8def62e736e8a4f03e0a5d248b22126	1	fix(storage): open the local store once per launch and reopen it after a failed open	scanned	2	2	0	0	24fcccba82f06e7d
+f139b6da6def11c9d57910ba63a1b73df7949655	1	fix(fuzz): give the synthetic channel its user limit (#1018)	scanned	1	1	0	0	3f0502dcec6091f1
+774c8bfd9b49286be770949e0d2b79657321bccf	1	fix(activity): match Windows games by full path, not bare image name (#1016)	scanned	4	4	0	0	b6d035d9755331a3
+bf0c11fdd59d4f5659d7f5cee9147ace3bd4c396	1	feat(chat): add local blocked and ignored message filter (#994)	scanned	14	11	3	0	
+facfabf3640a2e1ff9752443fcad1368f536d3d3	1	feat(extensions): add plugin details and native settings page (#1010)	scanned	6	4	2	0	
+b5de505b3f7ebf49e7b4a79e424ca0958b1edaa4	1	feat(ui): add Browse Channels and Remove from Channel List (#1008)	scanned	34	30	4	0	
+a0364204d24535b9e928a23b3da564869a6aef69	1	feat(ui): show loading skeletons instead of spinners and blank panels (#1007)	scanned	53	49	4	0	
+05d4b33fc2e77e2e47d644ef031d21dc8bda2553	1	build(deps): update egui fork to upstream c61b45f6	page1-needs-more	100	100	0	0	
+b3cf08adf8079a54723ed8795cb9ac24618d3739	1	feat(model): carry channel slowmode and server banners	scanned	65	65	0	0	b3b5fb474b8ab913
+8eae6247bd43a3ebebd816e44eda4221bdfdb734	1	feat(chat): show slowmode countdown above the composer	scanned	17	17	0	0	b3c64da5c10aaef4
+a8a8640af1d871b571bcb4b95753f1a388f3b66f	1	feat(ui): show server banners behind the channel list header	scanned	5	5	0	0	b7abf6aa23a1690d
 cb63c8a4a113d929fec73565cb464395cae5fdd9	1	feat(reactions): open a reactor's full profile from who-reacted	pending					
 7ac4544c999f8d132118d26030264db307d296d0	1	feat(media): step through image gallery with A and D	pending					
 668fb2f8847caa4e7b663e0a7f74ef3f7656080f	1	fix(voice): follow a channel move instead of dropping the call	pending					
