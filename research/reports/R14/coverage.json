@@ -1,104 +1,164 @@
 {
-  "state": "PARTIAL_EXECUTED",
+  "state": "PARTIAL_WITH_ACQUISITION_ERRORS",
+  "official_census_complete": false,
+  "root_start_count": 210,
+  "root_end_count": 210,
+  "repository_ids": 212,
+  "direct": 208,
+  "indirect": 2,
+  "branch_refs": 3010,
+  "unique_heads": 756,
+  "compared": 756,
+  "uncompared": 0,
+  "upstream_commits": 1336,
+  "upstream_prs": 774,
+  "merged_pr_heads_reachable": 594,
+  "candidates": 647,
+  "fork_endpoints_complete": 211,
+  "fork_endpoints_attempted": 213,
+  "branch_endpoints_complete": 210,
+  "pr_pages_complete": true,
+  "started": "2026-11-28T17:06:52.811678+00:00",
+  "ended": "2026-11-28T17:10:59.628822+00:00",
   "r10_sha": "dc9baefda3e62f186c89b9ebeb909015e507d342",
   "upstream_main_sha": "6d1fa13f776545492a0250ca3973c54890d8a286",
-  "official_forks_pages": 0,
-  "official_census_complete": false,
-  "upstream_metadata": {
-    "id": 1363199101,
-    "forks_count": 210,
-    "network_count": 210
-  },
-  "inherited": {
-    "confirmed_forks": 203,
-    "direct": 201,
-    "indirect": 2,
-    "refs": 2921,
-    "unique_heads": 751,
-    "head_status": {
-      "graph_compared": 407,
-      "merged_upstream_pr": 223,
-      "main_compare_reused": 117,
-      "upstream_reachable": 3,
-      "compare_failed": 1
+  "requests": 650,
+  "errors": [
+    {
+      "stage": "api",
+      "target": "/repos/surf1k/rustcord/forks?sort=oldest&per_page=100&page=1",
+      "reason": "HTTP Error 404: Not Found"
     },
-    "compare_cap_300": 62,
-    "upstream_commit_rows": 1215,
-    "upstream_pr_rows": 774,
-    "merged_pr_rows": 614,
-    "merged_pr_commit_in_inventory": 594
-  },
-  "new": {
-    "official_forks": 0,
-    "local_git_comparisons": 0,
-    "local_patch_id": 0,
-    "source_slices": 10,
-    "upstream_source_paths_attempted": 9
-  },
-  "unresolved": {
-    "official_population": null,
-    "repository_id_dedup": false,
-    "uncompared_observed_graph": 1,
-    "all_upstream_refs_reachability": false,
-    "full_delta_cap": 62,
-    "merged_pr_without_commit_in_inventory": 20
-  },
-  "failures": [
-    "connector REST /forks rejected (400 allowlist, not GitHub status)",
-    "container DNS resolution failed for api.github.com and github.com",
-    "KiraiEEE/Discodo compare 404 no common ancestor (inherited)"
+    {
+      "stage": "api",
+      "target": "/repos/dajiaohuang/Serein/forks?sort=oldest&per_page=100&page=1",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "stage": "api",
+      "target": "/repos/surf1k/rustcord",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "stage": "metadata",
+      "target": "surf1k/rustcord",
+      "reason": "missing or changed repository ID"
+    },
+    {
+      "stage": "api",
+      "target": "/repos/dajiaohuang/Serein",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "stage": "metadata",
+      "target": "dajiaohuang/Serein",
+      "reason": "missing or changed repository ID"
+    }
   ],
-  "raw_artifact_sha256": "ffca0abf5f64642d1ad4a1eb42af7097839b5e445b101b4ba37648a64586ac44",
-  "tests": "not run",
-  "first_run": {
+  "artifact": {
     "run_id": 46168718299,
-    "artifact_id": 15272582101,
-    "artifact_sha256": "ffca0abf5f64642d1ad4a1eb42af7097839b5e445b101b4ba37648a64586ac44",
-    "zip_verified": true,
-    "manifest_files_verified": 1301,
-    "requests": 650,
-    "root_listing_pages": [
-      100,
-      100,
-      10
+    "id": 15272582101,
+    "zip_sha256": "ffca0abf5f64642d1ad4a1eb42af7097839b5e445b101b4ba37648a64586ac44",
+    "manifest_entries_verified": 1301,
+    "manifest_sha256": "78a9d2977484ca719a6be7c3e7ab9eb17769596ec20e60fdd846f78ca21ef589"
+  },
+  "r10_reconciliation": {
+    "new_repository_names": [
+      "niclasspecht/Soiree",
+      "YliasR/foxcord",
+      "ilovesquishmallows3335/Marshmellow",
+      "berliandro/Serein",
+      "dreamersadobe/aurora",
+      "Miawd3/Serein",
+      "Mintybutt/Serein",
+      "surf1k/rustcord",
+      "dajiaohuang/Serein"
     ],
-    "root_repeat_pages": [
-      100,
-      100,
-      10
-    ],
-    "repository_ids": 212,
-    "metadata_confirmed": 210,
-    "direct": 208,
-    "indirect": 2,
-    "refs": 3010,
-    "unique_heads": 756,
-    "compared": 756,
-    "uncompared_observed": 0,
-    "upstream_commits": 1336,
-    "upstream_prs": 774,
-    "merged_pr_heads_reachable": 594,
-    "full_diffs_ge300": 62,
-    "max_full_files": 1403,
-    "status_counts": {
-      "graph_delta_review": 420,
-      "graph_delta_review_merged_pr_head": 182,
-      "main_reachable": 79,
-      "patch_equivalent_review_merged_pr_head": 43,
-      "other_upstream_ref_reachable_not_main": 29,
-      "patch_equivalent_review": 2,
-      "unrelated_history": 1
-    },
-    "inaccessible": [
+    "new_sha_count": 6,
+    "removed_sha_count": 1,
+    "r10_capped_sha_count": 62,
+    "r10_capped_sha_present": 62,
+    "r10_capped_sha_full_diff": 62,
+    "r10_capped_sha_missing": [],
+    "new_heads": [
       {
-        "id": 1440756709,
-        "repo": "surf1k/rustcord"
+        "sha": "349003f0e9576dbfeee3b331b06c923e2084fbd0",
+        "repo": "dreamersadobe/aurora",
+        "branch": "aurora-interface",
+        "status": "graph_delta_review",
+        "full_file_count": "27"
       },
       {
-        "id": 1467549982,
-        "repo": "dajiaohuang/Serein"
+        "sha": "3b60f1f1bba3c56c49a916bb7dea113a90deaf88",
+        "repo": "ilovesquishmallows3335/Marshmellow",
+        "branch": "main",
+        "status": "graph_delta_review",
+        "full_file_count": "46"
+      },
+      {
+        "sha": "5bec49ac23ebe55739480604c3e8edbad3b79dcc",
+        "repo": "koloved/Serein",
+        "branch": "feat/hardware-video-encode",
+        "status": "graph_delta_review",
+        "full_file_count": "20"
+      },
+      {
+        "sha": "a75239e4aa1c087842e4b904a97730a03173570c",
+        "repo": "berliandro/Serein",
+        "branch": "stable",
+        "status": "graph_delta_review",
+        "full_file_count": "9"
+      },
+      {
+        "sha": "e6bc5285b704570ee103277553218e8eeb29c555",
+        "repo": "YliasR/foxcord",
+        "branch": "fix/upload-protocol-parity",
+        "status": "graph_delta_review",
+        "full_file_count": "21"
+      },
+      {
+        "sha": "febc36bf6117c136cba801a069544f6a0b6918ba",
+        "repo": "niclasspecht/Soiree",
+        "branch": "main",
+        "status": "graph_delta_review",
+        "full_file_count": "47"
       }
-    ],
-    "note": "first run patch counts provisional; retry fixes main/other distinction and ID retrieval; committed CSV still inherited until publication"
-  }
+    ]
+  },
+  "path_triage_counts": {
+    "audio": 312,
+    "diagnostic_stability": 284,
+    "images": 172,
+    "ime_text_ui": 295,
+    "render_ui": 211,
+    "translation_localization": 270,
+    "other": 105,
+    "memory_perf": 224,
+    "sdk_mod": 208,
+    "video": 221,
+    "security_review": 127
+  },
+  "path_scope_counts": {
+    "runtime_or_mixed_review": 624,
+    "packaging_brand_only_possible": 23
+  },
+  "source_triage_counts": {
+    "reuse_R10_semantic_review_pending": 633,
+    "source_triaged_no_port_tick": 1,
+    "source_triaged_defer_gpu": 1,
+    "source_triaged_microphone": 1,
+    "source_triaged_partial_ime": 1,
+    "source_triaged_desktop_island": 1,
+    "source_triaged_motion_material": 1,
+    "source_triaged_wait_upstream_nvenc": 1,
+    "source_triaged_decorations": 1,
+    "source_triaged_translation": 1,
+    "source_triaged_reject_updater": 1,
+    "source_triaged_resampling": 1,
+    "source_triaged_partial_cache": 1,
+    "source_triaged_defer_upload": 1,
+    "source_triaged_notification_route": 1
+  },
+  "patch_count_contract": "first_run_provisional_all_upstream_refs_excluded",
+  "semantic_closure": false
 }
