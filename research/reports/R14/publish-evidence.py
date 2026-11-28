@@ -43,7 +43,28 @@ cap_rows=[r for r in heads if r["sha"] in capped]
 for r in heads:
     r["r10_status"]=old_heads.get(r["sha"],{}).get("status","new_sha")
     r["r10_files_returned"]=old_heads.get(r["sha"],{}).get("files_returned","")
+# Path-based categories are screening hints, not proof of source semantics.
+def categories(paths):
+    groups=set()
+    for p in paths:
+        p=p.lower()
+        if re.search(r"(avatar|image|texture|resample|media_cache|image_cache)",p): groups.add("images")
+        if re.search(r"(cache|memory|alloc|perf|bench)",p): groups.add("memory_perf")
+        if re.search(r"(audio|microphone|voice|sound)",p): groups.add("audio")
+        if re.search(r"(video|nvenc|screen|capture|codec)",p): groups.add("video")
+        if re.search(r"(extension|plugin|sdk|decoration)",p): groups.add("sdk_mod")
+        if re.search(r"(translat|locale|i18n|\.ftl$)",p): groups.add("translation_localization")
+        if re.search(r"(ime|composer|keyboard|keybind|font|winit|egui)",p): groups.add("ime_text_ui")
+        if re.search(r"(diagnostic|tracing|logging|crash|watch|reconnect|retry|test)",p): groups.add("diagnostic_stability")
+        if re.search(r"(auth|fingerprint|token|captcha|restrict|privacy|session)",p): groups.add("security_review")
+        if re.search(r"(design|theme|palette|motion|render|viewport|gpu)",p): groups.add("render_ui")
+    return ";".join(sorted(groups)) or "other"
 for r in candidates:
+    raw=(evidence/"raw"/(r["sha"]+".files.txt")).read_text()
+    paths=[p for p in raw.split("\0") if p] if "\0" in raw else [l.split("\t")[-1] for l in raw.splitlines() if l]
+    assert len(paths)==int(r["full_file_count"])
+    r["path_triage"]=categories(paths)
+    r["path_scope"]="packaging_brand_only_possible" if paths and all(p.startswith((".github/","assets/brand/","packaging/","docs/","themes/")) or p in ("README.md","LICENSE","AGENTS.md") for p in paths) else "runtime_or_mixed_review"
     r["r10_status"]=old_heads.get(r["sha"],{}).get("status","new_sha")
     r["semantic_status"]="source_review_required" if r["sha"] in new_heads else "reuse_R10_semantic_review_pending"
 write(dest/"census.csv",repos)
@@ -51,6 +72,8 @@ write(dest/"unique-heads.csv",heads)
 write(dest/"unmerged-candidates.csv",candidates)
 summary=dict(cov)
 summary.update(artifact={"run_id":int(run_id),"id":int(artifact_id),"zip_sha256":digest,"manifest_entries_verified":len(manifest),"manifest_sha256":hashlib.sha256((evidence/"SHA256SUMS").read_bytes()).hexdigest()},r10_reconciliation={"new_repository_names":[r["repo"] for r in new_repos],"new_sha_count":len(new_heads),"removed_sha_count":len(removed_heads),"r10_capped_sha_count":len(capped),"r10_capped_sha_present":len(cap_rows),"r10_capped_sha_full_diff":sum(bool(r["full_file_count"]) for r in cap_rows),"r10_capped_sha_missing":sorted(capped-{r["sha"] for r in cap_rows}),"new_heads":[{k:r[k] for k in ("sha","repo","branch","status","full_file_count")} for r in heads if r["sha"] in new_heads]})
+summary["path_triage_counts"]=dict(collections.Counter(k for r in candidates for k in r["path_triage"].split(";")))
+summary["path_scope_counts"]=dict(collections.Counter(r["path_scope"] for r in candidates))
 summary["semantic_closure"]=False
 summary["state"]="PARTIAL_SEMANTIC_REVIEW_PENDING" if not cov["errors"] else "PARTIAL_WITH_ACQUISITION_ERRORS"
 (dest/"coverage.json").write_text(json.dumps(summary,ensure_ascii=False,indent=2)+"\n")
