@@ -1,6 +1,13 @@
 {
   "state": "PARTIAL_WITH_ACQUISITION_ERRORS",
   "official_census_complete": false,
+  "root_listing_unique_ids": 210,
+  "root_repeat_unique_ids": 210,
+  "root_listing_stable": true,
+  "inaccessible_ids": [
+    1440756709,
+    1467549982
+  ],
   "root_start_count": 210,
   "root_end_count": 210,
   "repository_ids": 212,
@@ -14,53 +21,53 @@
   "upstream_prs": 774,
   "merged_pr_heads_reachable": 594,
   "candidates": 647,
+  "head_status": {
+    "graph_delta_review": 420,
+    "patch_equivalent_review_merged_pr_head": 43,
+    "graph_delta_review_merged_pr_head": 182,
+    "main_reachable": 79,
+    "other_upstream_ref_reachable_not_main": 29,
+    "patch_equivalent_review": 2,
+    "unrelated_history": 1
+  },
+  "full_diffs_ge300": 62,
   "fork_endpoints_complete": 211,
   "fork_endpoints_attempted": 213,
   "branch_endpoints_complete": 210,
   "pr_pages_complete": true,
-  "started": "2026-11-28T17:06:52.811678+00:00",
-  "ended": "2026-11-28T17:10:59.628822+00:00",
+  "started": "2026-11-28T17:13:13.933781+00:00",
+  "ended": "2026-11-28T17:19:52.640147+00:00",
   "r10_sha": "dc9baefda3e62f186c89b9ebeb909015e507d342",
   "upstream_main_sha": "6d1fa13f776545492a0250ca3973c54890d8a286",
-  "requests": 650,
+  "requests": 652,
   "errors": [
     {
       "stage": "api",
-      "target": "/repos/surf1k/rustcord/forks?sort=oldest&per_page=100&page=1",
+      "target": "/repositories/1440756709/forks?sort=oldest&per_page=100&page=1",
       "reason": "HTTP Error 404: Not Found"
     },
     {
       "stage": "api",
-      "target": "/repos/dajiaohuang/Serein/forks?sort=oldest&per_page=100&page=1",
-      "reason": "HTTP Error 404: Not Found"
-    },
-    {
-      "stage": "api",
-      "target": "/repos/surf1k/rustcord",
+      "target": "/repositories/1467549982/forks?sort=oldest&per_page=100&page=1",
       "reason": "HTTP Error 404: Not Found"
     },
     {
       "stage": "metadata",
       "target": "surf1k/rustcord",
-      "reason": "missing or changed repository ID"
-    },
-    {
-      "stage": "api",
-      "target": "/repos/dajiaohuang/Serein",
-      "reason": "HTTP Error 404: Not Found"
+      "reason": "missing or changed repository ID 1440756709"
     },
     {
       "stage": "metadata",
       "target": "dajiaohuang/Serein",
-      "reason": "missing or changed repository ID"
+      "reason": "missing or changed repository ID 1467549982"
     }
   ],
   "artifact": {
-    "run_id": 46168718299,
-    "id": 15272582101,
-    "zip_sha256": "ffca0abf5f64642d1ad4a1eb42af7097839b5e445b101b4ba37648a64586ac44",
-    "manifest_entries_verified": 1301,
-    "manifest_sha256": "78a9d2977484ca719a6be7c3e7ab9eb17769596ec20e60fdd846f78ca21ef589"
+    "run_id": 46169303268,
+    "id": 15273176721,
+    "zip_sha256": "89f74894e94ded8c9c73393de30c5d1090f183b88b68022d161a055f1ab7fde6",
+    "manifest_entries_verified": 1302,
+    "manifest_sha256": "9ab57eecf9186e04f96f7ca4a23193526d1f0fd5a0193e6fce0353232bc972dd"
   },
   "r10_reconciliation": {
     "new_repository_names": [
@@ -159,6 +166,6 @@
     "source_triaged_defer_upload": 1,
     "source_triaged_notification_route": 1
   },
-  "patch_count_contract": "first_run_provisional_all_upstream_refs_excluded",
+  "patch_count_contract": "main_and_other_ref_separate",
   "semantic_closure": false
 }
