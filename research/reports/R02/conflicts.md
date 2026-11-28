@@ -4627,13 +4627,13 @@ dde41b5f617105fc6b7a6ce34e6ffaf019313d9e	c64eca25d853f0ef166dab7e6d08aae22daaa97
 c491383cae3432193215afe9c23f355243a9908b	dde41b5f617105fc6b7a6ce34e6ffaf019313d9e;552e5d8d3273ef430e5d965f837b2c8cd583d8cc	Merge pull request #48 from MCShotty/design/signal-desk	screened	90	0	0	
 1bec145128888d0e529a22531546bf534c87899d	0d833362b5c678cfeda7ba1d56b45e2e140c0cc2;0a0685c41e3d248a4a125e0bf6ad4cd6709d5636	Merge branch 'fix/history-colors-media' into fix/voice-crypto-provider	screened	17	53	0	
 75366ae9a78797e89a2a662cf6164acd65a53079	1bec145128888d0e529a22531546bf534c87899d;db455399b0627db8b1991073d1c1dba3f0c43569	Merge branch 'fix/history-colors-media' into fix/voice-crypto-provider	screened	8	53	0	
-8383d62c64677196c5b14a99f1dbe0f218fd3229	75366ae9a78797e89a2a662cf6164acd65a53079;4e9a9a5d90334e8539140832d9d550f4c4ba3beb	Merge branch 'fix/history-colors-media' into fix/voice-crypto-provider	pending				
-2f88109a5642e42e67b3435eda920427039dae41	8383d62c64677196c5b14a99f1dbe0f218fd3229;90413ce1a057f31d01aef5a15f6521569e21ee0c	Merge branch 'fix/history-colors-media' into fix/voice-crypto-provider	pending				
-fbfe28e9721379d91e1bf1d816405e17cb2c6bb2	2f88109a5642e42e67b3435eda920427039dae41;f83e90146418004c6ec3a10a4f61947395cb1afd	Merge branch 'fix/history-colors-media' into fix/voice-crypto-provider	pending				
-1b34841b1ea011d0c72e742f9e682c1cf3754b58	fbfe28e9721379d91e1bf1d816405e17cb2c6bb2;5f003380a181b24a16552ac15c5506faed821c40	Merge branch 'fix/history-colors-media' into fix/voice-crypto-provider	pending				
-c06f8015063e37c67702ec00ea011deb9ebf6cad	5f003380a181b24a16552ac15c5506faed821c40;1b34841b1ea011d0c72e742f9e682c1cf3754b58	Merge pull request #50 from MCShotty/fix/voice-crypto-provider	pending				
-c4c0e2b69c8c92e0d22a5632a94bb0c1c884a0df	adb9fc69f1943960bfde3c8644bd4ba57b2965e1;d177e80ee618aebbcda3ddb39f7b23d9f3bda9b9	chore(voice): include the history probe in the Windows test build	pending				
-85c4199220d5817c776bdb41d2b82aa8944aee37	c4c0e2b69c8c92e0d22a5632a94bb0c1c884a0df;c562507e732b7055ec7d6d700289a14d9bb188c4	Merge pull request #52 from MCShotty/design/signal-desk-full-pass	pending				
+8383d62c64677196c5b14a99f1dbe0f218fd3229	75366ae9a78797e89a2a662cf6164acd65a53079;4e9a9a5d90334e8539140832d9d550f4c4ba3beb	Merge branch 'fix/history-colors-media' into fix/voice-crypto-provider	screened	1	53	0	
+2f88109a5642e42e67b3435eda920427039dae41	8383d62c64677196c5b14a99f1dbe0f218fd3229;90413ce1a057f31d01aef5a15f6521569e21ee0c	Merge branch 'fix/history-colors-media' into fix/voice-crypto-provider	screened	1	53	0	
+fbfe28e9721379d91e1bf1d816405e17cb2c6bb2	2f88109a5642e42e67b3435eda920427039dae41;f83e90146418004c6ec3a10a4f61947395cb1afd	Merge branch 'fix/history-colors-media' into fix/voice-crypto-provider	screened	7	53	0	
+1b34841b1ea011d0c72e742f9e682c1cf3754b58	fbfe28e9721379d91e1bf1d816405e17cb2c6bb2;5f003380a181b24a16552ac15c5506faed821c40	Merge branch 'fix/history-colors-media' into fix/voice-crypto-provider	screened	2	53	0	
+c06f8015063e37c67702ec00ea011deb9ebf6cad	5f003380a181b24a16552ac15c5506faed821c40;1b34841b1ea011d0c72e742f9e682c1cf3754b58	Merge pull request #50 from MCShotty/fix/voice-crypto-provider	screened	53	0	0	
+c4c0e2b69c8c92e0d22a5632a94bb0c1c884a0df	adb9fc69f1943960bfde3c8644bd4ba57b2965e1;d177e80ee618aebbcda3ddb39f7b23d9f3bda9b9	chore(voice): include the history probe in the Windows test build	screened	7	21	2	crates/ui/locales/en-US/main.ftl;docs/discord-compatibility.md
+85c4199220d5817c776bdb41d2b82aa8944aee37	c4c0e2b69c8c92e0d22a5632a94bb0c1c884a0df;c562507e732b7055ec7d6d700289a14d9bb188c4	Merge pull request #52 from MCShotty/design/signal-desk-full-pass	screened	85	0	0	
 d6f2aecbadeec2aed561ee8b6ec9c3a790915e85	e158d709e00891d13a7421ddc7122e61d3b989cf;85c4199220d5817c776bdb41d2b82aa8944aee37	Merge pull request #51 from MCShotty/fix/voice-join-watch-icons	pending				
 d63ec3b7055b6a122ea4df469e6c6be82c7fa4e3	c491383cae3432193215afe9c23f355243a9908b;d6f2aecbadeec2aed561ee8b6ec9c3a790915e85	Merge pull request #49 from MCShotty/fix/history-colors-media	pending				
 ```
