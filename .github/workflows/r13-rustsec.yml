@@ -1,0 +1,137 @@
+name: R13 independent RustSec lock audit
+on:
+  push:
+    branches: ['research/r13-build-verification']
+    paths: ['.github/workflows/r13-rustsec.yml']
+permissions: {}
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      RUSTSEC_SHA: 3eebb903ba6c43f60c57dc0e15fa61eef06231d1
+      GIT_CONFIG_NOSYSTEM: '1'
+      GIT_CONFIG_GLOBAL: /dev/null
+      GIT_TERMINAL_PROMPT: '0'
+    steps:
+      - name: Acquire pinned locks and advisory snapshot (no product checkout)
+        shell: bash
+        run: |
+          set -euo pipefail
+          root="$RUNNER_TEMP/r13-audit"
+          mkdir -p "$root"/{db,tool,cargo,target,locks,evidence}
+          printf 'run=%s\nattempt=%s\nadvisory_db=%s\n' "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" "$RUSTSEC_SHA" > "$root/evidence/identity.txt"
+          git init -q "$root/db"
+          git -C "$root/db" -c protocol.file.allow=never fetch --depth=1 --no-tags https://github.com/RustSec/advisory-db.git "$RUSTSEC_SHA"
+          test "$(git -C "$root/db" rev-parse FETCH_HEAD)" = "$RUSTSEC_SHA"
+          git -C "$root/db" -c core.hooksPath=/dev/null checkout --detach FETCH_HEAD
+          git -C "$root/db" show -s --format='%H %cI' HEAD >> "$root/evidence/identity.txt"
+          collect() {
+            local name="$1" repo="$2" sha="$3" src="$root/git-$1"
+            git init -q "$src"
+            git -C "$src" -c protocol.file.allow=never fetch --no-tags --depth=1 "https://github.com/$repo.git" "$sha"
+            test "$(git -C "$src" rev-parse FETCH_HEAD)" = "$sha"
+            for path in Cargo.lock extensions/Cargo.lock examples/extensions/Cargo.lock fuzz/Cargo.lock; do
+              if git -C "$src" cat-file -e "FETCH_HEAD:$path" 2>/dev/null; then
+                key="$(printf '%s' "$path" | tr / -)"
+                git -C "$src" show "FETCH_HEAD:$path" > "$root/locks/$name-$key"
+                printf '%s\t%s\t%s\t%s\n' "$name" "$sha" "$path" "$(git -C "$src" rev-parse "FETCH_HEAD:$path")" >> "$root/evidence/locks.tsv"
+              fi
+            done
+          }
+          collect Serein ViceVerse-cz/Serein 6d1fa13f776545492a0250ca3973c54890d8a286
+          collect NuSerein MCShotty/NuSerein d63ec3b7055b6a122ea4df469e6c6be82c7fa4e3
+          collect Nivra vitorhubdev/Nivra 53f89bf4f7e2a64f3d57093ab505716ac163ae37
+          collect dsrp projecthorizon993/dsrp f5a8dfec0dfbfd345ad94dac980251783d90ac61
+          collect YapFast yapfast/yapfast cfa11e7cad4849dd4b29307ef862ac4216deb6c7
+          sha256sum "$root/locks/"* > "$root/evidence/lock-sha256.txt"
+          rustup toolchain install 1.99.1 --profile minimal
+          rustup run 1.99.1 rustc -vV >> "$root/evidence/identity.txt"
+          # Obtain the exact crate version from the official registry, verify
+          # the archive hash before extracting regular files only.
+          python3 - "$root/tool" > "$root/evidence/tool-acquisition.log" 2>&1 <<'PY'
+          import hashlib, io, json, pathlib, sys, tarfile, urllib.request
+          root = pathlib.Path(sys.argv[1])
+          def read(url, limit):
+              with urllib.request.urlopen(url, timeout=60) as response:
+                  b = response.read(limit + 1)
+              assert len(b) <= limit
+              return b
+          records = [json.loads(line) for line in read("https://index.crates.io/ca/rg/cargo-audit", 8_000_000).splitlines()]
+          rec = next(x for x in records if x["vers"] == "0.22.2")
+          assert not rec["yanked"]
+          archive = read("https://static.crates.io/crates/cargo-audit/cargo-audit-0.22.2.crate", 16_000_000)
+          assert hashlib.sha256(archive).hexdigest() == rec["cksum"]
+          print("cargo-audit", rec["vers"], rec["cksum"])
+          with tarfile.open(fileobj=io.BytesIO(archive), mode="r:gz") as tf:
+              for member in tf.getmembers():
+                  parts = pathlib.PurePosixPath(member.name).parts
+                  assert parts and parts[0] == "cargo-audit-0.22.2" and ".." not in parts
+                  assert member.isfile() or member.isdir()
+                  dest = root.joinpath(*parts[1:])
+                  if member.isdir():
+                      dest.mkdir(parents=True, exist_ok=True)
+                  else:
+                      dest.parent.mkdir(parents=True, exist_ok=True)
+                      dest.write_bytes(tf.extractfile(member).read())
+          import tomllib
+          for p in tomllib.loads((root / "Cargo.lock").read_text())["package"]:
+              src = p.get("source")
+              if src:
+                  assert src == "registry+https://github.com/rust-lang/crates.io-index", src
+                  assert len(p["checksum"]) == 64
+          PY
+          docker pull ubuntu:24.04 > "$root/evidence/base-image.log" 2>&1
+          image="$(docker image inspect --format '{{index .RepoDigests 0}}' ubuntu:24.04)"
+          printf '%s\n' "$image" >> "$root/evidence/base-image.log"
+          mkdir "$root/image"
+          cat > "$root/image/Dockerfile" <<'DOCKER'
+          ARG BASE
+          FROM ${BASE}
+          RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends ca-certificates git build-essential cmake pkg-config libssl-dev libclang-dev && rm -rf /var/lib/apt/lists/*
+          DOCKER
+          docker build --build-arg "BASE=$image" -t r13-audit:local "$root/image" > "$root/evidence/image-build.log" 2>&1
+      - name: Offline tool compilation and audit (no product execution)
+        shell: bash
+        run: |
+          set -euo pipefail
+          root="$RUNNER_TEMP/r13-audit"
+          e="$root/evidence"
+          rust="$(dirname "$(dirname "$(rustup which --toolchain 1.99.1 rustc)")")"
+          uid="$(id -u)"; gid="$(id -g)"
+          container() {
+            local network="$1"; shift
+            docker run --rm --network "$network" --read-only --cap-drop ALL --security-opt no-new-privileges --user "$uid:$gid" --pids-limit 512 --memory 6g --cpus 2 \
+              --tmpfs /tmp:rw,exec,nosuid,nodev,size=1024m \
+              --mount "type=bind,src=$root/tool,dst=/tool,readonly" \
+              --mount "type=bind,src=$root/db,dst=/db,readonly" \
+              --mount "type=bind,src=$root/locks,dst=/locks,readonly" \
+              --mount "type=bind,src=$root/cargo,dst=/cargo" \
+              --mount "type=bind,src=$root/target,dst=/target" \
+              --mount "type=bind,src=$rust,dst=/rust,readonly" \
+              --env HOME=/tmp --env CARGO_HOME=/cargo --env CARGO_TARGET_DIR=/target \
+              --env PATH=/rust/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin --env CARGO_BUILD_JOBS=2 \
+              --workdir /tmp r13-audit:local "$@"
+          }
+          container bridge cargo fetch --manifest-path /tool/Cargo.toml --locked > "$e/tool-fetch.log" 2>&1
+          container none cargo build --manifest-path /tool/Cargo.toml --locked --offline --release --no-default-features > "$e/tool-build.log" 2>&1
+          container none /target/release/cargo-audit --version > "$e/tool-version.txt"
+          printf 'lock\tstatus\texit\tcommand\n' > "$e/results.tsv"
+          failed=0
+          for file in "$root/locks/"*; do
+            key="$(basename "$file")"
+            rc=0
+            container none /target/release/cargo-audit audit --no-fetch --db /db --file "/locks/$key" --deny warnings --json > "$e/$key.json" 2> "$e/$key.stderr" || rc=$?
+            status=EXIT_0_REVIEW
+            if [ "$rc" -ne 0 ]; then status=FAIL_OR_BLOCKED; failed=1; fi
+            printf '%s\t%s\t%s\tcargo audit --no-fetch --db /db --file /locks/%s --deny warnings --json\n' "$key" "$status" "$rc" "$key" >> "$e/results.tsv"
+          done
+          exit "$failed"
+      - name: Save audit logs
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: r13-rustsec-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/r13-audit/evidence
+          if-no-files-found: error
+          retention-days: 14
