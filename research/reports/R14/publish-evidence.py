@@ -66,7 +66,23 @@ for r in candidates:
     r["path_triage"]=categories(paths)
     r["path_scope"]="packaging_brand_only_possible" if paths and all(p.startswith((".github/","assets/brand/","packaging/","docs/","themes/")) or p in ("README.md","LICENSE","AGENTS.md") for p in paths) else "runtime_or_mixed_review"
     r["r10_status"]=old_heads.get(r["sha"],{}).get("status","new_sha")
-    r["semantic_status"]="source_review_required" if r["sha"] in new_heads else "reuse_R10_semantic_review_pending"
+    reviewed={
+        "febc36bf6117c136cba801a069544f6a0b6918ba":"source_triaged_notification_route",
+        "e6bc5285b704570ee103277553218e8eeb29c555":"source_triaged_defer_upload",
+        "3b60f1f1bba3c56c49a916bb7dea113a90deaf88":"source_triaged_motion_material",
+        "a75239e4aa1c087842e4b904a97730a03173570c":"source_triaged_reject_updater",
+        "349003f0e9576dbfeee3b331b06c923e2084fbd0":"source_triaged_desktop_island",
+        "5bec49ac23ebe55739480604c3e8edbad3b79dcc":"source_triaged_wait_upstream_nvenc",
+        "b5a82bb8d68a3d40a22f01b0a4414df9cb910dde":"source_triaged_resampling",
+        "273dbb7ee581cfe71d768a150be80d1089777b52":"source_triaged_microphone",
+        "7dae4648d6edd6fd1c508a2519e946d2b0b890a4":"source_triaged_decorations",
+        "971708a574e888dfbba30ec3bdebf462f2f79db1":"source_triaged_translation",
+        "17a8491f32557816c8b21f0cc58d310d6fb1e6ca":"source_triaged_no_port_tick",
+        "2ba2a6c42bdefd95b3fe3c919248de41648d7225":"source_triaged_partial_ime",
+        "c205812d38500e87237acff77a5a9c79bb65c305":"source_triaged_partial_cache",
+        "1b1aea533aa0578ae0f02241a98c498dd0a6fa27":"source_triaged_defer_gpu",
+    }
+    r["semantic_status"]=reviewed.get(r["sha"],"source_review_required" if r["sha"] in new_heads else "reuse_R10_semantic_review_pending")
 write(dest/"census.csv",repos)
 write(dest/"unique-heads.csv",heads)
 write(dest/"unmerged-candidates.csv",candidates)
@@ -74,6 +90,7 @@ summary=dict(cov)
 summary.update(artifact={"run_id":int(run_id),"id":int(artifact_id),"zip_sha256":digest,"manifest_entries_verified":len(manifest),"manifest_sha256":hashlib.sha256((evidence/"SHA256SUMS").read_bytes()).hexdigest()},r10_reconciliation={"new_repository_names":[r["repo"] for r in new_repos],"new_sha_count":len(new_heads),"removed_sha_count":len(removed_heads),"r10_capped_sha_count":len(capped),"r10_capped_sha_present":len(cap_rows),"r10_capped_sha_full_diff":sum(bool(r["full_file_count"]) for r in cap_rows),"r10_capped_sha_missing":sorted(capped-{r["sha"] for r in cap_rows}),"new_heads":[{k:r[k] for k in ("sha","repo","branch","status","full_file_count")} for r in heads if r["sha"] in new_heads]})
 summary["path_triage_counts"]=dict(collections.Counter(k for r in candidates for k in r["path_triage"].split(";")))
 summary["path_scope_counts"]=dict(collections.Counter(r["path_scope"] for r in candidates))
+summary["source_triage_counts"]=dict(collections.Counter(r["semantic_status"] for r in candidates))
 summary["semantic_closure"]=False
 summary["state"]="PARTIAL_SEMANTIC_REVIEW_PENDING" if not cov["errors"] else "PARTIAL_WITH_ACQUISITION_ERRORS"
 (dest/"coverage.json").write_text(json.dumps(summary,ensure_ascii=False,indent=2)+"\n")
