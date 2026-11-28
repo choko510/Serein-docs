@@ -91,3 +91,7 @@ A/Bを優先。ライセンスはR06の承認までコード採用不可。性�
 
 ## 採否案・引継ぎ
 [脅威モデル](R09/threat-model.md) / [findings CSV](R09/findings.csv) / [依存監査](R09/dependency-security.md) / [品質ゲート](R09/security-gates.md)。人間承認ADR前の採用・実装・mergeなし。R09単独でPhase 0完了宣言不可。共有台帳は変更しない。
+
+## Round 2 — 追加監査 (2026-11-28)
+
+[詳細証拠 E25–E55・経路別監査](R09/source-path-review.md) / [全ツリー比較・精査残量](R09/coverage.md) / [候補ソース台帳](R09/source-inventory.csv)。同じ固定HEADを使用。RustSec DBを固定し15 advisory IDを手動照合（D06）。NuSerein・Nivraのmerge-base取得。Nivraの主要transport call-siteとupdaterの別経路、NuSereinのfallback opt-in条件、SereinのNoStore限定、WASM grant実行境界、診断stderr経路、YapFast cache/署名更新を追加確認。28 findings（R09-19〜28追加）。初回の記述は履歴として保持、D06と追加報告を最新判定とする。全履歴/全行/全advisory/実行試験は未完了。外部投稿・実装・マージなし。IN_PROGRESSを維持。

@@ -26,3 +26,20 @@ REST/Gateway/avatars/CDN/attachment upload/download/voice signaling/voice UDP/ca
 
 ## CI証拠と受入
 PRごとに固定SHA/OS/toolchain/fixture seed/lock hash/advisory DB SHA、実行結果・log redaction、例外期限を保存。not run/skippedをPASSとしない。R08とresource閾値を合意（未合意の数値は測定後ADR）。R07と同期2回、R06とSBOM/配布条件、R12と反証。phase 1前は設計承認のみ、実装・実機テストは別承認。P0/P1の公開報告には秘密・個人データ・攻撃手順を含めない。
+
+## Round 2 targeted fixtures (all NOT RUN)
+
+| gate | fixture | acceptance |
+|---|---|---|
+| G01-A | fake keyring NoStore/Locked/Denied/Unavailable × opt-in on/off; late save, delete failure, crash restart | NoStore-only with explicit consent if allowed; no plain write for locked/denied; no old login resurrection; pending deletion durable |
+| G02-A | synthetic accounts A/B, stale READY/REST events, cache refresh concurrently with switch | epoch/account mismatch ignored, no cross-account data or unbound key/owner snapshot |
+| G03-A | fake REST cooldown and oversized/error body, ambiguous write and authorized MFA challenge | no blind retry, bounded wait/body, explicit challenge authorization, expired session stops |
+| G04-A | fake local route matrix (REST, Gateway, avatars, files, Voice, Streams, updater, bootstrap DNS) across enable/disable/route switch | correct selected scope, disclosed exclusions, no stale pool/transport beyond acknowledged retirement; fail closed for protected scope |
+| G05-A | local WASM with synthetic capabilities, revoke while worker returns, tampered package | no host action after revoke; checksum plus provenance/consent; bounded aggregate budget |
+| G06-A | malformed synthetic media metadata, size limit, cancel/close repeatedly | reject, bounded memory, no orphan worker, no unsafe DLL search |
+| G07-A | synthetic secret markers to stderr/file/export, cache header/owner tamper and login switch | no marker exported or unredacted; cache account binding, deletion/TTL tests |
+| G09-A | fixed DB 3eebb903ba6c, all locks and vendor map, audit with and without exceptions | no unexplained affected ranges, no stale suppression, no informational mislabel; record target reachability |
+| G10-A | signed test manifest and artifact, wrong tag/channel/hash/oversize/local path, interrupted install | reject all bad cases, safe rollback and trust rotation |
+| G11-A | upstream fix lineage using fixed merge-base and HEAD, feature-off | security fix retained by source and regression test, or remove patch |
+
+Acceptance requires actual offline fixture results; not-run gates cannot be marked PASS. The candidate fixtures are plans only, not test execution or code changes.

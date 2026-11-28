@@ -37,3 +37,11 @@ I1 tokenは許可された宛先へだけ、ログ/診断/extensionへ出さな�
 
 ## Nivra重点
 E11 route_snapshot/ensure_scope_currentは局所的な世代対策。HTTP in-flightはhost退役が前提のためcall graph未確認。E12/E13 IPv4のみ、固定resolver、endpoint DNS例外は確認済み制約。E14 local inlet認証と上限は確認済みだが全listener lifetime・process境界の実証なし。E15 chunk欠落/削除失敗は仮説（上位の整合性検証未確認）。E16 startup deadline・失敗時のUIは別途fixture。R03と重複せず、経路証明と採用阻害条件を担当する。
+
+## Round 2 boundary refinements
+
+- T01 credential authority: directory metadata, native credential backend and stale tombstone are separate authorities. Require opt-in plus NoStore-only fallback if explicitly allowed; disabled means no plaintext persistence and cleanup still works. Serein E25/NuSerein E26/E27.
+- T04 route boundary: Complete scoped to Discord traffic, not updater or bootstrap DNS by default. Explicit exception register and route-generation/client-pool retirement. E32–E42.
+- T07 diagnostics: stderr may bypass file redactor (E43); export and stderr are independent sinks. Local synthetic secret markers only.
+- T07 cache: login header and AEAD authenticated data are separate (E51/E52); test account key separation and refresh/switch atomicity before import.
+- T08 dependency: advisory affected version != reachable exploit; package absence != protocol security. D06 distinguishes stale suppression, fixed version, informational and affected range.
