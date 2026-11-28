@@ -26,3 +26,20 @@ R08/R17へ接続。固定release/fixture/font checksum/locale/DPI/renderer。5�
 
 ## 第二次精査 — 物理asset同一性
 Serein/NuSerein/dsrp各固定treeのNotoSansCJK-Regular.ttc.zstは同一Git blob cce09b1f79423c810522fdebe6ad9dcac70d438e、12,171,653 bytes（約11.61 MiB）。LICENSE同一blob d952d62c065f3f35fb83a173496e90b21525aef3、4301 bytes。Serein LICENSE L1–35を実読、SIL OFL 1.1。フォント単体販売禁止、ソフト同梱可、派生のreserved names・OFL維持条件。asset本体の展開・内部name table・出所の検証は未実施。圧縮と展開サイズは別、RAMに両方residentするかは計測が必要。JP regional subsetの候補はFontToolsでname/cmap/GSUB/GPOS/variation tables確認後、任意メッセージのcomplete fallbackを維持。未搭載OSでsilent tofu禁止。
+
+## 第三次精査 — 実ファイル展開・face/cmap
+[CI](https://github.com/choko510/Serein-docs/actions/runs/46169480119)、artifact 15273406572 ZIP SHA-256 624ab2614009cb55325156dbe324a54bad6bb07ddaa1dea65463aef32fab8250 をローカルで照合。圧縮12,171,653 bytes、展開19,484,784 bytes、展開SHA-256 b76b0433203017ca80401b2ee0dd69350349871c4b19d504c34dbdd80541690a。FontTools 4.55.3でTTC 10 faceを開いた。
+| index | family | style | cmap |
+|---:|---|---|---:|
+| 0 | Noto Sans CJK JP | Regular | 44810 |
+| 1 | Noto Sans CJK KR | Regular | 44810 |
+| 2 | Noto Sans CJK SC | Regular | 44810 |
+| 3 | Noto Sans CJK TC | Regular | 44810 |
+| 4 | Noto Sans CJK HK | Regular | 44810 |
+| 5 | Noto Sans Mono CJK JP | Regular | 44810 |
+| 6 | Noto Sans Mono CJK KR | Regular | 44810 |
+| 7 | Noto Sans Mono CJK SC | Regular | 44810 |
+| 8 | Noto Sans Mono CJK TC | Regular | 44810 |
+| 9 | Noto Sans Mono CJK HK | Regular | 44810 |
+全face共通table: BASE, CFF, GDEF, GPOS, GSUB, GlyphOrder, OS/2, VORG, cmap, head, hhea, hmtx, maxp, name, post, vhea, vmtx。fvarなし（可変fontではない）。全faceで U+3042, U+30A2, U+65E5, U+672C, U+8A9E, U+3099, U+FF76, U+FF9E, U+3001, U+FF21, U+20BB7 をcmap確認、U+1F363 🍣はなし。cmap収録≠glyph描画/IVS/結合・地域別正形保証。既存JP faceを優先し、同一cmap数でも地域別glyph shapeを同一とみなさない。monoはコード用途の候補、常時全faceをparseしない。font binaryを成果物に再配布しない。OS glyph fallback・emoji描画・RAM測定・OFL原配布物の厳密provenanceは別ゲート。
+Nivraのsystem-only実装はMAX_FONT_BYTES=128 MiB、MAX_SCAN_FILES=128、MAX_SCAN_BYTES=512 MiB（[system.rs](https://github.com/vitorhubdev/Nivra/blob/53f89bf4f7e2a64f3d57093ab505716ac163ae37/crates/ui/src/fonts/system.rs#L102-L109)）。上限があることと実メモリ低下は別。system font未搭載、巨大TTC、scan中断、cache evictionを比較。

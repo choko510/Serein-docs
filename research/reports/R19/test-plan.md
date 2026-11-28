@@ -40,3 +40,7 @@ Python unicodedata UCD 15.1.0 / regex 2026.5.9。NFC/NFKC equality:
 | CRLF | 2 | 2 | 1 |
 再現: import unicodedata as u, regex; u.normalize("NFC", a)==u.normalize("NFC", b); len(a.encode()), len(a), len(regex.findall(r"\\X", a))（実Python式ではraw文字列内backslash1個）。クライアント実装結果ではない。
 追加ネイティブ試験: Windows first preedit直後の描画（winit #4862）、IME toggle時hang (#4798)、X11 input context再作成 (#4727/#4803)、macOS unmark→insert (#4650)、surrogate内cursor (#4596)、preedit無し句読点 (#4576)、Wayland cursor-area反復 (#4084)。winit 0.30.13のempty preedit→commitとmaster #4768の新契約を別 fixture。Windows Process key filter有無をtraceし、IME確定キーと別のsend keyを照合。次フレームEnter replayをchannel/focus/draft generation変更と組み合わせ、未送信内容の消失も検査。実機結果は未実施。
+
+## 第三次精査の実行済み範囲
+[run 46169480119](https://github.com/choko510/Serein-docs/actions/runs/46169480119) SUCCESS、6 Fluent AST・共通8087 IDのsignature・TTC decompression/10 face/cmap検査。zip checksum照合済み。クライアント実行ではないため420件native IME matrixは全てNOT_RUNを維持。
+追加: macOS Kotoeri source変更中commit (#4808)、再変換/surrounding delete (#4785)、emoji picker/dictation (#4748/#4749)、Wayland seat capabilities増減/Fcitx5再接続 (#4747)、macOS未マーク句読点とsurrogate/選択範囲（#4576/#4596/#4494）。IMEの本文・候補はログに保存しない。synthetic eventとnative compositionの結果を分離。

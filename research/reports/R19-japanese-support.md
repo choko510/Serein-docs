@@ -16,7 +16,7 @@
 全5 root lockに winit 0.30.13、unicode-segmentation 1.13.3。Nivra/YapFast に unicode-normalization 0.1.25/0.1.26。active feature graphや検索での使用は未確認。
 
 ## 結論
-Sereinには既に日本語FTL、system-first CJK fallback、遅延展開、IME focus/undo patchが存在する。上流を残し、誤送信ゲート、日本語欠落キー、font/caret/accessibility parityを最優先する。fork丸ごと移植、iced全面移行は保留。以下CODEは実装読解、DOCは資料、TEST/MEASUREDは今回なし。
+Sereinには既に日本語FTL、system-first CJK fallback、遅延展開、IME focus/undo patchが存在する。上流を残し、誤送信ゲート、日本語欠落キー、font/caret/accessibility parityを最優先する。fork丸ごと移植、iced全面移行は保留。CODEは実装読解、DOCは資料。独立AST/asset/Unicode試験は第三次精査、クライアント実行・GUI・メモリ実測はなし。
 
 ## IME証拠
 | ID | 固定コード | 事実・リスク |
@@ -54,10 +54,10 @@ mergedと採用pinへの包含は別。R07でmerge-base --is-ancestor、patch-id
 |---|---:|---:|---:|---:|
 | Serein | 2819 | 2568 | 252 | 91.06% |
 | NuSerein | 3633 | 3201 | 433 | 88.08% |
-| Nivra | 269 | 0 | 269 | 0.00% |
+| Nivra | 1818 | 0 | 1818 | 0.00% |
 | dsrp | 2396 | 2321 | 76 | 96.83% |
 | YapFast | — | — | — | 未算出 |
-行頭のASCII message IDと等号を正規表現抽出、集合の積集合 / EN集合。属性、term、変数、構文エラー、直書き、誤訳、利用状況を含まない。実翻訳率ではない。全missing/extra IDはCSV。Nivraはen/es/pt-BR各269、jaなし、辞書設計が異なる。YapFastはファイル名でlocale発見なし、全直書き走査未実施。
+行頭のASCII message IDと等号を正規表現抽出、集合の積集合 / EN集合。属性、term、変数、構文エラー、直書き、誤訳、利用状況を含まない。実翻訳率ではない。全missing/extra IDはCSV。Nivraは独自のEnglish-text辞書形式（下記第三次精査で訂正）でen/es/pt-BR各1818 unique key、jaなし。YapFastはファイル名でlocale発見なし、全直書き走査未実施。
 - [Serein i18n](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/ui/src/i18n.rs#L190-L266) jaと英語fallback。L646 fallback test、L657 last catalog保持test。CODE
 - [NuSerein](https://github.com/MCShotty/NuSerein/blob/d63ec3b7055b6a122ea4df469e6c6be82c7fa4e3/crates/ui/src/i18n.rs#L181-L226)、[dsrp](https://github.com/projecthorizon993/dsrp/blob/f5a8dfec0dfbfd345ad94dac980251783d90ac61/crates/ui/src/i18n.rs#L179-L241) ja/fallback。CODE
 - [Nivra](https://github.com/vitorhubdev/Nivra/blob/53f89bf4f7e2a64f3d57093ab505716ac163ae37/crates/ui/src/i18n.rs#L11-L13) と [render coverage](https://github.com/vitorhubdev/Nivra/blob/53f89bf4f7e2a64f3d57093ab505716ac163ae37/crates/ui/src/translation_coverage.rs#L39-L154)、描画でcoverage検査する手法を参考にする。
@@ -76,7 +76,7 @@ mergedと採用pinへの包含は別。R07でmerge-base --is-ancestor、patch-id
 R06ライセンス、R09ログ/権限、R08/R17実測、R07同期、R11/R12統合・独立監査。汎用修正は上流還元候補だが外部writeなし。既存SDKで不足する場合だけ薄いadapter。全候補未採用。
 
 ## 残件
-Windows Microsoft/Google、Linux IBus/Fcitx5 X11/Wayland、macOS日本語入力は全てNOT_RUN。全platform adapter、winit PR全数、FTL AST/直書き/画面、フォント実物/ライセンス/メモリ、全文検索、renderer parity未確認。採用確定・EVIDENCE_READYではない。成果物は [IME matrix](R19/ime-matrix.csv)、[font](R19/font-strategy.md)、[localization](R19/localization-coverage.csv)、[test plan](R19/test-plan.md)。
+Windows Microsoft/Google、Linux IBus/Fcitx5 X11/Wayland、macOS日本語入力は全てNOT_RUN。全platform adapterの動作、検索台帳の全PR意味精査、FTL直書き/実format/画面、フォント上流配布物provenance/メモリ、全文検索、renderer parity未確認（AST・asset検査は第三次精査で完了）。採用確定・EVIDENCE_READYではない。成果物は [IME matrix](R19/ime-matrix.csv)、[font](R19/font-strategy.md)、[localization](R19/localization-coverage.csv)、[test plan](R19/test-plan.md)。
 
 ## 第二次精査（2026-11-29 JST）
 追加実施: 3組のja/en全FTLの字句シグネチャ比較、5クライアントのIME/検索主要経路、winit 0.30.13実コードと12 PRのmetadata、CJK asset blob照合、ローカルPython Unicode fixture。正式Fluent ASTは別独立検証。固定SHAは初回と同一。前回報告の残件を更新するが全実機検証の完了とはしない。
@@ -128,3 +128,20 @@ Windows Microsoft/Google、Linux IBus/Fcitx5 X11/Wayland、macOS日本語入力�
 字句比較は各行のmessage/term IDと継続行を収集、変数名 $name と属性名 .name の集合を比較。共通ID Serein 2567、NuSerein 3200、dsrp 2320（計8087）すべてで差異0。完全一致body Serein12/Nu140/dsrp11、Han/Hiragana/Katakanaなし15/142/13。固有名詞・短縮名や未訳候補を区別する必要あり。select variant風の行検出差8/9/6は日本語のplural簡略化および角括弧の通常文を含むためエラー数ではない。公式AST検証・format・全callsiteは別。
 ローカルPython UCD 15.1.0、regex 2026.5.9でUnicode fixtureを実行。が/か＋結合濁点はNFC/NFKC同一、ガ/ｶﾞ、ＡＢＣ/ABC、①/1、㍿/株式会社はNFKCのみ同一、👩‍💻/👩💻はどちらも非同一。7 grapheme fixtureは各1 cluster（test-plan参照）。これはクライアントでのTESTではなく言語処理の独立参照。
 環境: git ls-remote失敗（Could not resolve host: github.com）、rustc/cargo未導入、fluent.syntax未導入かつpip解決失敗。R13 #11 HEAD 2d9ea0ade742ed161e107d70637acecfe65984fe のsource/lock/fmt 5/5 PASSはR13報告値、native build準備中。R17 #13 HEAD 5f2e2dd4ef81b93797526dd74bce95f3a5ce4944 の合成cache実測はclient font/IME実測ではない。R19独立実IMEは依然NOT_RUN。
+
+## 第三次精査 — 独立検証結果・訂正
+- [CI run 46169480119](https://github.com/choko510/Serein-docs/actions/runs/46169480119) / job 141054401631 SUCCESS、実行HEAD 1bc2393f30e760959827144dc913936ef9bb860e。artifact [15273406572](https://github.com/choko510/Serein-docs/actions/runs/46169480119/artifacts/15273406572) をダウンロードしZIP SHA-256 `624ab2614009cb55325156dbe324a54bad6bb07ddaa1dea65463aef32fab8250` 一致、result.jsonのrun/HEAD/package確認。fluent.syntax 0.19.0、fonttools 4.55.3、zstandard 0.23.0。入力6カタログ/圧縮assetは固定SHAのgit blob hash照合。公式Fluent ASTによりエラー・重複なし、共通8087 IDすべてで変数・属性・message/term reference signature差0。構文解析は翻訳品質・実formatの保証ではない。
+- NivraはFTL拡張子でも[独自parser L55–80](https://github.com/vitorhubdev/Nivra/blob/53f89bf4f7e2a64f3d57093ab505716ac163ae37/crates/ui/src/i18n.rs#L55-L80) がEnglish text全体をkeyとしescape復元・先勝ち。初回ASCII ID正規表現269は過少だったため撤回、CSV全Nivra行を置換。各言語1820有効entry、1818 unique、duplicate 2、 malformed 0。es/pt-BRのen比missing/extra 0。ja未実装、1818/1818未訳。重複キーは "Clear selection" at en L932 / "Saved profiles ready" at en L1790。英語UIは入力文そのまま返す設計、既存translation coverage方式は移植候補。CSVのNivra keyはファイル内escape表記（実比較は復元後）。
+- [winit PR discovery CSV](R19/winit-pr-inventory.csv): REST search 10 queries/12 pages、IME 157、preedit 58、composition 42、candidate window 17、Fcitx 5、IBus 12、Japanese 26、CJK 11、caret 14、input method 121 = 463 records、検索語間重複排除247 PR、全query total_count一致/incomplete_results=false。DESKTOP_PRIORITY 12、DESKTOP_CANDIDATE 62、SHARED_OR_UNCLASSIFIED 32、MOBILE_WEB_OR_MIXED 34、TITLE_SCREEN_OTHER 107。検索語定義のcensusであり全winit履歴の意味監査ではない。優先12 + open desktop/shared 11 + 関連4 = 27 winit PR本文/metadataを個別確認。うち追加14件は検索台帳にも反映。egui #8083は別。
+| PR | 追加所見 |
+|---|---|
+| [winit #4808](https://github.com/rust-windowing/winit/pull/4808) | 日本語Kotoeriの変換中input source変更でcommit欠落という作者報告。P0 native再現候補 |
+| [#4785](https://github.com/rust-windowing/winit/pull/4785) | macOS surrounding text、日本語再変換 CTRL-Shift-R。前後削除・byte境界・選択範囲を試験 |
+| [#4845](https://github.com/rust-windowing/winit/pull/4845) | master IME disable時inputContext nil、不要IPC/遅延候補。0.30への直移植は未承認 |
+| [#4784](https://github.com/rust-windowing/winit/pull/4784), [#4748](https://github.com/rust-windowing/winit/pull/4748), [#4749](https://github.com/rust-windowing/winit/pull/4749) | Character Viewer / dictation、0.30 backport open。emoji入力・重複commit回帰 |
+| [#4744](https://github.com/rust-windowing/winit/pull/4744), [#4693](https://github.com/rust-windowing/winit/pull/4693), [#4478](https://github.com/rust-windowing/winit/pull/4478) | Apple韓国語初回/commit後trigger、代替案を重複採用しない |
+| [#4519](https://github.com/rust-windowing/winit/pull/4519), [#4426](https://github.com/rust-windowing/winit/pull/4426) | master rewrite/API整理は保留。#4791例のcursor移動は試験に参考 |
+| [#4651](https://github.com/rust-windowing/winit/pull/4651), [#4494](https://github.com/rust-windowing/winit/pull/4494) | master merged macOS commit/範囲clamp、0.30への同等性未確認 |
+| [#4747](https://github.com/rust-windowing/winit/pull/4747) | master merged Wayland seat capability一時変化でCJK入力停止、Fcitx5再接続回帰候補 |
+| [egui #8083](https://github.com/emilk/egui/pull/8083) | upstream merged IME composition visuals。既存vendor挙動と置換可否はreplay gate |
+- フォント独立展開成功（詳細はfont-strategy.md）。解凍SHA-256 b76b0433203017ca80401b2ee0dd69350349871c4b19d504c34dbdd80541690a、10 face、各best cmap 44810、11/12 fixture codepoint有、🍣なし（emoji fallback必要）。CFF静的TTC（fvarなし）、JP/KR/SC/TC face index確認。RAM数値は未計測。
