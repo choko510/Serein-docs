@@ -17,3 +17,11 @@ cache-budget,baseline,hits,count,5,72,72,72,72,0,synthetic
 cache-budget,bounded,hits,count,5,64,64,64,64,0,synthetic
 cache-budget,baseline,cpu_ns_including_sampling,ns,5,110428905,153079303,102147106,153079303,23981039.829326466,synthetic
 cache-budget,bounded,cpu_ns_including_sampling,ns,5,93008365,108446508,88688606,108446508,7697388.084029757,synthetic
+cache-budget-hosted,baseline,pss_peak,B,5,44329984,44335104,44315648,44335104,7642.361101125751,synthetic-hosted
+cache-budget-hosted,bounded,pss_peak,B,5,18908160,18916352,18905088,18916352,5089.187282857647,synthetic-hosted
+cache-budget-hosted,baseline,pss_post100ms,B,5,10516480,10518528,10499072,10518528,8017.338012083562,synthetic-hosted
+cache-budget-hosted,bounded,pss_post100ms,B,5,10626048,10634240,10624000,10634240,5099.4788753361845,synthetic-hosted
+cache-budget-hosted,baseline,hits,count,5,72,72,72,72,0,synthetic-hosted
+cache-budget-hosted,bounded,hits,count,5,64,64,64,64,0,synthetic-hosted
+cache-budget-hosted,baseline,cpu_ns_including_sampling,ns,5,137460405,139543571,136280756,139543571,1251213.2483624443,synthetic-hosted
+cache-budget-hosted,bounded,cpu_ns_including_sampling,ns,5,101461474,106386539,101143430,106386539,2285077.621859551,synthetic-hosted
