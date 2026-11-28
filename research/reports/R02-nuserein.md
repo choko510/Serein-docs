@@ -96,3 +96,11 @@ git diff --name-status d9d87471f0ea2190da3f90db815e115045461703 d63ec3b7055b6a12
 R01: upstream core/SDK境界照合。R06: GPL/モデル/vendor/暗号依存。R07: 同期replay。R08: 同一条件のmedia/worker/cache検証。R09: 認可・cache・credential・外部media・暗号。R11: 他forkと機能の重複統合。
 
 未取得範囲: 全個別patch、全PRのdiff/comments/CI、全ソースの挙動比較、全依存・ライセンス、実測、上流の全PR履歴。調査範囲は固定mainの到達可能commit（別branchや削除済みrefは含めない）。成果物は部分提出であり Full Audit完了を主張しない。共有ファイル変更なし、実装/merge/外部repo書込みなし。
+
+## 追補監査（第2回、進行中）
+
+- PR #1–53: **全62ページ、3,065 file records**（merged 2,918 / open #53 147）。最終ページが100未満、PR内path重複なし、ページ連続性確認済み。2,826件はAPIの追加/削除行数とpatch行数が一致、239件はpatch省略（うちmergedでテキスト様・変更行あり4件）。全ファイルのソース意味・正当性を精読したこととは異なる。
+- merged内の同一path/status/行数/正規化changed-line FNV64一致候補177グループ、追加重複候補254件。git patch-idとは異なる。58最終変更pathはmerged PRのpath/rename台帳に出現せず、直接commit等の追跡対象。詳細はconflicts.md。
+- commits.csvに11列（patch_scan_statusからpatch_feature_candidate）を追加。個別commit RESTの先頭100 file records、patch行数照合、変更scope、追加宣言名（最大20）、pathベース機能候補、正規化changed-line FNV64の候補値を記録する。これは機械的patch screeningであり人間の意味的精読/テスト/実際のpatch-idを代替しない。mergeはfirst-parent APIのみ、combined/remerge diff未取得。100件時は続ページ必要。fingerprintはUTF-16 code unitベースを基本とし、初期一部バッチの非BMP差・衝突・空白差を考慮して候補扱い。metadata classification/提案の列は暫定を維持。
+- この追補のチェックポイント: 96/636個別commitを試行（terminal 88, merge first-parent 7, more pages 1, fetch error 0）。これは最終集計ではない。後続コミットのCSVを正本として数え直す。
+- 最新main確認時にNu/Serein HEADは前回固定値と一致。ローカルGit再試行もDNS失敗、connectorの.compare.patch/commit.patch URLは404/422、個別RESTへの切替。実行試験はnot run。
