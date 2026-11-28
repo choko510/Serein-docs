@@ -1,5 +1,5 @@
 {
-  "state": "PARTIAL_BLOCKED",
+  "state": "PARTIAL_EXECUTED",
   "r10_sha": "dc9baefda3e62f186c89b9ebeb909015e507d342",
   "upstream_main_sha": "6d1fa13f776545492a0250ca3973c54890d8a286",
   "official_forks_pages": 0,
@@ -48,6 +48,57 @@
     "container DNS resolution failed for api.github.com and github.com",
     "KiraiEEE/Discodo compare 404 no common ancestor (inherited)"
   ],
-  "raw_artifact_sha256": null,
-  "tests": "not run"
+  "raw_artifact_sha256": "ffca0abf5f64642d1ad4a1eb42af7097839b5e445b101b4ba37648a64586ac44",
+  "tests": "not run",
+  "first_run": {
+    "run_id": 46168718299,
+    "artifact_id": 15272582101,
+    "artifact_sha256": "ffca0abf5f64642d1ad4a1eb42af7097839b5e445b101b4ba37648a64586ac44",
+    "zip_verified": true,
+    "manifest_files_verified": 1301,
+    "requests": 650,
+    "root_listing_pages": [
+      100,
+      100,
+      10
+    ],
+    "root_repeat_pages": [
+      100,
+      100,
+      10
+    ],
+    "repository_ids": 212,
+    "metadata_confirmed": 210,
+    "direct": 208,
+    "indirect": 2,
+    "refs": 3010,
+    "unique_heads": 756,
+    "compared": 756,
+    "uncompared_observed": 0,
+    "upstream_commits": 1336,
+    "upstream_prs": 774,
+    "merged_pr_heads_reachable": 594,
+    "full_diffs_ge300": 62,
+    "max_full_files": 1403,
+    "status_counts": {
+      "graph_delta_review": 420,
+      "graph_delta_review_merged_pr_head": 182,
+      "main_reachable": 79,
+      "patch_equivalent_review_merged_pr_head": 43,
+      "other_upstream_ref_reachable_not_main": 29,
+      "patch_equivalent_review": 2,
+      "unrelated_history": 1
+    },
+    "inaccessible": [
+      {
+        "id": 1440756709,
+        "repo": "surf1k/rustcord"
+      },
+      {
+        "id": 1467549982,
+        "repo": "dajiaohuang/Serein"
+      }
+    ],
+    "note": "first run patch counts provisional; retry fixes main/other distinction and ID retrieval; committed CSV still inherited until publication"
+  }
 }
