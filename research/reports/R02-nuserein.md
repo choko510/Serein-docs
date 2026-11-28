@@ -1,0 +1,98 @@
+# R02 — NuSerein Full Fork Audit (partial inventory + targeted source audit)
+
+- 状態: **IN_PROGRESS / PARTIAL — EVIDENCE_READY ではない**
+- 担当: R02 / 2026-11-28 JST
+- 成果物管理: [Serein-docs](https://github.com/choko510/Serein-docs) / main `c321cce7e4d43b47a4ad2f8b11134ea1d1dadfec`
+- 対象: [NuSerein main](https://github.com/MCShotty/NuSerein/commit/d63ec3b7055b6a122ea4df469e6c6be82c7fa4e3) `d63ec3b7055b6a122ea4df469e6c6be82c7fa4e3`
+- 比較: [Serein main](https://github.com/ViceVerse-cz/Serein/commit/6d1fa13f776545492a0250ca3973c54890d8a286) `6d1fa13f776545492a0250ca3973c54890d8a286`
+- merge-base: [`d9d87471f0ea2190da3f90db815e115045461703`](https://github.com/MCShotty/NuSerein/commit/d9d87471f0ea2190da3f90db815e115045461703)
+- 比較: [fork network compare](https://github.com/MCShotty/NuSerein/compare/ViceVerse-cz:6d1fa13f776545492a0250ca3973c54890d8a286...d63ec3b7055b6a122ea4df469e6c6be82c7fa4e3) / [base→fork](https://github.com/MCShotty/NuSerein/compare/d9d87471f0ea2190da3f90db815e115045461703...d63ec3b7055b6a122ea4df469e6c6be82c7fa4e3) / [base→upstream](https://github.com/ViceVerse-cz/Serein/compare/d9d87471f0ea2190da3f90db815e115045461703...6d1fa13f776545492a0250ca3973c54890d8a286)
+
+## 要約
+
+最優先は上流追従。NuSereinの全体導入は推奨しない。双方変更blob pathが319あり、UIだけで95、voice34、desktop34、core29。FFmpegの全置換はGPL配布条件と大規模backend差を伴う。先に本家SDK・既存cache/mention/voiceの修正を使い、NuSereinの強みを独立境界として再設計する。
+
+第一候補は暗号依存修正の安全な上流還元（NS-13）、offline regression fixture（NS-15）、SDKを使ったUI部品（NS-01）、bounded cache/member hints（NS-08/09）、worker cleanup（NS-14）。Force Syncは権限・rate limit・データ移行を安全に設計できる場合のみ。FFmpeg、LavaSR、GPU denoiseはR06/R08のゲートが先。採用確定はADRのみ。
+
+## 取得範囲・件数
+
+| 取得対象 | 結果 | 水準 |
+|---|---:|---|
+| Nu独自commit metadata | 636/636、SHA unique | DOC/metadata |
+| 上流独自commit metadata | 288/288 | DOC/metadata |
+| Nu PR metadata | 53件、52 merged / 1 open #53 | DOC |
+| Nu merge commits | 114 | parent数による分類 |
+| Nu非merge | 522 | patch精査未完 |
+| PR紐付け不能 | 172 | ancestry限定、squash/rebase未解決 |
+| 同一subject候補 | 69行 | patch同一性未確定 |
+| 上流同一normalized subject | 0 | 挙動重複は別途存在 |
+| 比較APIファイル | 300 | 上限で打切り |
+| recursive tree | 1557 / 2143 / 2252 entries (base/Nu/upstream) | truncated=false |
+| Nu変更blob path | 959 | 完全tree比較、517追加/6削除/436変更 |
+| 上流変更blob path | 1025 | 完全tree比較 |
+| 双方変更 | 319 | 全path台帳 conflicts.md |
+
+636行のCSVは全SHAのメタデータ台帳であり、全636 patchを精読した台帳ではない。feature_id/分類はsubjectに基づく暫定タグ、PR紐付けはmerge parent DAG差分からの候補、subject重複はpatch-idではない。採否は未読commitをdefer、mergeをreject-as-unitとしており個別変更の拒否ではない。51件unclassified。分類: feature49 / bugfix224 / CI/CD30 / merge114 / test58 / documentation64 / refactor16 / UI/UX7 / security-candidate6 / unclassified51 / performance13 / rebrand2 / dependency-version2。カテゴリは相互排他的なsubject heuristicであり、意味による最終分類ではない。
+
+## 証拠台帳（選択的CODE / DOC）
+
+| ID | SHA固定path/symbol | 観測 | 水準 |
+|---|---|---|---|
+| E01 | [crates/ui/src/design/busy.rs:21](https://github.com/MCShotty/NuSerein/blob/d63ec3b7055b6a122ea4df469e6c6be82c7fa4e3/crates/ui/src/design/busy.rs#L21) | Busy paint, reduced motion test L59 | CODE |
+| E02 | [extensions/sdk/src/interface_ui.rs:160](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/extensions/sdk/src/interface_ui.rs#L160) | layout extension validate L186、512 node cap L11 | CODE |
+| E03 | [apps/desktop/src/desktop_frame.rs:12](https://github.com/MCShotty/NuSerein/blob/d63ec3b7055b6a122ea4df469e6c6be82c7fa4e3/apps/desktop/src/desktop_frame.rs#L12) | frame orchestration分離 | CODE |
+| E04 | [crates/platform/src/video/video_encode_ffmpeg.c:346](https://github.com/MCShotty/NuSerein/blob/d63ec3b7055b6a122ea4df469e6c6be82c7fa4e3/crates/platform/src/video/video_encode_ffmpeg.c#L346) | encoder matrix | CODE |
+| E05 | [crates/discord-voice/src/video_capabilities.rs:20](https://github.com/MCShotty/NuSerein/blob/d63ec3b7055b6a122ea4df469e6c6be82c7fa4e3/crates/discord-voice/src/video_capabilities.rs#L20) | adapter-aware query/probe | CODE |
+| E06 | [crates/platform/src/video/capture.rs:150](https://github.com/MCShotty/NuSerein/blob/d63ec3b7055b6a122ea4df469e6c6be82c7fa4e3/crates/platform/src/video/capture.rs#L150) | bounded owned capture surface | CODE |
+| E07 | [crates/platform/src/video/denoise/gpu.rs:1](https://github.com/MCShotty/NuSerein/blob/d63ec3b7055b6a122ea4df469e6c6be82c7fa4e3/crates/platform/src/video/denoise/gpu.rs#L1) | GPU filter GPL由来 | CODE |
+| E08 | [crates/discord-voice/src/audio/lavasr.rs:18](https://github.com/MCShotty/NuSerein/blob/d63ec3b7055b6a122ea4df469e6c6be82c7fa4e3/crates/discord-voice/src/audio/lavasr.rs#L18) | worker timeout/queue | CODE |
+| E09 | [apps/desktop/src/force_sync.rs:12](https://github.com/MCShotty/NuSerein/blob/d63ec3b7055b6a122ea4df469e6c6be82c7fa4e3/apps/desktop/src/force_sync.rs#L12) | job bounds/checkpoint | CODE |
+| E10 | [crates/client-core/src/force_sync_apply.rs:90](https://github.com/MCShotty/NuSerein/blob/d63ec3b7055b6a122ea4df469e6c6be82c7fa4e3/crates/client-core/src/force_sync_apply.rs#L90) | live state admission | CODE |
+| E11 | [crates/local-store/src/history.rs:100](https://github.com/MCShotty/NuSerein/blob/d63ec3b7055b6a122ea4df469e6c6be82c7fa4e3/crates/local-store/src/history.rs#L100) | account scoped history page | CODE |
+| E12 | [apps/desktop/src/member_cache_search.rs:21](https://github.com/MCShotty/NuSerein/blob/d63ec3b7055b6a122ea4df469e6c6be82c7fa4e3/apps/desktop/src/member_cache_search.rs#L21) | generation scope | CODE |
+| E13 | [crates/ui/src/mentions.rs:333](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/ui/src/mentions.rs#L333) | upstream nickname resolution | CODE |
+| E14 | [apps/desktop/src/main.rs:1376](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/main.rs#L1376) | upstream history invalidation predicate | CODE |
+| E15 | [crates/discord-api/src/rate_limits.rs:83](https://github.com/MCShotty/NuSerein/blob/d63ec3b7055b6a122ea4df469e6c6be82c7fa4e3/crates/discord-api/src/rate_limits.rs#L83) | route penalties | CODE |
+| E16 | [crates/client-core/src/server_moderation.rs:137](https://github.com/MCShotty/NuSerein/blob/d63ec3b7055b6a122ea4df469e6c6be82c7fa4e3/crates/client-core/src/server_moderation.rs#L137) | AutoMod gate | CODE |
+| E17 | [crates/client-core/src/community.rs:207](https://github.com/MCShotty/NuSerein/blob/d63ec3b7055b6a122ea4df469e6c6be82c7fa4e3/crates/client-core/src/community.rs#L207) | Stage/event gate | CODE |
+| E18 | [apps/desktop/src/video/source/social.rs:153](https://github.com/MCShotty/NuSerein/blob/d63ec3b7055b6a122ea4df469e6c6be82c7fa4e3/apps/desktop/src/video/source/social.rs#L153) | explicit public metadata resolver | CODE |
+| E19 | [Cargo.lock:1302](https://github.com/MCShotty/NuSerein/blob/d63ec3b7055b6a122ea4df469e6c6be82c7fa4e3/Cargo.lock#L1302) / [Cargo.lock:1359](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/Cargo.lock#L1359) | crypto-bigint version divergence | CODE |
+| E20 | [crates/discord-gateway/src/recovery_tests.rs:719](https://github.com/MCShotty/NuSerein/blob/d63ec3b7055b6a122ea4df469e6c6be82c7fa4e3/crates/discord-gateway/src/recovery_tests.rs#L719) | cooldown regression source | CODE (not run) |
+| E21 | [crates/local-store/src/lib.rs:30](https://github.com/MCShotty/NuSerein/blob/d63ec3b7055b6a122ea4df469e6c6be82c7fa4e3/crates/local-store/src/lib.rs#L30) / [crates/local-store/src/lib.rs:14](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/local-store/src/lib.rs#L14) | schema32 vs29 | CODE |
+| E22 | [packaging/ffmpeg/README.md:3](https://github.com/MCShotty/NuSerein/blob/d63ec3b7055b6a122ea4df469e6c6be82c7fa4e3/packaging/ffmpeg/README.md#L3) | FFmpeg build/encoder policy | DOC |
+
+## 試験と再現手順
+
+この調査の実施: GitHub REST compare を100件/pageでNu 1..8（7=36件、8=0）、upstream 1..3（3=88件）、merge-base metadata、recursive tree 3本、PR一覧・選択PR本文、固定SHAファイルの読み取り。CSV unique SHA数・件数確認。docs README/AGENTS/docs全4/research README/templateを読み、着手時のIssue/PRは0件、branchはmainのみ。比較API filesの上限に依存しない。
+
+ローカル git ls-remote はDNS失敗 (Could not resolve host: github.com)。clone / git patch-id / range-diff / local merge / cargo build / cargo test / cargo audit / GPU / OS / live Discord / benchmark は **not run**。PR #23/#33/#52/#50の作者報告は独立試験ではなくDOC。#23は2218 workspace testsを報告し最終macOS timeout、#33はnative macOS cancelled、#52はlocal Rust compilation未実施、#50もlocal compile未実施。CI run/job実ログは未確認。
+
+再現・残作業（ローカルネットワーク可能環境、read-only remote）:
+
+```sh
+git clone https://github.com/MCShotty/NuSerein.git audit-nuserein
+cd audit-nuserein
+git remote add upstream https://github.com/ViceVerse-cz/Serein.git
+git fetch upstream main
+git merge-base d63ec3b7055b6a122ea4df469e6c6be82c7fa4e3 6d1fa13f776545492a0250ca3973c54890d8a286
+git rev-list --count d9d87471f0ea2190da3f90db815e115045461703..d63ec3b7055b6a122ea4df469e6c6be82c7fa4e3
+git rev-list --count d9d87471f0ea2190da3f90db815e115045461703..6d1fa13f776545492a0250ca3973c54890d8a286
+git log --format='%H %P %s' d9d87471f0ea2190da3f90db815e115045461703..d63ec3b7055b6a122ea4df469e6c6be82c7fa4e3
+git log --no-merges -p d9d87471f0ea2190da3f90db815e115045461703..d63ec3b7055b6a122ea4df469e6c6be82c7fa4e3 | git patch-id --stable
+git log --no-merges -p d9d87471f0ea2190da3f90db815e115045461703..6d1fa13f776545492a0250ca3973c54890d8a286 | git patch-id --stable
+git range-diff d9d87471f0ea2190da3f90db815e115045461703..6d1fa13f776545492a0250ca3973c54890d8a286 d9d87471f0ea2190da3f90db815e115045461703..d63ec3b7055b6a122ea4df469e6c6be82c7fa4e3
+git diff --name-status d9d87471f0ea2190da3f90db815e115045461703 d63ec3b7055b6a122ea4df469e6c6be82c7fa4e3
+```
+
+全522非merge patch + 114 mergeの独自resolution（combined diff/remerge-diff）を精査し、PR #1–53のfile diff paginationを検証すること。パッチ同一性、cherry-pick、revert、supersession、依存、最終挙動、削除条件をCSVに反映。未マージPRは隔離。上流対応patch/テストの照合、full dependency graph、license、R07同期replay、R08実測を完了するまで採用確定しない。
+
+## 成果物と引継ぎ
+
+- [commits.csv](R02/commits.csv): 全636 SHA、メタデータ分類・候補ID・PR・証拠・未検証欄
+- [features.md](R02/features.md): 18候補区分（未分類含む）、全53 PR、重点source・移植案
+- [dependencies.md](R02/dependencies.md): manifest/lock、FFmpeg/LavaSR、schema、security
+- [conflicts.md](R02/conflicts.md): 319双方変更blob pathとSHA、保守コスト仮説
+
+R01: upstream core/SDK境界照合。R06: GPL/モデル/vendor/暗号依存。R07: 同期replay。R08: 同一条件のmedia/worker/cache検証。R09: 認可・cache・credential・外部media・暗号。R11: 他forkと機能の重複統合。
+
+未取得範囲: 全個別patch、全PRのdiff/comments/CI、全ソースの挙動比較、全依存・ライセンス、実測、上流の全PR履歴。調査範囲は固定mainの到達可能commit（別branchや削除済みrefは含めない）。成果物は部分提出であり Full Audit完了を主張しない。共有ファイル変更なし、実装/merge/外部repo書込みなし。

@@ -1,0 +1,392 @@
+# R02 — Conflicts / upstream tracking (PARTIAL)
+
+## 完全tree path比較
+
+3固定treeのrecursive APIが全てtruncated=false。blob path+SHA比較。base 1326、Nu 1837、upstream 1908。Nu changed 959 (added 517, deleted 6, modified 436)、upstream changed 1025、双方変更 319、同一blob結果 0、相違 319。renameはdelete/addとして数える。submodule/tree、差分行数、意味等価、同一patch、実際のmerge conflict件数とは異なる。比較APIの300件ファイル上限を回避した全blob path集計。
+
+| 領域 | Nu変更 | 双方変更かつ結果不一致 |
+|---|---:|---:|
+| .gitattributes | 1 | 0 |
+| .github | 9 | 5 |
+| Cargo.lock | 1 | 1 |
+| Cargo.toml | 1 | 1 |
+| README.md | 1 | 1 |
+| THIRD_PARTY_NOTICES.md | 1 | 1 |
+| apps/desktop | 80 | 34 |
+| assets | 42 | 5 |
+| crates/client-core | 70 | 29 |
+| crates/discord-api | 37 | 15 |
+| crates/discord-gateway | 11 | 6 |
+| crates/discord-protocol | 35 | 7 |
+| crates/discord-voice | 65 | 34 |
+| crates/extensions | 9 | 5 |
+| crates/local-store | 11 | 1 |
+| crates/model | 46 | 12 |
+| crates/platform | 44 | 17 |
+| crates/session-cache | 1 | 1 |
+| crates/test-support | 4 | 2 |
+| crates/ui | 142 | 95 |
+| deny.toml | 1 | 1 |
+| docs | 172 | 14 |
+| examples | 2 | 1 |
+| extensions | 16 | 9 |
+| flake.lock | 1 | 1 |
+| flake.nix | 1 | 1 |
+| fuzz | 19 | 2 |
+| nix | 2 | 2 |
+| packaging | 55 | 12 |
+| scripts | 5 | 0 |
+| tests | 3 | 0 |
+| tools | 6 | 4 |
+| vendor | 65 | 0 |
+
+## 移植接触面・撤回
+
+| ID | 主な接触面 | 低侵襲案 | off/撤回条件 | コスト仮説 |
+|---|---|---|---|---|
+| NS-01 | ui lib/design/settings、desktop frame | upstream interface_ui SDK + theme/小widget | Noneでnative layout、SDK不足の変更を個別撤回 | 中→低 |
+| NS-02 | desktop main、core lib/reducer、API、gateway、UI | 既存owner維持、追加サービスのみ独立 | 全面移植をしない | 極高 |
+| NS-03/04/05 | platform video/build.rs、discord-voice、model settings、UI | optional backend/capture/filter + capability adapter | 標準native encoderに戻る、consent保持 | 高 |
+| NS-06 | voice audio、platform speech、packaging | helper + bounded IPC | 音声処理off、worker停止 | 中 |
+| NS-07/08 | desktop event/cache、core、local-store、API | controller + standard store、checkpoint別DB | job停止、purge、標準store無変更 | 高 |
+| NS-09 | member_search、mentions、cache | local hintだけB、権限は既存判定 | hint off | 中 |
+| NS-10/13/14 | gateway/api/voice/session/lock | offline fixture + 局所patch | 上流同等修正で削除、暗号/権限は後退不可 | 中〜高 |
+| NS-11/17 | model/core/api/ui | 機能ごとcommand/permission adapter | feature flag、write停止 | 中 |
+| NS-12 | video/source/player/platform | native player + 厳格URL admission | external resolver off、browser fallback | 中 |
+| NS-15/16 | tests/CI/packaging | 独立fixture、必要なjobのみ | job削除、標準release継続 | 低〜高 |
+
+コストは変更面からの推定。実際のcherry-pick/rebase、競合解消時間、ビルドはnot run。R07で2回以上の歴史的上流replay、feature off/on差、patch削除条件を測定。直接変更30ファイル/2000行の警戒線と比較し、全fork一括導入は拒否。
+
+## 上流重複の確定度
+
+- CODE: upstream #1167の `wipes_history` ([apps/desktop/src/main.rs:1376](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/main.rs#L1376)) とresync回帰（L7855）を確認。Nuのcache機能全体と等価ではない。
+- CODE: upstream guild-aware mention ([crates/ui/src/mentions.rs:282](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/ui/src/mentions.rs#L282) / L333/L417)、#1133。local persisted hintsや検索epochは別要件。
+- CODE: upstream interface_ui SDK ([extensions/sdk/src/interface_ui.rs:160](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/extensions/sdk/src/interface_ui.rs#L160) / L186)。#1042 merged。Signal Deskそのものは#1089 closed unmerged。SDKで代替可能な範囲を先に試す。
+- CODE: upstream capture_windows ([crates/discord-voice/src/screen/capture_windows.rs:196](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/screen/capture_windows.rs#L196))。#1168/#1093/#1116はmerged PR metadata、#1190/#1180/#1206/#1139はopen。openは現HEADの同等実装と扱わない。
+- DOC: #1178 openのDiscord-proxy inline動画、#998/#1144 moderation、#1154 voice role color、#1059 slash member、#1108 draft、#1175 memory、#1113 frame presentationは要重複精査。#1178はNuのdirect social originとは異なる信頼境界。
+
+## 全双方変更パス (319)
+
+各行は base→fork と base→upstream のblob path差。SHAは取得済みtreeの値。存在しないものは —。実際の競合確定ではない。
+
+| path | base blob | Nu blob | upstream blob |
+|---|---|---|---|
+| `.github/release/check.mjs` | 29cc1a29c800086439fda9a620d34f8522d02aab | df671fdf58ab7cf7529c7080fc4bdd679b4782ae | 81b82bcda9b4178a7b66c9e894fdc1f6f8ba016f |
+| `.github/workflows/ci.yml` | 87116ce6bf5041fd6024ad7caf3c3d68d60576cd | ca56d79d367c297bf77713ce1167b048c8c026ce | e76e0f138970e0f33b08b86066270bb2fd8984eb |
+| `.github/workflows/linux-packages.yml` | 280c363560db2a04b26d1cd5c98825e287e3071e | 11026dff953b0883a676d2740850f59bcd338b38 | 234dbe3d6db09f0c1bbf967f8647e500f3012d9f |
+| `.github/workflows/nix.yml` | 1f414eb37e6175207e5ebc9acdd64d7ab024befc | b25b669884229cdc32cd4e25a9900414c7de3be2 | 6e461e2167debdf1f65d42f870eee93831a8b26a |
+| `.github/workflows/release.yml` | aeb9f48e902d82f34f4cee207ea3fcd8150da24a | f2ffd0bf3c760b450eaeedfd07ec2cc33478ac99 | cd3531c045cf8236f154f48bdc1b438941361851 |
+| `Cargo.lock` | cc01ad0c3c4354218e936d1741cf07846ae7c3ba | a9caca7710ebfb0b6695d8099f4973f75f6aa55f | 4806023f33a6beeec0e9b7ef2992aad8de6d584a |
+| `Cargo.toml` | 9c2ce863874297c60bd35bcac1d5c5f2e442353e | c483b93f2f605d25a4d83847cf50f626cc6daa1a | 3ae08b2ecbd54536ecaa6b5f5a2c04e9951e9411 |
+| `README.md` | 30325e5c217e0f7fadc4c599232f6726c23782b2 | ffb39f4fab159b37433428dc13cc4776f1ae6966 | d77da8289a244efa11327d36e07d2fdd0cf3c7f9 |
+| `THIRD_PARTY_NOTICES.md` | 5e46eb832e58f4a55aae52a1066614e172f3047f | a62f44a85d7bae9294df1def24831bce4e81b9a0 | 697eb60bca55e67284c51ee7061463bb7a431b34 |
+| `apps/desktop/Cargo.toml` | 4f2e2bf09721fc97e32adb0e604b053cf7382e70 | ea0fd0813d35f2738ca1ca86d62dabcff4379cca | 914d66767c1d378bfa42cedc1429029bacf62654 |
+| `apps/desktop/build.rs` | 0af32452e50ce775d9434094cb9afa863b8394cb | 7a81eee0123b3716f39778dd2b61b6055d8a2678 | b6e4296ffce2f906c42d8b8f7789d6e1d920e41e |
+| `apps/desktop/examples/profile_preview.rs` | 2e0e0b03f8a6f6eb526e716c1801fa5842e3ab87 | 6acc71d8af43bcfa71e62dd4d8b80f977e44148c | 82b019a6b1cf3e8730f4e9950b01455b05c7b207 |
+| `apps/desktop/src/app_settings.rs` | 86f3ab6ce2683317e3a58fe126a96537dedee6a8 | d9370276e7488d3a91471b0ccb3331f979ee8fe8 | da5af70ed76c3c8ab05caa2159c7cac975120cc0 |
+| `apps/desktop/src/audio.rs` | 87fa1d19c72508d53bacadf3fe390675d919b679 | a9c80c3907914ac723240e5442b209b508c8d387 | ce299e361008178b4c47244be1b9ee303ab57f5d |
+| `apps/desktop/src/audio/source.rs` | 4770547eb17a360573838d81cc298ee13e5a9f9d | b375681490c12f2d92c9ec9520ce013fb307faf7 | fb2413351b925f7600a638d880b3c03c6ad9e390 |
+| `apps/desktop/src/audio/streaming.rs` | 2eb39cdffe8c3861088348368a0f131f2e92c22d | eecfaddd97f89003346ecb41976cbe377ae6942e | 7f800918d770c23b0200c269e6a95136e66d48ee |
+| `apps/desktop/src/avatars.rs` | 7ed33f0086806dd7208e31e45964ac6c8e3f464f | 937a8a7b44435356fe404fecd219ce6fd6b39a53 | af6ad5f4cbfe1ab0d084ced3169c625a730aabca |
+| `apps/desktop/src/cache.rs` | ae97dcd8f912f936bf211fdbb1d6c97f0e6b51f2 | 6f039be92ba414b954d9b4f28901f33ab3e8caf7 | 029e9488bfed4ce0fc298d5ff4fe34b46d526cac |
+| `apps/desktop/src/clipboard.rs` | b9743596267c4cb9e8a4997d4816f83106d2d32b | 54a6a7bd85d8f39df8ffcc471446c6a3c4ae5d0c | 262fa394e0bda46c8832aa6fbd3ec703a7d96c4b |
+| `apps/desktop/src/connection.rs` | 4fef90a2d1a6d4852e2b303c9889819f5b348857 | 9b00cdbc1249a61df47647a3b5fb645b43de93c1 | dab26e12ebe841f09c1e6f737db5d7b96b3f7b30 |
+| `apps/desktop/src/credentials.rs` | 46f9fc9b4960d0e047b088ea216af80f60d8f0a9 | 046b3ad1256391e59a6785a3feade6d163285822 | 6ef2de5629da1402ca0eeb989d16f41f05cbf84a |
+| `apps/desktop/src/extension_app.rs` | 6d1188bbc6dc55b0edea3c9e593a2725d7026802 | ea86e4dfd0e478072a0cd21c584cfbab60042ced | 21d850db1d188ac70c9856ad51b273ec620e0004 |
+| `apps/desktop/src/extension_bridge.rs` | a6bd046538ea5010f7638283f4194fd71ab6a6df | e39513e7692bad74905b83a867a215b5b3c60985 | 040d02b6030fd027389daa6f882bd1b9523369cd |
+| `apps/desktop/src/extensions.rs` | 1b3faf9dc3996f0949c0940ade5bbbaa634bbea1 | 2352c29a3ed577818db39d5aaefbb504377b30b8 | c52b0f30842653a46329ca253c38b8e963ae298d |
+| `apps/desktop/src/game_activity.rs` | ffec9591d6838959c177bc65a8e5473691c5e8ef | c1c80329655fce80cf5b35bbf14029e6a4c612ec | be6bef4af9789d67e297d4cdc9428bdcc334eb44 |
+| `apps/desktop/src/gpu.rs` | dec19719416438627915a487fe6321137cc31114 | 2a4dff8ef92fd9fe9dff9e1463916757074a2637 | 2bfb99466f622cc48a004ca839d9493f2f8a86b1 |
+| `apps/desktop/src/group_icon.rs` | ec1d4fc4892ae2bae47f563094ffa9a2c823fdcf | e3726bd0c6e8d44132b1ad85b2d44bb996a639a3 | 6bf96ad329bdbdb7d8649ccb51ca6c1290fec631 |
+| `apps/desktop/src/main.rs` | 0f9a5aa36423d780aacc31b8b45bbb1f47ee8f45 | a7bf75dd4d60834fc64cf76de3b7acbea8009ade | ff683434bb4acc7a3063e5ad5d5f082d637132be |
+| `apps/desktop/src/notification_runtime.rs` | 17411fed881ff4bf30bb9466f36afa3867115e6d | d71d086fd9f63159e210965836e298dbac6f8630 | 2854e683891b78ecefb57f97b6c2407441ad2288 |
+| `apps/desktop/src/notification_sounds.rs` | b2aa08fc0575069b0e5f5d443b02abdf348add42 | bfdb566c16ecb6a9f7abb9bb7dcdaf24931315f4 | c741f925056048c13025d4be54d34ef072200f98 |
+| `apps/desktop/src/post_menu_demo.rs` | b80a37f2c16eb516da5c1404e068f116f1656b30 | 121ba52bdad7882bfc0bc3c55d71cfa24f996d31 | 2a7c992ac1fe1b88bd7056d873d7579042a2f159 |
+| `apps/desktop/src/screen.rs` | 7c22b0e9fc67205ad1da0cf65d9121cf673087ba | 401dc5d2741d610c2725db4a69f1d01bada13876 | 08c94274b2c306d07142a303d3daba4825d08582 |
+| `apps/desktop/src/server_settings_demo.rs` | f6fbc2601d98e50c262301787bdad3a1622b6c5d | f04679c799300f0e0e58daa8f8fdda4564d823f4 | 19ec8187100886effa7ba41311f63e243a6db5e5 |
+| `apps/desktop/src/sign_in.rs` | 61d791e02fa1fa8aef804549a586ef6b85d5fc3f | e817ad3bb4d5822bee23c91809d4fcf708f7a6da | eba4da24962a8dae84c43406c43260731663e442 |
+| `apps/desktop/src/slash_demo.rs` | 092df20c80c408ed557e7010719266a2b8b513f6 | 64fb92a68568684f3808bbc3b928d87562b96713 | e4b643e7bb2b9b8c045b85723ad6b8ce7ecce1cf |
+| `apps/desktop/src/updater.rs` | f9709e249a1f483a448329bc4f25e6c229e5fb71 | 763d2225cfae4d589577e6944e477557098fd030 | 0ac0ca8764bc0b1a22b1b8d22e027c7ff1a139b9 |
+| `apps/desktop/src/uploads.rs` | a3397df19da171dbb51a89f782c8998ea0911476 | 89c4c6b5c3c8790c52de6c449bd245e699f372fe | de9851c0453e17e6dcb878fbdb78802d6e5ef648 |
+| `apps/desktop/src/video.rs` | e0585af3cb5140a7bddcb727a575c6ada9b42e30 | d22f8ef9fee76e3d86c128ab18b32b8b25a94023 | 9d58f52b94e172bc97980723c81cbd8109e0a0cc |
+| `apps/desktop/src/video/fallback.rs` | c63e8d58b3c1c8be0f0ea7af3ab9ea163ed6464e | 83f00745a1151f51b6f1fb270c48a03e23c1b786 | c6c5f8266b3528b46dd76405e12313ccb2031110 |
+| `apps/desktop/src/video/source.rs` | b972be2e1a68482f2bad4afa10dae918fb1a5e2c | cfda88d2dcc390d1b946dbb86235174421f34111 | 80db74b3aa3d1d98ffb0c044af9d7129381ec017 |
+| `apps/desktop/src/voice.rs` | 13a29b3aa669a05e8dcabd1f4fbed9ae30e50650 | d3ab1e49118340d3676724f6d461e294273373bb | fe304ffa39def5f07929044ca9c6897805355c44 |
+| `apps/desktop/src/watch.rs` | 5ed194c61474ee0c394739a6a3d7486063bfb81c | 71d3f60777df11a2877ea63a9e03b302a156fd17 | 12af1662564f7d0920c7517f52019421c7ea7ce4 |
+| `apps/desktop/tests/fixtures/README.md` | 14b75caedb94b074e3001ea6092a281295f6b4ea | 237a331f6808d3861804ede17072f55078554c40 | c5f1a924fe29ce142a017854ad7aa3e9d584168d |
+| `assets/icons/README.md` | 4976f897b415ffb4fe408f26446db6e57d7c203e | 39aa0f01dc12d2abd1769788056b4c9c6b0d9fb1 | 0b6bac5bcb16efdb2a6e135609087f0499b977b7 |
+| `assets/icons/atlas.png` | 92c293968f98149d989227ea56e763f4ea071ad3 | aea7c9b153b6fb90775a9dff8fed38f7fcb870b5 | 8144bbd7bece9c0ddc44a8917b77881c579a5dcb |
+| `assets/licenses/dependencies/PROVENANCE.md` | 2a59a2624a4671d25eee27aeb0d0a746e67666d5 | 715f8d56d3dfcae829bedbce541d20690f9a3116 | 967050a12ec2311c0a8f7b322375248539cbbabf |
+| `assets/licenses/dependencies/overrides.json` | 584e94ace3a3116061d5356171fc43e98f680bb8 | caa7b18a6a80bc8bcb437ce27fc1fb86b565f9b0 | 6b3ec69305429772698c004ab0f6b9fcd9d9657c |
+| `assets/licenses/voice/PROVENANCE.md` | 857bf0ca2e9c03028318ae3cdc681e8d28b90fc1 | 12fd186ca9141d07b42633df2a5994493bc08588 | f185f2a48454987e63294a16cfff9b241b31b907 |
+| `crates/client-core/src/application_commands.rs` | 0ffe4bf67cfe7bc48e45ff4de061f142761be633 | 88f97989b912a493852321faea6dcb9c0517f87b | 99ce7bf59cf5a60eaaf61e31acf6d8ae7cae6216 |
+| `crates/client-core/src/archives.rs` | b5e882445d1026b999ddbed0aebe84e580fad9a8 | 67822240e04c859a5419b9acaf6e1d2a41622eb5 | 969fa35fcfce8f656b15c6842766fddcfd7b6612 |
+| `crates/client-core/src/auth.rs` | d5bb6141b02cb1b651146f00e77d116d837e70b9 | d5d006c4f2ad99fbcfa5324e2e18738b732d36ed | 8d8e860fa708f88a84473be101722821515d9c0b |
+| `crates/client-core/src/channel_actions.rs` | fe4251ac9082b36e28d3dfd62c17945caa7fc4e5 | beff9d103230a132ee0bd73be23e14618bed908e | a68be38bc78f8f67811bab8fe3fc248c54051322 |
+| `crates/client-core/src/forum.rs` | 2f6c148eeea18db45da89c41b58dba0694916bf2 | 88b821274d3d09309dd4e5644c8291ba6265715b | ec3ae0af8015f016421865148eadea09d75c6c9e |
+| `crates/client-core/src/gifs.rs` | ee4f675096903ea3fc9e03b54bd594f89a1ab57c | 475ed2a616d279568e140dce553c078cd9ff12cc | e84aa38a85e0cfddc8cdaf3f5b15f4eb7336d442 |
+| `crates/client-core/src/group_actions.rs` | d77d06f839fb17a0a7824ed80410f673c87ea3fc | d21102ee3c9c150ac9b8e49dd33d694e7f54b804 | bf5c2dde4203316c967785fea60d11af4f653bdd |
+| `crates/client-core/src/lib.rs` | 66b2db1f68e05bd32598d3f1cdfcac0830670314 | f1590d10e91e032f9f3dbdcf68cb97f28f5fd5cf | c82d894d1ae1b6c694a7e81cb08db3fec42e5bec |
+| `crates/client-core/src/notifications.rs` | 835fcffbc714a76c81f5358eb6f208b6dbe0e2c0 | 2ae914cf6bd019c38ab6080721f4aed1d9895fc3 | bf33a21ba4e1264a6407925494eebb69bd064ff4 |
+| `crates/client-core/src/permissions.rs` | fd07cb2dfde98e5e89387af8fb6c0c458434967a | bdb38ed695865fe0ee1fcae2d420ac06cb6bc241 | 281e4bc24a0ad05b1dcb1d3dc9881f4f41b969d1 |
+| `crates/client-core/src/permissions_tests.rs` | 994142ad9a7a78edeb5a910177fd436e0317d51d | ea6321dc531cbe2f60e9b0c8452a998fe9fd5992 | 22b4fb7d69c4fd66e68640df9e04a06c3500bc10 |
+| `crates/client-core/src/preload.rs` | 9442fc30bee11ea97a02f4eb2319ef9d78fbca0b | 6cc0043d02f2e0124d01d354ce8994587c54e03b | 1df98c81efb13d95abcb5e0b8408b34153264ecd |
+| `crates/client-core/src/presence.rs` | f74153df8a29bf386ca0846ade4e45ad2888c574 | 75e4f38dc4caf27d1256da99659f034d4d128502 | 4d040ecf2b445560f7435d9626579de4e085856f |
+| `crates/client-core/src/profile.rs` | 160f82febf3fc41d66d2d6a39264b6460247168d | 603a9a74d7fca6d6089268458b0ba60a5f51b8e5 | 49c395d0100c88d0abf225d2b1ffb555a43c18a1 |
+| `crates/client-core/src/reactions.rs` | 32906511ae4c07c08c178e85a8ca57211c7afa63 | 8b9db96c01255e03b4a78c546f1c146e2fde21bd | 8f10099a6c72c9558ea00833b2d2e241dea4abc6 |
+| `crates/client-core/src/read_state.rs` | f553aacb4c83b0b566fb4b8d9db98f383249a58b | 7b0fa4e5f67e4da9ea3936f2ba657bb50b33e1b2 | 3552427b9b8fc2aa0f127ccf2fd853c063631c6f |
+| `crates/client-core/src/replies.rs` | 511a3a4425653c51e7559811abc00f5eb7921515 | e87298f18c35b9c1c183f854e01afc49507e794d | 869051362d2665be15044c5e29059d1e6e902707 |
+| `crates/client-core/src/resident.rs` | c7c1f44e88cd380be55ff349e426c3967e4f4db7 | 42efbcaa0176642bafcae5ed6baab9465f42b5c8 | 3f295bbaacbf4765ce6d8490e36289b1135802fc |
+| `crates/client-core/src/screen.rs` | 43f0987c7441c9dbe3db3481a7f9dafc2686346d | e776a52aadc4ba2ad1fece3119007054567d50b4 | 274f66a10c18683e98b7c0a06fa8cb0fb525b11e |
+| `crates/client-core/src/server_actions.rs` | 057743cbe442aa0bbdf340da345cc14212b8fed7 | 7f223346798b9bf8ffd4fa8f9a2f9b4b3702d2df | 04b82a42fbab9e96b9caa56076ca831306c95fba |
+| `crates/client-core/src/server_admin.rs` | cb3fb2ba1a4f3e9aa7750ff2341d8e5abd5a6287 | 618af889bd0449323945d563408a2c45f8e1776a | bcee8b2027b547231d74e68f36f29287ef019776 |
+| `crates/client-core/src/server_audit_log.rs` | c01a9f248e4ba929669ac410b2be014cc04512a9 | 33a1e52e7096c5f1d0943ac25b9ea5b9f29deed7 | d0190e75f02674ad72a44e783824ad4d20574f4a |
+| `crates/client-core/src/server_integrations.rs` | dc8ce609b75829b65c81f3489517644fff32d056 | 96a8166e67be191971e70bc228ff807be82c12db | 307efe5e7b2a22c1939f99da3f6439f45d5066e1 |
+| `crates/client-core/src/server_roles.rs` | a0cafd1073dd13d5c7e9d78cd4e7cbb90b94c4e4 | 1f40ef1a65ae71dba3bd0a62f2afeedbbfb54f1e | 0643e08585b480eeefee2aa3883d3b8d51466dff |
+| `crates/client-core/src/threads.rs` | b980804a5cd75cfb7bbe27fe2639c094b9f7e2b3 | 6260e0a3f4ff5be340327d403e344ef8ef44130c | b3dba6f8182384e95410218e182e57543a95cfdc |
+| `crates/client-core/src/typing.rs` | 64faedb1e7e16469768002f9cf282b57a3eae45d | 59581bad8402f5381518a9a4576512e1b8c804de | ccd811b3a66027813def06d4091015fa80b7c502 |
+| `crates/client-core/src/user_actions.rs` | d59a2a20cd5135b744d2ae30d6a23e6c773b03ff | 45ae0d9423c594b728d57e5e9be578ddcd659253 | 7d9d570cd4195bfb8c71aeabd7d35820db911f94 |
+| `crates/client-core/src/view_revisions.rs` | fa9997193c84f56af863318aa094debe15eedb28 | e4fedd217e05f1d4a761c3ab528516c3393b67d1 | fc81d4ff64297bce97d760aca069d7d7b957b45a |
+| `crates/client-core/src/voice.rs` | 8a2f9c6844231f82aaba603c5fe8d94a35830f9f | b810c753337f12fe3f5221b2d2702fcdbd0ab165 | 01e7f40386b16aee15a8d2779f65de89ccabf45c |
+| `crates/discord-api/Cargo.toml` | 111346ee7832d4ddc2103686e9cc0527e0bdfda2 | 34354a1425639d2d101fbdb7ea9ed0caed4e400b | 18e58e5cbff8e3d417c061f806d58e3a5a4d4376 |
+| `crates/discord-api/src/channel_actions.rs` | 241eee517ca0831fd5e3b74568f88e70c897e8a8 | 204d6c93c51575e07540f3e76f56a78063e3ccfb | afb2b4841e7dc48f1a7abe633a0dccbcc1e9fe26 |
+| `crates/discord-api/src/forum.rs` | cd66d41a66951d12c67c4eefeed49a6cd28f8d7d | 2c8c1867386aa1b8650c61ca1f63203d8ac4aba2 | e461da87572a4476f77e8bc1766adf94a9bcbade |
+| `crates/discord-api/src/gif_favorites.rs` | a08a48dab6646ee986768bfef95bb59f1da9d84b | f0299464b7a3b6244b0556af575c3fcdec4c00ee | 06b994a5dd781e750a93634c116e538f6c21ac89 |
+| `crates/discord-api/src/group_actions.rs` | ebb12806639614457809b783c55aad89dcc4f6a4 | d29afb57fe8ebd8dcac4e51437dcd7eddf9bbe26 | adc4876b4889c1d93658a04271e655fe33403b2a |
+| `crates/discord-api/src/interactions.rs` | 4526b1603271b82f030f87e1ee65ef55f5e5494b | 69f42c49a1a33107d36a2e82c0ca60b2ac8b2cd1 | 37b875f6d2b7cf38febd07e1c70fd8d791cb8791 |
+| `crates/discord-api/src/lib.rs` | 48b2f630d0e85fd91920a142574c9f82212d27c9 | 553987a5070d65522ee8a752e95081162c60bfcd | 2020a4c07272b816f8608dda5659b0b1a165e806 |
+| `crates/discord-api/src/onboarding.rs` | 8974e9ee0b050f999a18cf3f9e57b3e90dc88b55 | 7938290210f34e4b7da9fc1cfff2d221e6b36999 | 858164f3a0efcb8306c250ed2616abf18e2c04ee |
+| `crates/discord-api/src/profile_edit.rs` | db3ef8fb705c594e130375ef65b0b1a0147bfc34 | 98646a4b8e84ad0f22ac839dbfea96fae32920e8 | 53c27ab6714b624ff87e4d141fa54bdf193da8ad |
+| `crates/discord-api/src/server_actions.rs` | c8c66b75ac476ef7b031b4b5afe03b43a32a06dc | 57150fafc0a5597762c056c7a8185c24a64ead46 | 355bd72830d1e04d9c8a66fafe65bac1a33dc8a6 |
+| `crates/discord-api/src/server_admin.rs` | 7604b1a464fee19db9694e7cd8b275300a417449 | 5b52a5634efe88aad1fa38382cdfc939503dc2e4 | 5790ae04917b059803dfa8f1fcd825108564cb63 |
+| `crates/discord-api/src/server_integrations.rs` | 13ed2b29cda123781652fbfeab10cef45ee10ce6 | a0afefab8fe81da4503f5c47bace7242a72f31dd | f8bb9f0926e22fcd345db94f0451d34dff8e005a |
+| `crates/discord-api/src/server_roles.rs` | 65602debdf799c905927985d118715ade2e52f29 | f328fb2c66a816733868f0453876092d05cf6e01 | 6e9e03dd77223cb07a7d8330cfbb14c3caae8b4d |
+| `crates/discord-api/src/upload.rs` | f339814c35c26e870f5c3b3b15a3519d5044f5de | a3e9055d5f512d67e86556bc5af35ac9ced5d3af | f40e6eb86402b6d0af212d792b2c1ad9ccf026c1 |
+| `crates/discord-api/src/user_actions.rs` | 7596c485a69d1f460d9e5a062d19a3487eb55561 | c0f3cb59d497a79919a46a3e723b943b5a441bd9 | 7bd2f4715763fcb8e99e2c1d5adc7cb175f8dc7f |
+| `crates/discord-gateway/Cargo.toml` | f941e9c43b066db0964088eedbfb06fa71d229ec | d656518369e20d710a43065646ec5af17fe74f7b | d8e10e08199c7f0a91182db801b253f6c0b3bb59 |
+| `crates/discord-gateway/src/channel_events.rs` | 08c9811cab11b72e1d1bc37bd7362776eb389435 | 5627cf7ebba1d4fbec645970d716e6e649be4b1b | 2964996063db1b8aaddaba6a0a416278771cf50d |
+| `crates/discord-gateway/src/lib.rs` | 0199447c5d0812cff1e4429b7d1ba3f5258b1183 | 38b37ee7ce85ff09bbfd12cc2594f3a794647dfd | 130df0f5b077ce7952546d8182161e06de90725f |
+| `crates/discord-gateway/src/presence.rs` | 2aa872a2bd339fd71de791399561c4a126d7ab25 | fa9ee59c65e9d29cb10fe49979fea01eab453a31 | d5f0ef8e104770e11dc58d3c63717b469330a427 |
+| `crates/discord-gateway/src/recovery_tests.rs` | 699473ea39d346c00230c1dda4ce3808e2fd46ae | 8d7a07b7a2369ebba18e74c0f3e87ec0af25bfe4 | fef480f17ae9da3f77d065b5a30e5a066e25c1c1 |
+| `crates/discord-gateway/src/voice.rs` | 7f1b1cff1f4bef77d60881435a23b740282386a3 | 3ead0a2920a6633de786c406fc07682f32b35398 | 1598e4f55d8c1e0cdb37fa1f2f4d5c95cc248273 |
+| `crates/discord-protocol/src/lib.rs` | 0e2fc8f5a35fe3086b5692ca1a781cf6938cab1d | 2efa8014a7c6689dd9fd01eb8220089f407b64f7 | bae517d31519f1c2bad0f0f301b628cdf445c883 |
+| `crates/discord-protocol/src/notifications.rs` | 881f18d7d026f420b330570c506497ca827f7ba3 | ac49c0aa3fb69ae8c6c1fec905679154fce9c42a | ee7f8807dd4b0d2b825b634f83804188e5084ce1 |
+| `crates/discord-protocol/src/permissions.rs` | 6141be65e1ffcdb3b1871bfb392f52ea016068d1 | 8ab59336e74d8a8f9fc016feb875761be65a3e64 | 5b317aad4bc34102a9315382e3ce88a7b9f8d4fa |
+| `crates/discord-protocol/src/reactions.rs` | 1a3942a2a28a44848f409294a23906f5325b4298 | bfb94fa73f0bbe407878e2175ec86296a796395c | 5f6a3a2f3ee8b5b471d9088c7a1fd4090cb68cea |
+| `crates/discord-protocol/src/ready.rs` | 6f304c4b9455dbf636efa5a1f8be34c7f1170a97 | 73fb19c3f003b3b6a71090d96cc77305cfaba4b4 | 3a6d0a8d2a6f62159b6f944f13cccc11b3054f96 |
+| `crates/discord-protocol/src/relationships.rs` | 739eb376c3b564bc8e6980be7723c78d821dfe32 | cc66ab489290e8cc565b94fcce2af9db438fbe2d | ecc128280244ebc10a125225567dd2bf5d8c7a79 |
+| `crates/discord-protocol/src/server_admin.rs` | cf07d59347ac6430fef6a41ec0fa437b37af93bb | 4cd878c2ebb429d3bdd5b79864eb3865d444048f | 4b7377cc18d67004958c9811c54ca3dcc13a8120 |
+| `crates/discord-voice/Cargo.toml` | d4cca54cb719c2bc0edff62ef75278cfb374313f | 4e11993e17a4630d1b5d00a1603ff20c8f685e47 | e0367fc7db49d74a22ab33f7adc6c43150028f07 |
+| `crates/discord-voice/README.md` | f1bba892b1734c1cf6b60e2e1354b4477dc6b9cc | 157bf331f1635ff766f472df4cea81ccf0e186f8 | 4266c05b8ef0d5a27098ce10db86e2c1c92fb6ea |
+| `crates/discord-voice/examples/camera_format.rs` | bdfd294fee2ed7e3b9832e38fb93424ab13dcbd6 | e947cb2a86640634e1f118e50458c6eb7fb7d1d8 | ae38344a3adee585bc0f6ca1ef7b46e2225ebc7e |
+| `crates/discord-voice/examples/echo.rs` | fd46abd76a294bea45afe00896c4c8e129bc73e3 | 313e9cc0082a9c4e65bee0853a35d766c0c7dc06 | f9d44f8a7ee51f063e6dcf656751e7b49d4b28d7 |
+| `crates/discord-voice/examples/linux_screen.rs` | 0efdec758ba29f3e3ecfb50660b71a40d19ee66f | 490e98d30c8b798f3ec14b4baa84b0e7da280520 | de47f3990ceb9abaf21e774e4b72940ff2a4b485 |
+| `crates/discord-voice/examples/stream_playback.rs` | 4b3e125398ed55254952b2ecb9869d4d20ff7c52 | 7c3e1dfa2500bd9acf8cc5f4bff38d112d6dbbb4 | 9599ad49ab9434ce087a31d668135d003931c8da |
+| `crates/discord-voice/examples/video_interop.rs` | be1968f36200030669c32113bfc198cab59f7d0f | 6e7fd6885178ee5f265cb0319f171fabee88fc7d | 52d4ba389c4e6696f9f8cea7ca98c9467fbfa85c |
+| `crates/discord-voice/examples/voice_diagnostics.rs` | 20be5c674336d6f9299b074cf9b9d7e5e07e625f | 160f6c399811f1ecacc62e3d9a4f3031cb48611f | 45e1082b7720b1f74f0bfbcaa278985f99c05fa0 |
+| `crates/discord-voice/src/audio.rs` | 43f279e2a106d308984eab4db749c1f2d5829d90 | a968ac3a308ae58a77c2d4df8581a7d22da24678 | ef1308c1ceb96b7e03636fe0b40e5d30be5da314 |
+| `crates/discord-voice/src/audio/echo.rs` | 0354e82996912beb7244460aa45f2741a4c20a0a | f6ca1b42119ed08fdfbee70cc02c3a8a3d2ccf21 | 2ed4a6f19a50aa9653c0743bad58eb9d75cfcf58 |
+| `crates/discord-voice/src/camera.rs` | e1c6162be4909d13e663674ab80563620862a1ab | 8670ac3354d9e406376523f572c5aa9b53f21bb6 | c16422e682208593a1088a8f4d01c1d34ec45f25 |
+| `crates/discord-voice/src/camera/encode_linux.rs` | 48f550292eff4d6db583859acb718f8de4d975e7 | — | 3f0c71576860a5355c4361385208288be9fde4f2 |
+| `crates/discord-voice/src/camera/format.rs` | a1f16f3fb802ba4d344a5a04dd42bcc48a0e222a | 9b6d13090d22c2318bacacc32044c85414c182dc | 474c9cf35c916beeb350a7883ba4d9309257bef0 |
+| `crates/discord-voice/src/camera/linux.rs` | c3c1a78d9fe010fc31453aced644cd50e0732523 | 0d15d0591a23c9e39dea5fd2ebe25006e49ade91 | e484668f1d77189aea4690e6bcea22ce59499898 |
+| `crates/discord-voice/src/camera/windows.rs` | 529fc23d4b73c84a7ceea18b07c46f7a86bb0198 | b79af4e480331eea3b5983c75fcc76b9ad404e22 | df73c6fba27337da13d127190fe2d7082837c9ea |
+| `crates/discord-voice/src/camera/windows/directshow.rs` | 050b0759abfc67bac7532cef032de6442667d741 | 00bae1fb37dfa6dafc5fbc52186aec13434b04c0 | fe9386fa00c774a4244cca3d0919c6742f115343 |
+| `crates/discord-voice/src/camera_video.rs` | db5612f0154d10474cf2d311898f8a2f7222d473 | d1b8ff4c1bfda2db3bf5f1f389ba38964421a5d1 | aa92eace41321f2316c915cb4126e090220c3200 |
+| `crates/discord-voice/src/crypto.rs` | 414a3423d6b6dd7dedf0541bbb1099e6490197ec | 18b4d2b846fdee786e36e02231f97dc10bb8a3c7 | ceeaa31646b876bedd45736325d6e15cf11ce786 |
+| `crates/discord-voice/src/diagnostics.rs` | 84d0d17fcd67fdaab0c6ed9e0f3f3f0186502fcc | 49b064b4787311e679e7fff29af88381d3d71814 | 47950b3af4d9e03dac0f5812869c0ad4fa0b37c5 |
+| `crates/discord-voice/src/lib.rs` | 1ba382a3adef970ebc55886bbd2d9a863b2e2379 | d739f4d826e760b846858fb9f30adba93b59da68 | d993363cc1d5d666cb3f8814e7f4eded620c1c1b |
+| `crates/discord-voice/src/mixer.rs` | 2fe374743336cd8b5aeb88c1c52705c819024b47 | f0cd7e59b08e22455aad46b097fc004bc29e0250 | 718d7da4afc9ae1aeb5c3d35a73a1b372b039a92 |
+| `crates/discord-voice/src/screen.rs` | 4e6ae75cdc01ffa400e637808f54d8f2b6952943 | 6ee014296d05d4439b2a24632496ab39b00d5a47 | 5c3da67f5b961085ecd5c0c77e88caf4e21745a0 |
+| `crates/discord-voice/src/screen/audio_windows.rs` | 217f75c34206c1af70ea0f2969cbeddcd7091dff | 6f9c092447c2e63daf22fa09dbe30f50dff04bae | 7dfabf1ed78dcdd86f78fbd71205e38187539c75 |
+| `crates/discord-voice/src/screen/capture_macos.rs` | 84321c365e883d4c812e8ff47a7257448554fd86 | 0368feaf7f21cc70a6d4d9ad98c1e461dc9678aa | 5c7f3f2df8105036b5e3f15b661a01d6fd51181e |
+| `crates/discord-voice/src/screen/capture_windows.rs` | a69d258627112cd8012372553bd8df89ed820d2b | c9206aad2fa3a40d6d5a6062a7c9c4b4442b32ec | 23a263dd441282bfcb95607eb3763ef029b5f7d8 |
+| `crates/discord-voice/src/screen/gstreamer.rs` | 6e0b5a4556cff1f98c259248ae2af6592346b44f | 1af7d694e8d40772ee6d8b2fd0c10e9b49c06c7d | ec0f93c983b3c74289393d180a91dd8c6cfaa2f1 |
+| `crates/discord-voice/src/screen/linux.rs` | f00d25505210cd243b2c5e0cb59f8e01fb15b1ed | 83fa77db083f98a281d3d24606b02cdc8f989792 | e4e72bfcbb6d99e389ae6456b7eb79210ff98a1b |
+| `crates/discord-voice/src/screen/portal_linux.rs` | f24a5d0ad2911e328f362059442149502c4c6513 | a8178441d9ed6f83685460691d665fc83dfd9bbe | 0ebaad9f5f3958bd757b24addc53eae550827be7 |
+| `crates/discord-voice/src/stream_playout.rs` | 45b6d76392757dbc7453d3ff6387cfd9a3b28adf | c2bf9194e2698b73409363d029a5f908cd5361e3 | 44fa5dd5e9f5a5ebf3234e2315700c28037242cc |
+| `crates/discord-voice/src/stream_sync.rs` | — | c753cecd1b094dba32dfd1caf54e0fb077557bb9 | e7b8487d8d19418464ed728a5568520341419e53 |
+| `crates/discord-voice/src/test_stream.rs` | a1ce5ba6029c23f25f093c6ddb5859ef9bad4b5f | 7a23de299431c3cd77624682be2d5b3ca5baf1b1 | 9c86b07d37b5db6883a7508fca86e53cac4e11b1 |
+| `crates/discord-voice/src/transport.rs` | b2b682df660d5b84a90c2b6959776c4c21490f86 | c404698008a19c608cabdb0e45cdb2cc2f16dfaa | 75d5d87e3f80d118927346f8ad991f03ff8290a2 |
+| `crates/discord-voice/src/video_encode_windows.rs` | 07928274c34658682e6be020c3d348d415f4e710 | — | deb402b3e50682798d4959921603ede00d350faf |
+| `crates/discord-voice/src/video_receive.rs` | abeb7346cfb6aab9a0253b520b6590de9a17bd85 | eb3ff06a98ab3382c167960e8f26d25f8000fd61 | 79f796b75ef937c73ea33279b45545c0f48d1c1e |
+| `crates/extensions/examples/sdk_check.rs` | 98ad4d337840aba1e0a746d831c242576cc770a4 | b7a88abc24957af8c14419ded18e9dc9d0fe2e2b | d694c6241ba1a170740a413096c1877891761c94 |
+| `crates/extensions/src/app.rs` | ec0f1231cff3e29d66cd62ee74ece8b698c3c1cb | d1c23b8c09076be9323ebecdf278899832fdf9c6 | ca9b0e1e359d85330ea262414f77bf1edb9a07a5 |
+| `crates/extensions/src/discovery.rs` | 56adddbec797a1601ab08beef97eaedb0ab6a8aa | 98411c4d143e0047998d2e31ae43b785923ab8f3 | 53e4be1dacb0a674e7d8ad34c8a79dd16d52902e |
+| `crates/extensions/src/lib.rs` | 09f84387ca46d7797f62a67bc5ec4ba9d09d239d | a3cf3a06e62cd320a89b7b6ff818e39513ebd528 | 44d54ae9f75fb3b6f77b2eac6e4c14a6724a185f |
+| `crates/extensions/tests/app_contract.rs` | b12c351ba5f3f1de4575ef7f41196a6fd0951c6d | 7c6790acd3f8ff8c34fcf2391e329f0a05f03425 | e5ee76dd0a126cde0a963772a832e69faecb8da1 |
+| `crates/local-store/src/lib.rs` | 357d1e74011e4165fe806d8ee29dfa7b1997ca8a | 41b10b874da900096dd7d77da787198be248be60 | 6edd564cfbd771ed7d8e7fd6989fd909e457062a |
+| `crates/model/src/attachments.rs` | b43fac9ba1b3b19b7e2627442dfff054817ddbb6 | 94aa5b7873c12906eaeed15469f02f06be526b8b | 24a787719837df8607509ed2ee9ab8800f6f7072 |
+| `crates/model/src/channel_preferences.rs` | 69ab52c3301a5f913121a20b524ec3f0dbc31a65 | a3034a89ae83320390dd67593fb79ad70bd40c28 | c97699c0fa544dc5fe9d7537c3dd42dc63bfa060 |
+| `crates/model/src/cosmetics.rs` | e410ac80a64c8f84fe2f85e34245834bc89d22fa | cb7b041039430451ba1a87e970633bd696c93f0a | f7a7d8baba444493e4b30757b82372cd20675018 |
+| `crates/model/src/graphics.rs` | a49f0788447890e3c75d37feda04d6f4e56bfcc1 | a151b3b13f680b357d52b5ed93c5447a574a3033 | 4111f8e6772bd3732148f2e85ae841f241b29975 |
+| `crates/model/src/keybinds.rs` | 429bc3eafc155a86cd2f79a0c24ec943325c570c | 778e8d5dfaa6944eec577e491edb944122541e79 | 1ccd43e904bd741c677794ad8554d499248974af |
+| `crates/model/src/lib.rs` | f2a4b916829cd656c0cdb4a5132f6c8870c36281 | 12713afab2e66c39e0de30fb2a8a583e809a005b | 7768b9bc001a0336d483d6a5744ab90bb63b0034 |
+| `crates/model/src/permissions.rs` | db1a58a33b282447fa4bb8c55a62ffb895ef1651 | 834c6700f2426e244811e472091cb58241bb06c9 | ce9f3682846abb7b2f7a5f9a3367d9dc288fdbb6 |
+| `crates/model/src/profile.rs` | 2c41f20680538ecb6687850de5146a8d6d97afb5 | d2376a495a04ff1caa1d39767ed265b3ee128229 | 84748ecee8013b2b781fe4bac0ad66978acc7d67 |
+| `crates/model/src/server_admin.rs` | 9abca0fc8f1ce0351dbceb96618a96f3cb1a4a68 | af50aff02b48b62f30b74592ccd752d1e443f6ea | 2dbd46eb29b04cc51dc0861d90bf490ebc297acf |
+| `crates/model/src/server_roles.rs` | 6eb818044f3886ef121fa3a5c41917f78a80e34a | c54f56de0d833ad698b2eab4e142510178b4a4c3 | c378ccf72449e1c4f58906c03d733ecd83100a85 |
+| `crates/model/src/system_messages.rs` | e378dbe7cbbd01902287fc0d62b845bae58cfa2b | 43150742297e6f9d57b533d84eec96f3e8f4888d | b4512e6672b1628c0b0ff9091ded04a3fbc369bf |
+| `crates/model/src/voice_settings.rs` | ff9ba2cc8c669d7d9af472118b7d39dbd90d8b74 | 31d5736a7622353f545802a722b101da98d124a1 | 3fa211187eeb8326801aecf2d8514d25325d3503 |
+| `crates/platform/Cargo.toml` | 1de6a59df0da6eb155112e3d8763b7a3259f0017 | c4c8f3bd085e30a049f5fec9e861a7f38d6c98a1 | 59316ce1a02f5497643b219bd760316de8ca5374 |
+| `crates/platform/src/captcha_linux.rs` | f231151990413c28856a72ca4cdfd5e60d3c839f | efffcd5a461153d385bcbf99adcc64c7096e9f10 | 6a293f71e1e72ab8e34735b834869119b2cc0dba |
+| `crates/platform/src/compositor.rs` | 6d4a104295261968e8e199e05754ed3e665c5a68 | 608120b0f4fc0042b3e65e4b39d7b0372a939500 | 005cba079691a53c91d72c6da3349abe36081902 |
+| `crates/platform/src/hotkeys.rs` | 5ca3c19c2838ff24bd0cbc1acbae806614fd8319 | ad130a7f364d2cf8a39ba05f51dfa5854ffc48b8 | 6143da4a746560e889e3fabae9b1649c12916f23 |
+| `crates/platform/src/lib.rs` | 5aaf86b62990cd121ee710aa36f8f44cb3f26ab2 | 76cecd571b5326096275e42d8182bf8cb5286f97 | 0c9e202a912b381b8fe11f7da470768ca98bc7ce |
+| `crates/platform/src/login_linux.rs` | b46cce54294552bea48f1bf3509367371592b009 | 1eed0e057edabf3d1ba09d62ff3cd69df5438618 | 9b1b4fe986c8ef63f1cd0ba8df3b9f462d1f7107 |
+| `crates/platform/src/notifications.rs` | 682d2756fc5e2519217fb49dfba740fa2223d5d0 | e49aa11fdcd77949a2aa9a42a0107e3aae3fe200 | f7f30c79360db8f68404042babce493a2e6ac4cf |
+| `crates/platform/src/processes.rs` | dc4dcdebddbcd5225af228e36e64e7bbf0246796 | 4df6e49815d0c7f79e9d9e4855957cc486fcd31f | 9c8ad77739c9b7172c94330269d978f2db81922c |
+| `crates/platform/src/save.rs` | 0552d600a7915967ee836607467afbe5786d303e | 65049bb0560319138b5f4432e091c92164acd160 | 3d1f3fc93a79bd393c2f449e6fd7fcba483ef54c |
+| `crates/platform/src/tray.rs` | f24990008f113fe00cc88c2ae834cb065ab82e3a | 2f37ae239962f4453743bc28bbc069307571c5e2 | ac9cd1823cea90fd7cf16ee88acbd2129be9de4f |
+| `crates/platform/src/tray/linux.rs` | ea6e34c3496d1c624125cb3f27a5b97d8b4d1c39 | f480b94171c757ece4ec28484ccefd52152105d3 | c5fd01b19565812d48ed217e5a103489a499a56b |
+| `crates/platform/src/tray/macos.rs` | 682f51d7a592669850568c065a91168de63b16a1 | 6386a1665bce64749b2f231767587f4ba4fc369a | bba6615ad1a209b484f180d27a8cb93ab10d69a7 |
+| `crates/platform/src/video/gst.rs` | 60db5298276d4d613fcea0c009320698378d32fe | 51d4d004b1822536ae2e895693ad02820c4b9723 | 3102c9d67828a1ee366c8b337821927d88b585cf |
+| `crates/platform/src/video/live_gst.rs` | aa8a41cdffc85e2560112af9f9b636b4dbd1176d | 296cb8d980cc10364be3cdff74cf06335fc027f6 | b3a2bc0c6f5773359bf24c47d2e176bec296a2ae |
+| `crates/platform/src/video/live_windows.rs` | 03e3dcb21f0c8387b593c865e41e96ac60e83ebc | 6fce58fc2c8635989c8af4cebf266d53324e4bac | bbb2828c245c5d08353edb8b5d6ddac8f9bf4113 |
+| `crates/platform/src/video/mod.rs` | cd441cbf410fc1ab579748b9a6cf513d77f0511a | df3646b32234006133e3cc057a509c1204af7f72 | 87a09b0987a63e3699424093534fd4cf5fd21bef |
+| `crates/platform/src/video/mp4.rs` | f6678f156a334597adcd59597ca097dc4737fe02 | 45092056c03f694dfee03c2c96ffe701ff64d792 | a58733dd3679851ea9522bc214176c42e9588d3f |
+| `crates/session-cache/src/lib.rs` | 2fd73adfeb4b590e46912c0ff04de75526adff29 | 33c8c422d686d98b7d99aca2090d734314df109f | d20497ddaa942dbc33b32402f1ff8f862e5e1d94 |
+| `crates/test-support/src/lib.rs` | 1b7961f626632681890a5d78b062f956fb384eb5 | 7fd0794f62241856e0ff77683f4ef2a38a3f8f18 | b75266f45de92f822632403ec824e93511543809 |
+| `crates/test-support/src/message_links.rs` | 5bf3ebdb3b5d5ad05e8c41b22fd3bf25a756ed0a | 5ba8a66d41828741a2d2ec70b02fa2fa76e58d80 | f090bb7263e3b16bc3ca4c261bd439c19da19ca7 |
+| `crates/ui/Cargo.toml` | dcf5c725922b5c217cf13131f8886125c72078f6 | 5fe97781601736fbe80cd3d99b2172e80b6ea9df | 836ea8346e51e8cf8d40d40462d61587f52f7843 |
+| `crates/ui/examples/chat_first_paint.rs` | 10284daab9ca3d5381abedfe2e38ee015e8362e9 | 590e7777a949bc48c91fbeb7269fc7e629951c7d | 4c105af9327f044d61d0a1afa606575142eb5827 |
+| `crates/ui/examples/thread_member_groups.rs` | 0cdd5536623a0322dfc927df5b65a3654819b245 | 2b6fe4270bf7da646a331dea9e532839bd41581c | 8c823010ad443759d98d32e69393684d143cf2bd |
+| `crates/ui/locales/cs/main.ftl` | c74174cd28adc7396fed077bc17e4a4027538db9 | 9f84ac5951600bc86acfeb53586e6defab1b6b38 | 698e21d1ba8b825fa2fb2b6e7965f72ffa40b52c |
+| `crates/ui/locales/de/main.ftl` | 8e2cf057ec62fc5e061c0a1387842bf3d146457c | 0f0c971b323d60d219754ae4263bfb32d759e62c | d003ac83702795ad13f8c4cb460d9dc8c4dc0555 |
+| `crates/ui/locales/en-US/main.ftl` | ce2e68b92b0d0225c7f82b75dbf5141c4a116105 | 2167998b2a3b3fdfb4a4437990baaf557c5bb8e0 | 9a224e149b5377d0c059794eda0b8748f5831119 |
+| `crates/ui/locales/es/main.ftl` | 093382eab8da6b71e289a4cc5aa5e2118878c95a | 995780449b44a84005ba5990f86ed3ce8a5bbb7e | c4f93186dca7c8502a7f120344dc61ab2a430ffe |
+| `crates/ui/locales/fr/main.ftl` | e1d2cc8bfd5eda1ecb5d9c568445c7e115109eeb | 73f440f96c3527a5fa825027978843a2012f0d9a | 9eb00c51b7b86c54761bfe14630277a00b86226a |
+| `crates/ui/locales/it/main.ftl` | 5ae7d22c4ea6ecef32a919f01215905fac3909ab | 5e99239afb63c0e62c047e39fdd405775540175d | 651af1e560924edd23fe32480a5e7307cedc372b |
+| `crates/ui/locales/ja/main.ftl` | f36517901f7c174842c573041d83242f20ea78ee | 2587f23a18ae7f77100a0ce76ead821846f500e7 | c80d266150eb1c794448680c301d239ccc4a1cd1 |
+| `crates/ui/locales/pl/main.ftl` | 58b4d50e38f1cab4e63dd6cbcbb0806316cd43cc | 8a41ee4e652987f7d5b4bf91ed1c2489cb0e77fe | cd3255d7c2e75d8990f6d23cf00c87a6df78ba5d |
+| `crates/ui/locales/pt-BR/main.ftl` | 9a0b8e690adf2bc0df9693e29a814ea6eb619c85 | 622b1173d67875e3fc84ba81bde18d45e95dd871 | 2cc1fcaf37b72999aba2fc901cbbd67bace1c45a |
+| `crates/ui/locales/ru/main.ftl` | 85fcf64ef41a98fda8168a90ae9d1be22336e572 | 3354fa6a1126f217aeaa8aa7b9f440979b38d21a | de9e92c4390a49f2b4572ac4ddf21239cafc604c |
+| `crates/ui/locales/tr/main.ftl` | dca8cb399e6ab4d17f6e154910991f7cae35933e | 8b87c8c7357578e7084721e1a2ea2369d6c83a3a | b1d1d393a7217bbc0309aebc8f126c2a0f650b9c |
+| `crates/ui/locales/zh-CN/main.ftl` | bb8ac6c283b4d07da79372f3b32c087fdaa1b2e7 | 7ce9d3b793272b48e02257297ba3b071d4f3decb | bf7164f6cbcebaee096b52494f9e2a298924e152 |
+| `crates/ui/locales/zh-TW/main.ftl` | 4344a831eebc5f10d8e361502231d31939205514 | ef93bb7e20b51b7aca68d5eafd7d2a3f638cdc10 | 3d3924a77cfbe5e7fc9a32cfae8ca579924b5306 |
+| `crates/ui/src/account_badge.rs` | b5e263882013c37d3a7c039614f8f92cb37e932d | 8f0c27cc110a54b3e7b564ccc1a97be48379e4f4 | e047034e774abc28bf30102191f38e04ac30c1ee |
+| `crates/ui/src/account_menu.rs` | d08e2bd7392a3d1507d091d2e2021f9548265868 | 3caca7418cdb73cbf7e524083960a2b6dd6a6745 | 93609eda65220df0ef1d6b2fda4d5a8971a37949 |
+| `crates/ui/src/archives.rs` | 38957ae201761137309658113401707d8cb8fe1a | c7d56b79a0c0b363676fa16fbf366331a18c8b37 | 596f15f6f916694a59320a46f328992f3b1a06e1 |
+| `crates/ui/src/attachments.rs` | 1826628d7736afe40259ce008e100434d25862e6 | c2f134a0ee977b3d0ae3439e1d0cd2a58ec84f47 | f8f7ff3076eab5ff16631e59e24267c03ad06003 |
+| `crates/ui/src/attachments/context_tests.rs` | d01223691a064e7040592a46df3e4dc146ea8705 | 2e845e2a1dea7109a216d2968cedf74f0861425f | be16272f4d55f50fe565d4d51f2b576950c9ffc3 |
+| `crates/ui/src/avatars.rs` | f20b007f98540a7382f7c17f7f90bc6a8c1fe589 | 8c5007ed845a615c6c89bd337ff98a33eb31fc4f | 228a0b46f467ae07a226643f9b5520b8948d7d4d |
+| `crates/ui/src/avatars/media.rs` | 69435b1ef067cd4de298a9f8c5e28debf44bd4c8 | 367f3d88e6f221d58477a1f1d2394ddd85bb5a5d | 5b8cd4706610d8b34cf368c5487ccf074bd6de8e |
+| `crates/ui/src/categories.rs` | 615e6f15163b4d7d560748179650198ec8ad29df | aa8d6a5ab083e86bc8a83d20a735ec7141490679 | 98aa019001bddb4c88b72743057936a56c076fd4 |
+| `crates/ui/src/channel_marks.rs` | 2736b8179d86320b91140007025322972c9e2fdb | 54b86b3c19fc215449a85a15406f13180014f067 | 2bd42dbd080906c1ec7a73aeb0133fe7d8025c14 |
+| `crates/ui/src/channel_menu.rs` | d3e5c2b1813d033837ed21b8fe7b8c2d2db1d90a | e7fe1cecdac0cd630ab99d9c497975f297132c01 | 378ba42b8bc678a7826b50e611ecd5adbc4b98a7 |
+| `crates/ui/src/channel_permissions.rs` | 52ab719f6a8c6b384bd971cf08da246e5bf0c7e8 | 2a77b1cc1c423d85b05057562aab9a044dd0bfcf | 981c8536c080b59592c8b15a22e868473a51c202 |
+| `crates/ui/src/channel_welcome_tests.rs` | 53871ebea7dae439ecb8cc11a32a3e09a1d54364 | 98810a2df47e3d012b2ce310643ff87115f9ec16 | e907003bbba8640eedc9287772b7fe7c2223247e |
+| `crates/ui/src/components.rs` | 52186fe059eadc4a8f57e85c61def68694c627da | 253f30591bb2d642ef66d44d492a54a966d511a2 | a3f9bbe0983035d48863bbb17aa3379b7bae56ac |
+| `crates/ui/src/composer_text.rs` | 76be7fc8ede49dcca3104f2f95c5b32d57e50ae0 | 8ebb4e57dcb7fc21d29f0351ef20398ebfbbcd32 | e1f48366388c0fe5fb79dfb698d33b7d9fb94db1 |
+| `crates/ui/src/contact_editor.rs` | 6f0dad2ae2d19da845959fd39e6d4e4e3b69a141 | cd7d3ddb8d6606a942589322710263304db64b4d | ff69a7b1f2f60c96468696f790deb7afe42fd156 |
+| `crates/ui/src/design.rs` | 1db802325744c7797d5bd8efa803557a0d78d2b3 | ef74a5d376e06669cdf2893e1f7c94e5b480353e | 15a17bf038eb2f34fec9b1e7ea964b6245ee49bf |
+| `crates/ui/src/dialog.rs` | 568f268a68cfdebc843865253b040cc8da812210 | d2d9603687cba83e2e33e709b61d10cc9cf512be | 1e4078577432afd40527dd14a91c59c022a448db |
+| `crates/ui/src/embeds.rs` | 8698bd48bfe6ec6879f57717fd43590e4e8cb13d | 8604dc8a501cd3c46b93ba093ec95c1af8ebed07 | 9d7fc01b5d3502658defdc46c68c28712789ee43 |
+| `crates/ui/src/emoji.rs` | adda9a51ea5098d7d9961f658e299393e21de018 | 381b534029b27f150666051cc778af381a2b48ca | f08b95ef4480148f8103076fde06c65c7a9abb08 |
+| `crates/ui/src/emoji_picker.rs` | 5a3362d2cc1726afd3aeb9bc54294dcf86b0afa8 | c8e1ec45820d4be253cd05cedd131c8e3dd963fa | 5c31dff4acb9b8501b956611c20fa7782cb6f8b8 |
+| `crates/ui/src/extension_account_actions.rs` | 769a86bfa67acdba1e50b5f27b500a85cb62a865 | 23f601adc311e099d273f47871439eda4e6ed0d4 | 79216c5358d1a461794f281172446598bcbcf6b7 |
+| `crates/ui/src/extension_app.rs` | 2510cf6c7ccf9b1e6f5965d0f2fbd042758e4ec3 | f91a4d2fa4da6a891b698f80a776a98e0e300dc8 | bf052e10e5f739188e7d30fad9af9af5937da169 |
+| `crates/ui/src/extensions_ui.rs` | 0bbf1272b0d7ca8d788ad9fe0af27334d03f3652 | d503461b144d7fa0c2b6681fd48df759c291840c | a1f8c62b962d195e5ee741e4c5ec6ac9f7a28367 |
+| `crates/ui/src/fonts.rs` | 58436516df34dd96d5e07824359b4027b587d9d0 | c1b9e7a5aa0ec926e5f8ce99b07841990c955757 | 616b05e2c604bf6fe51ac01151f836a6e6f32897 |
+| `crates/ui/src/forum.rs` | cc3194136942cfd652f5d67d24c0cdec1c6ef436 | 648280efd57779a720c021b03572abd219ecb2d0 | 2ff7258a1ccf8710daaf018906f042a46fe74257 |
+| `crates/ui/src/forwarding.rs` | afb0f46a6c4e693f932068a4b8522f638e00c0d7 | c38a247ace7fe123ed556336c4f2b7d5aa882b22 | 1ad7377313b07a174d3febb5f36361dd30320939 |
+| `crates/ui/src/friends.rs` | 41115f0f723398269584386fdb08e214806ed336 | de878cc1f56fce0fa7b7ca878068ad7d2cad5231 | c0220a2988f0b6f12da74426e26de92e9c92dac3 |
+| `crates/ui/src/group_menu.rs` | 62c09b404ae65569c0e3a12f265ac041c23ebd1a | 4d447bb73c16585b11f94ac67f534a335c7bb148 | 332a0ab470e31659bb1460b61936aa77b8b5c6c9 |
+| `crates/ui/src/guild_folders.rs` | dee45d198af27a7b36c206ae1726ba28b6fc85a6 | 618da0a5843d5a20f75e15e9fd76b975d1da428e | 954f7970fe15a06dd71ec874383a7d94cd7cd9b5 |
+| `crates/ui/src/i18n.rs` | 90b43d2dc485b8a88b60cc93a802b7defc75034a | 95bde5cc9bf13a5eca1e8c99b325aa5316e9e92c | 1ed898f5e5af5a07df545c1102c2e79f24c3425e |
+| `crates/ui/src/icons.rs` | 76486592fa616826e0d80bdef02e10b9864fa1e1 | e47a7b0906c32aea836e955f4a236f855d52a341 | 07f2348f6254a160561bbb480c5657b0795093e9 |
+| `crates/ui/src/join_server.rs` | 506bbbc386bbaab538d6d000c8d9925b55c5558b | 64b9fc13eb9cfe87d1dad1d03a8ae7fd543479c9 | 5ed8bad30e182080efcbfe26e6e1b1ac35a47fbf |
+| `crates/ui/src/keybinds.rs` | f884addf319cfc7cc9af03808135b329b69a770b | 78d6ab5d5f2318328a822eb49a49a441f0cbb5af | c8a216a44e20cee2cd01114ea6314ae6157126b4 |
+| `crates/ui/src/lib.rs` | 19a938762e3ef0651da923db2b96f68ab32bf6a7 | f19a5892842247ea5849681ec36897d5f7aeb578 | ab4e595e8eebe3a144f05ead818432a6f19a7fad |
+| `crates/ui/src/local_time.rs` | 1e5605a6546179761856e59088dc89812d2dbba8 | 7df10a371d19cdb99aed99432da397302666c483 | 55138f0d9f5e21d7539b462c91c0a7f8f99c6188 |
+| `crates/ui/src/markdown.rs` | 3a375b35e610890be1f7653cceed3f17767edbdd | 7721036520c5f8e579cdf2c8b25482696785562e | 63bd150696a860207e56fd8c339f5a18db36e3b0 |
+| `crates/ui/src/mentions.rs` | bf71556f24aac792036d379e925d3440a2f29b97 | e6a23f4523bdfeb2ec896a93e9e9e44f3c275ff6 | 2429b5172b753b3f172e0ff48d29e40496a97993 |
+| `crates/ui/src/messaging_permissions.rs` | 81a8869dd6510df0b0a39e64f8f1ab7ad479ba4d | 615f289411b0e3a9019dc61b7766dfdbff20cef0 | b5494ecd80e0ae049f221bbe04f187df80fa8bc2 |
+| `crates/ui/src/notifications.rs` | 1dd65312abe13a49027919e58123c154a6ef3a8d | c53d03dbbc27153bac3baaf9c8b9aa24692542cc | 50f333a021b2bb909dbbeea5fd25164bad6bfaec |
+| `crates/ui/src/onboarding.rs` | 7133dafe3d6640bd4e8afe74fdc1dc41f3f91272 | e3293721b68987b0dfd62151f41b78157e1dfa38 | fc688106ea2b74d8627047054850778cad16a20b |
+| `crates/ui/src/post_menu.rs` | d5a997a5df620b62084391cbe47e430334380a93 | c38365074a25d9b2e6d6260fcb5feb024c6590ee | 3e57a74f6b11bc8e441727ba755252e47276898c |
+| `crates/ui/src/profile_edit.rs` | 2e6457f7d19b90fda9cc4273dc25e803ed07e55d | 43be6e75a895653d0803d5ec8dd08c3ca81b840c | a984e4fb217c9d13a49507a134a3d3815729b627 |
+| `crates/ui/src/profiles.rs` | 55967df489b1f6de23e863415a1c427b363925d7 | 7bc4959ae05d4642af0cb2ab149d214f7c7f0df5 | 1e3031031c4354ee4c54cd05050ec46eb9979d00 |
+| `crates/ui/src/reactions.rs` | 958dcd65c119ed48b611871ee874ff630d5e9b12 | 7baf520dcf25ab22228e1df8cf1d87a44e1335aa | 31f7c09f4641648584ed4ec1c3fbe628494fce97 |
+| `crates/ui/src/reading.rs` | c6d6d1dc52fb0fc36c83caa504274e88f8c091e2 | c9ef9cab0b8dc81e0597833f0c952c4403e30d7f | dea3ef4d5374c1893adb102e7f98e491709ed439 |
+| `crates/ui/src/registered_games.rs` | 953315d5a469d5934445fa009819e1bcba681fa7 | b43e41b10efc515caebf4bb1fdfdad1c7ff23a5a | 2d44597a0ffef4dd6d837af5b9fdf5b25fd8261f |
+| `crates/ui/src/rich_presence.rs` | 60524c458c4fd95e83e531501f37a12beef6f9e9 | f0b82600626f90ce3860d3572a889c84621c92f2 | 10b6aefd881ff3789d4ed66391c40b1f98f1b24d |
+| `crates/ui/src/screen.rs` | f34d39d821530d44562cd85ddec00d4bcb1cd3c5 | be4f2ec20209cc8b4db119695fb3e0bfd5ab3ca3 | b57664748f036b116bbc9e3fd4acf502c75f17f0 |
+| `crates/ui/src/search.rs` | 12b99ac0a3bbf181ddba263161d0e116ce63f982 | 70263d81537f345f5ed4f3890e73fbe984c76d77 | cabdfce6f258a60bdb72fae184b18c5eb9d46274 |
+| `crates/ui/src/search_filters.rs` | a2e9ee14b3745d818884fbd8f1854f0195f91b52 | 0696875bda31b160d3b7171fcdf75876c7415d08 | faf72047f6967ef9340bb34b2a6992cb0442e42c |
+| `crates/ui/src/search_navigation_tests.rs` | b058a2dea064a3f9ad39394fd032c2926257cb73 | 5968899fc952d5b942d4c580f23baa6c85899155 | 451d864d5edaf2411e1433df5087f7a6d46eaada |
+| `crates/ui/src/server_admin.rs` | febb0c5ba494246ac024cc032ce316cd907b47b6 | 04bee82a90b56dc3cbc681d340ca7c616df4cd1b | b61a01af6d6b968907fba26a22cea4d3c49b7e79 |
+| `crates/ui/src/server_audit_log.rs` | b761326a3a62c55efdf8dc1b011deaf3d77cd0ae | a330d1040aad4f890cfe8cefb5055de685bbad5b | 429ebad706549b74e5e5a8a06b7996708f6df4d3 |
+| `crates/ui/src/server_integrations.rs` | cf4100cc823ed13b05e88487a12e5179c706eb3e | ef19e2db32534cc2c706642e9549b58485256861 | ab09e118e9bb0a217d60573464d654a0820b9bf7 |
+| `crates/ui/src/server_invites.rs` | 2e7fd453cd971a02a3f87a9fb562549a9dd92f1c | 927a98b6ed5e02c8c320a1320d1922dcc761af08 | f37ff39affaf1320df1c02bebf36da077a094b7a |
+| `crates/ui/src/server_menu.rs` | 0f6267a6eebe06806acb3acaecc8d5ee745ea8f3 | b1237a7b6d5c3dbe547842b6b1e7776dc13016ca | 4151f08ebaabf4de876cd7d15425057978ab14a8 |
+| `crates/ui/src/server_notification_tests.rs` | 9c30ce0543be24188950a5e96a29820f1fbab3b4 | 1063156c56a673240261bdbf05d452a0e36d02a0 | d52ea6e2c88913b5d01239486d70bf4dc20ade4e |
+| `crates/ui/src/server_roles.rs` | 7b0ff1d87db82c7758793c0ec503a7bb6ef86875 | 0c52edbe2581467da39e696f557841cf2b1abd05 | e29a502a2a5644007bcf4b9e6369cd4196b624ff |
+| `crates/ui/src/server_settings.rs` | b4043a1e60be0dd669b8416782331a77a367ca64 | e8afe11813bc9d8e1b158b1cbe76c59e09237504 | 57da01c776a1e40f31df38495dd313772f3b6284 |
+| `crates/ui/src/server_stickers.rs` | 57ea513c0f1805130f77fce2941f8f4b6ccba288 | d463349152db47e67f8753153cea189b1d82ce4e | cde482fd2e02e1abe073314e2b82e05cc9d63ea2 |
+| `crates/ui/src/settings.rs` | af9128f4ec1776d4cd36849d62ad28833c164f3f | 66014fcd825f83526452a177ddd0237c82c32fe9 | 5fc9e58bca1c5878eb7ea2f7a679320f12bf627d |
+| `crates/ui/src/shortcuts.rs` | 8467ef4a57eb5de6eb6b8b106e61e7670fa594c5 | e9a16e7abf7e77a28205acd4ccc6a3a018a36166 | eb4973d39ccdee9a7c4f28bc9c4a6b89fd6ef41f |
+| `crates/ui/src/slash_builtin.rs` | d9be463389d65f6afc4afefd38c470db53a9672a | 2b1e252fa1529b806c9be972885ac98687d21573 | 4b55c849a8b24e78116be97908435d6001fc4d48 |
+| `crates/ui/src/slash_commands.rs` | d07011f64e4745a3aa19c7334b9d5605c1291e69 | 1202356378b016b2470ca302145f7a180ec79993 | 423474e04888edd0b9c5c7a08e955dad59f4fde9 |
+| `crates/ui/src/stickers.rs` | a12430dc553e4f1afadcf14f76530b3914bdfb04 | 2b6c937a4149893c00dbb88c7dc81095671c2112 | d9e9840f4302c8b9a9edff6bcf922ead91301617 |
+| `crates/ui/src/switcher.rs` | 456738ff9994888878a5c1cbe32878019839364c | 7d677c9a48e9310754d1eae2a6670b4445ca5c52 | 4c4acc90eb1bdf6a4442357fbcd6153aa552f7f7 |
+| `crates/ui/src/text_menu.rs` | cc3614edf95698f94bf3fe15a2aeb3e31d1bbaaf | d29f54841f045f7274a2d174ce07575fe68da768 | f1f87533ec4f4846622729c9e2ffb9f69f54056b |
+| `crates/ui/src/theme_editor.rs` | 4e836a44bbd0811577ce155d7fe1879862328c71 | cb387367928a303a9117d6072f65127eea234fdf | 460aaeaeef8dd1168febca253e56a8336a1c6ebb |
+| `crates/ui/src/thread_create.rs` | 5c6d7524290d69e07a91b0d5dcd47d8422b65eb1 | 0aa19df467adb2db96e34458151fa238232587fb | 00327315e66db9923a2612ed6e8151674d61a546 |
+| `crates/ui/src/timeline.rs` | d3b49e6925f0b738746e24c1134956751d300f7e | 275b8ab0897b263feea0e161dd9c03cbbbf7d3a2 | be8d42ab3654e846dac6ce6af8867c6fa790bf6b |
+| `crates/ui/src/toasts.rs` | 4b614ca539587d666ca32673667bea29b3dca1d2 | febfbddb102bbe43ec8a942eea572d691b9f2be8 | 7210fb721e81e038270b76bfbaf174aff8c6e08f |
+| `crates/ui/src/typing.rs` | 89bd15b7869782cfeac153ee81dc8e46239e9e65 | 9f1adf692498b6de94f3898689148ac2d37d76d3 | 85a5450d3e2a43fa5dd85fcab050e8f6b67ee312 |
+| `crates/ui/src/updates.rs` | 5dee10df0ceb4e847894991a546289d2e8ab530a | b0efee22c0717011956b61099bbce6ba8be2a445 | 20701a190d421da4340abf44b6e0557d146164fc |
+| `crates/ui/src/user_direct.rs` | f8ee607747a68a70e9f61a78cafeefa8864f1269 | de59ca6717ea940ffb28060e6418628c1a902834 | d502f6f6dd4c0b504a03d8a46bedf766b9880621 |
+| `crates/ui/src/user_menu.rs` | 4aaec7ccf14317be4ea928e34cafcbc725f7029a | 308bf38480c5b7f431f985b07f4bbf811a8c3c78 | dd2552814d38c19342ebe26ff962462f94d7348a |
+| `crates/ui/src/verification.rs` | ae3a5a5aae7049c428c51f34726e18296274ac4f | c09c03165492723247fb6be5f93f935bf1fef5f6 | 7aac1ccc0f3e914c19d4013a8c932cb39f3d3e07 |
+| `crates/ui/src/video.rs` | 1090313ccbd02c43c881c2e01bfafc3318d45604 | fd6212920f62e65acd744989b32e28e8b428e6c0 | 6060c13d6a3d1a911efd99a87381bf4475f0b961 |
+| `crates/ui/src/voice.rs` | 3d4683d9bf52c9cf8052c3d9f0588dbc5233e024 | cbd612235ed3063d85220af80cf7a3713fb83211 | c96d1d1af614386f4323c7492f0566d2a1591361 |
+| `crates/ui/tests/own_activity.rs` | acb3ff75fc33a226b975a2c5ea9bf4d46962000c | 102d1cd34fe706ee4d6f5fba35a944b722f4bd1e | 13175883a55b1e40b2d4062dd949a14826d3e0f4 |
+| `deny.toml` | 6fe05fbcaf5be763b254a5be9c3333af7b1da811 | 5db19788a5ea741b9adef752523276fdb7756a97 | cef99a953e28e48f81d19a1b64d70e94b7ad00ca |
+| `docs/architecture.md` | 9716bc70441846179de1304cf44597c9e70621c1 | 6dc86e36ea863ac2df63f570e2386d06dd8cc62a | a0b90c5595066b81771a321bafd0511cdbd91066 |
+| `docs/authentication.md` | 81c656e89dc6bf529140cdbe081f3d76d5d4646f | 8826ffb41b52b53f99b9ca4e190e0ebde0578e0a | cc4f8845511f3e9563acd67362146607354b7f45 |
+| `docs/design.md` | 43d94ff9f10af6f7ab5e15a611bfce8f63ada640 | 20a5a755962373e7f8c068b1c2ac074b451b0f2d | 4b23d629801e0254d8d349898f44180ebfaf6f80 |
+| `docs/discord-compatibility.md` | 62684e8bfedd4f08f74399acc83327b43dd3d288 | 1125baa4c0e4fcc63be039c584aa2ed051ea5eb9 | d0c56cb5ed8b02f77b2e5ed70d1dfe2ded59b9c7 |
+| `docs/extension-sdk-actions.md` | 5efc78398b003f0eb2f608a1a4cd8a0213502a1c | 0a6c6d086edb4e79aec0722c3fa21cf93bd6c25a | c431f20e6bbe95857b48dd2322f671d3f357ac8b |
+| `docs/extension-sdk-overview.md` | 7b9c5367577b5a0faf8428dc8275693d5c24e7f3 | f9cc5f9d6df7d903240665626d0a71e801920e19 | b2c14462bf80b13c0b7a4483037781bfb2fae771 |
+| `docs/extension-sdk-reference.md` | 861e4de57e1dc3c2befb24b8186e4eaf31c38ef0 | 5c7e8204c959d49263a498e57bf14dabefe290cd | c3e8d334a56c4247db9acbdbc29a0c07e2b8fea5 |
+| `docs/extension-sdk-troubleshooting.md` | f184919d133f46039d78c2f535e88280a6c97958 | cba600d6974bbb56a40df7af27726a4ca893432d | 70da88e5ce43e36996073706114748204ac0b686 |
+| `docs/extensions.md` | 8129a69726a71f0c4755033694883dff55a035ea | 7a49f4423ae7102e02e5c112ccec6fe3e25fb30d | 28c1cbf16b2cd0fbfe5f74f052b9664423b182a2 |
+| `docs/performance.md` | 9efef005cdd779e370c1e3a386ad849787fb5282 | a903d6191018c43c5a860c28ddc4ba956605cbf4 | 42c4ca16101f3eaf7365785d14234186e42110ec |
+| `docs/platform-support.md` | a88315f33b10c24dc2f09775ca748b520d11016a | 162f812bae4841e53a6044a048127746499b4ccd | 075896dd82fa16be1b3f450b402a20ac4dc285ab |
+| `docs/storage-policy.md` | 047361018a422edc3dab50f8e15ad100d6413e8e | 4a36f6466eb44ee3ec3ad50d7610f034c4bd9b21 | c6bf4b11a8ce149f491030513990936005922fec |
+| `docs/threat-model.md` | aa51882374d17fdfa2f56e7e718720026f89681e | 955347f822cfa27111d8a3fcdfdf52f839c9184a | be2fbfa72ca8187675f3c647dd54b4a157b9ab6b |
+| `docs/voice.md` | d895b18501566c2970b0bc560a03accaa3a1e5a8 | f32625b9e1db654ed019b8df627c00c657cb3f51 | 4b0e1f4775e6062b4c7d5be4dd6bdd49165f59ab |
+| `examples/extensions/README.md` | 3135ae66bc5059389e9b12ee7a00da0bd2086004 | 82375c0db848ebf0f0033a7c985dcc400962dee5 | 9baad5e925ec07eefecf7e08c2176fe1614d4880 |
+| `extensions/Cargo.lock` | 1efcb604431232d198ac9c3b4181aa8a8a955f18 | 852c9d6e6787198f55f6b009ebc740844eedab26 | 67be3974ebb485337a8855579a77282e6baee2f1 |
+| `extensions/Cargo.toml` | 1d0b5428aa7d2d2c3ead0c8ed6fcc184144e13f1 | 531c56791c4a662137692e02f8036d0dfe58c857 | 10747141f2b1aea1b432e5dd593a2da2dafe3c34 |
+| `extensions/README.md` | df021534ddb552485a567151b90ffb2c2317934c | 7180ac41640d54138dd7b646c210f8ff0625254b | 97a5748bd8d1235b527862276c4eee525246905d |
+| `extensions/catalog.json` | 075e53a830c65aaf27478e89cea3522637de0009 | d4bc3476ee6d7b4a0e112bca20cc47b9df50fd79 | c166b69ed2cef0e9aabeac7e89aef151b726d91a |
+| `extensions/catalog.py` | 924559fa4160e6e8edb58679d4e205df70f4b5f0 | 24b324de277778da31a47b69cbcf63299d29f51a | f839fb0fb50eae969299079d894f91fd1349d432 |
+| `extensions/plugins/README.md` | 4180c8c2a8d05bfa4a30eb98751e11e358380adf | fb2fa340819c09390dff2badcdf4bf793e26ee48 | 93523717c5c9bd082c7c887529dc45c171ccb924 |
+| `extensions/sdk/src/lib.rs` | c6e77b3bf468a6c7afb59d6343c7aea843ae1607 | d2c5be3323b128c9a1c7e6635dfe12088e362570 | 0ae61fad078e641156ce1de9cf178c7bc61ff628 |
+| `extensions/sdk/src/manifest.rs` | f14ea0130d4059bcc40b9c6286311b453e8d2298 | be6fd1860c633edb1eccbeb19dc2365b3205715b | 2220925102e08a0ab6e00382db37c8c7b8e5e208 |
+| `extensions/test_catalog.py` | ab0b38524b9cef51b75e47fbea6dc6e003de550c | 3b7406878225fb5ea5b915d09ad17b72dba5ab45 | a1e46450a0d75e5ee9f72a12a98e22be2a2febef |
+| `flake.lock` | fc8dcad33eb1b63e1482e061f8b2ef9eeafd8077 | d9eeba5623df0ac2b7280d420ac550ce7faffca2 | fe3dabb235f1dc817fdbf9c36ed12dfb1e45d7c2 |
+| `flake.nix` | 987c873b5cd8cc95dc1ec77a8b830c4cb096a51f | deaafd57cb173001ac57d4bba28e1e2b2413b40c | 8edb4671015cd29c809a5f2b4ce002493acb009b |
+| `fuzz/Cargo.lock` | 83f947ac5baaffde2fb92b41eb6c5b01a6e82b31 | 6f846c0f3643b4f21587a57954a2115114a22622 | fdafcc133312aaed7021e5ca153c40a8c75f623f |
+| `fuzz/fuzz_targets/state_transitions.rs` | a22021245a0e0d0819a1d21b3eb8c09eb50dfbcc | 6074745ca0605135073c13779ddd44898d8870d6 | ee4299388fb60f0fce0ebfed09c3b7ada41f50a5 |
+| `nix/README.md` | ca175e62d689ee708a058f26b46ca69cd4f4ac2b | 2127d443858265d53d0a87b16180bc658c35cd69 | — |
+| `nix/package.nix` | e922667ae5177dc8631d58887275528366568259 | 4f318b1467ee8034d8233e935cc375bdb8c9bf18 | — |
+| `packaging/appimage/README.md` | cae1ae77092cef0542d04093f5e3317507db5fe8 | c87a3aeebb697ec3a68a1c7707a8981443cce2ff | e48f60feb06dd3ddc0b235a6facb0acd43a2b515 |
+| `packaging/flatpak/README.md` | f86334fc2dce8cd8df96765021f2e407c5686517 | 6770068905ae7d2f43213655d927d3fe6aa41594 | 0d2566d2aaff0664c462fa0669fe85baad6d1d4a |
+| `packaging/flatpak/cz.viceverse.serein.json` | c5182a34366ab48150da7c1e67575aaac04007d6 | 69b32a0a3a9e0d83f023093ce288f7ca0238c66e | c2cfc3b370f37cb2538b0156ff2c9cc209beb3aa |
+| `packaging/flatpak/test_build.py` | 2c70d844d2fd450f0644dcd6da260a4ad8b47a5d | e232a5e187358b295e6469d3984f0ad6113d6fcd | 3234f089a914fd01691c10857944154fb3fee36f |
+| `packaging/linux/README.md` | c73c1b1495413443f341fb521be359f06b22e11c | f796adfb87a26304ff9e5c908715dfc09e842e63 | fa0fe58cc7b2de8022eb821642c0d8ea02797df6 |
+| `packaging/linux/hicolor/scalable/apps/serein-symbolic.svg` | 6ed76ea0d768b25ab9eeed192b2776908d6add20 | f11bb07709d284ffe1e47b7d58e7e939d0f27ed9 | 2a08990d543614941a1c0c93ec2cdc3b2bdf9a97 |
+| `packaging/linux/install-build-deps.sh` | 455963a29ba8ab9e2fb7b2af9fafc6eb93925c88 | 919e5abf428260245cdb65ff423aebffcf31aa60 | 93d20ce296673b6ccdd8d2ff595e2235b9eb5af9 |
+| `packaging/linux/package.py` | 69111d0683fb1006ae641b6dccdf4c50a4ec444b | 981dde6d88ea88e5511f6378041f769fc332626a | 2b316822184608e6d4ce9e3eca90ae4a9cb68c83 |
+| `packaging/linux/test_package.py` | 64196897e5e6b2fdedf6c337be68e4be3f299d24 | 7660767859c6074ddcd6707b5c6913cffd124d8d | 5ae5be17317d0e703058e75fb5dc0d7d86a953ef |
+| `packaging/repositories/setup.sh` | 31c82113b559c0982941388fba3defdd0f85487c | 437337fd4a9fcbf55b10ed2c3ec0380d29db453f | ff81692af49c54a3d83dba68724674c87eaa366e |
+| `packaging/repositories/test_setup.py` | 76615690197f5663db1a3612dee63951025e28a9 | c9e9be799b162dbdbd59692b94801bea22c528a9 | f976e3f1aec485ff2cb94b3a47ad86b903e4db04 |
+| `packaging/windows/README.md` | 980ad3f30c9fab0ebbaef4e4fead347e7cdc15d5 | a02500ac2f53bca54ded0eec14f84fbace011987 | f08d066364e3cc3ad2352aecf88262149bdbbdaa |
+| `tools/generate-icons.py` | 8dc9ce312d8387776f97597e5037e06eea40f0a8 | d410cd21d33a530ca5ed149876c476ffbbf8fe76 | 44a8e84b804b6825a986c87e65f977a3826619fe |
+| `tools/replay-bench/src/main.rs` | 7da6bba511427447f150fed3fb35522284566de4 | f08a97624579e33bfa25b93e85c67e48f111b092 | a4191371f4eacdd9fbb6d0ff82519163fc4de383 |
+| `tools/replay-bench/src/soak.rs` | 0d366768834270eecafd54411ea6b9fdf42e1fe4 | 1f4bbc36c83e08748ce899d3d9e8b773c18009e5 | cfe3d245715826ff2a972e81c10418519b370950 |
+| `tools/xtask/src/main.rs` | 84053f17b0fd6ab25b4cc9ee03a62fd00b33dbea | ef9dc39488745efef5b3678d1168394853cd0184 | a2bdaa5234e3d3a70d081de264cea8e985cfd8db |
