@@ -4378,20 +4378,20 @@ df21b0ecb78c614f4176aad7816f766005042b64	1	fix(ui): stop message text after a ch
 3d2961c7e8e2e655c02222ffd0d4038746c7f477	1	fix(voice): elide long voice channel names (#949)	scanned	4	2	2	0	
 74a18218e9cd1431b8cdfd87bb4b7d6c73def9fc	1	fix(ui): clip profile effects to the card's rounded corners	scanned	2	2	0	0	b62b6c366dca0557
 8babeff999d61b8986379867e54511d320bf9e15	1	refactor(voice): keep remote decoder state in one record per participant	scanned	1	1	0	0	77562a9d2f71c39d
-a7d57c6846c3eef41ecd8825b08bb413464b3309	1	 fix(ui): hide the hour in voice call time under an hour (#951)	pending					
-00f37de6c0306ad429f118d53498d30a79358151	1	feat(camera): add selectable 15/30 fps modes (#936)	pending					
-e1131feb28783314d55f31875b4084a465c4d1b0	1	fix(ci): build bundled AWS-LC under Nix and allow egui 0.37 fonts (#954)	pending					
-bd9a23365ec70d8a9ee1fcf81904c0973b43ac4e	1	feat(screen): offer every share quality like Discord, sized after the Linux picker (#945)	pending					
-1523357c2fce14b61903c5925796063dda9d6fb1	1	feat(extensions): let plugins switch on host-defined interface tweaks (#930)	pending					
-d06f8714706d833f99dc888fba19e563d5d97f04	1	fix(ui): pad voice rows and highlight the account card identity (#952)	pending					
-15365e1085cbac2f893b95c5dd88fd4d35dff924	1	fix(notifications): hide badges for muted DMs and group chats	pending					
-6e6f18b0b292ee8b1583069e4b2665c386786b90	1	feat(voice): send 720p30 camera video with predicted frames (#939)	pending					
-22efc317b33d71054a7d24cc658d6f1df500dd81	1	fix(transport): present one browser identity on every Discord connection (#904)	pending					
-322b64236e52eadcfaec72798493d9d78b54304d	1	perf(connection): overlap startup requests and identify with the remembered status	pending					
-d56bdf5dc2fe0c597760219bca9011ddbb4a7737	1	fix: spoiler, typing, shortcode and window-width issues	pending					
-c9e8e5dfddb2af9adfa5bb5b7227528d34343986	1	ci: keep pull request runs to checks and tests (#964)	pending					
-cf6a097eec9a83ebef6fc169bc982b08615d6614	1	fix(typing): keep merged DM typists within the eight-typist cap	pending					
-6ca305eca593fc17458684ba56703739aee4c3f7	1	fix(packaging): accept Fedora-based distributions in repository setup	pending					
+a7d57c6846c3eef41ecd8825b08bb413464b3309	1	 fix(ui): hide the hour in voice call time under an hour (#951)	scanned	3	1	2	0	
+00f37de6c0306ad429f118d53498d30a79358151	1	feat(camera): add selectable 15/30 fps modes (#936)	scanned	20	18	2	0	
+e1131feb28783314d55f31875b4084a465c4d1b0	1	fix(ci): build bundled AWS-LC under Nix and allow egui 0.37 fonts (#954)	scanned	2	2	0	0	a8f39269764bfc61
+bd9a23365ec70d8a9ee1fcf81904c0973b43ac4e	1	feat(screen): offer every share quality like Discord, sized after the Linux picker (#945)	scanned	5	5	0	0	bdaa396d2f13eac5
+1523357c2fce14b61903c5925796063dda9d6fb1	1	feat(extensions): let plugins switch on host-defined interface tweaks (#930)	scanned	41	39	2	0	
+d06f8714706d833f99dc888fba19e563d5d97f04	1	fix(ui): pad voice rows and highlight the account card identity (#952)	scanned	8	3	5	0	
+15365e1085cbac2f893b95c5dd88fd4d35dff924	1	fix(notifications): hide badges for muted DMs and group chats	scanned	2	2	0	0	6669aebbe38e95ff
+6e6f18b0b292ee8b1583069e4b2665c386786b90	1	feat(voice): send 720p30 camera video with predicted frames (#939)	scanned	14	14	0	0	369ab7208ef53c7d
+22efc317b33d71054a7d24cc658d6f1df500dd81	1	fix(transport): present one browser identity on every Discord connection (#904)	scanned	71	71	0	0	53783ea172db7076
+322b64236e52eadcfaec72798493d9d78b54304d	1	perf(connection): overlap startup requests and identify with the remembered status	scanned	1	1	0	0	7d1c6d5861f262c0
+d56bdf5dc2fe0c597760219bca9011ddbb4a7737	1	fix: spoiler, typing, shortcode and window-width issues	scanned	7	7	0	0	5f5167f2fea281a2
+c9e8e5dfddb2af9adfa5bb5b7227528d34343986	1	ci: keep pull request runs to checks and tests (#964)	scanned	3	3	0	0	79fdc088291acf44
+cf6a097eec9a83ebef6fc169bc982b08615d6614	1	fix(typing): keep merged DM typists within the eight-typist cap	scanned	1	1	0	0	a71376bc88d06eae
+6ca305eca593fc17458684ba56703739aee4c3f7	1	fix(packaging): accept Fedora-based distributions in repository setup	scanned	2	2	0	0	ddecc71222aa4e5a
 09bee5a069f15f3ec7cb617ef8dd8694ed10be31	1	fix(tray): let a session close of a hidden window exit in the logic pass	pending					
 dd528f1827c635e15f4f22ebb85f69f520983e22	1	docs(compat): describe the shared client identity instead of denying it (#977)	pending					
 5a11f95be9588e5b45cefdc2e019a1f8e4edde18	1	fix(tray): Advertise the host symbolic icon on Linux (#975)	pending					
