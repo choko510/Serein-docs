@@ -4252,20 +4252,20 @@ b7e59b7d17c0f5f01afdf875708dfe58f8b6e0c6	1	feat(chat): shift-click a member to m
 c4949e847722a9d55e65e4b5342aec8e820f00c6	1	fix(desktop): accept CDN content length differing from attachment metadata (#744)	scanned	1	1	0	0	053d113f6d2be598
 1b4733e639a0bb54af315284be22c3a10fe610a4	1	fix(channel-permissions): allow search interaction and channel-level overwrite editing (#748)	scanned	3	3	0	0	bbe9b7d99aa409c1
 f46e820aeafb1d27683c797c13353267181284b0	1	fix(tray): close the window when a hide is not confirmed (#717)	scanned	3	3	0	0	40986ac36db9f397
-6efa230aaa1e326184f58596865dce3dfbdb9ee0	1	fix(ui): persist collapsed message requests across restarts (#752)	pending					
-b95db5cd34a21fcb55d2c18f8044438a4d82794b	1	fix(ui): render message attachments above link previews and embeds (#746)	pending					
-905e9ba916f1f5d556a7b560b4f1fb52fe2bad0e	1	fix(audio): share compatible output selection for notification sounds (#745)	pending					
-41c1fbc60c0dafca067bb2e88e7240cadb45fa71	1	fix(client-core): reconcile read state on outbound send confirmation (#747)	pending					
-54489bf99612278ade737e4b8d7d99d38a1c695a	1	feat(members): assign roles from the member context menu	pending					
-caaf9baa3a5c0bd39f2b988541f78315cd8f8325	1	fix(members): keep the row highlighted while hovering its avatar	pending					
-4a450c1d6a22191cd8672a90dbdfe56b139b9e65	1	fix(profiles): wrap mutuals row so translations don't widen the card past its banner	pending					
-d93a8415406f7f36de5dc8b14e12ad0fc7134bb4	1	fix(forums): match Discord's forum unread and sidebar thread rules (#765)	pending					
-2d0165bf4d30ab159244f1da3e07dcb210320b78	1	test: fix release CI failures in forum sidebar and gateway probe tests	pending					
-889b68f434cb574bdac4a72da8569db969888878	1	build(nix): move the Nix package under packaging/	pending					
-b32067e587c222602fb42667e50146a58e21967a	1	feat(profile-sidepanel): dock the profile beside one-to-one DMs (#766)	pending					
-140edd2cb3cf35cbb1b46ee5318d687029a3bbda	1	feat(messages): add a New Message picker to the DM list (#811)	pending					
-1b2f8942910436f9a488a0cf0f806776f02a074f	1	fix(accounts): keep the handle apart from the display name in the switcher (#809)	pending					
-eba815ee978c2fa9f79bc727c0554dd692b8a70f	1	lang(fr): fix some verb in french (#861)	pending					
+6efa230aaa1e326184f58596865dce3dfbdb9ee0	1	fix(ui): persist collapsed message requests across restarts (#752)	scanned	4	4	0	0	6f265b5c8760e39a
+b95db5cd34a21fcb55d2c18f8044438a4d82794b	1	fix(ui): render message attachments above link previews and embeds (#746)	scanned	2	2	0	0	6cd77c4a822d5d3c
+905e9ba916f1f5d556a7b560b4f1fb52fe2bad0e	1	fix(audio): share compatible output selection for notification sounds (#745)	scanned	10	10	0	0	f8c35e63134288b1
+41c1fbc60c0dafca067bb2e88e7240cadb45fa71	1	fix(client-core): reconcile read state on outbound send confirmation (#747)	scanned	3	3	0	0	8ccbf163a82644a2
+54489bf99612278ade737e4b8d7d99d38a1c695a	1	feat(members): assign roles from the member context menu	scanned	40	40	0	0	be46aa37c3300f2e
+caaf9baa3a5c0bd39f2b988541f78315cd8f8325	1	fix(members): keep the row highlighted while hovering its avatar	scanned	1	1	0	0	8a817aaa1f6689c7
+4a450c1d6a22191cd8672a90dbdfe56b139b9e65	1	fix(profiles): wrap mutuals row so translations don't widen the card past its banner	scanned	1	1	0	0	26d5f2c1883d8cc8
+d93a8415406f7f36de5dc8b14e12ad0fc7134bb4	1	fix(forums): match Discord's forum unread and sidebar thread rules (#765)	scanned	19	19	0	0	19d413e6d60c4624
+2d0165bf4d30ab159244f1da3e07dcb210320b78	1	test: fix release CI failures in forum sidebar and gateway probe tests	scanned	2	2	0	0	09205ffd77f186a9
+889b68f434cb574bdac4a72da8569db969888878	1	build(nix): move the Nix package under packaging/	scanned	5	4	1	0	
+b32067e587c222602fb42667e50146a58e21967a	1	feat(profile-sidepanel): dock the profile beside one-to-one DMs (#766)	scanned	17	17	0	0	8f4f07c5c8626b34
+140edd2cb3cf35cbb1b46ee5318d687029a3bbda	1	feat(messages): add a New Message picker to the DM list (#811)	scanned	25	24	1	0	
+1b2f8942910436f9a488a0cf0f806776f02a074f	1	fix(accounts): keep the handle apart from the display name in the switcher (#809)	scanned	3	3	0	0	6c6987241bdc9f80
+eba815ee978c2fa9f79bc727c0554dd692b8a70f	1	lang(fr): fix some verb in french (#861)	scanned	1	1	0	0	0c8a59ffdea4d0a1
 d56fac165791546af650069a3d067725b180b62a	1	fix(tray): preserve maximization when showing hidden Windows windows (#860)	pending					
 413670e5f445065a51e4576e710fd5eba75f75e4	1	fix(threads): recover existing thread on error 160004 (#843)	pending					
 5caf787a94a6f6a5d75cf94369b0f4ddf3872715	1	feat(presence): go idle after system inactivity (#859)	pending					
