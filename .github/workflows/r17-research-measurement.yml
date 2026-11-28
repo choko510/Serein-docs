@@ -2,6 +2,11 @@ name: R17 research measurement
 on:
   push:
     branches: [research/r17-memory-measurement]
+    paths:
+      - '.github/workflows/r17-research-measurement.yml'
+      - 'research/reports/R17/collect.py'
+      - 'research/reports/R17/cache_probe.py'
+      - 'research/reports/R17/isolation_exec.py'
 permissions:
   contents: read
 jobs:
