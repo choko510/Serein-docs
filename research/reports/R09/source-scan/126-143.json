@@ -1,0 +1,1446 @@
+{
+  "method": "heuristic lexical indicators; not findings or whole-file semantic audit; first 12 matching line numbers and total counts; comments/test code included; no secret values captured",
+  "start": 126,
+  "end": 143,
+  "records": [
+    {
+      "repo": "NuSerein",
+      "head": "d63ec3b7055b6a122ea4df469e6c6be82c7fa4e3",
+      "path": "crates/discord-protocol/src/permissions.rs",
+      "blob_sha": "8ab59336e74d8a8f9fc016feb875761be65a3e64",
+      "line_count": 1036,
+      "character_count": 31776,
+      "indicators": {
+        "redaction_zeroize": {
+          "count": 1,
+          "lines": [
+            487
+          ]
+        },
+        "permissions": {
+          "count": 46,
+          "lines": [
+            1,
+            6,
+            14,
+            29,
+            36,
+            68,
+            72,
+            76,
+            87,
+            139,
+            274,
+            357
+          ]
+        },
+        "resource_limits": {
+          "count": 35,
+          "lines": [
+            13,
+            14,
+            15,
+            25,
+            26,
+            29,
+            36,
+            44,
+            48,
+            144,
+            260,
+            262
+          ]
+        },
+        "timeouts": {
+          "count": 4,
+          "lines": [
+            232,
+            391,
+            758,
+            778
+          ]
+        },
+        "panic": {
+          "count": 74,
+          "lines": [
+            678,
+            691,
+            694,
+            695,
+            699,
+            701,
+            715,
+            716,
+            722,
+            728,
+            729,
+            731
+          ]
+        },
+        "integrity": {
+          "count": 1,
+          "lines": [
+            132
+          ]
+        },
+        "logs": {
+          "count": 1,
+          "lines": [
+            489
+          ]
+        },
+        "tests": {
+          "count": 6,
+          "lines": [
+            667,
+            672,
+            712,
+            785,
+            811,
+            962
+          ]
+        }
+      }
+    },
+    {
+      "repo": "NuSerein",
+      "head": "d63ec3b7055b6a122ea4df469e6c6be82c7fa4e3",
+      "path": "crates/discord-protocol/src/server_audit_log.rs",
+      "blob_sha": "752f77d4f0701572586aa616db2bf099a076dc72",
+      "line_count": 355,
+      "character_count": 9880,
+      "indicators": {
+        "auth_secret": {
+          "count": 6,
+          "lines": [
+            185,
+            188,
+            189,
+            191,
+            267,
+            281
+          ]
+        },
+        "redaction_zeroize": {
+          "count": 6,
+          "lines": [
+            174,
+            218,
+            251,
+            265,
+            276,
+            297
+          ]
+        },
+        "permissions": {
+          "count": 1,
+          "lines": [
+            2
+          ]
+        },
+        "resource_limits": {
+          "count": 9,
+          "lines": [
+            1,
+            9,
+            26,
+            126,
+            196,
+            342,
+            347,
+            349,
+            351
+          ]
+        },
+        "panic": {
+          "count": 20,
+          "lines": [
+            269,
+            270,
+            272,
+            273,
+            275,
+            281,
+            287,
+            299,
+            314,
+            322,
+            329,
+            330
+          ]
+        },
+        "logs": {
+          "count": 1,
+          "lines": [
+            5
+          ]
+        },
+        "tests": {
+          "count": 4,
+          "lines": [
+            260,
+            264,
+            279,
+            317
+          ]
+        }
+      }
+    },
+    {
+      "repo": "NuSerein",
+      "head": "d63ec3b7055b6a122ea4df469e6c6be82c7fa4e3",
+      "path": "crates/discord-protocol/src/settings_update.rs",
+      "blob_sha": "4ac59575d0c4eab5b05bb5c1c47788942dd6fece",
+      "line_count": 225,
+      "character_count": 6172,
+      "indicators": {
+        "resource_limits": {
+          "count": 5,
+          "lines": [
+            7,
+            39,
+            67,
+            85,
+            177
+          ]
+        },
+        "panic": {
+          "count": 20,
+          "lines": [
+            119,
+            120,
+            121,
+            122,
+            123,
+            125,
+            135,
+            142,
+            149,
+            153,
+            157,
+            175
+          ]
+        },
+        "tests": {
+          "count": 5,
+          "lines": [
+            108,
+            113,
+            128,
+            165,
+            188
+          ]
+        }
+      }
+    },
+    {
+      "repo": "NuSerein",
+      "head": "d63ec3b7055b6a122ea4df469e6c6be82c7fa4e3",
+      "path": "crates/discord-voice/examples/voice_diagnostics.rs",
+      "blob_sha": "160f6c399811f1ecacc62e3d9a4f3031cb48611f",
+      "line_count": 319,
+      "character_count": 10816,
+      "indicators": {
+        "epoch": {
+          "count": 2,
+          "lines": [
+            286,
+            302
+          ]
+        },
+        "resource_limits": {
+          "count": 2,
+          "lines": [
+            22,
+            316
+          ]
+        },
+        "panic": {
+          "count": 30,
+          "lines": [
+            19,
+            23,
+            28,
+            30,
+            35,
+            38,
+            43,
+            45,
+            58,
+            80,
+            85,
+            109
+          ]
+        },
+        "files": {
+          "count": 1,
+          "lines": [
+            262
+          ]
+        },
+        "logs": {
+          "count": 3,
+          "lines": [
+            3,
+            315,
+            316
+          ]
+        }
+      }
+    },
+    {
+      "repo": "NuSerein",
+      "head": "d63ec3b7055b6a122ea4df469e6c6be82c7fa4e3",
+      "path": "crates/discord-voice/src/audio/permission_macos.rs",
+      "blob_sha": "33ef5a5abb3e75668e09ecef6f3965343f1ee037",
+      "line_count": 124,
+      "character_count": 4138,
+      "indicators": {
+        "auth_secret": {
+          "count": 2,
+          "lines": [
+            1,
+            20
+          ]
+        },
+        "permissions": {
+          "count": 11,
+          "lines": [
+            15,
+            22,
+            25,
+            26,
+            56,
+            64,
+            70,
+            74,
+            87,
+            93,
+            106
+          ]
+        },
+        "resource_limits": {
+          "count": 1,
+          "lines": [
+            18
+          ]
+        },
+        "retirement": {
+          "count": 2,
+          "lines": [
+            87,
+            106
+          ]
+        },
+        "timeouts": {
+          "count": 6,
+          "lines": [
+            42,
+            48,
+            50,
+            69,
+            72,
+            77
+          ]
+        },
+        "unsafe_ffi": {
+          "count": 1,
+          "lines": [
+            19
+          ]
+        },
+        "panic": {
+          "count": 4,
+          "lines": [
+            101,
+            112,
+            119,
+            121
+          ]
+        },
+        "tests": {
+          "count": 3,
+          "lines": [
+            82,
+            86,
+            105
+          ]
+        }
+      }
+    },
+    {
+      "repo": "NuSerein",
+      "head": "d63ec3b7055b6a122ea4df469e6c6be82c7fa4e3",
+      "path": "crates/discord-voice/src/connection_diagnostics.rs",
+      "blob_sha": "18e7d4b33ea8fdb9ad27326c4baa327345ea3427",
+      "line_count": 581,
+      "character_count": 18263,
+      "indicators": {
+        "epoch": {
+          "count": 21,
+          "lines": [
+            63,
+            64,
+            103,
+            126,
+            171,
+            224,
+            226,
+            227,
+            281,
+            326,
+            327,
+            330
+          ]
+        },
+        "resource_limits": {
+          "count": 9,
+          "lines": [
+            35,
+            140,
+            175,
+            179,
+            287,
+            291,
+            303,
+            323,
+            490
+          ]
+        },
+        "panic": {
+          "count": 50,
+          "lines": [
+            35,
+            244,
+            337,
+            347,
+            366,
+            372,
+            380,
+            381,
+            382,
+            391,
+            392,
+            393
+          ]
+        },
+        "integrity": {
+          "count": 1,
+          "lines": [
+            322
+          ]
+        },
+        "logs": {
+          "count": 10,
+          "lines": [
+            1,
+            2,
+            3,
+            82,
+            83,
+            112,
+            147,
+            148,
+            150,
+            157
+          ]
+        },
+        "tests": {
+          "count": 9,
+          "lines": [
+            315,
+            318,
+            361,
+            376,
+            412,
+            462,
+            489,
+            512,
+            550
+          ]
+        }
+      }
+    },
+    {
+      "repo": "NuSerein",
+      "head": "d63ec3b7055b6a122ea4df469e6c6be82c7fa4e3",
+      "path": "crates/discord-voice/src/crypto.rs",
+      "blob_sha": "18b4d2b846fdee786e36e02231f97dc10bb8a3c7",
+      "line_count": 1022,
+      "character_count": 33470,
+      "indicators": {
+        "redaction_zeroize": {
+          "count": 3,
+          "lines": [
+            12,
+            31,
+            32
+          ]
+        },
+        "permissions": {
+          "count": 1,
+          "lines": [
+            516
+          ]
+        },
+        "epoch": {
+          "count": 20,
+          "lines": [
+            43,
+            220,
+            222,
+            224,
+            314,
+            336,
+            364,
+            443,
+            446,
+            456,
+            461,
+            578
+          ]
+        },
+        "resource_limits": {
+          "count": 23,
+          "lines": [
+            15,
+            16,
+            17,
+            81,
+            88,
+            96,
+            110,
+            129,
+            131,
+            148,
+            272,
+            392
+          ]
+        },
+        "unbounded": {
+          "count": 3,
+          "lines": [
+            88,
+            110,
+            148
+          ]
+        },
+        "retirement": {
+          "count": 2,
+          "lines": [
+            29,
+            686
+          ]
+        },
+        "panic": {
+          "count": 98,
+          "lines": [
+            352,
+            484,
+            699,
+            700,
+            701,
+            702,
+            703,
+            704,
+            705,
+            706,
+            707,
+            708
+          ]
+        },
+        "archive": {
+          "count": 1,
+          "lines": [
+            532
+          ]
+        },
+        "logs": {
+          "count": 3,
+          "lines": [
+            22,
+            913,
+            914
+          ]
+        },
+        "tests": {
+          "count": 10,
+          "lines": [
+            123,
+            341,
+            692,
+            696,
+            722,
+            774,
+            808,
+            875,
+            910,
+            987
+          ]
+        }
+      }
+    },
+    {
+      "repo": "NuSerein",
+      "head": "d63ec3b7055b6a122ea4df469e6c6be82c7fa4e3",
+      "path": "crates/discord-voice/src/diagnostics.rs",
+      "blob_sha": "49b064b4787311e679e7fff29af88381d3d71814",
+      "line_count": 691,
+      "character_count": 21877,
+      "indicators": {
+        "epoch": {
+          "count": 14,
+          "lines": [
+            33,
+            37,
+            42,
+            61,
+            63,
+            122,
+            151,
+            179,
+            180,
+            444,
+            645,
+            649
+          ]
+        },
+        "resource_limits": {
+          "count": 28,
+          "lines": [
+            44,
+            50,
+            54,
+            67,
+            341,
+            342,
+            343,
+            361,
+            362,
+            419,
+            420,
+            449
+          ]
+        },
+        "worker": {
+          "count": 1,
+          "lines": [
+            360
+          ]
+        },
+        "retirement": {
+          "count": 2,
+          "lines": [
+            275,
+            569
+          ]
+        },
+        "files": {
+          "count": 1,
+          "lines": [
+            689
+          ]
+        },
+        "logs": {
+          "count": 11,
+          "lines": [
+            1,
+            16,
+            336,
+            337,
+            354,
+            359,
+            412,
+            424,
+            476,
+            486,
+            511
+          ]
+        }
+      }
+    },
+    {
+      "repo": "NuSerein",
+      "head": "d63ec3b7055b6a122ea4df469e6c6be82c7fa4e3",
+      "path": "crates/local-store/src/cache_budget.rs",
+      "blob_sha": "0f89e4038b888ac69156b46061303b36f39ee983",
+      "line_count": 829,
+      "character_count": 25227,
+      "indicators": {
+        "permissions": {
+          "count": 1,
+          "lines": [
+            476
+          ]
+        },
+        "epoch": {
+          "count": 4,
+          "lines": [
+            382,
+            421,
+            581,
+            591
+          ]
+        },
+        "resource_limits": {
+          "count": 33,
+          "lines": [
+            11,
+            12,
+            13,
+            18,
+            122,
+            130,
+            161,
+            203,
+            229,
+            234,
+            240,
+            274
+          ]
+        },
+        "worker": {
+          "count": 9,
+          "lines": [
+            2,
+            101,
+            132,
+            216,
+            245,
+            251,
+            258,
+            264,
+            266
+          ]
+        },
+        "retirement": {
+          "count": 25,
+          "lines": [
+            127,
+            141,
+            199,
+            220,
+            318,
+            495,
+            519,
+            588,
+            593,
+            594,
+            608,
+            611
+          ]
+        },
+        "panic": {
+          "count": 47,
+          "lines": [
+            593,
+            594,
+            608,
+            625,
+            639,
+            643,
+            657,
+            668,
+            673,
+            674,
+            675,
+            676
+          ]
+        },
+        "files": {
+          "count": 6,
+          "lines": [
+            245,
+            318,
+            460,
+            613,
+            702,
+            773
+          ]
+        },
+        "process": {
+          "count": 1,
+          "lines": [
+            590
+          ]
+        },
+        "tests": {
+          "count": 11,
+          "lines": [
+            577,
+            617,
+            646,
+            680,
+            694,
+            707,
+            727,
+            741,
+            759,
+            782,
+            806
+          ]
+        }
+      }
+    },
+    {
+      "repo": "NuSerein",
+      "head": "d63ec3b7055b6a122ea4df469e6c6be82c7fa4e3",
+      "path": "crates/local-store/src/cache_cleanup.rs",
+      "blob_sha": "07fe9de96f9c3160cf64e44b6a24a5047edbd912",
+      "line_count": 288,
+      "character_count": 9861,
+      "indicators": {
+        "epoch": {
+          "count": 1,
+          "lines": [
+            140
+          ]
+        },
+        "resource_limits": {
+          "count": 4,
+          "lines": [
+            1,
+            37,
+            175,
+            179
+          ]
+        },
+        "retirement": {
+          "count": 1,
+          "lines": [
+            259
+          ]
+        },
+        "panic": {
+          "count": 20,
+          "lines": [
+            224,
+            230,
+            234,
+            241,
+            242,
+            243,
+            244,
+            245,
+            247,
+            253,
+            259,
+            260
+          ]
+        },
+        "tests": {
+          "count": 3,
+          "lines": [
+            219,
+            226,
+            256
+          ]
+        }
+      }
+    },
+    {
+      "repo": "NuSerein",
+      "head": "d63ec3b7055b6a122ea4df469e6c6be82c7fa4e3",
+      "path": "crates/model/src/cache_preferences.rs",
+      "blob_sha": "d9a828b379895058e093a6bb03936e8ad4078ac5",
+      "line_count": 153,
+      "character_count": 4541,
+      "indicators": {
+        "resource_limits": {
+          "count": 1,
+          "lines": [
+            1
+          ]
+        },
+        "panic": {
+          "count": 6,
+          "lines": [
+            97,
+            112,
+            129,
+            145,
+            149,
+            150
+          ]
+        },
+        "tests": {
+          "count": 3,
+          "lines": [
+            90,
+            94,
+            133
+          ]
+        }
+      }
+    },
+    {
+      "repo": "NuSerein",
+      "head": "d63ec3b7055b6a122ea4df469e6c6be82c7fa4e3",
+      "path": "crates/model/src/command_permissions.rs",
+      "blob_sha": "52e5ac0078b03e36afd4c9efbb9e654a5fb6afc8",
+      "line_count": 299,
+      "character_count": 8057,
+      "indicators": {
+        "permissions": {
+          "count": 32,
+          "lines": [
+            1,
+            12,
+            15,
+            19,
+            152,
+            164,
+            166,
+            169,
+            171,
+            172,
+            178,
+            188
+          ]
+        },
+        "resource_limits": {
+          "count": 16,
+          "lines": [
+            1,
+            4,
+            5,
+            6,
+            22,
+            23,
+            33,
+            157,
+            161,
+            170,
+            171,
+            177
+          ]
+        },
+        "panic": {
+          "count": 10,
+          "lines": [
+            261,
+            262,
+            263,
+            266,
+            268,
+            284,
+            287,
+            289,
+            295,
+            296
+          ]
+        },
+        "tests": {
+          "count": 3,
+          "lines": [
+            240,
+            256,
+            272
+          ]
+        }
+      }
+    },
+    {
+      "repo": "NuSerein",
+      "head": "d63ec3b7055b6a122ea4df469e6c6be82c7fa4e3",
+      "path": "crates/model/src/messaging_permissions.rs",
+      "blob_sha": "0a6659362d82c39ec06ebdf33889e6da19a3040e",
+      "line_count": 161,
+      "character_count": 4800,
+      "indicators": {
+        "permissions": {
+          "count": 1,
+          "lines": [
+            1
+          ]
+        },
+        "resource_limits": {
+          "count": 6,
+          "lines": [
+            4,
+            51,
+            52,
+            59,
+            85,
+            94
+          ]
+        }
+      }
+    },
+    {
+      "repo": "NuSerein",
+      "head": "d63ec3b7055b6a122ea4df469e6c6be82c7fa4e3",
+      "path": "crates/model/src/permissions.rs",
+      "blob_sha": "834c6700f2426e244811e472091cb58241bb06c9",
+      "line_count": 828,
+      "character_count": 21102,
+      "indicators": {
+        "permissions": {
+          "count": 25,
+          "lines": [
+            2,
+            109,
+            253,
+            264,
+            265,
+            270,
+            273,
+            298,
+            308,
+            312,
+            317,
+            327
+          ]
+        },
+        "resource_limits": {
+          "count": 24,
+          "lines": [
+            51,
+            52,
+            53,
+            87,
+            88,
+            89,
+            111,
+            134,
+            215,
+            222,
+            236,
+            242
+          ]
+        },
+        "unbounded": {
+          "count": 2,
+          "lines": [
+            299,
+            325
+          ]
+        },
+        "retirement": {
+          "count": 1,
+          "lines": [
+            130
+          ]
+        },
+        "timeouts": {
+          "count": 17,
+          "lines": [
+            190,
+            191,
+            250,
+            261,
+            311,
+            323,
+            438,
+            441,
+            598,
+            604,
+            655,
+            663
+          ]
+        },
+        "panic": {
+          "count": 14,
+          "lines": [
+            474,
+            479,
+            483,
+            496,
+            497,
+            504,
+            643,
+            655,
+            665,
+            671,
+            690,
+            813
+          ]
+        },
+        "integrity": {
+          "count": 13,
+          "lines": [
+            92,
+            109,
+            163,
+            166,
+            167,
+            177,
+            179,
+            180,
+            181,
+            182,
+            183,
+            184
+          ]
+        },
+        "tests": {
+          "count": 6,
+          "lines": [
+            446,
+            450,
+            500,
+            515,
+            603,
+            687
+          ]
+        }
+      }
+    },
+    {
+      "repo": "NuSerein",
+      "head": "d63ec3b7055b6a122ea4df469e6c6be82c7fa4e3",
+      "path": "crates/model/src/privacy_preferences.rs",
+      "blob_sha": "2531a20d2ebe05ef21e455ccec4b1b427ca695c1",
+      "line_count": 199,
+      "character_count": 4711,
+      "indicators": {
+        "redaction_zeroize": {
+          "count": 8,
+          "lines": [
+            33,
+            41,
+            112,
+            113,
+            114,
+            122,
+            137,
+            158
+          ]
+        }
+      }
+    },
+    {
+      "repo": "NuSerein",
+      "head": "d63ec3b7055b6a122ea4df469e6c6be82c7fa4e3",
+      "path": "crates/model/src/voice_diagnostics.rs",
+      "blob_sha": "90620df9be6fb7c8480ee54ccdd3b8be1343fd83",
+      "line_count": 273,
+      "character_count": 7607,
+      "indicators": {
+        "auth_secret": {
+          "count": 1,
+          "lines": [
+            241
+          ]
+        },
+        "epoch": {
+          "count": 3,
+          "lines": [
+            130,
+            180,
+            199
+          ]
+        },
+        "resource_limits": {
+          "count": 8,
+          "lines": [
+            1,
+            106,
+            107,
+            122,
+            123,
+            147,
+            165,
+            234
+          ]
+        },
+        "panic": {
+          "count": 3,
+          "lines": [
+            248,
+            250,
+            258
+          ]
+        },
+        "logs": {
+          "count": 1,
+          "lines": [
+            18
+          ]
+        },
+        "tests": {
+          "count": 3,
+          "lines": [
+            230,
+            233,
+            261
+          ]
+        }
+      }
+    },
+    {
+      "repo": "NuSerein",
+      "head": "d63ec3b7055b6a122ea4df469e6c6be82c7fa4e3",
+      "path": "crates/platform/src/plaintext_login.rs",
+      "blob_sha": "03a3ca36e18824231ec593ab554d993a59c8fc62",
+      "line_count": 347,
+      "character_count": 12647,
+      "indicators": {
+        "auth_secret": {
+          "count": 19,
+          "lines": [
+            1,
+            50,
+            73,
+            162,
+            164,
+            175,
+            177,
+            192,
+            269,
+            272,
+            276,
+            293
+          ]
+        },
+        "redaction_zeroize": {
+          "count": 2,
+          "lines": [
+            8,
+            148
+          ]
+        },
+        "permissions": {
+          "count": 5,
+          "lines": [
+            254,
+            255,
+            317,
+            325,
+            340
+          ]
+        },
+        "epoch": {
+          "count": 12,
+          "lines": [
+            35,
+            81,
+            93,
+            104,
+            110,
+            118,
+            176,
+            266,
+            278,
+            292,
+            302,
+            312
+          ]
+        },
+        "resource_limits": {
+          "count": 14,
+          "lines": [
+            1,
+            10,
+            11,
+            12,
+            13,
+            43,
+            115,
+            137,
+            149,
+            152,
+            164,
+            172
+          ]
+        },
+        "unbounded": {
+          "count": 1,
+          "lines": [
+            150
+          ]
+        },
+        "retirement": {
+          "count": 15,
+          "lines": [
+            97,
+            130,
+            172,
+            187,
+            201,
+            209,
+            268,
+            280,
+            288,
+            290,
+            319,
+            323
+          ]
+        },
+        "panic": {
+          "count": 33,
+          "lines": [
+            267,
+            269,
+            270,
+            272,
+            275,
+            278,
+            283,
+            288,
+            289,
+            290,
+            291,
+            292
+          ]
+        },
+        "files": {
+          "count": 22,
+          "lines": [
+            56,
+            67,
+            88,
+            97,
+            98,
+            131,
+            136,
+            137,
+            147,
+            184,
+            201,
+            209
+          ]
+        },
+        "tests": {
+          "count": 3,
+          "lines": [
+            262,
+            265,
+            315
+          ]
+        }
+      }
+    },
+    {
+      "repo": "NuSerein",
+      "head": "d63ec3b7055b6a122ea4df469e6c6be82c7fa4e3",
+      "path": "crates/platform/src/video/ffmpeg.rs",
+      "blob_sha": "73ef83321eb1f54e01fabe0d2a4dbe08503e7f4e",
+      "line_count": 1633,
+      "character_count": 75219,
+      "indicators": {
+        "permissions": {
+          "count": 1,
+          "lines": [
+            286
+          ]
+        },
+        "resource_limits": {
+          "count": 31,
+          "lines": [
+            23,
+            24,
+            25,
+            39,
+            63,
+            68,
+            124,
+            125,
+            134,
+            137,
+            141,
+            142
+          ]
+        },
+        "unbounded": {
+          "count": 1,
+          "lines": [
+            583
+          ]
+        },
+        "worker": {
+          "count": 3,
+          "lines": [
+            930,
+            957,
+            1023
+          ]
+        },
+        "retirement": {
+          "count": 8,
+          "lines": [
+            50,
+            549,
+            557,
+            563,
+            585,
+            589,
+            663,
+            666
+          ]
+        },
+        "timeouts": {
+          "count": 7,
+          "lines": [
+            842,
+            846,
+            848,
+            850,
+            853,
+            855,
+            869
+          ]
+        },
+        "unsafe_ffi": {
+          "count": 19,
+          "lines": [
+            245,
+            277,
+            287,
+            298,
+            304,
+            313,
+            318,
+            465,
+            932,
+            938,
+            942,
+            952
+          ]
+        },
+        "panic": {
+          "count": 56,
+          "lines": [
+            357,
+            358,
+            359,
+            361,
+            367,
+            368,
+            369,
+            382,
+            383,
+            384,
+            385,
+            394
+          ]
+        },
+        "files": {
+          "count": 4,
+          "lines": [
+            593,
+            669,
+            671,
+            859
+          ]
+        },
+        "tests": {
+          "count": 11,
+          "lines": [
+            324,
+            328,
+            355,
+            378,
+            455,
+            480,
+            548,
+            1199,
+            1348,
+            1497,
+            1566
+          ]
+        }
+      }
+    }
+  ]
+}
