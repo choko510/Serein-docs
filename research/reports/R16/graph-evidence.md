@@ -35,4 +35,8 @@ See [graph-summary.csv](graph-summary.csv) for hashes. Scope: Cargo metadata res
 - dsrp rustls-webpki 0.103.15 and webpki-roots 1.0.9 in 18/18 metadata; webpki-root-certs 1.0.9 lock-only in all 18. TLS alias family remains blocked pending verified update and runtime trust tests.
 - Serein ctutils 0.4.6 only 6/18 root configurations; Nu ctutils 0.4.8 all 18. dsrp ctutils 0.4.2 appears 18/18 metadata but 6/18 normal/build tree; proves graph kind distinction matters. Nivra ctutils 0.4.4 same distinction.
 - Nu ort-sys 2.0.0-rc.14 in 18/18 normal/build tree; declared license is not an ONNX runtime archive redistribution grant.
-- R16 audit job separate, status in progress at observation. Graph collection is not a clean security result. 
+- R16 audit job completed; see audit-evidence.md.
+
+
+## Audit execution update
+[実行証拠](audit-evidence.md)：16 lock の strict/repo-policy audit を完了（50/47 occurrences）。Serein crypto-bigint と Nivra 2件の除外を実測。初回 deny は CLI エラー、修正版 workflow を別途実行。製品採用ゲートは変更しない。

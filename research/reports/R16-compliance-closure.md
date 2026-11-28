@@ -52,3 +52,7 @@ E06: 研究Actions [run 46168596478](https://github.com/choko510/Serein-docs/act
 ## 第2次追補 — 依存グラフ実証
 [graph receipt](R16/graph-evidence.md) と [全16 lock集計](R16/graph-summary.csv)。全5 graph job success / 5 ZIP SHA-256照合、156 configurations / 468 metadata/tree commands / 0 resolved-only identity。root 142重点行を実解決状態で更新。4 repo旧crypto-bigintは18/18 normal/build tree、Nu新版は18/18、Nivra旧tract-nnefとmemmap2は15/18、YapFast Matrix AGPLはallのみ6/18、x264は18/18。関数到達性と実binaryは未検証。R09の未到達主張を覆すのは依存レベルのみ。旧版の危険な関数が呼ばれるとは断定しない。 
 [Nivra startup marker](https://github.com/vitorhubdev/Nivra/blob/53f89bf4f7e2a64f3d57093ab505716ac163ae37/apps/desktop/src/protect_profiles.rs#L318-L328) を直接取得。startup_enabled()はmarker path取得失敗やexists()の判定失敗をfalseへ縮退、set_startup_enabled()はwrite/removeエラーを無視する。Restore::new(bool)にはUnknownを伝える経路がない。P0候補の静的根拠を強化したが、起動時の全call-site・packet leakは未試験。保存intent journalと明示Offの証明、読み込み失敗時の接続停止をB04へ要求。
+
+
+## Audit execution update
+[実行証拠](R16/audit-evidence.md)：16 lock の strict/repo-policy audit を完了（50/47 occurrences）。Serein crypto-bigint と Nivra 2件の除外を実測。初回 deny は CLI エラー、修正版 workflow を別途実行。製品採用ゲートは変更しない。

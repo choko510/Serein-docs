@@ -32,3 +32,7 @@ Closure protocol: candidate id → fixed source SHA/path+blob → change boundar
 
 ## R16 graph evidence update
 B02/B03: actual normal/build graph 18/18 confirms old/new version. B04 direct startup marker source confirms error collapse; no packet test. B17 ORT source dependency observed, native binary not verified. B22 Matrix appears only all-feature graphs, x264 remains in all YapFast graphs; exclude at compile/package and verify SBOM. B23 graph portion verified (16 lock / 156 configs), audit/deny and artifact closure pending. Nivra tract-nnef and memmap2 old versions in 15/18 normal/build graphs require explicit upgrade or exclusion; leave gate BLOCKED.
+
+
+## Audit execution update
+[実行証拠](audit-evidence.md)：16 lock の strict/repo-policy audit を完了（50/47 occurrences）。Serein crypto-bigint と Nivra 2件の除外を実測。初回 deny は CLI エラー、修正版 workflow を別途実行。製品採用ゲートは変更しない。
