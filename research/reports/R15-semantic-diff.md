@@ -33,6 +33,11 @@
 - dsrpの2 commitは同一テストinitializer変更（API patch本文一致）。patch-id計算・graphによるsupersession確定は別。R04の31 Mod主張を既存証拠としてmatrixへ移し、upstream相当・部分・未確認・除外を区別。
 - R03由来のjitter/画像budget/GPU、R10由来の追加候補の一部は既存ソースレビューを明示し再利用。新規独立比較と混同しない。
 
+### Soundboard固定HEAD追加確認
+初期wire差は現行HEADで部分解消: Nivraは[WireList items envelope・拒否テスト](https://github.com/vitorhubdev/Nivra/blob/53f89bf4f7e2a64f3d57093ab505716ac163ae37/crates/discord-protocol/src/soundboard.rs#L50-L82)に変更済み、Nuも[guild_sounds items envelope](https://github.com/MCShotty/NuSerein/blob/d63ec3b7055b6a122ea4df469e6c6be82c7fa4e3/crates/discord-protocol/src/soundboard.rs#L108-L116)。ただし音量の異常値はNivraが[拒否](https://github.com/vitorhubdev/Nivra/blob/53f89bf4f7e2a64f3d57093ab505716ac163ae37/crates/discord-protocol/src/soundboard.rs#L92-L107)、Nuが[clamp/既定値](https://github.com/MCShotty/NuSerein/blob/d63ec3b7055b6a122ea4df469e6c6be82c7fa4e3/crates/discord-protocol/src/soundboard.rs#L70-L85)と異なり、テスト期待値もNu L227–236とNivra L82–107で異なる。両実装を同等としない。上流R01固定tree file-inventory.csvにsoundboard名のpathは0（同名path 404を補強するが、別名の機能は未精査）。
+
+欠落集計の差: R03 commit-screen-index-a/b のmissing_text_patch合計40に対しR03 PR本文は41と報告。集計粒度/補完の差は未解明、少ない値を全範囲確定値として扱わない。
+
 ## 成果物・証拠
 - [change-groups.csv](R15/change-groups.csv): 契約候補、候補行数、推奨比較先、hook/依存、必要試験。上流への移植行数は未計測。
 - [commit-to-feature.csv](R15/commit-to-feature.csv): 全1196行を元SHA/親/既存台帳へリンク。元台帳のハッシュはGit patch-idではない。
