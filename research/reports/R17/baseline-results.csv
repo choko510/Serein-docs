@@ -99,3 +99,8 @@ dsrp,projecthorizon993/dsrp,f5a8dfec0dfbfd345ad94dac980251783d90ac61,CORE-soak-5
 YapFast,yapfast/yapfast,cfa11e7cad4849dd4b29307ef862ac4216deb6c7,CORE-default,default,inherited-replay,UNSUPPORTED,0,No equivalent reducer CLI established
 YapFast,yapfast/yapfast,cfa11e7cad4849dd4b29307ef862ac4216deb6c7,CORE-wide-channels,wide-channels,inherited-replay,UNSUPPORTED,0,No equivalent reducer CLI established
 YapFast,yapfast/yapfast,cfa11e7cad4849dd4b29307ef862ac4216deb6c7,CORE-soak-5,soak-5,inherited-replay,UNSUPPORTED,0,No equivalent reducer CLI established
+Serein,ViceVerse-cz/Serein,6d1fa13f776545492a0250ca3973c54890d8a286,PREVIEW,offline-preview,advisory-native-preview,PENDING,0,job 141054394729 in_progress; not R08 semantic or device evidence
+NuSerein,MCShotty/NuSerein,d63ec3b7055b6a122ea4df469e6c6be82c7fa4e3,PREVIEW,offline-preview,advisory-native-preview,PENDING,0,job 141056782401 in_progress; retry pinned FFmpeg; first run failed missing libavcodec-serein
+Nivra,vitorhubdev/Nivra,53f89bf4f7e2a64f3d57093ab505716ac163ae37,PREVIEW,offline-preview,advisory-native-preview,PENDING,0,job 141054394692 in_progress; not R08 semantic or device evidence
+dsrp,projecthorizon993/dsrp,f5a8dfec0dfbfd345ad94dac980251783d90ac61,PREVIEW,offline-preview,advisory-native-preview,BLOCKED,0,job 141054394423 failure; E0004 MarkAllServersRead at fixed HEAD
+YapFast,yapfast/yapfast,cfa11e7cad4849dd4b29307ef862ac4216deb6c7,PREVIEW,offline-preview,advisory-native-preview,PENDING,0,job 141054394743 in_progress; not R08 semantic or device evidence

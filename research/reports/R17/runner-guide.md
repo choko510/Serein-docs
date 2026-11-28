@@ -32,3 +32,6 @@ Use [windows-sample.ps1](windows-sample.ps1) against an already running approved
 
 ## Neutral F1 assets
 See [fixture-evidence.md](fixture-evidence.md) and [fixture_f1.py](fixture_f1.py). Python 3, Pillow 12.3.0, ffmpeg/ffprobe with libx264/libopus and DejaVuSans. Generate each lane into fresh output and verify before using. Example python fixture_f1.py small --out fixtures/small; python fixture_f1.py verify --out fixtures/small. Video defaults to 150s (30 warm +120 sample); short smoke not accepted. Native adapter not yet connected. NuSerein preview needs its pinned FFmpeg bundle built by upstream scripts/build-ffmpeg.py; preserve LD_LIBRARY_PATH under isolated execution. First desktop build failure recorded; retry dedicated to NuSerein only.
+
+## Blockers and scope boundary
+Fixed dsrp desktop demo build failure E0004 MarkAllServersRead (job 141054394423): do not patch or silently switch revision in R17. It is a fixed-HEAD baseline build blocker, refer to upstream maintainers separately. NuSerein retry job uses upstream FFmpeg bundle, no reduced feature replacement. Review [hosted evidence](hosted-evidence.md) for latest observed status. Native F1 consumption, real Windows WDDM counters, GPU encoders, voice device underruns and long-soak acceptance remain unverified; do not substitute software preview or neutral file generation.
