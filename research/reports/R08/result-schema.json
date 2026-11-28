@@ -1,1350 +1,2029 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "R08 performance run manifest v1 (proposal)",
-  "description": "One manifest per trial. JSON Schema validates structure; semantic validator must enforce cross-record rules in ci-performance-gates.md. No synthetic example is a measured result.",
-  "type": "object",
-  "additionalProperties": false,
-  "properties": {
-    "schema_version": {
-      "const": "1.0.0"
-    },
-    "run_id": {
-      "type": "string",
-      "minLength": 1
-    },
-    "session_id": {
-      "type": "string",
-      "minLength": 1
-    },
-    "scenario_id": {
-      "pattern": "^S(0[1-9]|1[0-7])$",
-      "type": "string"
-    },
-    "scenario_version": {
-      "type": "string",
-      "minLength": 1
-    },
-    "lane": {
-      "type": "string",
-      "minLength": 1
-    },
-    "arm": {
-      "enum": [
-        "baseline",
-        "candidate",
-        "upstream_old",
-        "fork_old",
-        "upstream_new",
-        "fork_new",
-        "observation"
-      ]
-    },
-    "pair_id": {
-      "type": "string",
-      "minLength": 1
-    },
-    "trial_index": {
-      "type": "integer",
-      "minimum": 0
-    },
-    "warmup": {
-      "type": "boolean"
-    },
-    "status": {
-      "enum": [
-        "completed",
-        "not_run",
-        "unsupported",
-        "invalid",
-        "failed"
-      ]
-    },
-    "reason": {
-      "type": [
-        "string",
-        "null"
-      ]
-    },
-    "started_utc": {
-      "type": [
-        "string",
-        "null"
-      ],
-      "format": "date-time"
-    },
-    "elapsed_seconds": {
-      "type": [
-        "number",
-        "null"
-      ],
-      "minimum": 0
-    },
-    "build": {
+  "title": "R08 trial and aggregate decision contract 1.1",
+  "oneOf": [
+    {
+      "title": "R08 run manifest v1.1 — observation only",
+      "description": "Individual trial; aggregate verdict is separate. Do not promote one observation to PASS.",
       "type": "object",
       "additionalProperties": false,
       "properties": {
-        "repo": {
+        "schema_version": {
+          "const": "1.1.0"
+        },
+        "run_id": {
           "type": "string",
           "minLength": 1
         },
-        "commit": {
-          "type": "string",
-          "pattern": "^[0-9a-f]{40}$"
-        },
-        "binary_sha256": {
-          "anyOf": [
-            {
-              "type": "string",
-              "pattern": "^[0-9a-f]{64}$"
-            },
-            {
-              "type": "null"
-            }
-          ]
-        },
-        "lock_sha256": {
-          "anyOf": [
-            {
-              "type": "string",
-              "pattern": "^[0-9a-f]{64}$"
-            },
-            {
-              "type": "null"
-            }
-          ]
-        },
-        "toolchain": {
+        "session_id": {
           "type": "string",
           "minLength": 1
         },
-        "profile": {
+        "scenario_id": {
+          "pattern": "^S(0[1-9]|1[0-7])$",
+          "type": "string"
+        },
+        "scenario_version": {
           "type": "string",
           "minLength": 1
         },
-        "features": {
-          "type": "array",
-          "items": {
-            "type": "string",
-            "minLength": 1
-          },
-          "uniqueItems": true
-        },
-        "renderer": {
+        "lane": {
           "type": "string",
           "minLength": 1
         },
-        "build_flags": {
-          "type": "array",
-          "items": {
-            "type": "string"
-          }
-        }
-      },
-      "required": [
-        "repo",
-        "commit",
-        "binary_sha256",
-        "lock_sha256",
-        "toolchain",
-        "profile",
-        "features",
-        "renderer",
-        "build_flags"
-      ]
-    },
-    "fixture": {
-      "type": "object",
-      "additionalProperties": false,
-      "properties": {
-        "version": {
-          "type": "string",
-          "minLength": 1
-        },
-        "seed": {
-          "type": "integer"
-        },
-        "manifest_sha256": {
-          "anyOf": [
-            {
-              "type": "string",
-              "pattern": "^[0-9a-f]{64}$"
-            },
-            {
-              "type": "null"
-            }
-          ]
-        },
-        "adapter_sha256": {
-          "anyOf": [
-            {
-              "type": "string",
-              "pattern": "^[0-9a-f]{64}$"
-            },
-            {
-              "type": "null"
-            }
-          ]
-        },
-        "network_mode": {
+        "arm": {
           "enum": [
-            "offline_replay",
-            "isolated_loopback",
-            "approved_observation"
-          ]
-        }
-      },
-      "required": [
-        "version",
-        "seed",
-        "manifest_sha256",
-        "adapter_sha256",
-        "network_mode"
-      ]
-    },
-    "host": {
-      "type": "object",
-      "additionalProperties": false,
-      "properties": {
-        "fingerprint_sha256": {
-          "anyOf": [
-            {
-              "type": "string",
-              "pattern": "^[0-9a-f]{64}$"
-            },
-            {
-              "type": "null"
-            }
+            "baseline",
+            "candidate",
+            "upstream_old",
+            "fork_old",
+            "upstream_new",
+            "fork_new",
+            "observation"
           ]
         },
-        "os": {
+        "pair_id": {
           "type": "string",
           "minLength": 1
         },
-        "os_build": {
-          "type": "string",
-          "minLength": 1
-        },
-        "arch": {
-          "type": "string",
-          "minLength": 1
-        },
-        "cpu": {
-          "type": "string",
-          "minLength": 1
-        },
-        "logical_cpus": {
+        "trial_index": {
           "type": "integer",
-          "minimum": 1
-        },
-        "ram_bytes": {
-          "type": "integer",
-          "minimum": 1
-        },
-        "gpu": {
-          "type": "string",
-          "minLength": 1
-        },
-        "driver": {
-          "type": "string",
-          "minLength": 1
-        },
-        "display": {
-          "type": "string",
-          "minLength": 1
-        },
-        "dpi": {
-          "type": "number",
           "minimum": 0
         },
-        "refresh_hz": {
-          "type": "number",
+        "warmup": {
+          "type": "boolean"
+        },
+        "status": {
+          "enum": [
+            "completed",
+            "not_run",
+            "unsupported",
+            "invalid",
+            "failed"
+          ]
+        },
+        "reason": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "started_utc": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "elapsed_seconds": {
+          "type": [
+            "number",
+            "null"
+          ],
           "minimum": 0
         },
-        "power_plan": {
-          "type": "string",
-          "minLength": 1
-        },
-        "storage": {
-          "type": "string",
-          "minLength": 1
-        },
-        "runner_type": {
-          "enum": [
-            "hosted",
-            "dedicated",
-            "local"
-          ]
-        }
-      },
-      "required": [
-        "fingerprint_sha256",
-        "os",
-        "os_build",
-        "arch",
-        "cpu",
-        "logical_cpus",
-        "ram_bytes",
-        "gpu",
-        "driver",
-        "display",
-        "dpi",
-        "refresh_hz",
-        "power_plan",
-        "storage",
-        "runner_type"
-      ]
-    },
-    "quality": {
-      "type": "object",
-      "additionalProperties": false,
-      "properties": {
-        "requested": {
-          "type": "string",
-          "minLength": 1
-        },
-        "actual": {
-          "type": "string",
-          "minLength": 1
-        },
-        "codec": {
-          "type": "string",
-          "minLength": 1
-        },
-        "renderer": {
-          "type": "string",
-          "minLength": 1
-        },
-        "encoder": {
-          "type": "string",
-          "minLength": 1
-        },
-        "decoder": {
-          "type": "string",
-          "minLength": 1
-        },
-        "fallback": {
-          "type": "boolean"
-        },
-        "equivalent": {
-          "type": "boolean"
-        }
-      },
-      "required": [
-        "requested",
-        "actual",
-        "codec",
-        "renderer",
-        "encoder",
-        "decoder",
-        "fallback",
-        "equivalent"
-      ]
-    },
-    "collector": {
-      "type": "object",
-      "additionalProperties": false,
-      "properties": {
-        "version": {
-          "type": "string",
-          "minLength": 1
-        },
-        "sha256": {
+        "build": {
           "anyOf": [
             {
-              "type": "string",
-              "pattern": "^[0-9a-f]{64}$"
-            },
-            {
-              "type": "null"
-            }
-          ]
-        },
-        "clock": {
-          "type": "string",
-          "minLength": 1
-        },
-        "interval_ms": {
-          "type": "number",
-          "exclusiveMinimum": 0
-        },
-        "coverage": {
-          "type": "number",
-          "minimum": 0,
-          "maximum": 1
-        },
-        "process_scope": {
-          "type": "string",
-          "minLength": 1
-        }
-      },
-      "required": [
-        "version",
-        "sha256",
-        "clock",
-        "interval_ms",
-        "coverage",
-        "process_scope"
-      ]
-    },
-    "metrics": {
-      "type": "array",
-      "items": {
-        "type": "object",
-        "additionalProperties": false,
-        "properties": {
-          "id": {
-            "enum": [
-              "win_pws_bytes",
-              "win_private_bytes",
-              "linux_pss_bytes",
-              "linux_private_bytes",
-              "mac_footprint_bytes",
-              "gpu_dedicated_bytes",
-              "gpu_shared_bytes",
-              "cpu_one_core_pct",
-              "cpu_machine_pct",
-              "frame_interval_ms",
-              "frame_latency_ms",
-              "input_latency_ms",
-              "fps",
-              "audio_drop_count",
-              "audio_latency_ms",
-              "av_skew_ms",
-              "net_rx_bytes",
-              "net_tx_bytes",
-              "disk_read_bytes",
-              "disk_write_bytes",
-              "startup_first_frame_ms",
-              "startup_usable_ms",
-              "startup_sync_ms",
-              "worker_count",
-              "retained_estimate_bytes",
-              "handle_count",
-              "private_resident_slope_bytes_per_hour",
-              "gpu_dedicated_slope_bytes_per_hour",
-              "gpu_shared_slope_bytes_per_hour"
-            ]
-          },
-          "unit": {
-            "enum": [
-              "B",
-              "ms",
-              "percent",
-              "fps",
-              "count",
-              "B/hour"
-            ]
-          },
-          "scope": {
-            "enum": [
-              "target_tree",
-              "target_pid",
-              "target_window",
-              "target_stream",
-              "harness",
-              "system",
-              "internal_estimate"
-            ]
-          },
-          "method": {
-            "type": "string",
-            "minLength": 1
-          },
-          "phase": {
-            "type": "string",
-            "minLength": 1
-          },
-          "statistic": {
-            "enum": [
-              "peak",
-              "steady_median",
-              "post_60s",
-              "post_300s",
-              "p50",
-              "p95",
-              "p99",
-              "mean",
-              "sum",
-              "rate",
-              "slope",
-              "value"
-            ]
-          },
-          "status": {
-            "enum": [
-              "measured",
-              "not_run",
-              "unsupported",
-              "invalid"
-            ]
-          },
-          "value": {
-            "type": [
-              "number",
-              "null"
-            ]
-          },
-          "sample_count": {
-            "type": "integer",
-            "minimum": 0
-          },
-          "reason": {
-            "type": [
-              "string",
-              "null"
-            ]
-          }
-        },
-        "required": [
-          "id",
-          "unit",
-          "scope",
-          "method",
-          "phase",
-          "statistic",
-          "status",
-          "value",
-          "sample_count",
-          "reason"
-        ],
-        "allOf": [
-          {
-            "if": {
+              "type": "object",
+              "additionalProperties": false,
               "properties": {
-                "status": {
-                  "const": "measured"
-                }
-              }
-            },
-            "then": {
-              "properties": {
-                "value": {
-                  "type": "number"
+                "repo": {
+                  "type": "string",
+                  "minLength": 1
                 },
-                "sample_count": {
+                "commit": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{40}$"
+                },
+                "binary_sha256": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "pattern": "^[0-9a-f]{64}$"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "lock_sha256": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "pattern": "^[0-9a-f]{64}$"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "toolchain": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "profile": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "features": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "uniqueItems": true
+                },
+                "renderer": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "build_flags": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              },
+              "required": [
+                "repo",
+                "commit",
+                "binary_sha256",
+                "lock_sha256",
+                "toolchain",
+                "profile",
+                "features",
+                "renderer",
+                "build_flags"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "fixture": {
+          "anyOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "version": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "seed": {
+                  "type": "integer"
+                },
+                "manifest_sha256": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "pattern": "^[0-9a-f]{64}$"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "adapter_sha256": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "pattern": "^[0-9a-f]{64}$"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "network_mode": {
+                  "enum": [
+                    "offline_replay",
+                    "isolated_loopback",
+                    "approved_observation"
+                  ]
+                }
+              },
+              "required": [
+                "version",
+                "seed",
+                "manifest_sha256",
+                "adapter_sha256",
+                "network_mode"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "host": {
+          "anyOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "fingerprint_sha256": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "pattern": "^[0-9a-f]{64}$"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "os": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "os_build": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "arch": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "cpu": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "logical_cpus": {
+                  "type": "integer",
                   "minimum": 1
                 },
-                "reason": {
-                  "type": "null"
-                }
-              }
-            },
-            "else": {
-              "properties": {
-                "value": {
-                  "type": "null"
+                "ram_bytes": {
+                  "type": "integer",
+                  "minimum": 1
                 },
-                "reason": {
+                "gpu": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "driver": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "display": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "dpi": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "refresh_hz": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "power_plan": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "storage": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "runner_type": {
+                  "enum": [
+                    "hosted",
+                    "dedicated",
+                    "local"
+                  ]
+                }
+              },
+              "required": [
+                "fingerprint_sha256",
+                "os",
+                "os_build",
+                "arch",
+                "cpu",
+                "logical_cpus",
+                "ram_bytes",
+                "gpu",
+                "driver",
+                "display",
+                "dpi",
+                "refresh_hz",
+                "power_plan",
+                "storage",
+                "runner_type"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "quality": {
+          "anyOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "requested": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "actual": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "codec": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "renderer": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "encoder": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "decoder": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "fallback": {
+                  "type": "boolean"
+                },
+                "equivalent": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "requested",
+                "actual",
+                "codec",
+                "renderer",
+                "encoder",
+                "decoder",
+                "fallback",
+                "equivalent"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "collector": {
+          "anyOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "version": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "sha256": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "pattern": "^[0-9a-f]{64}$"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "clock": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "interval_ms": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "coverage": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "process_scope": {
                   "type": "string",
                   "minLength": 1
                 }
-              }
+              },
+              "required": [
+                "version",
+                "sha256",
+                "clock",
+                "interval_ms",
+                "coverage",
+                "process_scope"
+              ]
+            },
+            {
+              "type": "null"
             }
-          },
-          {
-            "if": {
-              "properties": {
-                "id": {
-                  "const": "win_pws_bytes"
-                }
+          ]
+        },
+        "metrics": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "enum": [
+                  "win_pws_bytes",
+                  "win_private_bytes",
+                  "linux_pss_bytes",
+                  "linux_private_bytes",
+                  "mac_footprint_bytes",
+                  "gpu_dedicated_bytes",
+                  "gpu_shared_bytes",
+                  "cpu_one_core_pct",
+                  "cpu_machine_pct",
+                  "frame_interval_ms",
+                  "frame_latency_ms",
+                  "input_latency_ms",
+                  "fps",
+                  "audio_drop_count",
+                  "audio_latency_ms",
+                  "av_skew_ms",
+                  "net_rx_bytes",
+                  "net_tx_bytes",
+                  "disk_read_bytes",
+                  "disk_write_bytes",
+                  "startup_first_frame_ms",
+                  "startup_usable_ms",
+                  "startup_sync_ms",
+                  "worker_count",
+                  "retained_estimate_bytes",
+                  "handle_count",
+                  "private_resident_slope_bytes_per_hour",
+                  "gpu_dedicated_slope_bytes_per_hour",
+                  "gpu_shared_slope_bytes_per_hour",
+                  "cpu_seconds",
+                  "video_drop_count",
+                  "video_capture_count",
+                  "video_encode_count",
+                  "video_decode_count",
+                  "video_present_count",
+                  "audio_underrun_count",
+                  "swap_bytes",
+                  "net_wire_rx_bytes",
+                  "net_wire_tx_bytes",
+                  "net_payload_rx_bytes",
+                  "net_payload_tx_bytes",
+                  "disk_logical_read_bytes",
+                  "disk_logical_write_bytes",
+                  "disk_physical_read_bytes",
+                  "disk_physical_write_bytes",
+                  "video_width_px",
+                  "video_height_px",
+                  "video_bitrate_bps",
+                  "ui_callback_ms"
+                ]
+              },
+              "unit": {
+                "enum": [
+                  "B",
+                  "ms",
+                  "percent",
+                  "fps",
+                  "count",
+                  "B/hour",
+                  "s",
+                  "px",
+                  "bit/s"
+                ]
+              },
+              "scope": {
+                "enum": [
+                  "target_tree",
+                  "target_pid",
+                  "target_window",
+                  "target_stream",
+                  "harness",
+                  "system",
+                  "internal_estimate"
+                ]
+              },
+              "method": {
+                "type": "string",
+                "minLength": 1
+              },
+              "phase": {
+                "type": "string",
+                "minLength": 1
+              },
+              "statistic": {
+                "enum": [
+                  "peak",
+                  "steady_median",
+                  "post_60s",
+                  "post_300s",
+                  "p50",
+                  "p95",
+                  "p99",
+                  "mean",
+                  "sum",
+                  "rate",
+                  "slope",
+                  "value"
+                ]
+              },
+              "status": {
+                "enum": [
+                  "measured",
+                  "not_run",
+                  "unsupported",
+                  "invalid"
+                ]
+              },
+              "value": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "sample_count": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "reason": {
+                "type": [
+                  "string",
+                  "null"
+                ]
               }
             },
-            "then": {
-              "properties": {
-                "unit": {
-                  "const": "B"
-                }
-              }
-            }
-          },
-          {
-            "if": {
-              "properties": {
-                "id": {
-                  "const": "win_private_bytes"
-                }
-              }
-            },
-            "then": {
-              "properties": {
-                "unit": {
-                  "const": "B"
-                }
-              }
-            }
-          },
-          {
-            "if": {
-              "properties": {
-                "id": {
-                  "const": "linux_pss_bytes"
-                }
-              }
-            },
-            "then": {
-              "properties": {
-                "unit": {
-                  "const": "B"
-                }
-              }
-            }
-          },
-          {
-            "if": {
-              "properties": {
-                "id": {
-                  "const": "linux_private_bytes"
-                }
-              }
-            },
-            "then": {
-              "properties": {
-                "unit": {
-                  "const": "B"
-                }
-              }
-            }
-          },
-          {
-            "if": {
-              "properties": {
-                "id": {
-                  "const": "mac_footprint_bytes"
-                }
-              }
-            },
-            "then": {
-              "properties": {
-                "unit": {
-                  "const": "B"
-                }
-              }
-            }
-          },
-          {
-            "if": {
-              "properties": {
-                "id": {
-                  "const": "gpu_dedicated_bytes"
-                }
-              }
-            },
-            "then": {
-              "properties": {
-                "unit": {
-                  "const": "B"
-                }
-              }
-            }
-          },
-          {
-            "if": {
-              "properties": {
-                "id": {
-                  "const": "gpu_shared_bytes"
-                }
-              }
-            },
-            "then": {
-              "properties": {
-                "unit": {
-                  "const": "B"
-                }
-              }
-            }
-          },
-          {
-            "if": {
-              "properties": {
-                "id": {
-                  "const": "cpu_one_core_pct"
-                }
-              }
-            },
-            "then": {
-              "properties": {
-                "unit": {
-                  "const": "percent"
-                }
-              }
-            }
-          },
-          {
-            "if": {
-              "properties": {
-                "id": {
-                  "const": "cpu_machine_pct"
-                }
-              }
-            },
-            "then": {
-              "properties": {
-                "unit": {
-                  "const": "percent"
-                }
-              }
-            }
-          },
-          {
-            "if": {
-              "properties": {
-                "id": {
-                  "const": "frame_interval_ms"
-                }
-              }
-            },
-            "then": {
-              "properties": {
-                "unit": {
-                  "const": "ms"
-                }
-              }
-            }
-          },
-          {
-            "if": {
-              "properties": {
-                "id": {
-                  "const": "frame_latency_ms"
-                }
-              }
-            },
-            "then": {
-              "properties": {
-                "unit": {
-                  "const": "ms"
-                }
-              }
-            }
-          },
-          {
-            "if": {
-              "properties": {
-                "id": {
-                  "const": "input_latency_ms"
-                }
-              }
-            },
-            "then": {
-              "properties": {
-                "unit": {
-                  "const": "ms"
-                }
-              }
-            }
-          },
-          {
-            "if": {
-              "properties": {
-                "id": {
-                  "const": "fps"
-                }
-              }
-            },
-            "then": {
-              "properties": {
-                "unit": {
-                  "const": "fps"
-                }
-              }
-            }
-          },
-          {
-            "if": {
-              "properties": {
-                "id": {
-                  "const": "audio_drop_count"
-                }
-              }
-            },
-            "then": {
-              "properties": {
-                "unit": {
-                  "const": "count"
-                }
-              }
-            }
-          },
-          {
-            "if": {
-              "properties": {
-                "id": {
-                  "const": "audio_latency_ms"
-                }
-              }
-            },
-            "then": {
-              "properties": {
-                "unit": {
-                  "const": "ms"
-                }
-              }
-            }
-          },
-          {
-            "if": {
-              "properties": {
-                "id": {
-                  "const": "av_skew_ms"
-                }
-              }
-            },
-            "then": {
-              "properties": {
-                "unit": {
-                  "const": "ms"
-                }
-              }
-            }
-          },
-          {
-            "if": {
-              "properties": {
-                "id": {
-                  "const": "net_rx_bytes"
-                }
-              }
-            },
-            "then": {
-              "properties": {
-                "unit": {
-                  "const": "B"
-                }
-              }
-            }
-          },
-          {
-            "if": {
-              "properties": {
-                "id": {
-                  "const": "net_tx_bytes"
-                }
-              }
-            },
-            "then": {
-              "properties": {
-                "unit": {
-                  "const": "B"
-                }
-              }
-            }
-          },
-          {
-            "if": {
-              "properties": {
-                "id": {
-                  "const": "disk_read_bytes"
-                }
-              }
-            },
-            "then": {
-              "properties": {
-                "unit": {
-                  "const": "B"
-                }
-              }
-            }
-          },
-          {
-            "if": {
-              "properties": {
-                "id": {
-                  "const": "disk_write_bytes"
-                }
-              }
-            },
-            "then": {
-              "properties": {
-                "unit": {
-                  "const": "B"
-                }
-              }
-            }
-          },
-          {
-            "if": {
-              "properties": {
-                "id": {
-                  "const": "startup_first_frame_ms"
-                }
-              }
-            },
-            "then": {
-              "properties": {
-                "unit": {
-                  "const": "ms"
-                }
-              }
-            }
-          },
-          {
-            "if": {
-              "properties": {
-                "id": {
-                  "const": "startup_usable_ms"
-                }
-              }
-            },
-            "then": {
-              "properties": {
-                "unit": {
-                  "const": "ms"
-                }
-              }
-            }
-          },
-          {
-            "if": {
-              "properties": {
-                "id": {
-                  "const": "startup_sync_ms"
-                }
-              }
-            },
-            "then": {
-              "properties": {
-                "unit": {
-                  "const": "ms"
-                }
-              }
-            }
-          },
-          {
-            "if": {
-              "properties": {
-                "id": {
-                  "const": "worker_count"
-                }
-              }
-            },
-            "then": {
-              "properties": {
-                "unit": {
-                  "const": "count"
-                }
-              }
-            }
-          },
-          {
-            "if": {
-              "properties": {
-                "id": {
-                  "const": "retained_estimate_bytes"
-                }
-              }
-            },
-            "then": {
-              "properties": {
-                "unit": {
-                  "const": "B"
-                }
-              }
-            }
-          },
-          {
-            "if": {
-              "properties": {
-                "id": {
-                  "const": "handle_count"
-                }
-              }
-            },
-            "then": {
-              "properties": {
-                "unit": {
-                  "const": "count"
-                }
-              }
-            }
-          },
-          {
-            "if": {
-              "properties": {
-                "id": {
-                  "enum": [
-                    "private_resident_slope_bytes_per_hour",
-                    "gpu_dedicated_slope_bytes_per_hour",
-                    "gpu_shared_slope_bytes_per_hour"
-                  ]
-                }
-              }
-            },
-            "then": {
-              "properties": {
-                "unit": {
-                  "const": "B/hour"
+            "required": [
+              "id",
+              "unit",
+              "scope",
+              "method",
+              "phase",
+              "statistic",
+              "status",
+              "value",
+              "sample_count",
+              "reason"
+            ],
+            "allOf": [
+              {
+                "if": {
+                  "properties": {
+                    "status": {
+                      "const": "measured"
+                    }
+                  }
                 },
-                "statistic": {
-                  "const": "slope"
+                "then": {
+                  "properties": {
+                    "value": {
+                      "type": "number"
+                    },
+                    "sample_count": {
+                      "minimum": 1
+                    },
+                    "reason": {
+                      "type": "null"
+                    }
+                  }
+                },
+                "else": {
+                  "properties": {
+                    "value": {
+                      "type": "null"
+                    },
+                    "reason": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "id": {
+                      "const": "win_pws_bytes"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "unit": {
+                      "const": "B"
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "id": {
+                      "const": "win_private_bytes"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "unit": {
+                      "const": "B"
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "id": {
+                      "const": "linux_pss_bytes"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "unit": {
+                      "const": "B"
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "id": {
+                      "const": "linux_private_bytes"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "unit": {
+                      "const": "B"
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "id": {
+                      "const": "mac_footprint_bytes"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "unit": {
+                      "const": "B"
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "id": {
+                      "const": "gpu_dedicated_bytes"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "unit": {
+                      "const": "B"
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "id": {
+                      "const": "gpu_shared_bytes"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "unit": {
+                      "const": "B"
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "id": {
+                      "const": "cpu_one_core_pct"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "unit": {
+                      "const": "percent"
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "id": {
+                      "const": "cpu_machine_pct"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "unit": {
+                      "const": "percent"
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "id": {
+                      "const": "frame_interval_ms"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "unit": {
+                      "const": "ms"
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "id": {
+                      "const": "frame_latency_ms"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "unit": {
+                      "const": "ms"
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "id": {
+                      "const": "input_latency_ms"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "unit": {
+                      "const": "ms"
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "id": {
+                      "const": "fps"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "unit": {
+                      "const": "fps"
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "id": {
+                      "const": "audio_drop_count"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "unit": {
+                      "const": "count"
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "id": {
+                      "const": "audio_latency_ms"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "unit": {
+                      "const": "ms"
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "id": {
+                      "const": "av_skew_ms"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "unit": {
+                      "const": "ms"
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "id": {
+                      "const": "net_rx_bytes"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "unit": {
+                      "const": "B"
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "id": {
+                      "const": "net_tx_bytes"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "unit": {
+                      "const": "B"
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "id": {
+                      "const": "disk_read_bytes"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "unit": {
+                      "const": "B"
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "id": {
+                      "const": "disk_write_bytes"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "unit": {
+                      "const": "B"
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "id": {
+                      "const": "startup_first_frame_ms"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "unit": {
+                      "const": "ms"
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "id": {
+                      "const": "startup_usable_ms"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "unit": {
+                      "const": "ms"
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "id": {
+                      "const": "startup_sync_ms"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "unit": {
+                      "const": "ms"
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "id": {
+                      "const": "worker_count"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "unit": {
+                      "const": "count"
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "id": {
+                      "const": "retained_estimate_bytes"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "unit": {
+                      "const": "B"
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "id": {
+                      "const": "handle_count"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "unit": {
+                      "const": "count"
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "id": {
+                      "enum": [
+                        "private_resident_slope_bytes_per_hour",
+                        "gpu_dedicated_slope_bytes_per_hour",
+                        "gpu_shared_slope_bytes_per_hour"
+                      ]
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "unit": {
+                      "const": "B/hour"
+                    },
+                    "statistic": {
+                      "const": "slope"
+                    }
+                  }
+                },
+                "else": {
+                  "properties": {
+                    "value": {
+                      "minimum": 0
+                    },
+                    "statistic": {
+                      "not": {
+                        "const": "slope"
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "id": {
+                      "const": "cpu_seconds"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "unit": {
+                      "const": "s"
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "id": {
+                      "const": "video_drop_count"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "unit": {
+                      "const": "count"
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "id": {
+                      "const": "video_capture_count"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "unit": {
+                      "const": "count"
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "id": {
+                      "const": "video_encode_count"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "unit": {
+                      "const": "count"
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "id": {
+                      "const": "video_decode_count"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "unit": {
+                      "const": "count"
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "id": {
+                      "const": "video_present_count"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "unit": {
+                      "const": "count"
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "id": {
+                      "const": "audio_underrun_count"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "unit": {
+                      "const": "count"
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "id": {
+                      "const": "swap_bytes"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "unit": {
+                      "const": "B"
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "id": {
+                      "const": "net_wire_rx_bytes"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "unit": {
+                      "const": "B"
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "id": {
+                      "const": "net_wire_tx_bytes"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "unit": {
+                      "const": "B"
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "id": {
+                      "const": "net_payload_rx_bytes"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "unit": {
+                      "const": "B"
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "id": {
+                      "const": "net_payload_tx_bytes"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "unit": {
+                      "const": "B"
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "id": {
+                      "const": "disk_logical_read_bytes"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "unit": {
+                      "const": "B"
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "id": {
+                      "const": "disk_logical_write_bytes"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "unit": {
+                      "const": "B"
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "id": {
+                      "const": "disk_physical_read_bytes"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "unit": {
+                      "const": "B"
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "id": {
+                      "const": "disk_physical_write_bytes"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "unit": {
+                      "const": "B"
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "id": {
+                      "const": "video_width_px"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "unit": {
+                      "const": "px"
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "id": {
+                      "const": "video_height_px"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "unit": {
+                      "const": "px"
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "id": {
+                      "const": "video_bitrate_bps"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "unit": {
+                      "const": "bit/s"
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "id": {
+                      "const": "ui_callback_ms"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "unit": {
+                      "const": "ms"
+                    }
+                  }
                 }
               }
+            ]
+          }
+        },
+        "assertions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "status": {
+                "enum": [
+                  "pass",
+                  "fail",
+                  "not_run",
+                  "unsupported"
+                ]
+              },
+              "detail": {
+                "type": "string",
+                "minLength": 1
+              }
             },
-            "else": {
-              "properties": {
-                "value": {
-                  "minimum": 0
-                },
-                "statistic": {
-                  "not": {
-                    "const": "slope"
+            "required": [
+              "id",
+              "status",
+              "detail"
+            ]
+          }
+        },
+        "artifacts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "path": {
+                "type": "string",
+                "minLength": 1
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "bytes": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "path",
+              "sha256",
+              "bytes"
+            ]
+          }
+        },
+        "kind": {
+          "const": "trial"
+        }
+      },
+      "required": [
+        "schema_version",
+        "run_id",
+        "session_id",
+        "scenario_id",
+        "scenario_version",
+        "lane",
+        "arm",
+        "pair_id",
+        "trial_index",
+        "warmup",
+        "status",
+        "reason",
+        "started_utc",
+        "elapsed_seconds",
+        "build",
+        "fixture",
+        "host",
+        "quality",
+        "collector",
+        "metrics",
+        "assertions",
+        "artifacts",
+        "kind"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "completed"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "reason": {
+                "type": "null"
+              },
+              "started_utc": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "elapsed_seconds": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "metrics": {
+                "minItems": 1
+              },
+              "assertions": {
+                "minItems": 1
+              },
+              "artifacts": {
+                "minItems": 1
+              },
+              "build": {
+                "type": "object"
+              },
+              "fixture": {
+                "type": "object"
+              },
+              "host": {
+                "type": "object"
+              },
+              "quality": {
+                "type": "object"
+              },
+              "collector": {
+                "type": "object",
+                "properties": {
+                  "coverage": {
+                    "minimum": 0.95
+                  }
+                }
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "reason": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "enum": [
+                  "not_run",
+                  "unsupported"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "started_utc": {
+                "type": "null"
+              },
+              "elapsed_seconds": {
+                "type": "null"
+              },
+              "metrics": {
+                "items": {
+                  "properties": {
+                    "status": {
+                      "enum": [
+                        "not_run",
+                        "unsupported"
+                      ]
+                    }
                   }
                 }
               }
             }
           }
-        ]
-      }
-    },
-    "assertions": {
-      "type": "array",
-      "items": {
-        "type": "object",
-        "additionalProperties": false,
-        "properties": {
-          "id": {
-            "type": "string",
-            "minLength": 1
-          },
-          "status": {
-            "enum": [
-              "pass",
-              "fail",
-              "not_run",
-              "unsupported"
-            ]
-          },
-          "detail": {
-            "type": "string",
-            "minLength": 1
-          }
         },
-        "required": [
-          "id",
-          "status",
-          "detail"
-        ]
-      }
-    },
-    "artifacts": {
-      "type": "array",
-      "items": {
-        "type": "object",
-        "additionalProperties": false,
-        "properties": {
-          "path": {
-            "type": "string",
-            "minLength": 1
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "completed"
+              }
+            }
           },
-          "sha256": {
-            "type": "string",
-            "pattern": "^[0-9a-f]{64}$"
-          },
-          "bytes": {
-            "type": "integer",
-            "minimum": 0
+          "then": {
+            "properties": {
+              "build": {
+                "properties": {
+                  "binary_sha256": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$"
+                  },
+                  "lock_sha256": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$"
+                  }
+                },
+                "type": "object"
+              },
+              "fixture": {
+                "properties": {
+                  "manifest_sha256": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$"
+                  },
+                  "adapter_sha256": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$"
+                  }
+                },
+                "type": "object"
+              },
+              "host": {
+                "properties": {
+                  "fingerprint_sha256": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$"
+                  }
+                },
+                "type": "object"
+              },
+              "collector": {
+                "properties": {
+                  "sha256": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$"
+                  }
+                },
+                "type": "object"
+              }
+            }
           }
-        },
-        "required": [
-          "path",
-          "sha256",
-          "bytes"
-        ]
-      }
+        }
+      ]
     },
-    "gate": {
+    {
       "type": "object",
       "additionalProperties": false,
       "properties": {
+        "kind": {
+          "const": "decision"
+        },
+        "schema_version": {
+          "const": "1.1.0"
+        },
+        "decision_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "policy_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "fixture_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "host_fingerprint_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "scenario_id": {
+          "pattern": "^S(0[1-9]|1[0-7])$",
+          "type": "string"
+        },
+        "lane": {
+          "type": "string",
+          "minLength": 1
+        },
+        "trial_sha256": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "uniqueItems": true,
+          "minItems": 2
+        },
+        "valid_pairs": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "noise_qualified": {
+          "type": "boolean"
+        },
+        "functional_assertions": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "status": {
+                "enum": [
+                  "pass",
+                  "fail",
+                  "inconclusive"
+                ]
+              }
+            },
+            "required": [
+              "id",
+              "status"
+            ]
+          }
+        },
+        "metrics": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "enum": [
+                  "win_pws_bytes",
+                  "win_private_bytes",
+                  "linux_pss_bytes",
+                  "linux_private_bytes",
+                  "mac_footprint_bytes",
+                  "gpu_dedicated_bytes",
+                  "gpu_shared_bytes",
+                  "cpu_one_core_pct",
+                  "cpu_machine_pct",
+                  "frame_interval_ms",
+                  "frame_latency_ms",
+                  "input_latency_ms",
+                  "fps",
+                  "audio_drop_count",
+                  "audio_latency_ms",
+                  "av_skew_ms",
+                  "net_rx_bytes",
+                  "net_tx_bytes",
+                  "disk_read_bytes",
+                  "disk_write_bytes",
+                  "startup_first_frame_ms",
+                  "startup_usable_ms",
+                  "startup_sync_ms",
+                  "worker_count",
+                  "retained_estimate_bytes",
+                  "handle_count",
+                  "private_resident_slope_bytes_per_hour",
+                  "gpu_dedicated_slope_bytes_per_hour",
+                  "gpu_shared_slope_bytes_per_hour",
+                  "cpu_seconds",
+                  "video_drop_count",
+                  "video_capture_count",
+                  "video_encode_count",
+                  "video_decode_count",
+                  "video_present_count",
+                  "audio_underrun_count",
+                  "swap_bytes",
+                  "net_wire_rx_bytes",
+                  "net_wire_tx_bytes",
+                  "net_payload_rx_bytes",
+                  "net_payload_tx_bytes",
+                  "disk_logical_read_bytes",
+                  "disk_logical_write_bytes",
+                  "disk_physical_read_bytes",
+                  "disk_physical_write_bytes",
+                  "video_width_px",
+                  "video_height_px",
+                  "video_bitrate_bps",
+                  "ui_callback_ms"
+                ]
+              },
+              "phase": {
+                "type": "string",
+                "minLength": 1
+              },
+              "statistic": {
+                "enum": [
+                  "peak",
+                  "steady_median",
+                  "post_60s",
+                  "post_300s",
+                  "p50",
+                  "p95",
+                  "p99",
+                  "mean",
+                  "sum",
+                  "rate",
+                  "slope",
+                  "value"
+                ]
+              },
+              "unit": {
+                "enum": [
+                  "B",
+                  "ms",
+                  "percent",
+                  "fps",
+                  "count",
+                  "B/hour",
+                  "s",
+                  "px",
+                  "bit/s"
+                ]
+              },
+              "required": {
+                "type": "boolean"
+              },
+              "baseline_median": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "delta": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "ci_low": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "ci_high": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "threshold": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "status": {
+                "enum": [
+                  "pass",
+                  "fail",
+                  "inconclusive",
+                  "advisory",
+                  "unsupported"
+                ]
+              },
+              "reason": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "id",
+              "phase",
+              "statistic",
+              "unit",
+              "required",
+              "baseline_median",
+              "delta",
+              "ci_low",
+              "ci_high",
+              "threshold",
+              "status",
+              "reason"
+            ]
+          }
+        },
         "verdict": {
           "enum": [
             "pass",
             "fail",
             "inconclusive",
             "advisory",
-            "not_evaluated"
+            "not_evaluated",
+            "waived_regression"
           ]
         },
-        "policy_sha256": {
-          "type": "string",
-          "pattern": "^[0-9a-f]{64}$"
-        },
-        "baseline_sha256": {
+        "exception": {
           "anyOf": [
             {
-              "type": "string",
-              "pattern": "^[0-9a-f]{64}$"
+              "type": "null"
             },
             {
-              "type": "null"
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "approval_sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "expires_utc": {
+                  "type": "string",
+                  "format": "date-time"
+                }
+              },
+              "required": [
+                "id",
+                "approval_sha256",
+                "expires_utc"
+              ]
             }
           ]
         },
-        "exception_id": {
-          "type": [
-            "string",
-            "null"
-          ]
-        },
-        "detail": {
+        "reason": {
           "type": "string",
           "minLength": 1
         }
       },
       "required": [
-        "verdict",
+        "kind",
+        "schema_version",
+        "decision_id",
         "policy_sha256",
-        "baseline_sha256",
-        "exception_id",
-        "detail"
-      ]
-    }
-  },
-  "required": [
-    "schema_version",
-    "run_id",
-    "session_id",
-    "scenario_id",
-    "scenario_version",
-    "lane",
-    "arm",
-    "pair_id",
-    "trial_index",
-    "warmup",
-    "status",
-    "reason",
-    "started_utc",
-    "elapsed_seconds",
-    "build",
-    "fixture",
-    "host",
-    "quality",
-    "collector",
-    "metrics",
-    "assertions",
-    "artifacts",
-    "gate"
-  ],
-  "allOf": [
-    {
-      "if": {
-        "properties": {
-          "status": {
-            "const": "completed"
-          }
-        }
-      },
-      "then": {
-        "properties": {
-          "reason": {
-            "type": "null"
-          },
-          "started_utc": {
-            "type": "string",
-            "format": "date-time"
-          },
-          "elapsed_seconds": {
-            "type": "number",
-            "exclusiveMinimum": 0
-          },
-          "metrics": {
-            "minItems": 1
-          },
-          "assertions": {
-            "minItems": 1
-          },
-          "artifacts": {
-            "minItems": 1
-          }
-        }
-      },
-      "else": {
-        "properties": {
-          "reason": {
-            "type": "string",
-            "minLength": 1
-          }
-        }
-      }
-    },
-    {
-      "if": {
-        "properties": {
-          "status": {
-            "enum": [
-              "not_run",
-              "unsupported",
-              "invalid"
-            ]
-          }
-        }
-      },
-      "then": {
-        "properties": {
-          "gate": {
-            "properties": {
-              "verdict": {
-                "enum": [
-                  "inconclusive",
-                  "not_evaluated"
-                ]
-              }
-            }
-          }
-        }
-      }
-    },
-    {
-      "if": {
-        "properties": {
-          "status": {
-            "const": "failed"
-          }
-        }
-      },
-      "then": {
-        "properties": {
-          "gate": {
-            "properties": {
-              "verdict": {
-                "const": "fail"
-              }
-            }
-          }
-        }
-      }
-    },
-    {
-      "if": {
-        "properties": {
-          "gate": {
+        "fixture_sha256",
+        "host_fingerprint_sha256",
+        "scenario_id",
+        "lane",
+        "trial_sha256",
+        "valid_pairs",
+        "noise_qualified",
+        "functional_assertions",
+        "metrics",
+        "verdict",
+        "exception",
+        "reason"
+      ],
+      "allOf": [
+        {
+          "if": {
             "properties": {
               "verdict": {
                 "const": "pass"
               }
             }
-          }
-        }
-      },
-      "then": {
-        "properties": {
-          "status": {
-            "const": "completed"
           },
-          "warmup": {
-            "const": false
-          },
-          "quality": {
+          "then": {
             "properties": {
-              "equivalent": {
+              "noise_qualified": {
                 "const": true
+              },
+              "valid_pairs": {
+                "minimum": 10
+              },
+              "exception": {
+                "type": "null"
+              },
+              "functional_assertions": {
+                "items": {
+                  "properties": {
+                    "status": {
+                      "const": "pass"
+                    }
+                  }
+                }
+              },
+              "metrics": {
+                "items": {
+                  "if": {
+                    "properties": {
+                      "required": {
+                        "const": true
+                      }
+                    }
+                  },
+                  "then": {
+                    "properties": {
+                      "status": {
+                        "const": "pass"
+                      },
+                      "baseline_median": {
+                        "type": "number"
+                      },
+                      "delta": {
+                        "type": "number"
+                      },
+                      "ci_low": {
+                        "type": "number"
+                      },
+                      "ci_high": {
+                        "type": "number"
+                      },
+                      "threshold": {
+                        "type": "number",
+                        "minimum": 0
+                      }
+                    }
+                  },
+                  "else": {
+                    "properties": {
+                      "status": {
+                        "enum": [
+                          "pass",
+                          "advisory",
+                          "unsupported"
+                        ]
+                      }
+                    }
+                  }
+                }
               }
             }
-          },
-          "collector": {
+          }
+        },
+        {
+          "if": {
             "properties": {
-              "coverage": {
-                "minimum": 0.95
+              "verdict": {
+                "const": "waived_regression"
               }
             }
           },
-          "assertions": {
-            "items": {
-              "properties": {
-                "status": {
-                  "const": "pass"
+          "then": {
+            "properties": {
+              "exception": {
+                "type": "object"
+              },
+              "functional_assertions": {
+                "items": {
+                  "properties": {
+                    "status": {
+                      "const": "pass"
+                    }
+                  }
+                }
+              },
+              "metrics": {
+                "contains": {
+                  "properties": {
+                    "status": {
+                      "const": "fail"
+                    }
+                  }
                 }
               }
             }
           }
         }
-      }
-    },
-    {
-      "if": {
-        "properties": {
-          "status": {
-            "enum": [
-              "not_run",
-              "unsupported"
-            ]
-          }
-        }
-      },
-      "then": {
-        "properties": {
-          "started_utc": {
-            "type": "null"
-          },
-          "elapsed_seconds": {
-            "type": "null"
-          },
-          "metrics": {
-            "items": {
-              "properties": {
-                "status": {
-                  "enum": [
-                    "not_run",
-                    "unsupported"
-                  ]
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    {
-      "if": {
-        "properties": {
-          "status": {
-            "const": "completed"
-          }
-        }
-      },
-      "then": {
-        "properties": {
-          "build": {
-            "properties": {
-              "binary_sha256": {
-                "type": "string",
-                "pattern": "^[0-9a-f]{64}$"
-              },
-              "lock_sha256": {
-                "type": "string",
-                "pattern": "^[0-9a-f]{64}$"
-              }
-            }
-          },
-          "fixture": {
-            "properties": {
-              "manifest_sha256": {
-                "type": "string",
-                "pattern": "^[0-9a-f]{64}$"
-              },
-              "adapter_sha256": {
-                "type": "string",
-                "pattern": "^[0-9a-f]{64}$"
-              }
-            }
-          },
-          "host": {
-            "properties": {
-              "fingerprint_sha256": {
-                "type": "string",
-                "pattern": "^[0-9a-f]{64}$"
-              }
-            }
-          },
-          "collector": {
-            "properties": {
-              "sha256": {
-                "type": "string",
-                "pattern": "^[0-9a-f]{64}$"
-              }
-            }
-          }
-        }
-      }
+      ]
     }
   ]
 }

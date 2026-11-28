@@ -59,3 +59,6 @@ YapFast公開値の CPU 0.015% は全24 logical CPU を100%とするため、同
 
 ## 採否案・引継ぎ
 A: 外部 bench runner/fixture/collectors、固定比較契約を採用候補。B: 不可欠な offline injection・ready/frame markers の薄い test-only hook を候補。C/D: 測定だけを目的に stateやUIを全面変更する案は reject。hook は upstream SDK を優先、無効時の本番挙動同一を確認、上流に同等機能が入れば削除。独立 harness は製品から資格情報を受け取らず、fixture-only loopback、ログは合成IDと集計値のみ、artifact hash・ライセンス帰属を管理する。R06/R09レビュー、R07四点比較、R11/R12統合と承認済ADRまでは確定しない。24h native実行、外部 clientの同等fixture対応、runner整備と初回baseline取得が残る。
+
+## Second pass (2026-11-28)
+[Deep source and exact-HEAD CI audit](R08/deep-audit.md), [acceptance contract](R08/acceptance-contract.md), [synthetic test evidence](R08/contract-test-evidence.json). All six HEADs unchanged. R08 adds no client implementation. Corrections to earlier matrix: Nivra has a Windows comparison script (commit, not resident), YapFast scroll/voice measurements are not all-process by default, and NuSerein exact-head CI cancelled. The total tree count is 14,071 entries, not 12,175. Historical docs/CI are not R08 app measurements. New decision schema separates individual trial from aggregate gate; consult the acceptance contract for precedence over older examples.

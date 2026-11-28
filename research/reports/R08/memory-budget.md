@@ -27,3 +27,6 @@
 
 ## Phase 1 adoption conditions
 初回5–10 runs per laneで現状を測定し、50/100/200 MBは達成率としてreport-only。達成不能ならprofilerでhotspotsを特定しA/B案を比較、CPU renderer/全面改造はR07の追従性とIME等の同等性を先に検証。baselineが安定しADR承認後にhard capへ昇格。hardware/feature profile/metric変更を理由に数字を横滑りさせない。
+
+## Second-pass feasibility / release interpretation
+Idle 30 MB stretch is not a promise. A 1080p60 frame pipeline with three RGBA staging and three NV12 buffers would require 34,214,400 B of pixel storage before allocator/driver overhead, and the location (CPU/GPU/shared) changes attribution. 4K60 equivalent 136,857,600 B. These are arithmetic bounds for the hypothetical six buffers, not measurements. Core replay estimates cannot be counted as OS private resident. Use a resource ledger for cache category ownership, active surface/frame counts, codec/backend and worker lifetime. Explicit full-feature profile includes any always-on diagnostics/extensions; optional disabled profile must not substitute for full. Commit and GPU budgets remain independent and provisional. S15 use same pre/post phase and verify 10 cycles without accumulating workers. S17 compare per-cycle release checkpoints after first hour using Theil–Sen slope in bytes/hour, with raw times and endpoints; do not estimate 24h slope from 5-second replay.
