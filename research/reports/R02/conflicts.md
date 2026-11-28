@@ -4238,20 +4238,20 @@ c75717c918004da741dce6de36c678aa1c60cbfb	1	build(flatpak): bump GNOME runtime to
 044c1b34d1a68d9e9090f9f39e8d2f0c5c2cece4	1	fix(nix): keep bundled libopus symbols local to the executable (#712)	scanned	1	1	0	0	fe5d01fd96db731d
 0164e129b174a9b464a82eff908f516508eca4c8	1	fix(voice): keep the camera preview alive and turn call errors into toasts	scanned	8	8	0	0	ade2eede8753082a
 e2788f2cc588277f8b5437b2d7e96d304550d252	1	fix(tray): exit on system close while hidden and quit on Ctrl+Q	scanned	3	3	0	0	e3d56685b7df992a
-825e8cfd9ab8b3b03b374c9e6fede8dd575f859c	1	fix(ui): redraw toasts as compact neutral cards	pending					
-2465d9d397b68d46a8cb725d09f02b2f45558347	1	test: prune low-signal tests and document test policy	pending					
-3d56e5fb696503f477ac1f2976046611890a8900	1	fix(badges): space detail cards and fill gaming badge progress	pending					
-c2842aa762ca633e0ed4ba986c460a59ce6435fe	1	ci(release): build nightly releases every day	pending					
-18e557ef710840e22f8ddf5d38f1d6065a9de5a5	1	fix(locale): ru (#737)	pending					
-27d13efbc090db23e83e69387f8c3e66ea0a4a92	1	fix(ui): soften themed borders at fractional scale (#738)	pending					
-38e46b8f5ec694002ef515fbc2d8dc69297e4f5f	1	fix(ui): fill count badges and LIVE pills with Discord's badge red (#704)	pending					
-4af4624820858a66580626a6d4b2a95664e52634	1	ci(release): skip scheduled nightlies when HEAD is already released	pending					
-ecc28458b9fbb1f062ae59efed1e84ebf03342c3	1	Fix/member list return visit (#762)	pending					
-ecea65618d787a69393adf6e63e4fb0c8ac13267	1	fix(voice): wait for encoder teardown before exit and release the instance socket (#758)	pending					
-b7e59b7d17c0f5f01afdf875708dfe58f8b6e0c6	1	feat(chat): shift-click a member to mention them (#756)	pending					
-c4949e847722a9d55e65e4b5342aec8e820f00c6	1	fix(desktop): accept CDN content length differing from attachment metadata (#744)	pending					
-1b4733e639a0bb54af315284be22c3a10fe610a4	1	fix(channel-permissions): allow search interaction and channel-level overwrite editing (#748)	pending					
-f46e820aeafb1d27683c797c13353267181284b0	1	fix(tray): close the window when a hide is not confirmed (#717)	pending					
+825e8cfd9ab8b3b03b374c9e6fede8dd575f859c	1	fix(ui): redraw toasts as compact neutral cards	scanned	7	4	3	0	
+2465d9d397b68d46a8cb725d09f02b2f45558347	1	test: prune low-signal tests and document test policy	scanned	85	85	0	0	eef9bde577122860
+3d56e5fb696503f477ac1f2976046611890a8900	1	fix(badges): space detail cards and fill gaming badge progress	scanned	3	3	0	0	23a796be10d74d35
+c2842aa762ca633e0ed4ba986c460a59ce6435fe	1	ci(release): build nightly releases every day	scanned	2	2	0	0	bcf583293c7c83af
+18e557ef710840e22f8ddf5d38f1d6065a9de5a5	1	fix(locale): ru (#737)	scanned	1	1	0	0	cd755ef3c5645af3
+27d13efbc090db23e83e69387f8c3e66ea0a4a92	1	fix(ui): soften themed borders at fractional scale (#738)	scanned	9	3	6	0	
+38e46b8f5ec694002ef515fbc2d8dc69297e4f5f	1	fix(ui): fill count badges and LIVE pills with Discord's badge red (#704)	scanned	5	5	0	0	00b4c30115e27501
+4af4624820858a66580626a6d4b2a95664e52634	1	ci(release): skip scheduled nightlies when HEAD is already released	scanned	1	1	0	0	455bcfc11b3c100b
+ecc28458b9fbb1f062ae59efed1e84ebf03342c3	1	Fix/member list return visit (#762)	scanned	3	3	0	0	db101b12adeda99a
+ecea65618d787a69393adf6e63e4fb0c8ac13267	1	fix(voice): wait for encoder teardown before exit and release the instance socket (#758)	scanned	9	9	0	0	a11bd3b3dcb687c3
+b7e59b7d17c0f5f01afdf875708dfe58f8b6e0c6	1	feat(chat): shift-click a member to mention them (#756)	scanned	1	1	0	0	3fbab41179c016c1
+c4949e847722a9d55e65e4b5342aec8e820f00c6	1	fix(desktop): accept CDN content length differing from attachment metadata (#744)	scanned	1	1	0	0	053d113f6d2be598
+1b4733e639a0bb54af315284be22c3a10fe610a4	1	fix(channel-permissions): allow search interaction and channel-level overwrite editing (#748)	scanned	3	3	0	0	bbe9b7d99aa409c1
+f46e820aeafb1d27683c797c13353267181284b0	1	fix(tray): close the window when a hide is not confirmed (#717)	scanned	3	3	0	0	40986ac36db9f397
 6efa230aaa1e326184f58596865dce3dfbdb9ee0	1	fix(ui): persist collapsed message requests across restarts (#752)	pending					
 b95db5cd34a21fcb55d2c18f8044438a4d82794b	1	fix(ui): render message attachments above link previews and embeds (#746)	pending					
 905e9ba916f1f5d556a7b560b4f1fb52fe2bad0e	1	fix(audio): share compatible output selection for notification sounds (#745)	pending					
