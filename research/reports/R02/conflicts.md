@@ -4476,20 +4476,20 @@ ebdbf4ac50001bf6f6e509a41e4846faae2b8304	1	fix(attachments): star an animated we
 e2523b176844c736d05b36b5591d087654a4e66c	1	fix(video): accept WebM attachments on Linux (#1074)	scanned	3	2	1	0	
 276fd9eb3e839bf562466555547048d3115053f6	1	docs: state the pins result slot's 256 KiB budget (#1102)	scanned	1	1	0	0	22a7fdfab4a66d8d
 4faf0af0c89f85e307dff66d64ab192982c3fc6d	1	fix(voice): keep the active AirPods output format on macOS (#1104)	scanned	2	2	0	0	4eae3268219d0e69
-ab3d9c270f55e7371e08386917b83ba2454d0713	1	fix(packaging): avoid build-host version floors in Arch dependencies (#1106)	pending					
-475315fc21d73c8b09d273f850f63dacabcedd7d	1	fix(composer): preserve draft undo checkpoints (#1108)	pending					
-3f7da1d481b8973c48f1b5b231072c96d33b2f7d	1	feat(ui): add friends to existing group DMs (#1100)	pending					
-62b5ea145f25123263bb5d4a5fc37beba5907608	1	feat(timeline): show server tags beside message authors (#1073)	pending					
-d98f16fa01bb277b59b57afb627de7899056f522	1	feat(ui): toggle spoilers on staged attachments (#1096)	pending					
-8b2c993b9b6a504926c0048a7d2ddc74869489de	1	fix(extensions): list the active call first in the plugin voice roster	pending					
-16b235feb309d6cf6071d19dfd939ea9af18b73f	1	perf(video): present attachment, stream and camera frames without a ui pass (#1113)	pending					
-1b104a7d111150591e2eb3504cb8060384903d56	1	feat(search): add calendar date filters (#1125)	pending					
-9449ce405dbd5f743b542b1e82e39735b3085a81	1	fix(voice): stop AMD's Windows encoder from padding and IDR-bursting screen shares (#1116)	pending					
-a2f4344aafbee2af07c32289122dfbfe096ef17b	1	fix(clipboard): paste delivered text instead of a stale arboard image (#1120)	pending					
-4ab001dde92df18dbe064c2779e28b45b45b3070	1	fix(gateway,extensions): decode GUILD_CREATE with gateway limit and raise theme cap to 120 (#1118)	pending					
-cd87f150295e42f157071f3fb6c11c03dd7e01b6	1	fix(downloads): let copied images use the paste pixel budget (#1107)	pending					
-fd92226e971051d8f43dc2b48b1fc641e90075ba	1	fix(composer): attach a screenshot whose file path is copied beside it (#1090)	pending					
-dcd1f2185081d1b76a06890ddcbe4e7cb1b76f0b	1	feat(profiles): add roles from the profile card and keep the role menu open (#1144)	pending					
+ab3d9c270f55e7371e08386917b83ba2454d0713	1	fix(packaging): avoid build-host version floors in Arch dependencies (#1106)	scanned	3	3	0	0	9420c60dffa9c6ef
+475315fc21d73c8b09d273f850f63dacabcedd7d	1	fix(composer): preserve draft undo checkpoints (#1108)	scanned	6	5	0	1	
+3f7da1d481b8973c48f1b5b231072c96d33b2f7d	1	feat(ui): add friends to existing group DMs (#1100)	scanned	27	25	2	0	
+62b5ea145f25123263bb5d4a5fc37beba5907608	1	feat(timeline): show server tags beside message authors (#1073)	scanned	14	9	5	0	
+d98f16fa01bb277b59b57afb627de7899056f522	1	feat(ui): toggle spoilers on staged attachments (#1096)	scanned	25	23	2	0	
+8b2c993b9b6a504926c0048a7d2ddc74869489de	1	fix(extensions): list the active call first in the plugin voice roster	scanned	2	2	0	0	68fec866267892ba
+16b235feb309d6cf6071d19dfd939ea9af18b73f	1	perf(video): present attachment, stream and camera frames without a ui pass (#1113)	scanned	25	24	0	1	
+1b104a7d111150591e2eb3504cb8060384903d56	1	feat(search): add calendar date filters (#1125)	scanned	10	8	2	0	
+9449ce405dbd5f743b542b1e82e39735b3085a81	1	fix(voice): stop AMD's Windows encoder from padding and IDR-bursting screen shares (#1116)	scanned	2	2	0	0	a5866fa1ca3415e4
+a2f4344aafbee2af07c32289122dfbfe096ef17b	1	fix(clipboard): paste delivered text instead of a stale arboard image (#1120)	scanned	3	3	0	0	36358488b62f81ee
+4ab001dde92df18dbe064c2779e28b45b45b3070	1	fix(gateway,extensions): decode GUILD_CREATE with gateway limit and raise theme cap to 120 (#1118)	scanned	4	4	0	0	323a941748a428c8
+cd87f150295e42f157071f3fb6c11c03dd7e01b6	1	fix(downloads): let copied images use the paste pixel budget (#1107)	scanned	2	2	0	0	6fc992af98cdecc2
+fd92226e971051d8f43dc2b48b1fc641e90075ba	1	fix(composer): attach a screenshot whose file path is copied beside it (#1090)	scanned	4	3	0	1	
+dcd1f2185081d1b76a06890ddcbe4e7cb1b76f0b	1	feat(profiles): add roles from the profile card and keep the role menu open (#1144)	scanned	20	18	2	0	
 e5fe9f0b58a53237a338aca36351d6325420199e	1	feat(search): match message authors by username (#1128)	pending					
 278680229771c081b203d09d6cec8852c65e86e1	1	fix(ui): level the Friends button with Find conversation (#1176)	pending					
 a8a3fed77fed3e35d754a864cfea52c454d91a34	1	fix(ui): ramp text coverage by the contrast of text on its fill (#1177)	pending					
