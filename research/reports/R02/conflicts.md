@@ -4215,3 +4215,302 @@ Inspect parent/child blobs or local Git for these. Binary/rename-only records no
 48	Cargo.lock	modified	681	654	missing
 20	docs/pr-evidence/conversation-qol/measurements.json	added	6700	0	missing
 ```
+
+
+## 上流コミット差分照合台帳（機械スクリーニング）
+
+固定された上流288コミット。ハッシュはGit patch-idではなく、差分行の空白除去・ファイル名・statusを含むFNV64候補値。非マージ・全差分提供・非空のみ照合可能。空欄は未検証。
+
+<!-- upstream-patch-ledger:start -->
+```tsv
+sha	parents	subject	status	files	complete	missing	partial	fingerprint
+e60412215a2dcae837e8b41b2365cee80208ec5c	1	docs(issues): explain voice and frame diagnostic collection	pending					
+54ddffc8092bc55b45b7d8918040e23c3a95c37b	1	fix(voice): play the leave cue when hanging up a joined call (#699)	pending					
+e12117ed2df57e4e1ac742a6c61f9f9d2e71dc94	1	feat(voice): tap voice channel name label to switch to the channel (#707)	pending					
+04f348092910a77cc317516b25577ad006cb708b	1	fix: repoint stale repo links & mentions (#708)	pending					
+10e4ed46788e3a9117d733df6f856cb49f2b772e	1	chore(extensions): pin catalog to 04f348092910	pending					
+4e57079a047e398dc90e27a946a5206164f2c259	1	fix(ui): count yourself in the group DM member subtitle	pending					
+1d688495ec1eda6e387044e88b94fd8e3853036b	1	feat(voice): play stream cues for remote Go Live and new viewers	pending					
+acafb4b957708d4db2e256f22c8a574920b9a182	1	fix(presence): show non-friend DM recipients' status from shared guilds (#700)	pending					
+c0033baa0738dd985129bd01a2c48be93bdf30e8	1	fix(audio): play M4A/AAC/FLAC attachments and stop buffering stalls (#703)	pending					
+aa5a691fdbc60e7404e0bfaec2cd403a2bffec89	1	feat(ui): let an opened avatar zoom down to its chip size (#678)	pending					
+c75717c918004da741dce6de36c678aa1c60cbfb	1	build(flatpak): bump GNOME runtime to 51 and gtk4 to 0.11.5	pending					
+044c1b34d1a68d9e9090f9f39e8d2f0c5c2cece4	1	fix(nix): keep bundled libopus symbols local to the executable (#712)	pending					
+0164e129b174a9b464a82eff908f516508eca4c8	1	fix(voice): keep the camera preview alive and turn call errors into toasts	pending					
+e2788f2cc588277f8b5437b2d7e96d304550d252	1	fix(tray): exit on system close while hidden and quit on Ctrl+Q	pending					
+825e8cfd9ab8b3b03b374c9e6fede8dd575f859c	1	fix(ui): redraw toasts as compact neutral cards	pending					
+2465d9d397b68d46a8cb725d09f02b2f45558347	1	test: prune low-signal tests and document test policy	pending					
+3d56e5fb696503f477ac1f2976046611890a8900	1	fix(badges): space detail cards and fill gaming badge progress	pending					
+c2842aa762ca633e0ed4ba986c460a59ce6435fe	1	ci(release): build nightly releases every day	pending					
+18e557ef710840e22f8ddf5d38f1d6065a9de5a5	1	fix(locale): ru (#737)	pending					
+27d13efbc090db23e83e69387f8c3e66ea0a4a92	1	fix(ui): soften themed borders at fractional scale (#738)	pending					
+38e46b8f5ec694002ef515fbc2d8dc69297e4f5f	1	fix(ui): fill count badges and LIVE pills with Discord's badge red (#704)	pending					
+4af4624820858a66580626a6d4b2a95664e52634	1	ci(release): skip scheduled nightlies when HEAD is already released	pending					
+ecc28458b9fbb1f062ae59efed1e84ebf03342c3	1	Fix/member list return visit (#762)	pending					
+ecea65618d787a69393adf6e63e4fb0c8ac13267	1	fix(voice): wait for encoder teardown before exit and release the instance socket (#758)	pending					
+b7e59b7d17c0f5f01afdf875708dfe58f8b6e0c6	1	feat(chat): shift-click a member to mention them (#756)	pending					
+c4949e847722a9d55e65e4b5342aec8e820f00c6	1	fix(desktop): accept CDN content length differing from attachment metadata (#744)	pending					
+1b4733e639a0bb54af315284be22c3a10fe610a4	1	fix(channel-permissions): allow search interaction and channel-level overwrite editing (#748)	pending					
+f46e820aeafb1d27683c797c13353267181284b0	1	fix(tray): close the window when a hide is not confirmed (#717)	pending					
+6efa230aaa1e326184f58596865dce3dfbdb9ee0	1	fix(ui): persist collapsed message requests across restarts (#752)	pending					
+b95db5cd34a21fcb55d2c18f8044438a4d82794b	1	fix(ui): render message attachments above link previews and embeds (#746)	pending					
+905e9ba916f1f5d556a7b560b4f1fb52fe2bad0e	1	fix(audio): share compatible output selection for notification sounds (#745)	pending					
+41c1fbc60c0dafca067bb2e88e7240cadb45fa71	1	fix(client-core): reconcile read state on outbound send confirmation (#747)	pending					
+54489bf99612278ade737e4b8d7d99d38a1c695a	1	feat(members): assign roles from the member context menu	pending					
+caaf9baa3a5c0bd39f2b988541f78315cd8f8325	1	fix(members): keep the row highlighted while hovering its avatar	pending					
+4a450c1d6a22191cd8672a90dbdfe56b139b9e65	1	fix(profiles): wrap mutuals row so translations don't widen the card past its banner	pending					
+d93a8415406f7f36de5dc8b14e12ad0fc7134bb4	1	fix(forums): match Discord's forum unread and sidebar thread rules (#765)	pending					
+2d0165bf4d30ab159244f1da3e07dcb210320b78	1	test: fix release CI failures in forum sidebar and gateway probe tests	pending					
+889b68f434cb574bdac4a72da8569db969888878	1	build(nix): move the Nix package under packaging/	pending					
+b32067e587c222602fb42667e50146a58e21967a	1	feat(profile-sidepanel): dock the profile beside one-to-one DMs (#766)	pending					
+140edd2cb3cf35cbb1b46ee5318d687029a3bbda	1	feat(messages): add a New Message picker to the DM list (#811)	pending					
+1b2f8942910436f9a488a0cf0f806776f02a074f	1	fix(accounts): keep the handle apart from the display name in the switcher (#809)	pending					
+eba815ee978c2fa9f79bc727c0554dd692b8a70f	1	lang(fr): fix some verb in french (#861)	pending					
+d56fac165791546af650069a3d067725b180b62a	1	fix(tray): preserve maximization when showing hidden Windows windows (#860)	pending					
+413670e5f445065a51e4576e710fd5eba75f75e4	1	fix(threads): recover existing thread on error 160004 (#843)	pending					
+5caf787a94a6f6a5d75cf94369b0f4ddf3872715	1	feat(presence): go idle after system inactivity (#859)	pending					
+8d7d186e2608918c94705f057a4abfbf028e5649	1	fix(voice): keep a live call through audio device loss and rejoin properly (#858)	pending					
+943fb35cf40f25a6a27dddf498549acf400e92c4	1	fix(voice): preserve the camera during Gateway resume (#844)	pending					
+7324812659771cd74a6bf36407e61be47cbf832a	1	fix(protocol): propagate live avatar updates from presence events (#842)	pending					
+7b1a6fcb0a2f2db01123506001f0446abc5a4c07	1	feat(ui): open direct messages from the profile preview (#857)	pending					
+c369a2c380140b41527cbcdf5f805678020bcd03	1	feat(notifications): play push-to-talk activate and deactivate cues (#852)	pending					
+8d8d7a934c7c015204e68bc72e665db31f43f401	1	feat(keybinds): add user-defined custom bindings (#851)	pending					
+54512d29858864aa4e578b2e2cf4f1964689be0d	1	feat(diagnostics): add an opt-in bounded local log (#846)	pending					
+5aa2e4861435de656a93571679348a66151f9c1e	1	fix(ui): support symbol keys in shortcuts settings (#834)	pending					
+1beafe8444eccdfa1a2b6a60a4c2872ae632d745	1	fix(ci): resolve hotkeys clippy warnings and macos mkfifoat import (#863)	pending					
+805b0155426c6778879d2d7fdac82bd72ce74106	1	fix(ui): truncate long reply preview at word boundary with ellipsis (#836)	pending					
+8e0c4b8cb9a25ac4b78bd5826e60a8e68f585103	1	fix(protocol): support decoding and joining Group DM invite links (#839)	pending					
+a81d0596ba9e554421f85ebd0c210eb45df7c723	1	fix(ui): do not highlight self-mentions as mentioning the viewer (#833)	pending					
+073ea4fa181c83dc531bee7da45d855be68f0ec3	1	fix(ui): add missing German translations and fall back to English (#837)	pending					
+039f81117a2e6dca83d9e7615f9a5afe314e682f	1	fix(ui): prevent button overlap and localize stats in server invite cards (#838)	pending					
+4df7f7a6808119ec2bc53e20ba4dfb766761f896	1	fix(ui): keep channel and DM rows highlighted while hovering their avatars (#769)	pending					
+65d678e355983db788ee14e3e7a35e04b38ab9fb	1	fix(friends): accept requests Discord treats as strangers (#771)	pending					
+7cd14efe2cd22b59ea8569fb858c6324b5c09a38	1	fix(typing): show the local friend nickname in the typing indicator (#808)	pending					
+b0362558c715903511d0cc2ff80a8facd1aa5d40	1	fix(ui): support animated WebP in embeds and omit zero-byte labels (#841)	pending					
+c7dc4f270ebfb4279911c18220336acc5767a552	1	fix(ui): dynamic width for voice live badge across locales (#832)	pending					
+ee9a746d365f267889a62f4eb1910b5a72aa701b	1	feat(typing): send typing indicators and show typing pills like Discord (#705)	pending					
+e8cd172f01f7cb0ad69f05e1d5ef4e931ae1e14d	1	fix(threads): open an unlisted thread from its chat link (#767)	pending					
+86b76630fa9ca69f054d966b72e99393dfb73402	1	fix(markdown): keep a run's row indent when it ends with a blank line (#830)	pending					
+b7eeb985caeca4170c3c172c9cc60e4020f019a2	1	fix(embeds): show the clip on video link cards without a picture (#831)	pending					
+f2d9509f8ecd893e71b6ff4a2c9e07632881e9e4	1	fix(ui): preserve full resolution for profile effect textures (#840)	pending					
+917548aea303af8f9e28366df4d5d69a688cfac5	1	fix(ui): format custom emoji tokens as names in reply preview (#835)	pending					
+4089261a703e2a5340637ac1c9f4873f206ef6a5	1	fix(activity): match detectable games by executable basename (#754)	pending					
+687ebee5f53e1faf93bc04d9de7a439c02fa712f	1	fix(presence): preserve encoded external artwork references (#867)	pending					
+23010ac7d4fa50afbed654d05b20a3d65617329a	1	feat(voice): stereo Opus mic at 510 kb/s CBR (#663)	pending					
+6a0562b75a26926c95923269b522c18abe184457	1	perf(gpu): prefer a real GPU over a software rasterizer (#824)	pending					
+9a13160e7cb07733650f9a14b84450dd4e237d84	1	feat(voice): add full Discord stream playback support, including Nitro (#743)	pending					
+f0e4996cb464fecf2026a7e84651623a7596f494	1	fix(guild-folders): hide voice badge on collapsed folder when not in call (#768)	pending					
+1bbc79ef5d8a550951b6aea5c38ac0acd7fcda08	1	feat(ui): dock the recipient's profile beside one-to-one DMs (#649)	pending					
+cbf5f544fb6ede833a668fe177abf6a2caaa2e76	1	docs(agents): require fresh review after PR updates (#870)	pending					
+7e71af5a21365f82550f8229e87cd803c72a4721	1	fix(ui): double-click the title bar to maximize on macOS and Linux	pending					
+91ba644931553e0e6376a8a5414d9d19ffbbc896	1	fix(ui): show the last reply and connector in thread cards (#880)	pending					
+d57433c723b78fe92819aa885f3db1ff9183769b	1	fix(voice): play screen-share cues in private calls and on stop (#883)	pending					
+2b593b15576a47390b3d76cf23ce41e75426f1eb	1	fix(desktop): stop per-move repaints during Windows window drags (#893)	pending					
+37dd2a9716863b83061ffd5a616e421fb9d9e536	1	feat(voice): add 1440p and 2160p screen-share presets (#898)	pending					
+6bc5ad82a94ae2b29ed6f980fc72e21f2702364e	1	fix(desktop): add a steady refresh rate setting for VRR displays (#891)	pending					
+8d5db0c189234a94eb93a5574389bd4e19abded4	1	fix(ui): filter small icons before the GPU samples them (#679)	pending					
+a0e72cccb0727142b0bbb40bdd6eaa897476c4ca	1	feat(screen): offer display quality and a sharp local preview (#687)	pending					
+0c0a0587616717811abc0c09f955397e5269c3f5	1	feat(linux): add a GTK 4 style custom title bar	pending					
+f94703bedc221692c5a99c1b36364e56756e78f3	1	feat(linux): round the corners of the custom title bar window	pending					
+291fe1acc5a4dff6e44a8764ca0209aca48b9ae4	1	fix(linux): keep Wayland blur inside the rounded window	pending					
+7ecb7619db5281e0dd07b829374c60d48cca3047	1	feat(linux): show a monochrome tray icon	pending					
+b752e997d0f01d481762ac31047fe60319088f05	1	fix(ui): tighten reply and group spacing to match Discord	pending					
+4d753bf94038aed56f6a14cae6f63c804d4d6a69	1	fix(ui): widen message group gap so the hover toolbar clears the previous message	pending					
+781c480c5658ee7a1959042847ee076c0a0866c1	1	fix(games): resolve manually added games to Discord applications	pending					
+a8e0c0001a74b7993c448f0ac0378b1188e076fa	1	fix(ui): send on Enter passed on by Korean IME after commit	pending					
+5c6a9b72b67043f513fc20955ff4c6eb7a9b996b	1	fix(ui): keep text field focus after context menu Paste and Select All	pending					
+3773f364b1faeb1fa9bb693832945ad54d9fcb7c	1	fix(clipboard): paste images on native Wayland without data-control	pending					
+90fd2020af1802e8c6948b5846dfbebadf554071	1	fix(notifications): request macOS badge permission	pending					
+9f7ce4b2fd4acd9f038e9097942c78737f932345	1	fix(timeline): align compact authors under a fixed-width time column	pending					
+4e11e93d36cb07ffc93ad2bb7bf859bfb648acfa	1	feat(ui): quieter sign-in and a first-run setup for common settings	pending					
+a53648156a5b4b4e75ad9dc59ca2f4b71a2992eb	1	test: update stale IME edit and setup preference expectations	pending					
+38e4d74dfed8a7d5b527d7c1aede053ba5a1d0a1	1	feat(emoji): frequently used emoji in the composer picker	pending					
+b9d2d68e2b6c3407066ec9dbcef4131f3af24f77	1	docs(readme): refresh the preview screenshot	pending					
+3b606451a8f1da203e26540a25c1297fbd643709	1	fix(voice): keep sign-in alive when the voice roster is over its bound	pending					
+e3553e5f03b02ac54f5604986da3c3126782d4c4	1	fix(session): skip the leave warning for drafts that survive a switch	pending					
+8b3cd52d0f10baf02b6b05eb9d0b677c594a24e0	1	fix(composer): stop stacked actions clipping the draft's first line	pending					
+5aba94eaae628df8d4696152a17b820805ef18ad	1	feat(protocol): read and save the account's emoji frecency rankings	pending					
+974f23e9d574bd930e5345a6714b71aaeafaacd6	1	feat(emoji): sync frequently used emoji and reactions with the account	pending					
+8a857879e4542fc0ed1be4001f7c56fb6768912b	1	feat(voice): join a guild voice channel by double-clicking its row (#907)	pending					
+c4a5cd6443aa1ddebdcf2b4322c72273a5da3649	1	feat(ui): Discord-style select boxes everywhere	pending					
+fd55d43b9260b3b3e547926c85a173dc9c4ba143	1	fix(voice): quieter device popups and settings	pending					
+12924d3b827a633c359d276c84d415cdc534b359	1	fix(composer): match the read-only bar to the composer's height	pending					
+e98189c9536170091d16ebe23e88b9e360d6f9d4	1	feat(setup): primary colour and a desktop step	pending					
+1a5aca4b401c3a5c3b2eb43365eeeb9caddbd208	1	feat(cosmetics): a switch to hide server tags	pending					
+058cdd9dbeb78201ad389b232ad7acb0416fbb41	1	fix(profiles): steady badge details and a bounded full profile	pending					
+6204e24df763e0402458eaa977cfb1cd18cd64f5	1	feat(video): Discord-style player controls and 4K inline playback	pending					
+9ac52aaea564a54a9200a6e655b213884705cca0	1	feat(invites): Discord-style server and voice channel invite cards	pending					
+77bdddaef6098dc05608e78281421bf1224f5070	1	fix(desktop): request the placement save wake from logic (#895)	pending					
+6bf07ae87fb75dffe4a12c695bfd7c1b0ffd7729	1	test(video): expect 4K inline samples in the GStreamer bounds test	pending					
+354d033b31e89079e50c16684852fd2b039c225a	1	fix(video): scale high-resolution attachment sources for playback (#909)	pending					
+62df2c92f839c4329cc9e7d05052afa599a61bb5	1	fix(read-state): preserve pending reads across stale Gateway ACKs (#908)	pending					
+a3ae6385e84d1ad58c5ac04c58bfd026fd2d4352	1	fix(hotkeys): register host app ID before Wayland GlobalShortcuts session (#906)	pending					
+1d192c184b8d55d62fd8e31678fe31adaed4ad42	1	feat(composer): add silent and timestamp shortcuts (#911)	pending					
+21872e4a3b9008c6cdcd591f50d66c2b56fec563	1	fix(emoji): keep picker search focus and return to the draft after a pick	pending					
+1a7a0979835a0166fafe4c80c838abb81b121c55	1	fix(voice): keep Linux screen shares flowing on Hyprland (#881)	pending					
+0e5bdd1d36a045b28f2bf3fca05b3f6d5b19c794	1	fix(viewer): Discord-style image viewer toolbar and immersive zoom	pending					
+ce612330748d8d44573ac3001addb71e7ec40330	1	feat(settings): add a graphics API picker (#910)	pending					
+d02aef70839cb167927dabeca1127763d48c166d	1	fix(memory): return freed glibc arena memory periodically on Linux	pending					
+93dd4dfe75dbdde20788ee496743dd2b2526a24d	1	feat(api): enable HTTP/2 and browser-shaped REST transport	pending					
+20ba31d883bb1f1ee99318cfe1b6816096f7387f	1	feat(extensions): give message actions the selected message's IDs (#926)	pending					
+21f8870b3849f24f9b0fb0bb17b9e3e272e2b93a	1	fix(ui): state unavailable startup data in a toast instead of a banner	pending					
+a9afd0900651bd56757704531d4f690792d1da16	1	fix(voice): share system audio on Windows builds before 20348	pending					
+a3eaa79b746840ab33d4dc01edfcf5cc03731a1b	1	fix(voice): send reception reports and transport feedback for call video (#941)	pending					
+ad88b4c20e62d4fb34aded3d903cb9bc4edd99a5	1	feat(search): add a context menu to search and pinned results (#929)	pending					
+2e932df4f79d439e93bdff9bba026c43cc0899ad	1	fix(ui): regrow font picker list after a search without matches (#925)	pending					
+b654f9d1f6e92dc79818ae911c195a0e9bf7183c	1	feat(extensions): add user, channel, server and role context-menu actions (#928)	pending					
+b1a5c95135ac5ed0354c5c0edc5917a380aaeeb1	1	fix(windows): Restore window drag under custom blurred caption (#611)	pending					
+c028eee6cac2ff8c8ca5ab7e48d80ea6b69f1914	1	revert(voice): drop the whole-output Windows audio fallback	pending					
+1143a8e502dde9ac12913da5c0112171611131fc	1	fix(windows): support screen-share audio on Windows 10 builds before 20348 (#901)	pending					
+975f45adcab5c01de180d6ad2400832f3a8472d2	1	fix(voice): show participants in hidden voice channels (#947)	pending					
+90e35849ba9b1bd33d23d7dc5a74922de954b0cd	1	fix(ci): clear Windows Clippy lints and bump rusqlite for RUSTSEC-2026-0459	pending					
+3abae434ebd9545fdbed044613653f917a27c19f	1	feat(ui): match Discord message actions and add safe extension tools (#937)	pending					
+830d15ffc627d80919fbaa8fa6bd996e645c9ef6	1	chore(extensions): pin catalog to 3abae434ebd9	pending					
+805b78b964542cd2e4bdd18f3a499d684c1822e5	1	build(toolchain): upgrade Rust to 1.99.1 and nixpkgs to Rust 1.99.1	pending					
+197f6caf9014a504b3624393ffe717fdbc9ed44c	1	build(deps): move egui to 0.37 main through a patched vendored fork	pending					
+9b92cc12d1bae386fe3d5d75d2afd7274d1694ae	1	fix(ui): lay out Arabic and Hebrew messages in logical order	pending					
+873c637c6e55e037de9f771c9d1ccc861c9ddc5e	1	fix(ui): render emoji from a color font when text fonts also have them	pending					
+440b62fc2e8c5975a28f57c89d2a4b432aba6c47	1	fix(deps): give right-to-left runs one glyph per char in the egui fork	pending					
+225101801c7644a0b0cf06425fa348f425f24fd1	1	fix(ui): lay out Arabic and Hebrew drafts in the composer in reading order	pending					
+7ac78fef0235c09d27b4d8cb8c327cf670dd9911	1	fix(ui): colour Twemoji symbols in channel names like messages	pending					
+a236afc93d5ff2c87313a37c09ee4133118c4995	1	fix(deps): keep a label's wrap indentation across paragraphs in the egui fork	pending					
+df21b0ecb78c614f4176aad7816f766005042b64	1	fix(ui): stop message text after a channel chip overlapping a heading	pending					
+3d2961c7e8e2e655c02222ffd0d4038746c7f477	1	fix(voice): elide long voice channel names (#949)	pending					
+74a18218e9cd1431b8cdfd87bb4b7d6c73def9fc	1	fix(ui): clip profile effects to the card's rounded corners	pending					
+8babeff999d61b8986379867e54511d320bf9e15	1	refactor(voice): keep remote decoder state in one record per participant	pending					
+a7d57c6846c3eef41ecd8825b08bb413464b3309	1	 fix(ui): hide the hour in voice call time under an hour (#951)	pending					
+00f37de6c0306ad429f118d53498d30a79358151	1	feat(camera): add selectable 15/30 fps modes (#936)	pending					
+e1131feb28783314d55f31875b4084a465c4d1b0	1	fix(ci): build bundled AWS-LC under Nix and allow egui 0.37 fonts (#954)	pending					
+bd9a23365ec70d8a9ee1fcf81904c0973b43ac4e	1	feat(screen): offer every share quality like Discord, sized after the Linux picker (#945)	pending					
+1523357c2fce14b61903c5925796063dda9d6fb1	1	feat(extensions): let plugins switch on host-defined interface tweaks (#930)	pending					
+d06f8714706d833f99dc888fba19e563d5d97f04	1	fix(ui): pad voice rows and highlight the account card identity (#952)	pending					
+15365e1085cbac2f893b95c5dd88fd4d35dff924	1	fix(notifications): hide badges for muted DMs and group chats	pending					
+6e6f18b0b292ee8b1583069e4b2665c386786b90	1	feat(voice): send 720p30 camera video with predicted frames (#939)	pending					
+22efc317b33d71054a7d24cc658d6f1df500dd81	1	fix(transport): present one browser identity on every Discord connection (#904)	pending					
+322b64236e52eadcfaec72798493d9d78b54304d	1	perf(connection): overlap startup requests and identify with the remembered status	pending					
+d56bdf5dc2fe0c597760219bca9011ddbb4a7737	1	fix: spoiler, typing, shortcode and window-width issues	pending					
+c9e8e5dfddb2af9adfa5bb5b7227528d34343986	1	ci: keep pull request runs to checks and tests (#964)	pending					
+cf6a097eec9a83ebef6fc169bc982b08615d6614	1	fix(typing): keep merged DM typists within the eight-typist cap	pending					
+6ca305eca593fc17458684ba56703739aee4c3f7	1	fix(packaging): accept Fedora-based distributions in repository setup	pending					
+09bee5a069f15f3ec7cb617ef8dd8694ed10be31	1	fix(tray): let a session close of a hidden window exit in the logic pass	pending					
+dd528f1827c635e15f4f22ebb85f69f520983e22	1	docs(compat): describe the shared client identity instead of denying it (#977)	pending					
+5a11f95be9588e5b45cefdc2e019a1f8e4edde18	1	fix(tray): Advertise the host symbolic icon on Linux (#975)	pending					
+e727f2ffe7d1ca66caf4c039cb0e9a4e70ad7960	1	fix(timeline): keep the hover toolbar off right-aligned RTL text	pending					
+0715e4b623e5bad84b303ea419fd8e8b99f9a54c	1	fix(desktop): keep attachment audio playing while the window is minimized (#974)	pending					
+36c3db1fc4535a63dcba0cce677b034f8f13f24d	1	feat(i18n): add Korean interface translations (#980)	pending					
+dad25e0848a8a4703b6b52ded12e36d67ecde49f	1	fix(network): correct attachment verification and stop blocked traffic retries (#978)	pending					
+b72c73f2480441b478942091141ef37c710d2573	1	feat(voice): show connection ping and RTT history (#982)	pending					
+8f6645d2142dfdb3c8126860e0c8db0cde4e1d4a	1	feat(desktop): offer the steady refresh rate when G-SYNC is detected (#970)	pending					
+418ca96e085f480fed030c2f86a6799ca4cb6abe	1	feat(ui): join a friend's voice channel from their profile (#971)	pending					
+acccd59e0d39d8d94133836cd8e6dab73c017ad4	1	feat(livestream): add ability to join livestream via preview, add current stream section and fix ui icons (#968)	pending					
+9f2fd70ea9f6376415b2f9e0901f6b2d02f9002f	1	fix(packaging): stop Linux packages pulling in a desktop environment	pending					
+4dcf34bf73f6c2ec61b7d5cbed119833cc31377a	1	fix(auth): save logins to a private file only when no OS keyring exists	pending					
+171f116e8914083a225da81c853dda8fe29f8aa0	1	fix(profile): stop board games falling back to "Game <id>"	pending					
+5a1bb3d5070c6615d75a2ce0e7cfa439c2cfb75e	1	fix(windows): keep window corners square when visual styles are off	pending					
+905eb45737d941a2920bfbfd095c0d4fed685e8f	1	test(presence): poll the sync future without the futures macro	pending					
+c3d09b7f00a4f3fd6c2be50118866cd390aace77	1	fix(auth): keep tokens out of plain files when a keyring exists	pending					
+5ab79d4b241387d91ce0295e11340bdc731aabc0	1	fix(auth): require confirmed keyring absence for the plaintext fallback	pending					
+d81262eb1f7448e077d7da41873b0504e4f09165	1	fix(auth): decide keyring absence in one check, including KWallet	pending					
+abef23ff3ecdb9fa8e40ebadf6773663829d1c5a	1	fix(network): refresh host identity and serialize rate-limit admission (#988)	pending					
+536766bd10798b011b7ba35203d1c0ca2dd80a19	1	fix(auth): report which response ended an expired session	pending					
+38b2fb63a53d21adb5419e2323c364c8ee59a38a	1	fix(auth): keep invite codes out of expiry route labels	pending					
+29a390ce212342fe5c566ae7bf10ce9067c55cfa	1	fix(captcha): solve challenges on the discord.com host	pending					
+134a4b02edf1905c3d7d31f74fa05cfecd749fe0	1	fix(ci): complete Korean catalog and bump rustix past RUSTSEC-2026-0486	pending					
+92c7712b8a52980785deaa72cbd465c34aa69bfc	1	feat(network): keep Discord's device state and warn before in-app captchas	pending					
+9f074dca20c4224fd6b954c0c9a1354caa7b7e40	1	fix(xtask): skip absent source folders in the cookie policy check	pending					
+0eaf77c57e238d71d36006a07e7ac2eefb57fb16	1	fix(voice): show channel user limits and stop failed joins blocking later calls	pending					
+500a232c568aa5560fc913cb8d9665bc32f80deb	1	feat(ui): timeout, kick and ban members from the user menu (#998)	pending					
+ccc0a8b0e153532667ff152b5284b33212bc0e28	1	fix(ui): order profile roles by server hierarchy (#1001)	pending					
+97779e0be04568c8160e01f6b436499808d2bc5c	1	fix(voice): start COSMIC screen shares with a CPU-scaled encoder (#1004)	pending					
+a81d41716d1eb9a8b44cea56015901aa3db2afc7	1	fix(composer): paste clipboard images up to 16 million pixels	pending					
+bedb57c0c8def62e736e8a4f03e0a5d248b22126	1	fix(storage): open the local store once per launch and reopen it after a failed open	pending					
+f139b6da6def11c9d57910ba63a1b73df7949655	1	fix(fuzz): give the synthetic channel its user limit (#1018)	pending					
+774c8bfd9b49286be770949e0d2b79657321bccf	1	fix(activity): match Windows games by full path, not bare image name (#1016)	pending					
+bf0c11fdd59d4f5659d7f5cee9147ace3bd4c396	1	feat(chat): add local blocked and ignored message filter (#994)	pending					
+facfabf3640a2e1ff9752443fcad1368f536d3d3	1	feat(extensions): add plugin details and native settings page (#1010)	pending					
+b5de505b3f7ebf49e7b4a79e424ca0958b1edaa4	1	feat(ui): add Browse Channels and Remove from Channel List (#1008)	pending					
+a0364204d24535b9e928a23b3da564869a6aef69	1	feat(ui): show loading skeletons instead of spinners and blank panels (#1007)	pending					
+05d4b33fc2e77e2e47d644ef031d21dc8bda2553	1	build(deps): update egui fork to upstream c61b45f6	pending					
+b3cf08adf8079a54723ed8795cb9ac24618d3739	1	feat(model): carry channel slowmode and server banners	pending					
+8eae6247bd43a3ebebd816e44eda4221bdfdb734	1	feat(chat): show slowmode countdown above the composer	pending					
+a8a8640af1d871b571bcb4b95753f1a388f3b66f	1	feat(ui): show server banners behind the channel list header	pending					
+cb63c8a4a113d929fec73565cb464395cae5fdd9	1	feat(reactions): open a reactor's full profile from who-reacted	pending					
+7ac4544c999f8d132118d26030264db307d296d0	1	feat(media): step through image gallery with A and D	pending					
+668fb2f8847caa4e7b663e0a7f74ef3f7656080f	1	fix(voice): follow a channel move instead of dropping the call	pending					
+7f4d358f8e739df3240ae217bec6508e96ff5f68	1	feat(tray): add account, call, mute, deafen and disconnect to the tray	pending					
+95c36327530ccd1d205df038074a0413e20e6fd4	1	fix(packaging): install Serein on Arch without a partial upgrade	pending					
+b7d1c43907b9a6f530df603be3430abd78d567af	1	fix(ui): keep chat name colors on the role hue (#1032)	pending					
+8f7a84234e45605ac2677856fd6bf4044f86de52	1	fix(tray): let Plasma recolor the Linux tray icon	pending					
+789d83008789b22c736d48a8275a834406188d1a	1	feat(composer): ask to delete a message when its edit is saved empty	pending					
+97d5a193d6bcda6180b8c39f23157bc1670b0f97	1	fix(ci): restore fuzz, Linux Clippy and Arch setup checks	pending					
+ef618b8379ab24adcd39e1446ceaac958409e661	1	fix(auth): let the Gateway judge a token the pre-READY status read rejects	pending					
+a2c7dff2328f9d2d698150415a423160e9aab980	1	fix(gateway): recover unreadable traffic after READY instead of ending the session	pending					
+c8aab45fd0853f67697a4a361213c2dea7fb9a61	1	fix(voice): replace the speaker with a lock when joining is denied (#1049)	pending					
+a89da93a8d77577f3b22249c7aebe0e13b5c9c09	1	fix(screen): keep a larger share's aspect ratio instead of letterboxing it into 16:9	pending					
+e4bff682d3a52fe95b8edd66bc90557177519716	1	fix(pt-BR): use the correct word (#1055)	pending					
+054286cade72e39838c20a5236b51e4838613dc3	1	feat(chat): copy hyperlink destinations from the context menu (#1058)	pending					
+09eca3ccc7becce94440790ed23945c3e9712047	1	style: apply pinned rustfmt to screen sharing files	pending					
+ba448f57701cf646b7c750f35b217b4a20c79200	1	feat(chat): search users in slash command arguments (#1059)	pending					
+529e7aaa36b61bbb619cb7797dbbc9c0f969e056	1	feat(chat): suggest members after @ in slash command text arguments	pending					
+d201258bf0efb1f082bede9e59fcb43ccfbbcd22	1	perf(ui): bound the glyph atlas and add a memory report	pending					
+dba98fba5b03089e3dc7ef6be8e1a540da4d40fa	1	feat(auth): sign in natively with the desktop client's identity	pending					
+6eb509196c9885905c1401107b4e0739bdd58c04	1	feat(transport): present Electron 44.10.2's Chromium 152 handshake	pending					
+3397127b6d1415cb4b686183b68dbc462a867b9d	1	fix(fuzz): record client-core's getrandom dependency in the fuzz lockfile	pending					
+00da4185ccfe787302b568bc5aa678761cfe56f8	1	feat(auth): settings button, plain sign-in copy and no stale status	pending					
+6608c0f80df08d603e7bf505bcc84d247971a8fa	1	feat(i18n): add Vietnamese interface translations (#1061)	pending					
+bad4e64549b64f65da63ecf7ac04e3824edd298b	1	style: apply rustfmt to i18n test and slash command browse guard	pending					
+39c7c49bbcb1d6b642ff4ce066445d8bc56ff46d	1	fix(i18n): add Vietnamese strings for the native sign-in form	pending					
+d3222e0ccb493d05ac42100df0990a4aa11afe83	1	fix(tray): exit on logout through the portal session monitor	pending					
+f72925e507db5aaf706f4db040cdbc8d627a0ab6	1	feat(gateway): identify and heartbeat as the desktop client does	pending					
+c01b98864650d86ec8aeb632ff09fd67690de462	1	feat(extensions): SDK for plugin layouts and start screens (interface_ui, start_screen) (#1042)	pending					
+7aad1fad13d11e3e6ad5575b85f8a5657bc7834e	1	feat(keybinds): global single-key voice binds, navigation shortcuts and push-to-talk release delay	pending					
+f8b49a5681510ccf05f575d2d303bba636c74292	1	fix(ui): keep chat text selected while scrolling and scroll a selection drag	pending					
+9840ff456af7b712f0661e13059c09336e805900	1	feat(composer): open a staged image full size from its thumbnail (#1081)	pending					
+ee0c4b7ead8af73ab0b43fdac0ed6198244b5226	1	feat(voice): add native DeepFilterNet suppression with automatic selection	pending					
+e1d0cc5904844389c55cb1d01fdaf92700edf391	1	fix(forwards): show forwarded text in search and link each forward to its source	pending					
+10e128a850605e9edd96ccc906805dbe40496985	1	fix(camera): skip unsupported input-priority preset on macOS (#1080)	pending					
+80dfd1e13828bcf0c610e4810574406439215ca5	1	readme: grammar and repeated words (#1075)	pending					
+058e3357b251bf22f53fda4a387c22fd956790f9	1	fix(ci): add forward fields to demo search hits and the fuzz message fixture	pending					
+471f37e6f2131fc50f9c525b921eb650969fa723	1	fix(downloads): retry a reset download connection (#1109)	pending					
+ebdbf4ac50001bf6f6e509a41e4846faae2b8304	1	fix(attachments): star an animated webp attachment as a GIF (#1105)	pending					
+e2523b176844c736d05b36b5591d087654a4e66c	1	fix(video): accept WebM attachments on Linux (#1074)	pending					
+276fd9eb3e839bf562466555547048d3115053f6	1	docs: state the pins result slot's 256 KiB budget (#1102)	pending					
+4faf0af0c89f85e307dff66d64ab192982c3fc6d	1	fix(voice): keep the active AirPods output format on macOS (#1104)	pending					
+ab3d9c270f55e7371e08386917b83ba2454d0713	1	fix(packaging): avoid build-host version floors in Arch dependencies (#1106)	pending					
+475315fc21d73c8b09d273f850f63dacabcedd7d	1	fix(composer): preserve draft undo checkpoints (#1108)	pending					
+3f7da1d481b8973c48f1b5b231072c96d33b2f7d	1	feat(ui): add friends to existing group DMs (#1100)	pending					
+62b5ea145f25123263bb5d4a5fc37beba5907608	1	feat(timeline): show server tags beside message authors (#1073)	pending					
+d98f16fa01bb277b59b57afb627de7899056f522	1	feat(ui): toggle spoilers on staged attachments (#1096)	pending					
+8b2c993b9b6a504926c0048a7d2ddc74869489de	1	fix(extensions): list the active call first in the plugin voice roster	pending					
+16b235feb309d6cf6071d19dfd939ea9af18b73f	1	perf(video): present attachment, stream and camera frames without a ui pass (#1113)	pending					
+1b104a7d111150591e2eb3504cb8060384903d56	1	feat(search): add calendar date filters (#1125)	pending					
+9449ce405dbd5f743b542b1e82e39735b3085a81	1	fix(voice): stop AMD's Windows encoder from padding and IDR-bursting screen shares (#1116)	pending					
+a2f4344aafbee2af07c32289122dfbfe096ef17b	1	fix(clipboard): paste delivered text instead of a stale arboard image (#1120)	pending					
+4ab001dde92df18dbe064c2779e28b45b45b3070	1	fix(gateway,extensions): decode GUILD_CREATE with gateway limit and raise theme cap to 120 (#1118)	pending					
+cd87f150295e42f157071f3fb6c11c03dd7e01b6	1	fix(downloads): let copied images use the paste pixel budget (#1107)	pending					
+fd92226e971051d8f43dc2b48b1fc641e90075ba	1	fix(composer): attach a screenshot whose file path is copied beside it (#1090)	pending					
+dcd1f2185081d1b76a06890ddcbe4e7cb1b76f0b	1	feat(profiles): add roles from the profile card and keep the role menu open (#1144)	pending					
+e5fe9f0b58a53237a338aca36351d6325420199e	1	feat(search): match message authors by username (#1128)	pending					
+278680229771c081b203d09d6cec8852c65e86e1	1	fix(ui): level the Friends button with Find conversation (#1176)	pending					
+a8a3fed77fed3e35d754a864cfea52c454d91a34	1	fix(ui): ramp text coverage by the contrast of text on its fill (#1177)	pending					
+c7b6ff2127900c52c8a902d149a6899d8a484fc5	1	fix(ui): rank slash command suggestions by relevance (#1170)	pending					
+6f24b471987201e5bfcdbcf0368ef0c3b08e91f7	1	perf(linux): reduce Vulkan memory, paint-only animations, and video/font overhead (#1175)	pending					
+80930055f043c5e938a05898ad7df3c9b7342c12	1	fix(cache): keep cached history across gateway resyncs (#1167)	pending					
+4fbe4f35f24fde12f6d656a3afe2777685ac6a28	1	fix(voice): avoid double pacing Windows screen shares (#1168)	pending					
+ff1de3b8dfa4ad99746bccf3c694c69886021fc0	1	feat(voice): add a setting to skip the call switch confirmation (#1162)	pending					
+55e10045330e4aa8f971d1cb61e05ef00ba62392	1	fix(macos): avoid strong imports of Sonoma camera types (#1153)	pending					
+4ffd198af0ae67afbe74538ca55de523c8516814	1	build(linux): move copy bundled symbols to build.rs instead (#1135)	pending					
+674e2d42771c8621d3d5c31af4b8ea1fa8c8949e	1	fix(mentions): use the server nickname outside the loaded member window (#1133)	pending					
+28154240857f5e12e599b0453701be5b9f3bc783	1	feat(sidebar): show unread channels in collapsed categories (#1129)	pending					
+5879d6ca36153a3938efd69eda767395b8bef5d6	1	feat(sidebar): reorder pinned direct messages (#1127)	pending					
+279a1b9c8d481b4d67bf4b6ab0a95860f8080ff0	1	fix(windows): use native title bar on Intel OpenGL (#1138)	pending					
+0c1c281c59f73ee58bb7c58f4d91578a8bdb7889	1	fix(linux): let Close exit where Wayland minimize is ignored (niri, Sway) (#1112)	pending					
+d3e6b8884af739f5ad825903b4fb58d467a3e2f3	1	fix(screen): keep sharing through gateway reconnects and resend undelivered stops (#1093)	pending					
+83e02e74ffc722c7f5340fc0058ebcffbcf2b76e	1	fix(presence): ignore executable names several games claim (#1146)	pending					
+380d133a9f0cec53ef0e5b450a0aedec45db8860	1	feat(voice): color voice participant names by their highest role (#1154)	pending					
+0859ea8813db2e887f8d4dfb1cd643a9457101f2	1	feat(keybinds): lone side-modifier voice keybinds (#1173)	pending					
+f8ecd3a8f513390cbf9cefd1362d60556b4a99a6	1	feat(ui): filter favorite GIFs locally in the GIF picker (#1166)	pending					
+c37716c7f5876cf6dfcf2d1fafcf71c6def2c9d7	1	fix(ui): keep the profile card open behind its image viewer (#1163)	pending					
+6d1fa13f776545492a0250ca3973c54890d8a286	1	fix(ui): draw emoji in display names with Twemoji, as in chat (#1161)	pending					
+```
+<!-- upstream-patch-ledger:end -->
