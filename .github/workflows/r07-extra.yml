@@ -3,7 +3,9 @@ on:
   push:
     branches: [research/r07-upstream-architecture]
     paths:
-      - 'research/reports/R07/extra-verification/**'
+      - 'research/reports/R07/extra-verification/gates.py'
+      - 'research/reports/R07/verification/verify.py'
+      - '.github/workflows/r07-extra.yml'
 permissions:
   contents: read
 concurrency:

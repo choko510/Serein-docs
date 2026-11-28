@@ -99,7 +99,47 @@ pub const MAX_MESSAGES: usize = 500;
 pub const MAX_MESSAGES: usize = 450;''')
     p=REPO/"crates/session-cache/src/lib.rs"
     with p.open("ab") as f:f.write(b'\n#[cfg(test)]\n#[test]\nfn r07_cache_limit_contract() {\n    assert_eq!(MAX_MESSAGES, if cfg!(feature = "r07-low-cache") { 450 } else { 500 });\n    assert_eq!(MAX_BYTES, 4 * 1024 * 1024);\n    assert_eq!(MAX_MUTATIONS, 1024);\n}\n')
-    p3=commit("R07-C optional lower cache count probe")
+    # Fill exactly the configured window; preserve exact deletion/paging invariants.
+    cache="crates/session-cache/src/lib.rs"
+    replace(cache,'''			for id in 1001..=1500 {
+				timeline.insert(message(id), false, false).unwrap();
+			}
+			timeline.delete(Id(1001)).unwrap();
+			timeline.delete(Id(1500)).unwrap();
+			assert_eq!(timeline.len(), 498);''','''			let first = 1501 - MAX_MESSAGES as u64;
+			for id in first..=1500 {
+				timeline.insert(message(id), false, false).unwrap();
+			}
+			assert_eq!(timeline.len(), MAX_MESSAGES);
+			timeline.delete(Id(first)).unwrap();
+			timeline.delete(Id(1500)).unwrap();
+			assert_eq!(timeline.len(), MAX_MESSAGES - 2);''')
+    replace(cache,'''assert_eq!(timeline.row_ids().next(), Some(Id(1002)));
+			assert_eq!(timeline.len(), 499);
+			timeline.begin_page(true);
+			timeline.finish_page(vec![message(1000)], true).unwrap();''','''assert_eq!(timeline.row_ids().next(), Some(Id(first + 1)));
+			assert_eq!(timeline.len(), MAX_MESSAGES - 1);
+			timeline.begin_page(true);
+			timeline.finish_page(vec![message(first - 1)], true).unwrap();''')
+    replace(cache,"timeline.finish_page(vec![message(999)], true).unwrap();","timeline.finish_page(vec![message(first - 2)], true).unwrap();")
+    # Independent runner expectation; not derived from the modified constant.
+    bench="tools/replay-bench/src/main.rs"
+    replace(bench,"fn main() {",'''fn r07_expected_cap() -> usize {
+	match std::env::var("R07_EXPECTED_CAP").as_deref() {
+		Err(std::env::VarError::NotPresent) | Ok("500") => 500,
+		Ok("450") => 450,
+		_ => panic!("invalid R07_EXPECTED_CAP"),
+	}
+}
+fn main() {''')
+    replace(bench,"assert!(state.timeline.len() <= 500);","assert!(state.timeline.len() <= r07_expected_cap());")
+    replace(bench,"let tail = &samples[100..];","assert_eq!(state.timeline.len(), r07_expected_cap());\n\tlet tail = &samples[100..];")
+    replace(bench,"assert_eq!(state.timeline.len(), 500);","assert_eq!(state.timeline.len(), r07_expected_cap());")
+    soak="tools/replay-bench/src/soak.rs"
+    replace(soak,"assert!(state.timeline.row_count() <= 500);","assert!(state.timeline.row_count() <= super::r07_expected_cap());")
+    replace(soak,"assert!(state.timeline.row_count() < 500);","assert!(state.timeline.row_count() < super::r07_expected_cap());")
+    replace(soak,"assert_eq!(state.timeline.row_count(), 500);","assert_eq!(state.timeline.row_count(), super::r07_expected_cap());")
+    p3=commit("R07-C optional cache count and exact parameterized fixtures")
     return [p1,p2,p3]
 def replay(patches,old,new):
     checkout(new);out=[]
@@ -123,7 +163,7 @@ def cargo_gate(name,args,where=REPO,timeout=2400):
     try:
         p=run(["cargo",*args],cwd=where,check=False,timeout=timeout)
         status="PASS" if p.returncode==0 else "FAIL"
-        record(gate=name,status=status,exit=p.returncode,elapsed_s=round(time.monotonic()-t,3),commit=get("rev-parse","HEAD"))
+        record(gate=name,status=status,command=["cargo",*args],exit=p.returncode,elapsed_s=round(time.monotonic()-t,3),commit=get("rev-parse","HEAD"))
     except subprocess.TimeoutExpired:
         status="FAIL";record(gate=name,status=status,reason="timeout")
     return status=="PASS"
@@ -159,10 +199,70 @@ def build_cycle(target,candidate,native):
             ("candidate-replay",["replay"]),
             ("candidate-soak",["replay","--soak","5"])]:
             good=cargo_gate(name,cmd) and good
+        on_build=cargo_gate("candidate-reducer-on-build",["build","--locked","--release","-p","replay-bench","-p","session-cache","--features","session-cache/r07-low-cache"])
+        good=on_build and good
+        if on_build:
+            binary=ROOT/"target-candidate"/"release"/("replay-bench.exe" if os.name=="nt" else "replay-bench")
+            os.environ["R07_EXPECTED_CAP"]="450"
+            try:
+                for name,args in [("candidate-replay-on",[]),("candidate-wide-on",["--wide-channels"]),("candidate-soak-on",["--soak","5"])]:
+                    cmd=[str(binary),*args]
+                    q=run(cmd,check=False,timeout=120)
+                    record(gate=name,status="PASS" if q.returncode==0 else "FAIL",exit=q.returncode,command=cmd,expected_cap=450,commit=candidate)
+                    good=(q.returncode==0) and good
+            finally:os.environ.pop("R07_EXPECTED_CAP",None)
+        else:
+            for name in ("candidate-replay-on","candidate-wide-on","candidate-soak-on"):
+                record(gate=name,status="NOT_RUN",reason="enabled build failed",commit=candidate)
     record(gate="cycle-tests",target=target,candidate=candidate,status="PASS" if good else "FAIL")
+    return good
+def expect_rejection(name,cmd,needle,exit_code=101,cwd=REPO):
+    q=run(cmd,cwd=cwd,check=False,capture=True)
+    output=q.stdout.decode("utf-8",errors="replace")
+    ok=q.returncode==exit_code and all(x in output for x in needle)
+    record(gate=name,status="PASS" if ok else "FAIL",expected_exit=exit_code,actual_exit=q.returncode,required_output=needle,command=cmd,commit=get("rev-parse","HEAD"))
+    return ok
+def negative_contracts(candidate,author_patch):
+    checkout(candidate)
+    cache="crates/session-cache/src/lib.rs"
+    replace(cache,"pub const MAX_MESSAGES: usize = 450;","pub const MAX_MESSAGES: usize = 451;")
+    try:
+        good=expect_rejection("negative-cache-cap",["cargo","test","--locked","-p","session-cache","--features","r07-low-cache","r07_cache_limit_contract","--","--exact"],["test r07_cache_limit_contract ... FAILED","left: 451","right: 450"])
+    finally:git("restore","--",cache)
+    # Real SDK schema mutation; the independent author patch has no overlapping file.
+    checkout(H)
+    sdk="extensions/sdk/src/lib.rs"
+    replace(sdk,"\tpub composer: Option<String>,",'\t#[serde(rename = "r07_incompatible_composer")]\n\tpub composer: Option<String>,')
+    changed=commit("R07 negative upstream schema mutation")
+    git("cherry-pick","-x",author_patch)
+    test=REPO/"extensions/sdk/tests/r07_author_probe.rs"
+    assert not test.exists()
+    test.write_bytes((REPO/"r07-probes/author.rs").read_bytes())
+    try:
+        good=expect_rejection("negative-sdk-schema-no-git-conflict",["cargo","test","--manifest-path","extensions/Cargo.toml","--locked","-p","serein-extension-sdk","--test","r07_author_probe","contract","--","--exact"],["test contract ... FAILED","left: None","right: Some(\"HELLO\")"]) and good
+        record(gate="semantic-replay-schema",status="PASS",upstream_mutation=changed,patch=author_patch,conflicts=0)
+    finally:test.unlink();checkout(candidate)
+    # API/dependency drift: synthetic contract descriptors, not actual dependency upgrades.
+    for name,key,old,new in (("api","api_version",1,2),("dependency","dependency_version","1.0","2.0")):
+        checkout(H)
+        write("r07-semantic/provider.json",json.dumps({key:old}))
+        base=commit("R07 synthetic provider "+name)
+        write("r07-semantic/consumer.json",json.dumps({key:old}))
+        consumer=commit("R07 synthetic independent consumer "+name)
+        command=[sys.executable,"-c","import json,sys; a=json.load(open('r07-semantic/provider.json')); b=json.load(open('r07-semantic/consumer.json')); print('R07_CONTRACT_MISMATCH' if a!=b else 'R07_CONTRACT_OK'); sys.exit(23 if a!=b else 0)"]
+        positive=run(command,check=False,capture=True)
+        if positive.returncode!=0 or b"R07_CONTRACT_OK" not in positive.stdout:good=False
+        checkout(base);write("r07-semantic/provider.json",json.dumps({key:new}))
+        mutation=commit("R07 synthetic upstream drift "+name)
+        git("cherry-pick","-x",consumer)
+        good=expect_rejection("negative-"+name+"-no-git-conflict",command,["R07_CONTRACT_MISMATCH"],23) and good
+        record(gate="semantic-replay-"+name,status="PASS",upstream_mutation=mutation,patch=consumer,conflicts=0,scope="synthetic descriptor")
+    checkout(candidate);assert not get("status","--porcelain")
     return good
 def main():
     p=argparse.ArgumentParser();p.add_argument("--mode",choices=["history","test"],required=True);p.add_argument("--native",action="store_true");a=p.parse_args()
+    os.environ["RUST_BACKTRACE"]="1"
+    os.environ.pop("R07_EXPECTED_CAP",None)
     clone()
     if a.mode=="history":hotspots()
     patches=make_stack();first=replay(patches,B,A);second=replay(first,A,H)
@@ -176,7 +276,8 @@ def main():
     if a.mode=="test":
         # Run both non-overlapping cycles; no short-circuit on test failure.
         good1=build_cycle(A,first[-1],a.native);good2=build_cycle(H,second[-1],a.native)
-        if not (good1 and good2):raise RuntimeError("one or more tests failed")
+        negative=negative_contracts(second[-1],second[0])
+        if not (good1 and good2 and negative):raise RuntimeError("one or more tests failed")
 if __name__=="__main__":
     try:main()
     except Exception as e:

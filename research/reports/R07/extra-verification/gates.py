@@ -65,11 +65,11 @@ def perf(candidate):
     results={k:[] for k in binaries}
     try:
         # Warm up once, then five rounds, rotating the order to limit runner drift.
-        for b in binaries.values():subprocess.run([str(b)],cwd=v.REPO,check=True,capture_output=True,timeout=120)
+        for name,b in binaries.items():subprocess.run([str(b)],cwd=v.REPO,check=True,capture_output=True,timeout=120,env={**os.environ,"R07_EXPECTED_CAP":"450" if name=="on" else "500"})
         names=list(binaries)
         for i in range(5):
             for name in names[i%3:]+names[:i%3]:
-                p=subprocess.run(["/usr/bin/time","-f","R07_RSS_KIB=%M",str(binaries[name])],cwd=v.REPO,capture_output=True,text=True,timeout=120)
+                p=subprocess.run(["/usr/bin/time","-f","R07_RSS_KIB=%M",str(binaries[name])],cwd=v.REPO,capture_output=True,text=True,timeout=120,env={**os.environ,"R07_EXPECTED_CAP":"450" if name=="on" else "500"})
                 m=re.search(r"100000 events in ([0-9.]+)(ns|µs|us|ms|s); retained timeline (\d+)\.\.(\d+) estimated bytes, (\d+) records",p.stdout)
                 rss=re.search(r"R07_RSS_KIB=(\d+)",p.stderr)
                 if p.returncode or not m or not rss:
@@ -84,7 +84,7 @@ def perf(candidate):
         same=all(med["baseline"][k]==med["off"][k] for k in ("retained_min","retained_max","records"))
         ratios={k:med["off"][k]/med["baseline"][k] for k in ("elapsed_ms","rss_kib") if med["baseline"][k]>0}
         within=all(x<=1.05 for x in ratios.values()) and len(ratios)==2
-        onbounded=med["on"]["records"]<=450 and med["on"]["retained_max"]<=4*1024*1024
+        onbounded=all(row["records"]==450 and row["retained_max"]<=4*1024*1024 for row in results["on"]) and med["on"]["records"]==450 and med["on"]["retained_max"]<=4*1024*1024
         ok=good and same and within and onbounded
         v.record(gate="reducer-perf",status="PASS" if ok else "FAIL",medians=med,off_ratios=ratios,off_retained_parity=same,on_bounded=onbounded,scope="hosted runner, reducer process only; provisional 5% threshold")
         return ok

@@ -3,7 +3,8 @@ on:
   push:
     branches: [research/r07-upstream-architecture]
     paths:
-      - 'research/reports/R07/verification/**'
+      - 'research/reports/R07/verification/verify.py'
+      - '.github/workflows/r07-research.yml'
   workflow_dispatch:
 permissions:
   contents: read
