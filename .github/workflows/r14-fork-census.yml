@@ -1,0 +1,36 @@
+name: R14 official fork census
+on:
+  push:
+    branches: [research/r14-fork-closure]
+    paths:
+      - '.github/workflows/r14-fork-census.yml'
+      - 'research/reports/R14/run-census.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: r14-census-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  census:
+    if: github.repository == 'choko510/Serein-docs' && github.ref == 'refs/heads/research/r14-fork-closure'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Compile collector
+        run: python3 -m py_compile research/reports/R14/run-census.py
+      - name: Enumerate and compare read-only
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 research/reports/R14/run-census.py "$RUNNER_TEMP/r14-evidence"
+      - name: Upload raw evidence and SHA256 manifest
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: r14-census-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/r14-evidence/
+          if-no-files-found: error
+          retention-days: 30
