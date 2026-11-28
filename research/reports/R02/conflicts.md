@@ -3893,3 +3893,325 @@ scripts/capture-design-gallery.py	modified	1	1	complete-lines	7e52d1db468917b5	-
 tools/replay-bench/src/main.rs	modified	1	0	complete-lines	d941902cbbb9bf2c	-
 tools/tray-debug/src/main.rs	modified	1	0	complete-lines	2e1bfddec046ea36	-
 ```
+
+## Follow-up aggregation (PR file coverage)
+
+{"blocks":62,"prs":53,"rows":3065,"merged":2918,"open":147,"complete":2826,"partial":0,"missing":239,"mergedMissingText":4,"dupGroups":177,"dupExtra":254,"uncovered":58,"validationFailures":[]}
+
+All PR page chains terminate with <100 records and no repeated filename within a PR. File records are PR-relative, not unique files or commit-level patches. PR list re-read: 53 records; #53 open head a9e551e4498f56c03e7017b66204707ea20b833f. #53 is excluded from merged-only coverage and fingerprint grouping. GitHub's 3,000-file PR cap is not reached by any observed PR. Exact changed_files metadata cross-check remains separate.
+
+| PR | file records | complete-lines | omitted | partial |
+|---|---:|---:|---:|---:|
+| [#1](https://github.com/MCShotty/NuSerein/pull/1/files) | 137 | 133 | 4 | 0 |
+| [#2](https://github.com/MCShotty/NuSerein/pull/2/files) | 1 | 1 | 0 | 0 |
+| [#3](https://github.com/MCShotty/NuSerein/pull/3/files) | 43 | 34 | 9 | 0 |
+| [#4](https://github.com/MCShotty/NuSerein/pull/4/files) | 39 | 35 | 4 | 0 |
+| [#5](https://github.com/MCShotty/NuSerein/pull/5/files) | 41 | 38 | 3 | 0 |
+| [#6](https://github.com/MCShotty/NuSerein/pull/6/files) | 161 | 147 | 14 | 0 |
+| [#7](https://github.com/MCShotty/NuSerein/pull/7/files) | 14 | 13 | 1 | 0 |
+| [#8](https://github.com/MCShotty/NuSerein/pull/8/files) | 45 | 43 | 2 | 0 |
+| [#9](https://github.com/MCShotty/NuSerein/pull/9/files) | 70 | 68 | 2 | 0 |
+| [#10](https://github.com/MCShotty/NuSerein/pull/10/files) | 51 | 49 | 2 | 0 |
+| [#11](https://github.com/MCShotty/NuSerein/pull/11/files) | 49 | 47 | 2 | 0 |
+| [#12](https://github.com/MCShotty/NuSerein/pull/12/files) | 143 | 139 | 4 | 0 |
+| [#13](https://github.com/MCShotty/NuSerein/pull/13/files) | 51 | 49 | 2 | 0 |
+| [#14](https://github.com/MCShotty/NuSerein/pull/14/files) | 75 | 71 | 4 | 0 |
+| [#15](https://github.com/MCShotty/NuSerein/pull/15/files) | 46 | 44 | 2 | 0 |
+| [#16](https://github.com/MCShotty/NuSerein/pull/16/files) | 80 | 74 | 6 | 0 |
+| [#17](https://github.com/MCShotty/NuSerein/pull/17/files) | 13 | 9 | 4 | 0 |
+| [#18](https://github.com/MCShotty/NuSerein/pull/18/files) | 31 | 26 | 5 | 0 |
+| [#19](https://github.com/MCShotty/NuSerein/pull/19/files) | 32 | 29 | 3 | 0 |
+| [#20](https://github.com/MCShotty/NuSerein/pull/20/files) | 165 | 154 | 11 | 0 |
+| [#21](https://github.com/MCShotty/NuSerein/pull/21/files) | 106 | 75 | 31 | 0 |
+| [#22](https://github.com/MCShotty/NuSerein/pull/22/files) | 28 | 28 | 0 | 0 |
+| [#23](https://github.com/MCShotty/NuSerein/pull/23/files) | 76 | 35 | 41 | 0 |
+| [#24](https://github.com/MCShotty/NuSerein/pull/24/files) | 62 | 58 | 4 | 0 |
+| [#25](https://github.com/MCShotty/NuSerein/pull/25/files) | 2 | 2 | 0 | 0 |
+| [#26](https://github.com/MCShotty/NuSerein/pull/26/files) | 25 | 25 | 0 | 0 |
+| [#27](https://github.com/MCShotty/NuSerein/pull/27/files) | 42 | 40 | 2 | 0 |
+| [#28](https://github.com/MCShotty/NuSerein/pull/28/files) | 47 | 45 | 2 | 0 |
+| [#29](https://github.com/MCShotty/NuSerein/pull/29/files) | 47 | 41 | 6 | 0 |
+| [#30](https://github.com/MCShotty/NuSerein/pull/30/files) | 39 | 37 | 2 | 0 |
+| [#31](https://github.com/MCShotty/NuSerein/pull/31/files) | 51 | 51 | 0 | 0 |
+| [#32](https://github.com/MCShotty/NuSerein/pull/32/files) | 49 | 49 | 0 | 0 |
+| [#33](https://github.com/MCShotty/NuSerein/pull/33/files) | 149 | 144 | 5 | 0 |
+| [#34](https://github.com/MCShotty/NuSerein/pull/34/files) | 47 | 44 | 3 | 0 |
+| [#35](https://github.com/MCShotty/NuSerein/pull/35/files) | 27 | 21 | 6 | 0 |
+| [#36](https://github.com/MCShotty/NuSerein/pull/36/files) | 5 | 5 | 0 | 0 |
+| [#37](https://github.com/MCShotty/NuSerein/pull/37/files) | 107 | 85 | 22 | 0 |
+| [#38](https://github.com/MCShotty/NuSerein/pull/38/files) | 55 | 50 | 5 | 0 |
+| [#39](https://github.com/MCShotty/NuSerein/pull/39/files) | 14 | 14 | 0 | 0 |
+| [#40](https://github.com/MCShotty/NuSerein/pull/40/files) | 8 | 8 | 0 | 0 |
+| [#41](https://github.com/MCShotty/NuSerein/pull/41/files) | 4 | 4 | 0 | 0 |
+| [#42](https://github.com/MCShotty/NuSerein/pull/42/files) | 1 | 1 | 0 | 0 |
+| [#43](https://github.com/MCShotty/NuSerein/pull/43/files) | 23 | 23 | 0 | 0 |
+| [#44](https://github.com/MCShotty/NuSerein/pull/44/files) | 37 | 37 | 0 | 0 |
+| [#45](https://github.com/MCShotty/NuSerein/pull/45/files) | 41 | 39 | 2 | 0 |
+| [#46](https://github.com/MCShotty/NuSerein/pull/46/files) | 44 | 44 | 0 | 0 |
+| [#47](https://github.com/MCShotty/NuSerein/pull/47/files) | 12 | 12 | 0 | 0 |
+| [#48](https://github.com/MCShotty/NuSerein/pull/48/files) | 90 | 81 | 9 | 0 |
+| [#49](https://github.com/MCShotty/NuSerein/pull/49/files) | 164 | 159 | 5 | 0 |
+| [#50](https://github.com/MCShotty/NuSerein/pull/50/files) | 53 | 51 | 2 | 0 |
+| [#51](https://github.com/MCShotty/NuSerein/pull/51/files) | 91 | 88 | 3 | 0 |
+| [#52](https://github.com/MCShotty/NuSerein/pull/52/files) | 85 | 82 | 3 | 0 |
+| [#53](https://github.com/MCShotty/NuSerein/pull/53/files) | 147 | 145 | 2 | 0 |
+
+### Repeated complete-line fingerprint candidates (177)
+
+Same path, status, additions/deletions and whitespace-stripped changed-line FNV64. May be stacked PR, duplicated branch work, common change, or hash collision; no automatic semantic deduplication. Excludes open #53. 
+
+```tsv
+apps/desktop/examples/video_formats.rs	modified	48	11	8efdf7a62405a0c4	7,12
+apps/desktop/src/video/fallback.rs	modified	7	4	8e4454f88385ebeb	7,12
+apps/desktop/tests/fixtures/README.md	modified	9	1	f27a8ad2a5b481b8	7,12
+crates/discord-gateway/src/recovery_tests.rs	modified	44	12	796fb6f62f978197	7,8,9,10,12,13,14,15
+crates/platform/src/video/ffmpeg.rs	modified	364	2	2b0f720c7dee950c	7,12
+crates/platform/src/video/video_decode_ffmpeg.c	modified	109	0	deacda6fe460f799	7,12
+crates/platform/src/video/video_encode_ffmpeg.h	modified	8	0	31d20cb394957cbf	7,12
+docs/platform-support.md	modified	13	1	531735aeeb3e5ae1	7,12
+packaging/ffmpeg/README.md	modified	4	0	141027898b5e6191	7,12
+.github/workflows/ci.yml	modified	32	0	b3a00441b4f6012f	9,10,11,12,13,14,15
+apps/desktop/src/avatars.rs	modified	0	129	ea98baa0934b7f9e	9,10,11
+scripts/compare-replay.py	added	139	0	668d657f74832988	9,10,11,13,14,15,12
+README.md	modified	1	1	2ccae071945222cd	11,14
+crates/client-core/src/server_moderation.rs	added	554	0	f291e9c5e0237448	11,14
+crates/discord-api/src/server_moderation.rs	added	417	0	ed86b3bfa09433d7	11,14
+crates/discord-protocol/src/automod.rs	added	135	0	5415a2a21b90ea55	11,14
+crates/discord-protocol/src/moderation.rs	added	33	0	29a8f0c61638e1a2	11,14
+crates/model/src/automod.rs	added	436	0	923070ae9cc13155	11,14
+crates/model/src/moderation.rs	added	128	0	15597895824864fa	11,14
+crates/model/src/permissions.rs	modified	1	0	1e8db73a6a4c3ed4	11,14
+crates/ui/locales/cs/main.ftl	modified	71	0	32cf941cea6eea6e	11,14
+crates/ui/locales/de/main.ftl	modified	71	0	32cf941cea6eea6e	11,14
+crates/ui/locales/es/main.ftl	modified	71	0	32cf941cea6eea6e	11,14
+crates/ui/locales/fr/main.ftl	modified	71	0	32cf941cea6eea6e	11,14
+crates/ui/locales/it/main.ftl	modified	71	0	32cf941cea6eea6e	11,14
+crates/ui/locales/ja/main.ftl	modified	71	0	32cf941cea6eea6e	11,14
+crates/ui/locales/pl/main.ftl	modified	71	0	32cf941cea6eea6e	11,14
+crates/ui/locales/pt-BR/main.ftl	modified	71	0	32cf941cea6eea6e	11,14
+crates/ui/locales/ru/main.ftl	modified	71	0	32cf941cea6eea6e	11,14
+crates/ui/locales/tr/main.ftl	modified	71	0	32cf941cea6eea6e	11,14
+crates/ui/locales/zh-CN/main.ftl	modified	71	0	32cf941cea6eea6e	11,14
+crates/ui/locales/zh-TW/main.ftl	modified	71	0	32cf941cea6eea6e	11,14
+crates/ui/src/server_automod.rs	added	687	0	1e6d636337b641b7	11,14
+crates/ui/src/server_moderation.rs	added	427	0	b4f95efaed8f10c0	11,14
+crates/ui/src/server_roles.rs	modified	1	0	136fc359e3c70994	11,14
+docs/design.md	modified	8	0	f74bf4f340e3ac79	11,14
+docs/performance.md	modified	107	0	3ce889c7f807f2a5	11,14
+fuzz/README.md	modified	1	1	b47f5059f0d741be	11,14
+fuzz/fuzz_targets/decode.rs	modified	12	0	86cd632db60c8041	11,14
+fuzz/seeds/decode/automod-synthetic.json	added	1	0	95297f80ab96a9b2	11,14
+fuzz/seeds/decode/bans-synthetic.json	added	2	0	722b11bf84511d30	11,14
+Cargo.lock	modified	1	0	e4e4fe30c9586715	33,39
+.github/workflows/ci.yml	modified	26	3	1ddd17a096afd563	49,51,52
+.github/workflows/nix.yml	modified	1	1	1d3a840b526a923c	49,50
+Cargo.toml	modified	4	2	3bd9cec9a9578ffa	49,50
+apps/desktop/examples/profile_preview.rs	modified	115	69	073bd2be95212149	49,51,52
+apps/desktop/src/main.rs	modified	1	112	755f2edaaf7cb075	49,51,52
+apps/desktop/src/sign_in.rs	modified	9	3	c81d35c3f7333cb2	49,51,52
+apps/desktop/src/voice.rs	modified	28	17	553dd07a4d6c4a35	49,51
+assets/licenses/dependencies/PROVENANCE.md	modified	7	0	408106d3e8a2f475	49,50
+assets/licenses/dependencies/overrides.json	modified	4	4	7327bd5fcf5f5a9b	49,50
+crates/discord-gateway/src/voice.rs	modified	19	0	0f48f9393eba267e	49,51
+crates/discord-voice/Cargo.toml	modified	1	1	a3bcca08b5e36183	49,50
+crates/discord-voice/README.md	modified	2	2	7ce5fdb58ce322be	49,50
+crates/discord-voice/src/lib.rs	modified	1	3	7bb000a31995d157	49,50
+crates/discord-voice/src/test_hpke.rs	added	56	0	7c0ebe0438b43e7f	49,50
+crates/discord-voice/src/test_stream.rs	modified	29	6	3347fc9b7cfa98d9	49,51
+crates/discord-voice/src/transport.rs	modified	91	32	a30c9bdb4dd17fba	49,51
+crates/extensions/Cargo.toml	modified	1	1	717867e28ed3b9dc	49,51,52
+crates/test-support/src/lib.rs	modified	113	0	caa483f07f3ad9f5	49,51,52
+crates/ui/locales/cs/main.ftl	modified	3	1	f5e76d406f40e81a	49,51
+crates/ui/locales/de/main.ftl	modified	3	1	49da5eb45112161e	49,51
+crates/ui/locales/es/main.ftl	modified	3	1	d8e197d70ce15387	49,51
+crates/ui/locales/fr/main.ftl	modified	3	1	84eb8d2f9a5494b3	49,51
+crates/ui/locales/it/main.ftl	modified	3	1	3d7d5814b31774d8	49,51
+crates/ui/locales/ja/main.ftl	modified	3	1	316c41b7b9b50062	49,51
+crates/ui/locales/pl/main.ftl	modified	3	1	85a9df1b1b5881ef	49,51
+crates/ui/locales/pt-BR/main.ftl	modified	3	1	36d1a52c86211107	49,51
+crates/ui/locales/ru/main.ftl	modified	3	1	0e933a65a58c0c02	49,51
+crates/ui/locales/tr/main.ftl	modified	3	1	8b5a7c6212080769	49,51
+crates/ui/locales/zh-CN/main.ftl	modified	3	1	f2c39dbafb68da0f	49,51
+crates/ui/locales/zh-TW/main.ftl	modified	3	1	7807b2901b53721f	49,51
+crates/ui/src/account_settings.rs	modified	2	2	3cda9260079a5475	49,51,52
+crates/ui/src/archives.rs	modified	1	1	e64961b0e0fc7b84	49,51,52
+crates/ui/src/browse_channels.rs	modified	1	1	bf758caf045c9b9c	49,51,52
+crates/ui/src/categories.rs	modified	3	1	f583ec0fd72b0bdc	49,51
+crates/ui/src/channel_menu.rs	modified	1	1	e64961b0e0fc7b84	49,51,52
+crates/ui/src/channel_permissions.rs	modified	1	1	e64961b0e0fc7b84	49,51,52
+crates/ui/src/command_permissions.rs	modified	2	2	1944fd1a51a19bfb	49,51,52
+crates/ui/src/community.rs	modified	20	10	fb1420b46ae8049e	49,51,52
+crates/ui/src/community_admin.rs	modified	2	2	70f76cb3530761f5	49,51,52
+crates/ui/src/contact_editor.rs	modified	1	1	e64961b0e0fc7b84	49,51,52
+crates/ui/src/design.rs	modified	110	55	1bccb3d8c90ddc4a	49,51,52
+crates/ui/src/design/busy.rs	added	89	0	9be08c80269b823d	49,51,52
+crates/ui/src/dialog.rs	modified	1	1	3e969d1d32986429	49,51,52
+crates/ui/src/emoji_picker.rs	modified	2	2	2b7874126e86fa79	49,51,52
+crates/ui/src/extensions_ui.rs	modified	1	1	a4861ddfd7171e84	49,51,52
+crates/ui/src/fonts.rs	modified	1	1	e64961b0e0fc7b84	49,51,52
+crates/ui/src/friends.rs	modified	5	1	346b31e3d832b30c	49,51,52
+crates/ui/src/group_members.rs	modified	1	1	e64961b0e0fc7b84	49,51,52
+crates/ui/src/icons.rs	modified	14	5	e1d889e29b8e230d	49,51
+crates/ui/src/inbox.rs	modified	1	1	e64961b0e0fc7b84	49,51,52
+crates/ui/src/member_guide.rs	modified	1	1	e64961b0e0fc7b84	49,51,52
+crates/ui/src/message_menu.rs	modified	2	1	a261deb2b4b5fd64	49,51,52
+crates/ui/src/mfa.rs	modified	1	1	e64961b0e0fc7b84	49,51,52
+crates/ui/src/mod_view.rs	modified	5	5	7945bd941f6275d3	49,51,52
+crates/ui/src/onboarding.rs	modified	1	1	e64961b0e0fc7b84	49,51,52
+crates/ui/src/owned_cosmetics.rs	modified	1	1	101f8684585de096	49,51,52
+crates/ui/src/privacy_settings.rs	modified	1	1	4c8980d66333d4e4	49,51,52
+crates/ui/src/profile_edit.rs	modified	3	3	621c9f8bfcd0c83c	49,51,52
+crates/ui/src/profiles.rs	modified	3	3	a359284d65d9acc6	49,51,52
+crates/ui/src/reactions.rs	modified	2	2	70f76cb3530761f5	49,51,52
+crates/ui/src/reading.rs	modified	58	0	7dca782151a4d5cd	49,51,52
+crates/ui/src/registered_games.rs	modified	1	1	e64961b0e0fc7b84	49,51,52
+crates/ui/src/server_access.rs	modified	1	1	e64961b0e0fc7b84	49,51,52
+crates/ui/src/server_admin.rs	modified	1	1	e64961b0e0fc7b84	49,51,52
+crates/ui/src/server_audit_log.rs	modified	1	1	e64961b0e0fc7b84	49,51,52
+crates/ui/src/server_automod.rs	modified	1	1	e64961b0e0fc7b84	49,51,52
+crates/ui/src/server_integrations.rs	modified	2	2	70f76cb3530761f5	49,51,52
+crates/ui/src/server_invites.rs	modified	1	1	e64961b0e0fc7b84	49,51,52
+crates/ui/src/server_menu.rs	modified	3	2	89a299279b639877	49,51,52
+crates/ui/src/server_moderation.rs	modified	1	1	e64961b0e0fc7b84	49,51,52
+crates/ui/src/server_profile.rs	modified	1	1	4c8980d66333d4e4	49,51,52
+crates/ui/src/server_roles.rs	modified	3	3	9f341e3a152fb0c6	49,51,52
+crates/ui/src/server_settings.rs	modified	24	10	74f75851fb216534	49,51,52
+deny.toml	modified	3	3	882a153a96da83b9	50,49
+docs/threat-model.md	modified	5	7	b431e36237d4c2a9	50,49
+nix/package.nix	modified	1	1	7a97172f54591e5e	50,49
+packaging/linux/package.py	modified	1	0	6bde31b6d180e98c	50,49
+packaging/linux/test_package.py	modified	2	2	09bd64ac3de969ed	50,49
+tests/license-policy.cjs	modified	1	1	d3077435fe525f5b	50,49
+tests/xtask-package.cjs	modified	6	0	5048fab137b4207f	50,49
+tools/xtask/src/main.rs	modified	4	0	1ed82d02199c4271	50,49
+vendor/davey/Cargo.toml	modified	2	2	e235fa18c7e71fde	50,49
+vendor/davey/SEREIN-PATCH.md	modified	2	0	46c3469a610d7fe0	50,49
+vendor/davey/src/signing_key_pair.rs	modified	3	4	1d5c0d4c75ceaaa6	50,49
+vendor/hpke-rs-0.8/.cargo_vcs_info.json	added	6	0	fc7f2e2b0bba1ff2	50,49
+vendor/hpke-rs-0.8/Cargo.toml	added	87	0	1cd27d5d340b8463	50,49
+vendor/hpke-rs-0.8/Cargo.toml.orig	added	91	0	c2b2f2a9bb74e865	50,49
+vendor/hpke-rs-0.8/LICENSE-MPL-2.0.txt	added	373	0	d80682b7fe67b9c9	50,49
+vendor/hpke-rs-0.8/Readme.md	added	68	0	3f3d21e350f71ab9	50,49
+vendor/hpke-rs-0.8/SEREIN-PATCH.md	added	3	0	33c7cdc274a0b0c9	50,49
+vendor/hpke-rs-0.8/src/dh_kem.rs	added	201	0	b1420d023239362b	50,49
+vendor/hpke-rs-0.8/src/kdf.rs	added	77	0	3c9bbce1767fe05b	50,49
+vendor/hpke-rs-0.8/src/kem.rs	added	240	0	6710563e795a00b0	50,49
+vendor/hpke-rs-0.8/src/lib.rs	added	1290	0	75ee23c195eb3d5c	50,49
+vendor/hpke-rs-0.8/src/prelude.rs	added	5	0	b1e27d0675871837	50,49
+vendor/hpke-rs-0.8/src/test_aead.rs	added	128	0	3c38d98e4fdec80d	50,49
+vendor/hpke-rs-0.8/src/test_kdf.rs	added	26	0	65d9bd921467760b	50,49
+vendor/hpke-rs-0.8/src/util.rs	added	49	0	6e882b1f47843f02	50,49
+vendor/openmls_basic_credential/.cargo_vcs_info.json	added	6	0	8eb58cd2ad3f9975	50,49
+vendor/openmls_basic_credential/Cargo.toml	added	63	0	f66f5d5dffe1a5d9	50,49
+vendor/openmls_basic_credential/Cargo.toml.orig	added	24	0	5dc1e21750a12f8c	50,49
+vendor/openmls_basic_credential/LICENSE	added	19	0	9262230d71e379bf	50,49
+vendor/openmls_basic_credential/README.md	added	6	0	be15f3815834aba9	50,49
+vendor/openmls_basic_credential/SEREIN-PATCH.md	added	7	0	f8b93d7fb9a5e5ac	50,49
+vendor/openmls_basic_credential/src/lib.rs	added	197	0	8c2183ff3a5b42d6	50,49
+vendor/openmls_rust_crypto/.cargo_vcs_info.json	added	6	0	be906ecc8ab550d9	50,49
+vendor/openmls_rust_crypto/Cargo.toml	added	99	0	04cdc8c326700e12	50,49
+vendor/openmls_rust_crypto/Cargo.toml.orig	added	37	0	729fa0e10876cc8f	50,49
+vendor/openmls_rust_crypto/LICENSE	added	19	0	9262230d71e379bf	50,49
+vendor/openmls_rust_crypto/README.md	added	13	0	71dc4a91866c42e2	50,49
+vendor/openmls_rust_crypto/SEREIN-PATCH.md	added	7	0	70822e88a53e1182	50,49
+vendor/openmls_rust_crypto/src/hmac.rs	added	31	0	dbac317666637118	50,49
+vendor/openmls_rust_crypto/src/lib.rs	added	37	0	356340ab76bcd4b6	50,49
+vendor/openmls_rust_crypto/src/provider.rs	added	457	0	8b6607d8cb162ed6	50,49
+Cargo.lock	modified	8	8	b3550f2ceb092003	51,52
+THIRD_PARTY_NOTICES.md	modified	2	2	f37578f576f8690a	51,52
+crates/ui/src/attachments.rs	modified	1	1	54050ffbb833f39a	51,52
+crates/ui/src/lib.rs	modified	1	0	2de52ac4775ce781	51,52
+crates/ui/src/panels.rs	modified	70	37	dc90e7b43b362075	51,52
+crates/ui/src/server_sounds.rs	modified	2	2	70f76cb3530761f5	51,52,49
+crates/ui/src/server_stickers.rs	modified	1	1	e64961b0e0fc7b84	51,52,49
+crates/ui/src/slash_commands.rs	modified	1	1	e64961b0e0fc7b84	51,52,49
+crates/ui/src/switcher.rs	modified	2	2	ea95de2b6a2975cd	51,52,49
+crates/ui/src/theme_editor.rs	modified	1	1	4c8980d66333d4e4	51,52,49
+crates/ui/src/thread_members.rs	modified	1	1	e64961b0e0fc7b84	51,52,49
+crates/ui/src/toasts.rs	modified	36	4	8e1283e2148826d2	51,52,49
+crates/ui/src/updates.rs	modified	1	1	cb7fa497afc9b8e4	51,52,49
+crates/ui/src/user_menu.rs	modified	1	1	e64961b0e0fc7b84	51,52,49
+crates/ui/src/video.rs	modified	1	1	5bb5e679feca33de	51,52
+crates/ui/src/view.rs	modified	151	92	b6580b8fd7cd6218	51,52
+crates/ui/src/voice.rs	modified	147	19	c5fda22f86be21e7	51,49
+crates/ui/src/voice_messages.rs	modified	1	1	e64961b0e0fc7b84	51,52,49
+docs/design.md	modified	16	0	32795564633172db	51,52,49
+docs/pr-evidence/signal-desk-full-pass/README.md	added	521	0	966b17861fad21a4	51,52,49
+scripts/capture-design-gallery.py	added	54	0	bdc27d2fb14313dc	51,52,49
+```
+
+### Final changed paths not represented by merged PR path/rename inventory (58)
+
+These need standalone commit review; absence in PR inventory is not proof of an unmerged change. 
+
+```text
+apps/desktop/src/video/media.wgsl
+assets/licenses/voice/dav1d-LICENSE.txt
+assets/licenses/voice/tokio-tungstenite-LICENSE
+crates/discord-voice/examples/voice_diagnostics.rs
+crates/discord-voice/tests/native/video_amf_split_test.c
+crates/model/src/registered_games.rs
+crates/platform/src/system_theme.rs
+docs/pr-evidence/pr567-conflict-resolution/measurements.json
+docs/pr-evidence/responsive-ui/README.md
+docs/pr-evidence/responsive-ui/friends-after.png
+docs/pr-evidence/responsive-ui/friends-before.png
+docs/pr-evidence/responsive-ui/measurements.json
+docs/pr-evidence/responsive-ui/prepare-preview.py
+docs/pr-evidence/responsive-ui/reply-after.png
+docs/pr-evidence/responsive-ui/reply-before.png
+docs/pr-evidence/responsive-ui/sample-native.py
+docs/pr-evidence/responsive-ui/settings-after.png
+docs/pr-evidence/responsive-ui/settings-before.png
+docs/pr-evidence/runtime-bug-hunt/measurements.json
+docs/pr-evidence/theme-command-timeout/README.md
+docs/pr-evidence/theme-command-timeout/measurements.json
+docs/pr-evidence/updater-resource-hunt/README.md
+docs/pr-evidence/updater-resource-hunt/checks.log
+docs/pr-evidence/updater-resource-hunt/measurements.json
+docs/pr-evidence/updater-resource-hunt/updater-scope.py
+docs/pr-evidence/video-encoding/README.md
+extensions/catalog.json
+tools/replay-bench/src/soak.rs
+vendor/egui-wgpu/Cargo.toml
+vendor/egui-wgpu/LICENSE-APACHE
+vendor/egui-wgpu/LICENSE-MIT
+vendor/egui-wgpu/src/capture.rs
+vendor/egui-wgpu/src/egui.wgsl
+vendor/egui-wgpu/src/lib.rs
+vendor/egui-wgpu/src/setup.rs
+vendor/egui-wgpu/src/texture_copy.wgsl
+vendor/egui-wgpu/src/winit.rs
+vendor/tokio-tungstenite/CHANGELOG.md
+vendor/tokio-tungstenite/Cargo.toml
+vendor/tokio-tungstenite/Cargo.toml.orig
+vendor/tokio-tungstenite/LICENSE
+vendor/tokio-tungstenite/README.md
+vendor/tokio-tungstenite/SEREIN-PATCH.md
+vendor/tokio-tungstenite/examples/README.md
+vendor/tokio-tungstenite/examples/autobahn-client.rs
+vendor/tokio-tungstenite/examples/autobahn-server.rs
+vendor/tokio-tungstenite/examples/client.rs
+vendor/tokio-tungstenite/examples/echo-server.rs
+vendor/tokio-tungstenite/examples/interval-server.rs
+vendor/tokio-tungstenite/examples/server-custom-accept.rs
+vendor/tokio-tungstenite/examples/server-headers.rs
+vendor/tokio-tungstenite/examples/server.rs
+vendor/tokio-tungstenite/src/compat.rs
+vendor/tokio-tungstenite/src/connect.rs
+vendor/tokio-tungstenite/src/handshake.rs
+vendor/tokio-tungstenite/src/lib.rs
+vendor/tokio-tungstenite/src/stream.rs
+vendor/tokio-tungstenite/src/tls.rs
+```
+
+### Omitted text-like changed patch records (4)
+
+Inspect parent/child blobs or local Git for these. Binary/rename-only records not assumed inspected.
+
+```tsv
+23	apps/desktop/src/main.rs	modified	84	6117	missing
+23	crates/client-core/src/lib.rs	modified	13	4824	missing
+48	Cargo.lock	modified	681	654	missing
+20	docs/pr-evidence/conversation-qol/measurements.json	added	6700	0	missing
+```
