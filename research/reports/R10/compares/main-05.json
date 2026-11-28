@@ -1,0 +1,1283 @@
+{
+  "base": "6d1fa13f776545492a0250ca3973c54890d8a286",
+  "records": [
+    {
+      "repo": "reversesh3ll/Serein",
+      "sha": "825e8cfd9ab8b3b03b374c9e6fede8dd575f859c",
+      "aliases": [
+        "https://github.com/reversesh3ll/Serein"
+      ],
+      "ahead": 0,
+      "behind": 273,
+      "merge_base": "825e8cfd9ab8b3b03b374c9e6fede8dd575f859c",
+      "files": [],
+      "too_large": null
+    },
+    {
+      "repo": "np4abdou1/Serein",
+      "sha": "c815cfd00273091b015c2776183d29286561a34f",
+      "aliases": [
+        "https://github.com/np4abdou1/Serein"
+      ],
+      "ahead": 3,
+      "behind": 247,
+      "merge_base": "1b2f8942910436f9a488a0cf0f806776f02a074f",
+      "files": [
+        {
+          "filename": ".github/workflows/ci.yml",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 4,
+          "changes": 5,
+          "previous_filename": null
+        },
+        {
+          "filename": ".github/workflows/extension-catalog.yml",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 12,
+          "changes": 13,
+          "previous_filename": null
+        },
+        {
+          "filename": ".github/workflows/linux-packages.yml",
+          "status": "modified",
+          "additions": 0,
+          "deletions": 3,
+          "changes": 3,
+          "previous_filename": null
+        },
+        {
+          "filename": ".github/workflows/nix.yml",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 20,
+          "changes": 21,
+          "previous_filename": null
+        },
+        {
+          "filename": ".github/workflows/package-repositories.yml",
+          "status": "modified",
+          "additions": 0,
+          "deletions": 21,
+          "changes": 21,
+          "previous_filename": null
+        },
+        {
+          "filename": ".github/workflows/release.yml",
+          "status": "modified",
+          "additions": 0,
+          "deletions": 2,
+          "changes": 2,
+          "previous_filename": null
+        },
+        {
+          "filename": "assets/brand/README.md",
+          "status": "modified",
+          "additions": 3,
+          "deletions": 2,
+          "changes": 5,
+          "previous_filename": null
+        },
+        {
+          "filename": "packaging/linux/hicolor/1024x1024/apps/serein.png",
+          "status": "modified",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "packaging/linux/hicolor/128x128/apps/serein.png",
+          "status": "modified",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "packaging/linux/hicolor/16x16/apps/serein.png",
+          "status": "modified",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "packaging/linux/hicolor/22x22/apps/serein.png",
+          "status": "modified",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "packaging/linux/hicolor/24x24/apps/serein.png",
+          "status": "modified",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "packaging/linux/hicolor/256x256/apps/serein.png",
+          "status": "modified",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "packaging/linux/hicolor/32x32/apps/serein.png",
+          "status": "modified",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "packaging/linux/hicolor/48x48/apps/serein.png",
+          "status": "modified",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "packaging/linux/hicolor/512x512/apps/serein.png",
+          "status": "modified",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "packaging/linux/hicolor/64x64/apps/serein.png",
+          "status": "modified",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "packaging/linux/hicolor/96x96/apps/serein.png",
+          "status": "modified",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "packaging/linux/hicolor/scalable/apps/serein-symbolic.svg",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 32,
+          "changes": 32,
+          "previous_filename": null
+        },
+        {
+          "filename": "packaging/linux/hicolor/scalable/apps/serein.svg",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 125,
+          "changes": 125,
+          "previous_filename": null
+        },
+        {
+          "filename": "packaging/macos/Serein.icns",
+          "status": "modified",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "packaging/macos/Serein.icon/Assets/01-bubble-body.svg",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 21,
+          "changes": 21,
+          "previous_filename": null
+        },
+        {
+          "filename": "packaging/macos/Serein.icon/Assets/02-upper-wave.svg",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 16,
+          "changes": 16,
+          "previous_filename": null
+        },
+        {
+          "filename": "packaging/macos/Serein.icon/Assets/03-lower-wave.svg",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 22,
+          "changes": 22,
+          "previous_filename": null
+        },
+        {
+          "filename": "packaging/macos/Serein.icon/Assets/discord.png",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "packaging/macos/Serein.icon/icon.json",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 32,
+          "changes": 34,
+          "previous_filename": null
+        },
+        {
+          "filename": "packaging/windows/Serein.ico",
+          "status": "modified",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "packaging/windows/serein.png",
+          "status": "modified",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        }
+      ],
+      "too_large": null
+    },
+    {
+      "repo": "OJ101003/Serein",
+      "sha": "e7f7001acb2b0d6dc96995ba5d0092e6c9291810",
+      "aliases": [
+        "https://github.com/OJ101003/Serein"
+      ],
+      "ahead": 10,
+      "behind": 247,
+      "merge_base": "1b2f8942910436f9a488a0cf0f806776f02a074f",
+      "files": [
+        {
+          "filename": "apps/desktop/src/app_settings.rs",
+          "status": "modified",
+          "additions": 3,
+          "deletions": 0,
+          "changes": 3,
+          "previous_filename": null
+        },
+        {
+          "filename": "apps/desktop/src/connection.rs",
+          "status": "modified",
+          "additions": 103,
+          "deletions": 4,
+          "changes": 107,
+          "previous_filename": null
+        },
+        {
+          "filename": "apps/desktop/src/main.rs",
+          "status": "modified",
+          "additions": 37,
+          "deletions": 0,
+          "changes": 37,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/discord-api/src/activity_sharing.rs",
+          "status": "modified",
+          "additions": 32,
+          "deletions": 2,
+          "changes": 34,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/discord-gateway/src/activity.rs",
+          "status": "modified",
+          "additions": 64,
+          "deletions": 9,
+          "changes": 73,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/discord-gateway/src/lib.rs",
+          "status": "modified",
+          "additions": 16,
+          "deletions": 1,
+          "changes": 17,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/discord-protocol/src/activity_sharing.rs",
+          "status": "modified",
+          "additions": 125,
+          "deletions": 0,
+          "changes": 125,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/local-store/src/lib.rs",
+          "status": "modified",
+          "additions": 7,
+          "deletions": 0,
+          "changes": 7,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/platform/Cargo.toml",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/platform/src/idle.rs",
+          "status": "added",
+          "additions": 366,
+          "deletions": 0,
+          "changes": 366,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/platform/src/lib.rs",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 0,
+          "changes": 1,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/ui/locales/en-US/main.ftl",
+          "status": "modified",
+          "additions": 8,
+          "deletions": 0,
+          "changes": 8,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/ui/src/account_menu.rs",
+          "status": "modified",
+          "additions": 10,
+          "deletions": 1,
+          "changes": 11,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/ui/src/lib.rs",
+          "status": "modified",
+          "additions": 13,
+          "deletions": 2,
+          "changes": 15,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/ui/src/notification_settings.rs",
+          "status": "modified",
+          "additions": 47,
+          "deletions": 0,
+          "changes": 47,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/ui/src/settings.rs",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/discord-compatibility.md",
+          "status": "modified",
+          "additions": 8,
+          "deletions": 1,
+          "changes": 9,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/platform-support.md",
+          "status": "modified",
+          "additions": 19,
+          "deletions": 0,
+          "changes": 19,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/pr-evidence/auto-idle/after.png",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/pr-evidence/auto-idle/before.png",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        }
+      ],
+      "too_large": null
+    },
+    {
+      "repo": "HaraldErik/Serein-Fork",
+      "sha": "7dae4648d6edd6fd1c508a2519e946d2b0b890a4",
+      "aliases": [
+        "https://github.com/HaraldErik/Serein-Fork"
+      ],
+      "ahead": 45,
+      "behind": 247,
+      "merge_base": "1b2f8942910436f9a488a0cf0f806776f02a074f",
+      "files": [
+        {
+          "filename": ".github/workflows/build-on-push.yml",
+          "status": "added",
+          "additions": 28,
+          "deletions": 0,
+          "changes": 28,
+          "previous_filename": null
+        },
+        {
+          "filename": ".github/workflows/sync-upstream.yml",
+          "status": "added",
+          "additions": 110,
+          "deletions": 0,
+          "changes": 110,
+          "previous_filename": null
+        },
+        {
+          "filename": "AGENTS.md",
+          "status": "modified",
+          "additions": 23,
+          "deletions": 0,
+          "changes": 23,
+          "previous_filename": null
+        },
+        {
+          "filename": "Cargo.lock",
+          "status": "modified",
+          "additions": 20,
+          "deletions": 93,
+          "changes": 113,
+          "previous_filename": null
+        },
+        {
+          "filename": "README.md",
+          "status": "modified",
+          "additions": 163,
+          "deletions": 257,
+          "changes": 420,
+          "previous_filename": null
+        },
+        {
+          "filename": "apps/desktop/Cargo.toml",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 0,
+          "changes": 2,
+          "previous_filename": null
+        },
+        {
+          "filename": "apps/desktop/src/app_settings.rs",
+          "status": "modified",
+          "additions": 3,
+          "deletions": 0,
+          "changes": 3,
+          "previous_filename": null
+        },
+        {
+          "filename": "apps/desktop/src/audio/streaming.rs",
+          "status": "modified",
+          "additions": 6,
+          "deletions": 3,
+          "changes": 9,
+          "previous_filename": null
+        },
+        {
+          "filename": "apps/desktop/src/cache.rs",
+          "status": "modified",
+          "additions": 5,
+          "deletions": 4,
+          "changes": 9,
+          "previous_filename": null
+        },
+        {
+          "filename": "apps/desktop/src/clipboard.rs",
+          "status": "modified",
+          "additions": 50,
+          "deletions": 1,
+          "changes": 51,
+          "previous_filename": null
+        },
+        {
+          "filename": "apps/desktop/src/extension_app.rs",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 0,
+          "changes": 1,
+          "previous_filename": null
+        },
+        {
+          "filename": "apps/desktop/src/extension_bridge.rs",
+          "status": "modified",
+          "additions": 514,
+          "deletions": 11,
+          "changes": 525,
+          "previous_filename": null
+        },
+        {
+          "filename": "apps/desktop/src/extensions.rs",
+          "status": "modified",
+          "additions": 207,
+          "deletions": 17,
+          "changes": 224,
+          "previous_filename": null
+        },
+        {
+          "filename": "apps/desktop/src/main.rs",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 2,
+          "changes": 4,
+          "previous_filename": null
+        },
+        {
+          "filename": "apps/desktop/src/updater.rs",
+          "status": "modified",
+          "additions": 4,
+          "deletions": 2,
+          "changes": 6,
+          "previous_filename": null
+        },
+        {
+          "filename": "apps/desktop/src/video/output.rs",
+          "status": "modified",
+          "additions": 6,
+          "deletions": 3,
+          "changes": 9,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/discord-voice/src/lib.rs",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 1,
+          "changes": 3,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/discord-voice/src/mixer.rs",
+          "status": "modified",
+          "additions": 9,
+          "deletions": 6,
+          "changes": 15,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/discord-voice/src/stream_playout.rs",
+          "status": "modified",
+          "additions": 19,
+          "deletions": 2,
+          "changes": 21,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/extensions/examples/sdk_check.rs",
+          "status": "modified",
+          "additions": 181,
+          "deletions": 0,
+          "changes": 181,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/extensions/src/app.rs",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 1,
+          "changes": 3,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/extensions/src/decorations.rs",
+          "status": "added",
+          "additions": 270,
+          "deletions": 0,
+          "changes": 270,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/extensions/src/discovery.rs",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 0,
+          "changes": 2,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/extensions/src/lib.rs",
+          "status": "modified",
+          "additions": 160,
+          "deletions": 3,
+          "changes": 163,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/extensions/src/network.rs",
+          "status": "added",
+          "additions": 135,
+          "deletions": 0,
+          "changes": 135,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/extensions/src/rich_presence.rs",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 0,
+          "changes": 1,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/extensions/tests/api_proxy.rs",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 0,
+          "changes": 1,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/extensions/tests/app_contract.rs",
+          "status": "modified",
+          "additions": 277,
+          "deletions": 4,
+          "changes": 281,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/extensions/tests/sandbox.rs",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 0,
+          "changes": 1,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/extensions/tests/sdk.rs",
+          "status": "modified",
+          "additions": 13,
+          "deletions": 0,
+          "changes": 13,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/local-store/src/lib.rs",
+          "status": "modified",
+          "additions": 27,
+          "deletions": 1,
+          "changes": 28,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/model/src/builtin_extensions.rs",
+          "status": "added",
+          "additions": 122,
+          "deletions": 0,
+          "changes": 122,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/model/src/lib.rs",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 0,
+          "changes": 2,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/platform/src/audio.rs",
+          "status": "modified",
+          "additions": 48,
+          "deletions": 4,
+          "changes": 52,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/ui/locales/en-US/main.ftl",
+          "status": "modified",
+          "additions": 23,
+          "deletions": 0,
+          "changes": 23,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/ui/src/builtin_extensions.rs",
+          "status": "added",
+          "additions": 139,
+          "deletions": 0,
+          "changes": 139,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/ui/src/extension_app.rs",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 0,
+          "changes": 1,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/ui/src/extensions_ui.rs",
+          "status": "modified",
+          "additions": 441,
+          "deletions": 7,
+          "changes": 448,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/ui/src/icons.rs",
+          "status": "modified",
+          "additions": 33,
+          "deletions": 1,
+          "changes": 34,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/ui/src/lib.rs",
+          "status": "modified",
+          "additions": 77,
+          "deletions": 7,
+          "changes": 84,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/ui/src/plugin_decorations.rs",
+          "status": "added",
+          "additions": 46,
+          "deletions": 0,
+          "changes": 46,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/ui/src/send_tools.rs",
+          "status": "added",
+          "additions": 338,
+          "deletions": 0,
+          "changes": 338,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/ui/src/settings.rs",
+          "status": "modified",
+          "additions": 5,
+          "deletions": 1,
+          "changes": 6,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/ui/src/slash_commands.rs",
+          "status": "modified",
+          "additions": 60,
+          "deletions": 2,
+          "changes": 62,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/ui/src/theme_editor.rs",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 0,
+          "changes": 1,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/ui/src/timeline.rs",
+          "status": "modified",
+          "additions": 203,
+          "deletions": 5,
+          "changes": 208,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/ui/src/voice.rs",
+          "status": "modified",
+          "additions": 37,
+          "deletions": 6,
+          "changes": 43,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/discord-compatibility.md",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/extension-sdk-actions.md",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 2,
+          "changes": 4,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/extension-sdk-overview.md",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/extensions.md",
+          "status": "modified",
+          "additions": 5,
+          "deletions": 3,
+          "changes": 8,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/plugin-api-v2.md",
+          "status": "added",
+          "additions": 144,
+          "deletions": 0,
+          "changes": 144,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/plugin-guide.md",
+          "status": "added",
+          "additions": 352,
+          "deletions": 0,
+          "changes": 352,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/storage-policy.md",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/threat-model.md",
+          "status": "modified",
+          "additions": 13,
+          "deletions": 0,
+          "changes": 13,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/voice.md",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "previous_filename": null
+        },
+        {
+          "filename": "examples/extensions/Cargo.lock",
+          "status": "modified",
+          "additions": 32,
+          "deletions": 0,
+          "changes": 32,
+          "previous_filename": null
+        },
+        {
+          "filename": "examples/extensions/Cargo.toml",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "previous_filename": null
+        },
+        {
+          "filename": "examples/extensions/README.md",
+          "status": "modified",
+          "additions": 16,
+          "deletions": 0,
+          "changes": 16,
+          "previous_filename": null
+        },
+        {
+          "filename": "examples/extensions/fun-commands/Cargo.toml",
+          "status": "added",
+          "additions": 12,
+          "deletions": 0,
+          "changes": 12,
+          "previous_filename": null
+        },
+        {
+          "filename": "examples/extensions/fun-commands/manifest.json",
+          "status": "added",
+          "additions": 16,
+          "deletions": 0,
+          "changes": 16,
+          "previous_filename": null
+        },
+        {
+          "filename": "examples/extensions/fun-commands/src/lib.rs",
+          "status": "added",
+          "additions": 62,
+          "deletions": 0,
+          "changes": 62,
+          "previous_filename": null
+        },
+        {
+          "filename": "examples/extensions/github-zen/Cargo.toml",
+          "status": "added",
+          "additions": 12,
+          "deletions": 0,
+          "changes": 12,
+          "previous_filename": null
+        },
+        {
+          "filename": "examples/extensions/github-zen/manifest.json",
+          "status": "added",
+          "additions": 17,
+          "deletions": 0,
+          "changes": 17,
+          "previous_filename": null
+        },
+        {
+          "filename": "examples/extensions/github-zen/src/lib.rs",
+          "status": "added",
+          "additions": 111,
+          "deletions": 0,
+          "changes": 111,
+          "previous_filename": null
+        },
+        {
+          "filename": "examples/extensions/link-badges/Cargo.toml",
+          "status": "added",
+          "additions": 12,
+          "deletions": 0,
+          "changes": 12,
+          "previous_filename": null
+        },
+        {
+          "filename": "examples/extensions/link-badges/manifest.json",
+          "status": "added",
+          "additions": 15,
+          "deletions": 0,
+          "changes": 15,
+          "previous_filename": null
+        },
+        {
+          "filename": "examples/extensions/link-badges/src/lib.rs",
+          "status": "added",
+          "additions": 120,
+          "deletions": 0,
+          "changes": 120,
+          "previous_filename": null
+        },
+        {
+          "filename": "examples/extensions/packages/fun-commands.serein-extension",
+          "status": "added",
+          "additions": 1,
+          "deletions": 0,
+          "changes": 1,
+          "previous_filename": null
+        },
+        {
+          "filename": "examples/extensions/packages/github-zen.serein-extension",
+          "status": "added",
+          "additions": 1,
+          "deletions": 0,
+          "changes": 1,
+          "previous_filename": null
+        },
+        {
+          "filename": "examples/extensions/packages/link-badges.serein-extension",
+          "status": "added",
+          "additions": 1,
+          "deletions": 0,
+          "changes": 1,
+          "previous_filename": null
+        },
+        {
+          "filename": "examples/extensions/packages/text-replace.serein-extension",
+          "status": "added",
+          "additions": 1,
+          "deletions": 0,
+          "changes": 1,
+          "previous_filename": null
+        },
+        {
+          "filename": "examples/extensions/text-replace/Cargo.toml",
+          "status": "added",
+          "additions": 12,
+          "deletions": 0,
+          "changes": 12,
+          "previous_filename": null
+        },
+        {
+          "filename": "examples/extensions/text-replace/manifest.json",
+          "status": "added",
+          "additions": 16,
+          "deletions": 0,
+          "changes": 16,
+          "previous_filename": null
+        },
+        {
+          "filename": "examples/extensions/text-replace/src/lib.rs",
+          "status": "added",
+          "additions": 130,
+          "deletions": 0,
+          "changes": 130,
+          "previous_filename": null
+        },
+        {
+          "filename": "extensions/sdk/src/decorations.rs",
+          "status": "added",
+          "additions": 72,
+          "deletions": 0,
+          "changes": 72,
+          "previous_filename": null
+        },
+        {
+          "filename": "extensions/sdk/src/lib.rs",
+          "status": "modified",
+          "additions": 4,
+          "deletions": 0,
+          "changes": 4,
+          "previous_filename": null
+        },
+        {
+          "filename": "extensions/sdk/src/manifest.rs",
+          "status": "modified",
+          "additions": 10,
+          "deletions": 0,
+          "changes": 10,
+          "previous_filename": null
+        },
+        {
+          "filename": "extensions/sdk/src/network.rs",
+          "status": "added",
+          "additions": 43,
+          "deletions": 0,
+          "changes": 43,
+          "previous_filename": null
+        },
+        {
+          "filename": "fuzz/fuzz_targets/state_transitions.rs",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 0,
+          "changes": 1,
+          "previous_filename": null
+        },
+        {
+          "filename": "packaging/arch/README.md",
+          "status": "added",
+          "additions": 20,
+          "deletions": 0,
+          "changes": 20,
+          "previous_filename": null
+        },
+        {
+          "filename": "packaging/arch/install.sh",
+          "status": "added",
+          "additions": 66,
+          "deletions": 0,
+          "changes": 66,
+          "previous_filename": null
+        }
+      ],
+      "too_large": null
+    },
+    {
+      "repo": "MeatyChunks/Serein",
+      "sha": "5aa2e4861435de656a93571679348a66151f9c1e",
+      "aliases": [
+        "https://github.com/MeatyChunks/Serein",
+        "https://github.com/mgaux-dev/Serein",
+        "https://github.com/AnisAbdellatif/Serein"
+      ],
+      "ahead": 0,
+      "behind": 235,
+      "merge_base": "5aa2e4861435de656a93571679348a66151f9c1e",
+      "files": [],
+      "too_large": null
+    },
+    {
+      "repo": "suleman-dawood/Serein",
+      "sha": "38e46b8f5ec694002ef515fbc2d8dc69297e4f5f",
+      "aliases": [
+        "https://github.com/suleman-dawood/Serein",
+        "https://github.com/failaip12/Serein"
+      ],
+      "ahead": 0,
+      "behind": 267,
+      "merge_base": "38e46b8f5ec694002ef515fbc2d8dc69297e4f5f",
+      "files": [],
+      "too_large": null
+    },
+    {
+      "repo": "m7kor/Serein",
+      "sha": "18e557ef710840e22f8ddf5d38f1d6065a9de5a5",
+      "aliases": [
+        "https://github.com/m7kor/Serein"
+      ],
+      "ahead": 0,
+      "behind": 269,
+      "merge_base": "18e557ef710840e22f8ddf5d38f1d6065a9de5a5",
+      "files": [],
+      "too_large": null
+    },
+    {
+      "repo": "shareui/serein-pr",
+      "sha": "7cc06c456cfbc44414f12e3094b6c665d41d8a57",
+      "aliases": [
+        "https://github.com/shareui/serein-pr"
+      ],
+      "ahead": 3,
+      "behind": 270,
+      "merge_base": "c2842aa762ca633e0ed4ba986c460a59ce6435fe",
+      "files": [
+        {
+          "filename": "crates/ui/locales/ru/main.ftl",
+          "status": "modified",
+          "additions": 49,
+          "deletions": 49,
+          "changes": 98,
+          "previous_filename": null
+        }
+      ],
+      "too_large": null
+    },
+    {
+      "repo": "jfb112697/Serein",
+      "sha": "1fecb68523fb186c60416517a78e584f4448d1b7",
+      "aliases": [
+        "https://github.com/jfb112697/Serein"
+      ],
+      "ahead": 0,
+      "behind": 394,
+      "merge_base": "1fecb68523fb186c60416517a78e584f4448d1b7",
+      "files": [],
+      "too_large": null
+    },
+    {
+      "repo": "ShinoNia/Serein",
+      "sha": "3dfe8fda8361da5efa544b348b2e71b66b521b2f",
+      "aliases": [
+        "https://github.com/ShinoNia/Serein"
+      ],
+      "ahead": 3,
+      "behind": 277,
+      "merge_base": "c75717c918004da741dce6de36c678aa1c60cbfb",
+      "files": [
+        {
+          "filename": "crates/ui/src/voice.rs",
+          "status": "modified",
+          "additions": 0,
+          "deletions": 1,
+          "changes": 1,
+          "previous_filename": null
+        }
+      ],
+      "too_large": null
+    },
+    {
+      "repo": "C6JW/Serein",
+      "sha": "1d688495ec1eda6e387044e88b94fd8e3853036b",
+      "aliases": [
+        "https://github.com/C6JW/Serein"
+      ],
+      "ahead": 0,
+      "behind": 281,
+      "merge_base": "1d688495ec1eda6e387044e88b94fd8e3853036b",
+      "files": [],
+      "too_large": null
+    },
+    {
+      "repo": "lexcibien/Serein",
+      "sha": "c75717c918004da741dce6de36c678aa1c60cbfb",
+      "aliases": [
+        "https://github.com/lexcibien/Serein"
+      ],
+      "ahead": 0,
+      "behind": 277,
+      "merge_base": "c75717c918004da741dce6de36c678aa1c60cbfb",
+      "files": [],
+      "too_large": null
+    },
+    {
+      "repo": "4cecoder/Serein",
+      "sha": "2df8256c015a1105bcfb7ae5521acd6b0ff5b805",
+      "aliases": [
+        "https://github.com/4cecoder/Serein",
+        "https://github.com/rottenvia/serein"
+      ],
+      "ahead": 0,
+      "behind": 341,
+      "merge_base": "2df8256c015a1105bcfb7ae5521acd6b0ff5b805",
+      "files": [],
+      "too_large": null
+    },
+    {
+      "repo": "kimoo99123/serein",
+      "sha": "3f4ffb26918162964ab5b1173c6fb6e9ce224269",
+      "aliases": [
+        "https://github.com/kimoo99123/serein"
+      ],
+      "ahead": 1,
+      "behind": 882,
+      "merge_base": "a9ab45b0fc5dc0a4a1ea5a19db114a0db4865a16",
+      "files": [
+        {
+          "filename": ".github/workflows/rust.yml",
+          "status": "added",
+          "additions": 22,
+          "deletions": 0,
+          "changes": 22,
+          "previous_filename": null
+        }
+      ],
+      "too_large": null
+    },
+    {
+      "repo": "adeebahmad01/Serein",
+      "sha": "a76e030d749ef558e687bbff6dc592a7dddec244",
+      "aliases": [
+        "https://github.com/adeebahmad01/Serein"
+      ],
+      "ahead": 0,
+      "behind": 386,
+      "merge_base": "a76e030d749ef558e687bbff6dc592a7dddec244",
+      "files": [],
+      "too_large": null
+    },
+    {
+      "repo": "ELUSlVE/Serein",
+      "sha": "7c502f0f599178bb5b5d7fc860c2c0b57c4c9c17",
+      "aliases": [
+        "https://github.com/ELUSlVE/Serein"
+      ],
+      "ahead": 0,
+      "behind": 355,
+      "merge_base": "7c502f0f599178bb5b5d7fc860c2c0b57c4c9c17",
+      "files": [],
+      "too_large": null
+    },
+    {
+      "repo": "sk3lt0r141/Serein",
+      "sha": "884fb73fa68bffda70b1f308c903ece239281522",
+      "aliases": [
+        "https://github.com/sk3lt0r141/Serein"
+      ],
+      "ahead": 0,
+      "behind": 399,
+      "merge_base": "884fb73fa68bffda70b1f308c903ece239281522",
+      "files": [],
+      "too_large": null
+    }
+  ]
+}
