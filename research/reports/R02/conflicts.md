@@ -4448,20 +4448,20 @@ a2c7dff2328f9d2d698150415a423160e9aab980	1	fix(gateway): recover unreadable traf
 c8aab45fd0853f67697a4a361213c2dea7fb9a61	1	fix(voice): replace the speaker with a lock when joining is denied (#1049)	scanned	3	3	0	0	7247b83e58d916d3
 a89da93a8d77577f3b22249c7aebe0e13b5c9c09	1	fix(screen): keep a larger share's aspect ratio instead of letterboxing it into 16:9	scanned	4	4	0	0	ca674ddf5c5c07c4
 e4bff682d3a52fe95b8edd66bc90557177519716	1	fix(pt-BR): use the correct word (#1055)	scanned	1	1	0	0	3d8a58c16de4d9c1
-054286cade72e39838c20a5236b51e4838613dc3	1	feat(chat): copy hyperlink destinations from the context menu (#1058)	pending					
-09eca3ccc7becce94440790ed23945c3e9712047	1	style: apply pinned rustfmt to screen sharing files	pending					
-ba448f57701cf646b7c750f35b217b4a20c79200	1	feat(chat): search users in slash command arguments (#1059)	pending					
-529e7aaa36b61bbb619cb7797dbbc9c0f969e056	1	feat(chat): suggest members after @ in slash command text arguments	pending					
-d201258bf0efb1f082bede9e59fcb43ccfbbcd22	1	perf(ui): bound the glyph atlas and add a memory report	pending					
-dba98fba5b03089e3dc7ef6be8e1a540da4d40fa	1	feat(auth): sign in natively with the desktop client's identity	pending					
-6eb509196c9885905c1401107b4e0739bdd58c04	1	feat(transport): present Electron 44.10.2's Chromium 152 handshake	pending					
-3397127b6d1415cb4b686183b68dbc462a867b9d	1	fix(fuzz): record client-core's getrandom dependency in the fuzz lockfile	pending					
-00da4185ccfe787302b568bc5aa678761cfe56f8	1	feat(auth): settings button, plain sign-in copy and no stale status	pending					
-6608c0f80df08d603e7bf505bcc84d247971a8fa	1	feat(i18n): add Vietnamese interface translations (#1061)	pending					
-bad4e64549b64f65da63ecf7ac04e3824edd298b	1	style: apply rustfmt to i18n test and slash command browse guard	pending					
-39c7c49bbcb1d6b642ff4ce066445d8bc56ff46d	1	fix(i18n): add Vietnamese strings for the native sign-in form	pending					
-d3222e0ccb493d05ac42100df0990a4aa11afe83	1	fix(tray): exit on logout through the portal session monitor	pending					
-f72925e507db5aaf706f4db040cdbc8d627a0ab6	1	feat(gateway): identify and heartbeat as the desktop client does	pending					
+054286cade72e39838c20a5236b51e4838613dc3	1	feat(chat): copy hyperlink destinations from the context menu (#1058)	scanned	1	1	0	0	69f5ae444259cb7
+09eca3ccc7becce94440790ed23945c3e9712047	1	style: apply pinned rustfmt to screen sharing files	scanned	2	2	0	0	2384fc4fbe5f9a2d
+ba448f57701cf646b7c750f35b217b4a20c79200	1	feat(chat): search users in slash command arguments (#1059)	scanned	4	4	0	0	6642ef934605e64
+529e7aaa36b61bbb619cb7797dbbc9c0f969e056	1	feat(chat): suggest members after @ in slash command text arguments	scanned	2	2	0	0	2bac1413ce915241
+d201258bf0efb1f082bede9e59fcb43ccfbbcd22	1	perf(ui): bound the glyph atlas and add a memory report	scanned	9	8	0	1	
+dba98fba5b03089e3dc7ef6be8e1a540da4d40fa	1	feat(auth): sign in natively with the desktop client's identity	scanned	25	25	0	0	bac94b33229de40d
+6eb509196c9885905c1401107b4e0739bdd58c04	1	feat(transport): present Electron 44.10.2's Chromium 152 handshake	scanned	7	7	0	0	cb7c3d082155d3d0
+3397127b6d1415cb4b686183b68dbc462a867b9d	1	fix(fuzz): record client-core's getrandom dependency in the fuzz lockfile	scanned	1	1	0	0	5dc4b98cdd2ec113
+00da4185ccfe787302b568bc5aa678761cfe56f8	1	feat(auth): settings button, plain sign-in copy and no stale status	scanned	22	22	0	0	ef4e5e7824bfc36e
+6608c0f80df08d603e7bf505bcc84d247971a8fa	1	feat(i18n): add Vietnamese interface translations (#1061)	scanned	2	1	1	0	
+bad4e64549b64f65da63ecf7ac04e3824edd298b	1	style: apply rustfmt to i18n test and slash command browse guard	scanned	2	2	0	0	ce5d3230d852b5cf
+39c7c49bbcb1d6b642ff4ce066445d8bc56ff46d	1	fix(i18n): add Vietnamese strings for the native sign-in form	scanned	1	1	0	0	4cdd757bbcb260bc
+d3222e0ccb493d05ac42100df0990a4aa11afe83	1	fix(tray): exit on logout through the portal session monitor	scanned	6	6	0	0	d956a6b0f23de82a
+f72925e507db5aaf706f4db040cdbc8d627a0ab6	1	feat(gateway): identify and heartbeat as the desktop client does	scanned	16	16	0	0	3aa41cda28cfcab4
 c01b98864650d86ec8aeb632ff09fd67690de462	1	feat(extensions): SDK for plugin layouts and start screens (interface_ui, start_screen) (#1042)	pending					
 7aad1fad13d11e3e6ad5575b85f8a5657bc7834e	1	feat(keybinds): global single-key voice binds, navigation shortcuts and push-to-talk release delay	pending					
 f8b49a5681510ccf05f575d2d303bba636c74292	1	fix(ui): keep chat text selected while scrolling and scroll a selection drag	pending					
