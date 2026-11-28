@@ -1,0 +1,846 @@
+{
+  "method": "static source line scan; no YAML semantic execution; pattern-based evidence",
+  "records": [
+    {
+      "repo": "dsrp",
+      "repository_full_name": "projecthorizon993/dsrp",
+      "ref": "f5a8dfec0dfbfd345ad94dac980251783d90ac61",
+      "path": ".github/workflows/ci.yml",
+      "lines": 182,
+      "uses": [
+        {
+          "line": 22,
+          "text": "- uses: actions/checkout@v7.0.1",
+          "value": "actions/checkout@v7.0.1",
+          "pin": "mutable-ref"
+        },
+        {
+          "line": 23,
+          "text": "- uses: dtolnay/rust-toolchain@1.98.1",
+          "value": "dtolnay/rust-toolchain@1.98.1",
+          "pin": "mutable-ref"
+        },
+        {
+          "line": 38,
+          "text": "- uses: actions/checkout@v7.0.1",
+          "value": "actions/checkout@v7.0.1",
+          "pin": "mutable-ref"
+        },
+        {
+          "line": 44,
+          "text": "- uses: dtolnay/rust-toolchain@1.98.1",
+          "value": "dtolnay/rust-toolchain@1.98.1",
+          "pin": "mutable-ref"
+        },
+        {
+          "line": 47,
+          "text": "- uses: oven-sh/setup-bun@v2.2.0",
+          "value": "oven-sh/setup-bun@v2.2.0",
+          "pin": "mutable-ref"
+        },
+        {
+          "line": 58,
+          "text": "- uses: Swatinem/rust-cache@v2.9.2",
+          "value": "Swatinem/rust-cache@v2.9.2",
+          "pin": "mutable-ref"
+        },
+        {
+          "line": 81,
+          "text": "- uses: actions/checkout@v7.0.1",
+          "value": "actions/checkout@v7.0.1",
+          "pin": "mutable-ref"
+        },
+        {
+          "line": 84,
+          "text": "- uses: dtolnay/rust-toolchain@1.98.1",
+          "value": "dtolnay/rust-toolchain@1.98.1",
+          "pin": "mutable-ref"
+        },
+        {
+          "line": 88,
+          "text": "- uses: Swatinem/rust-cache@v2.9.2",
+          "value": "Swatinem/rust-cache@v2.9.2",
+          "pin": "mutable-ref"
+        },
+        {
+          "line": 121,
+          "text": "- uses: actions/checkout@v7.0.1",
+          "value": "actions/checkout@v7.0.1",
+          "pin": "mutable-ref"
+        },
+        {
+          "line": 122,
+          "text": "- uses: dtolnay/rust-toolchain@1.98.1",
+          "value": "dtolnay/rust-toolchain@1.98.1",
+          "pin": "mutable-ref"
+        },
+        {
+          "line": 123,
+          "text": "- uses: Swatinem/rust-cache@v2.9.2",
+          "value": "Swatinem/rust-cache@v2.9.2",
+          "pin": "mutable-ref"
+        },
+        {
+          "line": 135,
+          "text": "- uses: actions/checkout@v7.0.1",
+          "value": "actions/checkout@v7.0.1",
+          "pin": "mutable-ref"
+        },
+        {
+          "line": 136,
+          "text": "- uses: dtolnay/rust-toolchain@1.98.1",
+          "value": "dtolnay/rust-toolchain@1.98.1",
+          "pin": "mutable-ref"
+        },
+        {
+          "line": 137,
+          "text": "- uses: Swatinem/rust-cache@v2.9.2",
+          "value": "Swatinem/rust-cache@v2.9.2",
+          "pin": "mutable-ref"
+        },
+        {
+          "line": 142,
+          "text": "- uses: oven-sh/setup-bun@v2.2.0",
+          "value": "oven-sh/setup-bun@v2.2.0",
+          "pin": "mutable-ref"
+        },
+        {
+          "line": 157,
+          "text": "- uses: actions/checkout@v7.0.1",
+          "value": "actions/checkout@v7.0.1",
+          "pin": "mutable-ref"
+        },
+        {
+          "line": 158,
+          "text": "- uses: dtolnay/rust-toolchain@1.98.1",
+          "value": "dtolnay/rust-toolchain@1.98.1",
+          "pin": "mutable-ref"
+        },
+        {
+          "line": 161,
+          "text": "- uses: Swatinem/rust-cache@v2.9.2",
+          "value": "Swatinem/rust-cache@v2.9.2",
+          "pin": "mutable-ref"
+        },
+        {
+          "line": 175,
+          "text": "- uses: actions/upload-artifact@v7.0.1",
+          "value": "actions/upload-artifact@v7.0.1",
+          "pin": "mutable-ref"
+        }
+      ],
+      "permissions": [
+        {
+          "line": 10,
+          "text": "permissions:"
+        },
+        {
+          "line": 11,
+          "text": "contents: read"
+        }
+      ],
+      "events": [
+        {
+          "line": 2,
+          "text": "on:"
+        },
+        {
+          "line": 3,
+          "text": "push:"
+        },
+        {
+          "line": 5,
+          "text": "pull_request:"
+        }
+      ],
+      "checkout": [
+        {
+          "line": 83,
+          "text": "persist-credentials: false"
+        }
+      ],
+      "audit": [
+        {
+          "line": 67,
+          "text": "run: xvfb-run -a cargo test --locked -p platform --features winit/x11,winit/wayland --lib flatpak_locale_tests::post_gtk_flatpak_encoding_preflight -- --exact --ignored"
+        },
+        {
+          "line": 105,
+          "text": "- run: cargo test --manifest-path examples/extensions/Cargo.toml --workspace --locked"
+        },
+        {
+          "line": 106,
+          "text": "- run: cargo test --manifest-path extensions/Cargo.toml --workspace --locked"
+        },
+        {
+          "line": 107,
+          "text": "- run: cargo test --locked -p extensions --test app_contract --example manifest_check"
+        },
+        {
+          "line": 125,
+          "text": "key: cargo-audit-0.22.2"
+        },
+        {
+          "line": 129,
+          "text": "- run: cargo install cargo-audit --version 0.22.2 --locked --no-default-features"
+        },
+        {
+          "line": 130,
+          "text": "- run: cargo audit --deny warnings"
+        },
+        {
+          "line": 139,
+          "text": "key: cargo-deny-0.20.2"
+        },
+        {
+          "line": 146,
+          "text": "- run: cargo install cargo-deny --version 0.20.2 --locked"
+        }
+      ],
+      "downloads": [
+        {
+          "line": 175,
+          "text": "- uses: actions/upload-artifact@v7.0.1"
+        }
+      ]
+    },
+    {
+      "repo": "dsrp",
+      "repository_full_name": "projecthorizon993/dsrp",
+      "ref": "f5a8dfec0dfbfd345ad94dac980251783d90ac61",
+      "path": ".github/workflows/extension-catalog.yml",
+      "lines": 57,
+      "uses": [
+        {
+          "line": 31,
+          "text": "- uses: actions/checkout@v7.0.1",
+          "value": "actions/checkout@v7.0.1",
+          "pin": "mutable-ref"
+        }
+      ],
+      "permissions": [
+        {
+          "line": 19,
+          "text": "permissions:"
+        },
+        {
+          "line": 20,
+          "text": "contents: read"
+        },
+        {
+          "line": 28,
+          "text": "permissions:"
+        },
+        {
+          "line": 29,
+          "text": "contents: write"
+        }
+      ],
+      "events": [
+        {
+          "line": 6,
+          "text": "on:"
+        },
+        {
+          "line": 7,
+          "text": "push:"
+        },
+        {
+          "line": 18,
+          "text": "workflow_dispatch:"
+        }
+      ],
+      "checkout": [],
+      "audit": [],
+      "downloads": []
+    },
+    {
+      "repo": "dsrp",
+      "repository_full_name": "projecthorizon993/dsrp",
+      "ref": "f5a8dfec0dfbfd345ad94dac980251783d90ac61",
+      "path": ".github/workflows/linux-packages.yml",
+      "lines": 207,
+      "uses": [
+        {
+          "line": 48,
+          "text": "- uses: actions/checkout@v7.0.1",
+          "value": "actions/checkout@v7.0.1",
+          "pin": "mutable-ref"
+        },
+        {
+          "line": 51,
+          "text": "- uses: actions/download-artifact@v8.0.1",
+          "value": "actions/download-artifact@v8.0.1",
+          "pin": "mutable-ref"
+        },
+        {
+          "line": 102,
+          "text": "- uses: actions/upload-artifact@v7.0.1",
+          "value": "actions/upload-artifact@v7.0.1",
+          "pin": "mutable-ref"
+        },
+        {
+          "line": 114,
+          "text": "- uses: actions/checkout@v7.0.1",
+          "value": "actions/checkout@v7.0.1",
+          "pin": "mutable-ref"
+        },
+        {
+          "line": 117,
+          "text": "- uses: actions/download-artifact@v8.0.1",
+          "value": "actions/download-artifact@v8.0.1",
+          "pin": "mutable-ref"
+        },
+        {
+          "line": 151,
+          "text": "- uses: actions/upload-artifact@v7.0.1",
+          "value": "actions/upload-artifact@v7.0.1",
+          "pin": "mutable-ref"
+        },
+        {
+          "line": 162,
+          "text": "- uses: actions/checkout@v7.0.1",
+          "value": "actions/checkout@v7.0.1",
+          "pin": "mutable-ref"
+        },
+        {
+          "line": 165,
+          "text": "- uses: actions/download-artifact@v8.0.1",
+          "value": "actions/download-artifact@v8.0.1",
+          "pin": "mutable-ref"
+        },
+        {
+          "line": 170,
+          "text": "- uses: dtolnay/rust-toolchain@1.98.1",
+          "value": "dtolnay/rust-toolchain@1.98.1",
+          "pin": "mutable-ref"
+        },
+        {
+          "line": 188,
+          "text": "- uses: actions/upload-artifact@v7.0.1",
+          "value": "actions/upload-artifact@v7.0.1",
+          "pin": "mutable-ref"
+        },
+        {
+          "line": 201,
+          "text": "- uses: actions/upload-artifact@v7.0.1",
+          "value": "actions/upload-artifact@v7.0.1",
+          "pin": "mutable-ref"
+        }
+      ],
+      "permissions": [
+        {
+          "line": 16,
+          "text": "permissions:"
+        },
+        {
+          "line": 17,
+          "text": "contents: read"
+        }
+      ],
+      "events": [
+        {
+          "line": 3,
+          "text": "on:"
+        },
+        {
+          "line": 4,
+          "text": "pull_request:"
+        },
+        {
+          "line": 8,
+          "text": "release:"
+        },
+        {
+          "line": 14,
+          "text": "workflow_dispatch:"
+        }
+      ],
+      "checkout": [
+        {
+          "line": 50,
+          "text": "persist-credentials: false"
+        },
+        {
+          "line": 116,
+          "text": "persist-credentials: false"
+        },
+        {
+          "line": 164,
+          "text": "persist-credentials: false"
+        }
+      ],
+      "audit": [],
+      "downloads": [
+        {
+          "line": 51,
+          "text": "- uses: actions/download-artifact@v8.0.1"
+        },
+        {
+          "line": 75,
+          "text": "curl --proto \"=https\" --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal --default-toolchain none"
+        },
+        {
+          "line": 102,
+          "text": "- uses: actions/upload-artifact@v7.0.1"
+        },
+        {
+          "line": 117,
+          "text": "- uses: actions/download-artifact@v8.0.1"
+        },
+        {
+          "line": 137,
+          "text": "curl --proto \"=https\" --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal --default-toolchain none"
+        },
+        {
+          "line": 151,
+          "text": "- uses: actions/upload-artifact@v7.0.1"
+        },
+        {
+          "line": 165,
+          "text": "- uses: actions/download-artifact@v8.0.1"
+        },
+        {
+          "line": 188,
+          "text": "- uses: actions/upload-artifact@v7.0.1"
+        },
+        {
+          "line": 201,
+          "text": "- uses: actions/upload-artifact@v7.0.1"
+        }
+      ]
+    },
+    {
+      "repo": "dsrp",
+      "repository_full_name": "projecthorizon993/dsrp",
+      "ref": "f5a8dfec0dfbfd345ad94dac980251783d90ac61",
+      "path": ".github/workflows/mod-port-agent.yml",
+      "lines": 48,
+      "uses": [
+        {
+          "line": 29,
+          "text": "- uses: actions/checkout@v7.0.1",
+          "value": "actions/checkout@v7.0.1",
+          "pin": "mutable-ref"
+        },
+        {
+          "line": 32,
+          "text": "- uses: actions/setup-node@v5.0.0",
+          "value": "actions/setup-node@v5.0.0",
+          "pin": "mutable-ref"
+        },
+        {
+          "line": 43,
+          "text": "- uses: actions/upload-artifact@v7.0.1",
+          "value": "actions/upload-artifact@v7.0.1",
+          "pin": "mutable-ref"
+        }
+      ],
+      "permissions": [
+        {
+          "line": 17,
+          "text": "permissions:"
+        },
+        {
+          "line": 18,
+          "text": "contents: read"
+        }
+      ],
+      "events": [
+        {
+          "line": 8,
+          "text": "on:"
+        },
+        {
+          "line": 11,
+          "text": "schedule:"
+        },
+        {
+          "line": 15,
+          "text": "workflow_dispatch:"
+        }
+      ],
+      "checkout": [
+        {
+          "line": 31,
+          "text": "persist-credentials: false"
+        }
+      ],
+      "audit": [],
+      "downloads": [
+        {
+          "line": 43,
+          "text": "- uses: actions/upload-artifact@v7.0.1"
+        }
+      ]
+    },
+    {
+      "repo": "dsrp",
+      "repository_full_name": "projecthorizon993/dsrp",
+      "ref": "f5a8dfec0dfbfd345ad94dac980251783d90ac61",
+      "path": ".github/workflows/nix.yml",
+      "lines": 73,
+      "uses": [
+        {
+          "line": 38,
+          "text": "- uses: actions/checkout@v7.0.1",
+          "value": "actions/checkout@v7.0.1",
+          "pin": "mutable-ref"
+        },
+        {
+          "line": 41,
+          "text": "- uses: DeterminateSystems/nix-installer-action@v23",
+          "value": "DeterminateSystems/nix-installer-action@v23",
+          "pin": "mutable-ref"
+        },
+        {
+          "line": 42,
+          "text": "- uses: DeterminateSystems/magic-nix-cache-action@v14",
+          "value": "DeterminateSystems/magic-nix-cache-action@v14",
+          "pin": "mutable-ref"
+        }
+      ],
+      "permissions": [
+        {
+          "line": 28,
+          "text": "permissions:"
+        },
+        {
+          "line": 29,
+          "text": "contents: read"
+        }
+      ],
+      "events": [
+        {
+          "line": 2,
+          "text": "on:"
+        },
+        {
+          "line": 3,
+          "text": "push:"
+        },
+        {
+          "line": 19,
+          "text": "pull_request:"
+        },
+        {
+          "line": 22,
+          "text": "workflow_dispatch:"
+        }
+      ],
+      "checkout": [
+        {
+          "line": 40,
+          "text": "persist-credentials: false"
+        }
+      ],
+      "audit": [],
+      "downloads": []
+    },
+    {
+      "repo": "dsrp",
+      "repository_full_name": "projecthorizon993/dsrp",
+      "ref": "f5a8dfec0dfbfd345ad94dac980251783d90ac61",
+      "path": ".github/workflows/package-repositories.yml",
+      "lines": 233,
+      "uses": [
+        {
+          "line": 55,
+          "text": "- uses: actions/checkout@v7.0.1",
+          "value": "actions/checkout@v7.0.1",
+          "pin": "mutable-ref"
+        },
+        {
+          "line": 66,
+          "text": "- uses: actions/upload-artifact@v7.0.1",
+          "value": "actions/upload-artifact@v7.0.1",
+          "pin": "mutable-ref"
+        },
+        {
+          "line": 108,
+          "text": "- uses: actions/checkout@v7.0.1",
+          "value": "actions/checkout@v7.0.1",
+          "pin": "mutable-ref"
+        },
+        {
+          "line": 120,
+          "text": "- uses: actions/download-artifact@v8.0.1",
+          "value": "actions/download-artifact@v8.0.1",
+          "pin": "mutable-ref"
+        },
+        {
+          "line": 144,
+          "text": "- uses: actions/upload-artifact@v7.0.1",
+          "value": "actions/upload-artifact@v7.0.1",
+          "pin": "mutable-ref"
+        },
+        {
+          "line": 155,
+          "text": "- uses: actions/checkout@v7.0.1",
+          "value": "actions/checkout@v7.0.1",
+          "pin": "mutable-ref"
+        },
+        {
+          "line": 158,
+          "text": "- uses: actions/download-artifact@v8.0.1",
+          "value": "actions/download-artifact@v8.0.1",
+          "pin": "mutable-ref"
+        },
+        {
+          "line": 162,
+          "text": "- uses: actions/download-artifact@v8.0.1",
+          "value": "actions/download-artifact@v8.0.1",
+          "pin": "mutable-ref"
+        },
+        {
+          "line": 205,
+          "text": "- uses: actions/upload-artifact@v7.0.1",
+          "value": "actions/upload-artifact@v7.0.1",
+          "pin": "mutable-ref"
+        },
+        {
+          "line": 223,
+          "text": "- uses: actions/download-artifact@v8.0.1",
+          "value": "actions/download-artifact@v8.0.1",
+          "pin": "mutable-ref"
+        },
+        {
+          "line": 227,
+          "text": "- uses: actions/upload-pages-artifact@v5.0.0",
+          "value": "actions/upload-pages-artifact@v5.0.0",
+          "pin": "mutable-ref"
+        },
+        {
+          "line": 232,
+          "text": "uses: actions/deploy-pages@v5.0.1",
+          "value": "actions/deploy-pages@v5.0.1",
+          "pin": "mutable-ref"
+        }
+      ],
+      "permissions": [
+        {
+          "line": 48,
+          "text": "permissions:"
+        },
+        {
+          "line": 49,
+          "text": "contents: read"
+        },
+        {
+          "line": 219,
+          "text": "permissions:"
+        },
+        {
+          "line": 221,
+          "text": "id-token: write"
+        }
+      ],
+      "events": [
+        {
+          "line": 3,
+          "text": "on:"
+        },
+        {
+          "line": 4,
+          "text": "workflow_dispatch:"
+        }
+      ],
+      "checkout": [
+        {
+          "line": 57,
+          "text": "persist-credentials: false"
+        },
+        {
+          "line": 110,
+          "text": "persist-credentials: false"
+        },
+        {
+          "line": 157,
+          "text": "persist-credentials: false"
+        }
+      ],
+      "audit": [],
+      "downloads": [
+        {
+          "line": 66,
+          "text": "- uses: actions/upload-artifact@v7.0.1"
+        },
+        {
+          "line": 120,
+          "text": "- uses: actions/download-artifact@v8.0.1"
+        },
+        {
+          "line": 144,
+          "text": "- uses: actions/upload-artifact@v7.0.1"
+        },
+        {
+          "line": 158,
+          "text": "- uses: actions/download-artifact@v8.0.1"
+        },
+        {
+          "line": 162,
+          "text": "- uses: actions/download-artifact@v8.0.1"
+        },
+        {
+          "line": 205,
+          "text": "- uses: actions/upload-artifact@v7.0.1"
+        },
+        {
+          "line": 223,
+          "text": "- uses: actions/download-artifact@v8.0.1"
+        }
+      ]
+    },
+    {
+      "repo": "dsrp",
+      "repository_full_name": "projecthorizon993/dsrp",
+      "ref": "f5a8dfec0dfbfd345ad94dac980251783d90ac61",
+      "path": ".github/workflows/release.yml",
+      "lines": 181,
+      "uses": [
+        {
+          "line": 35,
+          "text": "- uses: actions/checkout@v7.0.1",
+          "value": "actions/checkout@v7.0.1",
+          "pin": "mutable-ref"
+        },
+        {
+          "line": 39,
+          "text": "- uses: oven-sh/setup-bun@v2.2.0",
+          "value": "oven-sh/setup-bun@v2.2.0",
+          "pin": "mutable-ref"
+        },
+        {
+          "line": 71,
+          "text": "- uses: actions/upload-artifact@v7.0.1",
+          "value": "actions/upload-artifact@v7.0.1",
+          "pin": "mutable-ref"
+        },
+        {
+          "line": 97,
+          "text": "- uses: actions/checkout@v7.0.1",
+          "value": "actions/checkout@v7.0.1",
+          "pin": "mutable-ref"
+        },
+        {
+          "line": 103,
+          "text": "- uses: actions/download-artifact@v8.0.1",
+          "value": "actions/download-artifact@v8.0.1",
+          "pin": "mutable-ref"
+        },
+        {
+          "line": 107,
+          "text": "- uses: dtolnay/rust-toolchain@1.98.1",
+          "value": "dtolnay/rust-toolchain@1.98.1",
+          "pin": "mutable-ref"
+        },
+        {
+          "line": 114,
+          "text": "- uses: oven-sh/setup-bun@v2.2.0",
+          "value": "oven-sh/setup-bun@v2.2.0",
+          "pin": "mutable-ref"
+        },
+        {
+          "line": 134,
+          "text": "- uses: actions/upload-artifact@v7.0.1",
+          "value": "actions/upload-artifact@v7.0.1",
+          "pin": "mutable-ref"
+        },
+        {
+          "line": 143,
+          "text": "uses: ./.github/workflows/linux-packages.yml",
+          "value": "./.github/workflows/linux-packages.yml",
+          "pin": "local"
+        },
+        {
+          "line": 158,
+          "text": "- uses: actions/download-artifact@v8.0.1",
+          "value": "actions/download-artifact@v8.0.1",
+          "pin": "mutable-ref"
+        }
+      ],
+      "permissions": [
+        {
+          "line": 19,
+          "text": "permissions:"
+        },
+        {
+          "line": 20,
+          "text": "contents: read"
+        },
+        {
+          "line": 29,
+          "text": "permissions:"
+        },
+        {
+          "line": 30,
+          "text": "contents: read"
+        },
+        {
+          "line": 151,
+          "text": "permissions:"
+        },
+        {
+          "line": 152,
+          "text": "contents: write"
+        }
+      ],
+      "events": [
+        {
+          "line": 9,
+          "text": "on:"
+        },
+        {
+          "line": 10,
+          "text": "push:"
+        },
+        {
+          "line": 12,
+          "text": "workflow_dispatch:"
+        },
+        {
+          "line": 145,
+          "text": "release: true"
+        }
+      ],
+      "checkout": [
+        {
+          "line": 38,
+          "text": "persist-credentials: false"
+        },
+        {
+          "line": 102,
+          "text": "persist-credentials: false"
+        }
+      ],
+      "audit": [
+        {
+          "line": 42,
+          "text": "- run: bun install --cwd .github/release --frozen-lockfile --ignore-scripts"
+        }
+      ],
+      "downloads": [
+        {
+          "line": 71,
+          "text": "- uses: actions/upload-artifact@v7.0.1"
+        },
+        {
+          "line": 103,
+          "text": "- uses: actions/download-artifact@v8.0.1"
+        },
+        {
+          "line": 134,
+          "text": "- uses: actions/upload-artifact@v7.0.1"
+        },
+        {
+          "line": 158,
+          "text": "- uses: actions/download-artifact@v8.0.1"
+        },
+        {
+          "line": 165,
+          "text": "run: sha256sum ./* > SHA256SUMS.txt"
+        }
+      ]
+    }
+  ]
+}
