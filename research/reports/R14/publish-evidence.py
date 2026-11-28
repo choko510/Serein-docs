@@ -25,6 +25,20 @@ cov=json.loads((evidence/"coverage.json").read_text())
 assert cov["r10_sha"]=="dc9baefda3e62f186c89b9ebeb909015e507d342"
 assert cov["upstream_main_sha"]=="6d1fa13f776545492a0250ca3973c54890d8a286"
 repos=read(evidence/"census.csv"); heads=read(evidence/"unique-heads.csv"); candidates=read(evidence/"unmerged-candidates.csv"); refs=read(evidence/"refs.csv")
+# Run 1 predates explicit inaccessible rows. Reconstruct tombstones ONLY
+# from authenticated raw root-list evidence, retaining unknown parent/source.
+if len(repos)<cov["repository_ids"]:
+    observed={r["repository_id"] for r in repos}
+    missing={}
+    for line in (evidence/"raw"/"requests.jsonl").read_text().splitlines():
+        request=json.loads(line)
+        if not request["path"].startswith("/repos/ViceVerse-cz/Serein/forks?"): continue
+        for item in json.loads((evidence/"raw"/request["file"]).read_text()):
+            rid=str(item["id"])
+            if rid not in observed:
+                missing[rid]={"repository_id":rid,"repo":item["full_name"],"relation":"inaccessible","parent_id":"","source_id":"","default_branch":item.get("default_branch",""),"head_sha":"","branch_pages_complete":"False"}
+    assert len(repos)+len(missing)==cov["repository_ids"]
+    repos.extend(missing.values())
 assert len(repos)==len({r["repository_id"] for r in repos})==cov["repository_ids"]
 assert len(heads)==len({r["sha"] for r in heads})==cov["unique_heads"]
 assert len(refs)==cov["branch_refs"]
@@ -83,6 +97,13 @@ for r in candidates:
         "1b1aea533aa0578ae0f02241a98c498dd0a6fa27":"source_triaged_defer_gpu",
     }
     r["semantic_status"]=reviewed.get(r["sha"],"source_review_required" if r["sha"] in new_heads else "reuse_R10_semantic_review_pending")
+previous=json.loads((dest/"coverage.json").read_text())
+previous_id=int(previous.get("artifact",{}).get("run_id",0))
+if previous_id>int(run_id) and previous.get("unique_heads",0)>=cov["unique_heads"]:
+    print("Newer non-regressed verified evidence already published; no changes")
+    sys.exit(0)
+if previous_id and cov["unique_heads"]<previous.get("unique_heads",0):
+    raise RuntimeError("refuse to replace greater observed head coverage with regression")
 write(dest/"census.csv",repos)
 write(dest/"unique-heads.csv",heads)
 write(dest/"unmerged-candidates.csv",candidates)
@@ -91,6 +112,7 @@ summary.update(artifact={"run_id":int(run_id),"id":int(artifact_id),"zip_sha256"
 summary["path_triage_counts"]=dict(collections.Counter(k for r in candidates for k in r["path_triage"].split(";")))
 summary["path_scope_counts"]=dict(collections.Counter(r["path_scope"] for r in candidates))
 summary["source_triage_counts"]=dict(collections.Counter(r["semantic_status"] for r in candidates))
+summary["patch_count_contract"]="main_and_other_ref_separate" if "root_listing_unique_ids" in cov else "first_run_provisional_all_upstream_refs_excluded"
 summary["semantic_closure"]=False
 summary["state"]="PARTIAL_SEMANTIC_REVIEW_PENDING" if not cov["errors"] else "PARTIAL_WITH_ACQUISITION_ERRORS"
 (dest/"coverage.json").write_text(json.dumps(summary,ensure_ascii=False,indent=2)+"\n")
