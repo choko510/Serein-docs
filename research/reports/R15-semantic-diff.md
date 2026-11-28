@@ -1,6 +1,6 @@
 # R15 — Semantic Diff and Cross-fork Deduplication
 
-状態: **PARTIAL / LEDGER_NORMALIZED / SELECTED_SEMANTIC_REVIEW / FULL_GIT_BLOCKED**。2026-11-29 JST。採否未決定、独立テスト not run。docs base `c321cce7e4d43b47a4ad2f8b11134ea1d1dadfec`。AGENTS/charter/upstream-strategy/research README/template確認済み。全数意味比較完了ではない。
+状態: **PARTIAL / LEDGER_NORMALIZED / SELECTED_SEMANTIC_REVIEW / FULL_GIT_ACQUIRED**。2026-11-29 JST。採否未決定、独立テスト not run。docs base `c321cce7e4d43b47a4ad2f8b11134ea1d1dadfec`。AGENTS/charter/upstream-strategy/research README/template確認済み。全数意味比較完了ではない。
 
 ## 固定入力
 - R01: [固定調査HEAD](https://github.com/choko510/Serein-docs/tree/0cee2b3a950d6ac353b8157caf160b2a2e6c3d1e) `0cee2b3a950d6ac353b8157caf160b2a2e6c3d1e`
@@ -41,13 +41,29 @@
 ## 成果物・証拠
 - [change-groups.csv](R15/change-groups.csv): 契約候補、候補行数、推奨比較先、hook/依存、必要試験。上流への移植行数は未計測。
 - [commit-to-feature.csv](R15/commit-to-feature.csv): 全1196行を元SHA/親/既存台帳へリンク。元台帳のハッシュはGit patch-idではない。
-- [equivalence-matrix.csv](R15/equivalence-matrix.csv): 49比較記録（うち31はR04継承）。同一機能数ではない。
+- [equivalence-matrix.csv](R15/equivalence-matrix.csv): 55比較記録（うち31はR04継承）。同一機能数ではない。
 - [supersession.csv](R15/supersession.csv): 7追跡関係（候補含む）。
 - [port-candidates.md](R15/port-candidates.md): 比較優先順・低侵襲性・テスト。
 - [git-evidence.py](R15/git-evidence.py): 完全履歴での再現取得用。GitHub Actionsまたは承認済みネットワークで実行する。結果未取得。
 
+## 独立完全履歴取得（第2次、成功）
+[run 46168784610](https://github.com/choko510/Serein-docs/actions/runs/46168784610) の artifact 15273140530（sha256:0498e55f1b12f65b014b2bd2ecb0b716b49973706fe2e8ba78a50fa4141e09ef）を実際にダウンロードし、CSVを解析。Git 2.56.1、errors.csv はheaderのみ。後続 [run 46168861158](https://github.com/choko510/Serein-docs/actions/runs/46168861158) もsuccess（ZIP内部未比較）。取得した完全履歴は Serein 1215、Nu 636、Nivra 477、dsrp 83 = 2411。fork 3件のSHA集合差0、merge-baseはすべて既存報告と一致。親子blob 45599記録、宣言cue 41626（ASTではない）、2-parent remerge-diff 155件exit 0。ルートcommitは親がなく初回スクリプトではdiff未取得、空patchはroot/emptyを区別する必要がある。
+
+stable patch-id 重複 27群60行、すべて同一変更path/status集合、18群は全親子blob遷移一致、9群はcontext差あり。6群が上流対fork（5 Nivra, 1 dsrp）、NuSereinと他repoの完全patch-id一致なし。これは歴史時点の証拠で、現行HEAD・動作等価性は別。27群の全SHAはartifact、6群の証拠はequivalence-matrix。追加のHEAD/逆遷移/AST調査は別runで検証する。
+
+| 歴史的重複 | fork | 親子blob | 変更path | 採用案 |
+|---|---|---|---:|---|
+| rustls update 0.23.46; same dependency edits in different lockfile context | [dsrp 55249b46](https://github.com/projecthorizon993/dsrp/commit/55249b46f39c06229c1ac494e9ea3d7e5933969d) / [upstream 104b1aa5](https://github.com/ViceVerse-cz/Serein/commit/104b1aa5a7f3b3d0771e379ae86f1ae69807de55) | context差 | 1 | 上流現行を優先、残差のみ検討 |
+| owner-only server delete UI/core/REST, confirmation; different surrounding blobs | [Nivra 5f34c00c](https://github.com/vitorhubdev/Nivra/commit/5f34c00cfe3b522e75080c5838f0c66ba27e17fe) / [upstream 4965a30c](https://github.com/ViceVerse-cz/Serein/commit/4965a30caed51c1f092d79ca4d20ca617bcab6d5) | context差 | 5 | 上流現行を優先、残差のみ検討 |
+| SDK app queries and settings; identical parent-child blobs | [Nivra a7531d8b](https://github.com/vitorhubdev/Nivra/commit/a7531d8b90c76df1d4ccc2820351e53fc892cdc2) / [upstream 837d5af3](https://github.com/ViceVerse-cz/Serein/commit/837d5af3585090d34da96debabb2c5d97eb6d184) | 完全一致 | 21 | 上流現行を優先、残差のみ検討 |
+| transient UDP send/receive error recovery; same blobs | [Nivra b6de1c82](https://github.com/vitorhubdev/Nivra/commit/b6de1c82d361fcbed36eff9894bfa39074bf4fe3) / [upstream ae9ea628](https://github.com/ViceVerse-cz/Serein/commit/ae9ea6287b128c94a974d0e8c0771d3f0983affd) | 完全一致 | 1 | 上流現行を優先、残差のみ検討 |
+| Hyprland hidden window restored from tray thread; context differs | [Nivra bb506bc0](https://github.com/vitorhubdev/Nivra/commit/bb506bc0d97efd5dae22b456c11141f1dd6d46bf) / [upstream cf7baad3](https://github.com/ViceVerse-cz/Serein/commit/cf7baad3b23c1ac24c2c249cbae79b08c58160b1) | context差 | 5 | 上流現行を優先、残差のみ検討 |
+| adaptive bitrate and video RTX; identical parent-child blobs; mixed media changes | [Nivra 8ee0f581](https://github.com/vitorhubdev/Nivra/commit/8ee0f581253c320712b733df05e653289c2a56dd) / [upstream f164494e](https://github.com/ViceVerse-cz/Serein/commit/f164494eed945e55d52f7e78c7beecc52ffdb8d2) | 完全一致 | 22 | 上流現行を優先、残差のみ検討 |
+
+元RESTのmissing 924+40+16は歴史的API欠落指標。完全Gitの親子blobオブジェクト到達性はfsck成功で補強されたが、欠落patch本文をすべて個別に復元・精読したとはしない。Gitのbinary diff生成はテキスト化できないassetの意味検証とは別。
+
 ## 独立試験と不足
-ローカル Git 2.47.3 で `git ls-remote https://github.com/ViceVerse-cz/Serein.git HEAD` が Could not resolve host: github.com。完全clone/merge-base/range-diff/cherry/remerge/patch-id/親子blob比較の全件実行は未実施。GitHub APIで選択commit patch・固定HEADソースを読んだが全hunk意味比較、全missing復元、全revert、全依存閉包、Rust AST/動作、上流への適用行数、R10枝の完全履歴は未確認。ここではGit履歴を再取得できていないので1196は既存台帳の検証範囲。全件の semantic closure を主張しない。
+ローカル Git 2.47.3 で `git ls-remote https://github.com/ViceVerse-cz/Serein.git HEAD` が Could not resolve host: github.com。独立Git実行はActionsで成功（上記）。GitHub APIで選択commit patch・固定HEADソースを読んだが全hunk意味比較、全missing復元、全revert、全依存閉包、Rust AST/動作、上流への適用行数、R10枝の完全履歴は未確認。1196は独立Git集合照合済み。全件の semantic closure を主張しない。
 
 ## 引継ぎ
 R11は同じ契約を一機能として比較、R12は未判定行や反証を監査。R06/R09のlicense/権限、R07 replay、R08性能、R13独立実行、R14 censusが必要。採否確定は承認済みADRのみ。認証・有料機能・権限回避は対象外。実装/外部repo書き込み/mergeなし。

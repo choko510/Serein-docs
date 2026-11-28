@@ -23,3 +23,6 @@
 
 ## R11/R12 gate
 同じ契約でも入力/出力、permission、エラー、generation、storage、resource cap、feature-off、test期待値が揃わなければ等価認定しない。候補の比較表とコミット台帳を独立レビューし、上流に対する実diff（add/delete、path、symbol、依存、hook）を測定、2区間replayと性能検証。ADR承認前に実装しない。
+
+## 歴史的重複の独立Git照合
+6件の上流対fork patch-id一致を確認。rustls 0.23.46、owner delete、SDK app queries、UDP transient recovery、Hyprland tray復帰、adaptive bitrate/RTXは上流に既に対応する歴史がある。現行実装の残差のみ評価し、歴史パッチの再移植は避ける。詳細はequivalence-matrixとmain report。 
