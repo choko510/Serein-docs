@@ -4350,20 +4350,20 @@ a3ae6385e84d1ad58c5ac04c58bfd026fd2d4352	1	fix(hotkeys): register host app ID be
 1a7a0979835a0166fafe4c80c838abb81b121c55	1	fix(voice): keep Linux screen shares flowing on Hyprland (#881)	scanned	2	2	0	0	799eac6ccbd12ea6
 0e5bdd1d36a045b28f2bf3fca05b3f6d5b19c794	1	fix(viewer): Discord-style image viewer toolbar and immersive zoom	scanned	4	4	0	0	fdf59f0b6eb03ea3
 ce612330748d8d44573ac3001addb71e7ec40330	1	feat(settings): add a graphics API picker (#910)	scanned	20	15	5	0	
-d02aef70839cb167927dabeca1127763d48c166d	1	fix(memory): return freed glibc arena memory periodically on Linux	pending					
-93dd4dfe75dbdde20788ee496743dd2b2526a24d	1	feat(api): enable HTTP/2 and browser-shaped REST transport	pending					
-20ba31d883bb1f1ee99318cfe1b6816096f7387f	1	feat(extensions): give message actions the selected message's IDs (#926)	pending					
-21f8870b3849f24f9b0fb0bb17b9e3e272e2b93a	1	fix(ui): state unavailable startup data in a toast instead of a banner	pending					
-a9afd0900651bd56757704531d4f690792d1da16	1	fix(voice): share system audio on Windows builds before 20348	pending					
-a3eaa79b746840ab33d4dc01edfcf5cc03731a1b	1	fix(voice): send reception reports and transport feedback for call video (#941)	pending					
-ad88b4c20e62d4fb34aded3d903cb9bc4edd99a5	1	feat(search): add a context menu to search and pinned results (#929)	pending					
-2e932df4f79d439e93bdff9bba026c43cc0899ad	1	fix(ui): regrow font picker list after a search without matches (#925)	pending					
-b654f9d1f6e92dc79818ae911c195a0e9bf7183c	1	feat(extensions): add user, channel, server and role context-menu actions (#928)	pending					
-b1a5c95135ac5ed0354c5c0edc5917a380aaeeb1	1	fix(windows): Restore window drag under custom blurred caption (#611)	pending					
-c028eee6cac2ff8c8ca5ab7e48d80ea6b69f1914	1	revert(voice): drop the whole-output Windows audio fallback	pending					
-1143a8e502dde9ac12913da5c0112171611131fc	1	fix(windows): support screen-share audio on Windows 10 builds before 20348 (#901)	pending					
-975f45adcab5c01de180d6ad2400832f3a8472d2	1	fix(voice): show participants in hidden voice channels (#947)	pending					
-90e35849ba9b1bd33d23d7dc5a74922de954b0cd	1	fix(ci): clear Windows Clippy lints and bump rusqlite for RUSTSEC-2026-0459	pending					
+d02aef70839cb167927dabeca1127763d48c166d	1	fix(memory): return freed glibc arena memory periodically on Linux	scanned	1	1	0	0	31bdcde2c3485c2d
+93dd4dfe75dbdde20788ee496743dd2b2526a24d	1	feat(api): enable HTTP/2 and browser-shaped REST transport	scanned	5	5	0	0	9e7e7219565d255a
+20ba31d883bb1f1ee99318cfe1b6816096f7387f	1	feat(extensions): give message actions the selected message's IDs (#926)	scanned	9	9	0	0	4edf985d02b89a44
+21f8870b3849f24f9b0fb0bb17b9e3e272e2b93a	1	fix(ui): state unavailable startup data in a toast instead of a banner	scanned	1	1	0	0	2e312c1d23839aba
+a9afd0900651bd56757704531d4f690792d1da16	1	fix(voice): share system audio on Windows builds before 20348	scanned	24	24	0	0	ba1b281f5be0533c
+a3eaa79b746840ab33d4dc01edfcf5cc03731a1b	1	fix(voice): send reception reports and transport feedback for call video (#941)	scanned	2	2	0	0	e6b5e516eb5e95ac
+ad88b4c20e62d4fb34aded3d903cb9bc4edd99a5	1	feat(search): add a context menu to search and pinned results (#929)	scanned	8	6	2	0	
+2e932df4f79d439e93bdff9bba026c43cc0899ad	1	fix(ui): regrow font picker list after a search without matches (#925)	scanned	1	1	0	0	c90ea62b5d1bf171
+b654f9d1f6e92dc79818ae911c195a0e9bf7183c	1	feat(extensions): add user, channel, server and role context-menu actions (#928)	scanned	40	38	2	0	
+b1a5c95135ac5ed0354c5c0edc5917a380aaeeb1	1	fix(windows): Restore window drag under custom blurred caption (#611)	scanned	1	1	0	0	dc992a197eed6a8e
+c028eee6cac2ff8c8ca5ab7e48d80ea6b69f1914	1	revert(voice): drop the whole-output Windows audio fallback	scanned	24	24	0	0	47d890d690e92229
+1143a8e502dde9ac12913da5c0112171611131fc	1	fix(windows): support screen-share audio on Windows 10 builds before 20348 (#901)	scanned	23	23	0	0	6af778e6af80d7af
+975f45adcab5c01de180d6ad2400832f3a8472d2	1	fix(voice): show participants in hidden voice channels (#947)	scanned	5	5	0	0	97aba5a934cbfe0f
+90e35849ba9b1bd33d23d7dc5a74922de954b0cd	1	fix(ci): clear Windows Clippy lints and bump rusqlite for RUSTSEC-2026-0459	scanned	3	3	0	0	d9eed859b0c3e3c0
 3abae434ebd9545fdbed044613653f917a27c19f	1	feat(ui): match Discord message actions and add safe extension tools (#937)	pending					
 830d15ffc627d80919fbaa8fa6bd996e645c9ef6	1	chore(extensions): pin catalog to 3abae434ebd9	pending					
 805b78b964542cd2e4bdd18f3a499d684c1822e5	1	build(toolchain): upgrade Rust to 1.99.1 and nixpkgs to Rust 1.99.1	pending					
