@@ -1,0 +1,53 @@
+{
+  "state": "PARTIAL_BLOCKED",
+  "r10_sha": "dc9baefda3e62f186c89b9ebeb909015e507d342",
+  "upstream_main_sha": "6d1fa13f776545492a0250ca3973c54890d8a286",
+  "official_forks_pages": 0,
+  "official_census_complete": false,
+  "upstream_metadata": {
+    "id": 1363199101,
+    "forks_count": 210,
+    "network_count": 210
+  },
+  "inherited": {
+    "confirmed_forks": 203,
+    "direct": 201,
+    "indirect": 2,
+    "refs": 2921,
+    "unique_heads": 751,
+    "head_status": {
+      "graph_compared": 407,
+      "merged_upstream_pr": 223,
+      "main_compare_reused": 117,
+      "upstream_reachable": 3,
+      "compare_failed": 1
+    },
+    "compare_cap_300": 62,
+    "upstream_commit_rows": 1215,
+    "upstream_pr_rows": 774,
+    "merged_pr_rows": 614,
+    "merged_pr_commit_in_inventory": 594
+  },
+  "new": {
+    "official_forks": 0,
+    "local_git_comparisons": 0,
+    "local_patch_id": 0,
+    "source_slices": 10,
+    "upstream_source_paths_attempted": 9
+  },
+  "unresolved": {
+    "official_population": null,
+    "repository_id_dedup": false,
+    "uncompared_observed_graph": 1,
+    "all_upstream_refs_reachability": false,
+    "full_delta_cap": 62,
+    "merged_pr_without_commit_in_inventory": 20
+  },
+  "failures": [
+    "connector REST /forks rejected (400 allowlist, not GitHub status)",
+    "container DNS resolution failed for api.github.com and github.com",
+    "KiraiEEE/Discodo compare 404 no common ancestor (inherited)"
+  ],
+  "raw_artifact_sha256": null,
+  "tests": "not run"
+}
