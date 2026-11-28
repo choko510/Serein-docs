@@ -80,3 +80,44 @@ ignore config に出現した15固有 advisory の本文とpatched/unaffected範
 Sereinのctutils 0.4.6、pulldown-cmark 0.13.6、tokio 1.54.1 は対象advisoryの修正範囲内、rustls-webpki/webpki-root-certs/webpki-rootsはroot lockに存在しないがignoreが残る。これらはroot lockに限った古いignore候補で、他workspaceの監査で不要か確認するまで削除確定しない。Nivraのmemmap2 0.9.11は修正済みだが0.5.10が残り同じignoreを機械的に削除できない。ttf-parser、zbus_names、zvariant、zvariant_derive、paste、anymap2 は保守終了のinformationalであり脆弱性と区別。
 NuSereinでcrypto-bigint 0.7.11等へ更新されている事実はupstreamに提案可能な候補（依存API・テスト・暗号互換の検証必須）。
 15件に限定したversion照合であり cargo-audit の実行や267全本文の確認ではない。残り252 advisoryのversion範囲、各補助workspace、JS/native/モデルは未検証。R09へ引継ぎ。
+
+## 8. Vendor provenance / blob comparison
+38 manifest readに加え、34件のvendor patch/provenance文書を実読（Serein 6、Nu 9、Nivra 4、dsrp 4、YapFast 11、Twemoji含む）。[vendor-blob-comparison.csv](vendor-blob-comparison.csv) は共通vendor groupをSerein基準でパスとblob SHA比較した825行。同一blobは同一内容の証拠、異なるblobは改変の候補（改行差も含む）。upstream原版との全差分やgrantの確認とは区別する。
+| fork | group | 共通 | 内容差 | Sereinのみ | forkのみ |
+|---|---|---:|---:|---:|---:|
+| Nu | davey | 23 | 3 | 0 | 0 |
+| Nu | gpu-allocator | 26 | 0 | 0 | 0 |
+| Nu | hpke-rs 0.6 | 27 | 0 | 0 | 0 |
+| Nu | wry | 55 | 0 | 0 | 0 |
+| Nivra | davey | 22 | 2 | 1 | 1 |
+| Nivra | hpke-rs | 25 | 4 | 2 | 2 |
+| Nivra | wry | 54 | 1 | 1 | 1 |
+| Nivra | egui | 0 | 0 | 300 | 130 |
+| dsrp | davey | 23 | 0 | 0 | 0 |
+| dsrp | gpu-allocator | 26 | 1 | 0 | 0 |
+| dsrp | hpke-rs | 27 | 0 | 0 | 0 |
+| dsrp | wry | 55 | 0 | 0 | 0 |
+| YapFast | davey | 21 | 19 | 2 | 1 |
+Nu Davey signing_key_pair.rsにソース差がある。Nivra hpke-rs/src/kem.rs、wry/build.rs にも差。YapFast Daveyでは17 Rust filesにblob差、LICENSEも差。改行・元版・作者・暗号仕様の差分を調べるまで wholesale port禁止。Nivra eguiはディレクトリ配置そのものが異なり path compare で意味同等性を判断しない。
+
+固定証拠と移植判断:
+- [Serein egui](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/SEREIN-PATCH.md): c61b45f6570465f6445d6fc4251d1395db440223、patch seriesと6 crateの同一rev維持。既存upstream patch stackを優先し、iced rendererの持込みで重複させない。
+- [Serein gpu-allocator](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/gpu-allocator/SEREIN-PATCH.md): 元3d4466e3331c43d1f85b937b775427b07d7a32fe、Windows binding範囲修正のみとの記載。dsrp版は説明だけ差（blob比較）。上流が修正したら撤去。
+- [Serein hpke-rs](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/hpke-rs/SEREIN-PATCH.md): 元f3463e7530771d7f7116635335c25e7d2d11e861、MPL対応ソース必須。advisory解消の説明は実graph再確認。
+- [Nu hpke-rs 0.8](https://github.com/MCShotty/NuSerein/blob/d63ec3b7055b6a122ea4df469e6c6be82c7fa4e3/vendor/hpke-rs-0.8/SEREIN-PATCH.md): 元24330863b3d1d4179e4bcea8cef6bf6fa313057e、MPL source delivery。OpenMLS credential/provider/Daveyと一括整合テストが必要。0.6 sourceも残るがroot lockは0.8.1。
+- [Nu tokio-tungstenite](https://github.com/MCShotty/NuSerein/blob/d63ec3b7055b6a122ea4df469e6c6be82c7fa4e3/vendor/tokio-tungstenite/SEREIN-PATCH.md): 元4994a078037a18a9347b8cf49291a5031d63d9e0、MIT、rootsの下限を更新。upstreamが修正したら撤去。
+- [Nivra egui](https://github.com/vitorhubdev/Nivra/blob/53f89bf4f7e2a64f3d57093ab505716ac163ae37/vendor/egui/NIVRA-PATCH.md): accesskit focus guard、上流masterに同等修正の記載。現在のSereinに既存か比較してから採用。
+- [YapFast iced CPU](https://github.com/yapfast/yapfast/blob/cfa11e7cad4849dd4b29307ef862ac4216deb6c7/vendor/iced_tiny_skia/README.yapfast.md) と [GPU](https://github.com/yapfast/yapfast/blob/cfa11e7cad4849dd4b29307ef862ac4216deb6c7/vendor/iced_wgpu/README.yapfast.md): 独自描画patchの説明あり、MIT manifestを差分の再許諾と即断しない。原版/独自作者/対象file確認。
+- [YapFast WebRTC](https://github.com/yapfast/yapfast/blob/cfa11e7cad4849dd4b29307ef862ac4216deb6c7/vendor/webrtc-sys/README.yapfast.md): Apache-2.0 wrapperで5変更の説明。native archiveの別license/third-party/ABI/rebuild必要。
+- [YapFast Twemoji](https://github.com/yapfast/yapfast/blob/cfa11e7cad4849dd4b29307ef862ac4216deb6c7/vendor/twemoji/README.yapfast.md): discord/twemoji 187e1b77ee80532eb584bcf62a2266942fa39cf9、graphics CC BY 4.0、JS別。Serein系のjdecked由来と混同しない。
+- [YapFast x264](https://github.com/yapfast/yapfast/blob/cfa11e7cad4849dd4b29307ef862ac4216deb6c7/vendor/x264-src/README.yapfast.md): 元373697b467f7cd0af88f1e9e32d4f10540df4687。GPL-2.0-or-later、vendored sourceとbuild flags、特許。
+その他資料はfile-evidence.csvに固定path。patch原文を報告書に丸ごと転載しない。
+
+## 9. Modファイル単位の追加証拠
+Serein GPL WASM 3本の実際の source headerを確認: [text-commands](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/extensions/plugins/text-commands/src/lib.rs#L1-L18), [view-raw-message](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/extensions/plugins/view-raw-message/src/lib.rs#L1-L10), [external-search-tools](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/extensions/plugins/external-search-tools/src/lib.rs#L1-L12) はVendicated/port authorsの帰属とGPLv3-or-laterを保持。[SDK](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/extensions/sdk/Cargo.toml#L5) はdual。SDKとpluginの条件は異なる。
+[Vencord CharacterCounter](https://github.com/Vendicated/Vencord/blob/ff5810de5ac334c912321d7528d6d923d28c2db5/src/plugins/characterCounter/index.tsx#L1-L5) と [Equicord同file](https://github.com/Equicord/Equicord/blob/8d63e9694b2ef5195806b3f8b2e03135a4b4ea2c/src/plugins/characterCounter/index.tsx#L1-L5) はGPL-3.0-or-later。対して [Vencord DataStore](https://github.com/Vendicated/Vencord/blob/ff5810de5ac334c912321d7528d6d923d28c2db5/src/api/DataStore/index.ts#L1-L16) はApache-2.0 header。両repoの discord-types/package.json は LGPL-3.0-or-later。全体GPLという理由だけでこれら例外を無視しない。
+[Equicord clipUpload](https://github.com/Equicord/Equicord/blob/8d63e9694b2ef5195806b3f8b2e03135a4b4ea2c/src/equicordplugins/clipUpload.desktop/ffmpeg.ts#L1-L23) はGPL source header、CDN @ffmpeg/core 0.12.6を使用する記述とinline worker文字列あり。wrapper lockだけではcoreのcodec/config/source提供を保証できない。採用保留。
+R04 Draft [固定report](https://github.com/choko510/Serein-docs/blob/cfae71188cea211970380f4c1df7e99c21b743fd/research/reports/R04-dsrp.md#L13-L39) と [harness](https://github.com/choko510/Serein-docs/blob/cfae71188cea211970380f4c1df7e99c21b743fd/research/reports/R04/mod-port-harness.md) を照合。166 catalog entries・31実装ラベルは静的主張であり、入力のVencord SHA/hash不明、個別portのgrantは未確定。R06として全166件の直接転写を許可しない。ID/独自仕様/独自説明、元コードと分離した実装、必要に応じGPL拡張としての審査。BetterDiscord addon一覧のライセンスは各作者のrepoで確認し、本体Apacheで一括許可しない。
+
+## 10. 実行環境の限界
+作業コンテナでgitのネットワーク接続を確認したがGitHub DNS解決失敗。cargo/cargo-auditもPATHに存在しない。clone、crate registry archive取得、cargo-audit実行、対象OS build/配布検査はできていない。connectorの固定GitHubテキスト/metadata取得のみで全依存原文・実物hash・法務審査を完了とはしない。残りは明示したrelease gateでfail closed。
