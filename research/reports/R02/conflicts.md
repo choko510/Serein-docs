@@ -4367,7 +4367,7 @@ c028eee6cac2ff8c8ca5ab7e48d80ea6b69f1914	1	revert(voice): drop the whole-output 
 3abae434ebd9545fdbed044613653f917a27c19f	1	feat(ui): match Discord message actions and add safe extension tools (#937)	scanned	80	69	11	0	
 830d15ffc627d80919fbaa8fa6bd996e645c9ef6	1	chore(extensions): pin catalog to 3abae434ebd9	scanned	1	1	0	0	b18c0ce7e21e9117
 805b78b964542cd2e4bdd18f3a499d684c1822e5	1	build(toolchain): upgrade Rust to 1.99.1 and nixpkgs to Rust 1.99.1	scanned	19	19	0	0	f18dcb827483ecab
-197f6caf9014a504b3624393ffe717fdbc9ed44c	1	build(deps): move egui to 0.37 main through a patched vendored fork	page1-needs-more	100	91	9	0	
+197f6caf9014a504b3624393ffe717fdbc9ed44c	1	build(deps): move egui to 0.37 main through a patched vendored fork	scanned	330	225	83	22	
 9b92cc12d1bae386fe3d5d75d2afd7274d1694ae	1	fix(ui): lay out Arabic and Hebrew messages in logical order	scanned	22	22	0	0	f57226bf8a0a43e2
 873c637c6e55e037de9f771c9d1ccc861c9ddc5e	1	fix(ui): render emoji from a color font when text fonts also have them	scanned	31	29	2	0	
 440b62fc2e8c5975a28f57c89d2a4b432aba6c47	1	fix(deps): give right-to-left runs one glyph per char in the egui fork	scanned	4	4	0	0	31cc1841f204a847
@@ -4430,7 +4430,7 @@ bf0c11fdd59d4f5659d7f5cee9147ace3bd4c396	1	feat(chat): add local blocked and ign
 facfabf3640a2e1ff9752443fcad1368f536d3d3	1	feat(extensions): add plugin details and native settings page (#1010)	scanned	6	4	2	0	
 b5de505b3f7ebf49e7b4a79e424ca0958b1edaa4	1	feat(ui): add Browse Channels and Remove from Channel List (#1008)	scanned	34	30	4	0	
 a0364204d24535b9e928a23b3da564869a6aef69	1	feat(ui): show loading skeletons instead of spinners and blank panels (#1007)	scanned	53	49	4	0	
-05d4b33fc2e77e2e47d644ef031d21dc8bda2553	1	build(deps): update egui fork to upstream c61b45f6	page1-needs-more	100	100	0	0	
+05d4b33fc2e77e2e47d644ef031d21dc8bda2553	1	build(deps): update egui fork to upstream c61b45f6	scanned	126	126	0	0	fcf5d0e6fa03833d
 b3cf08adf8079a54723ed8795cb9ac24618d3739	1	feat(model): carry channel slowmode and server banners	scanned	65	65	0	0	b3b5fb474b8ab913
 8eae6247bd43a3ebebd816e44eda4221bdfdb734	1	feat(chat): show slowmode countdown above the composer	scanned	17	17	0	0	b3c64da5c10aaef4
 a8a8640af1d871b571bcb4b95753f1a388f3b66f	1	feat(ui): show server banners behind the channel list header	scanned	5	5	0	0	b7abf6aa23a1690d
