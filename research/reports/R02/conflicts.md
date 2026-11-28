@@ -4308,20 +4308,20 @@ d57433c723b78fe92819aa885f3db1ff9183769b	1	fix(voice): play screen-share cues in
 2b593b15576a47390b3d76cf23ce41e75426f1eb	1	fix(desktop): stop per-move repaints during Windows window drags (#893)	scanned	19	18	1	0	
 37dd2a9716863b83061ffd5a616e421fb9d9e536	1	feat(voice): add 1440p and 2160p screen-share presets (#898)	scanned	5	5	0	0	169202d9c7bff1d1
 6bc5ad82a94ae2b29ed6f980fc72e21f2702364e	1	fix(desktop): add a steady refresh rate setting for VRR displays (#891)	scanned	23	21	2	0	
-8d5db0c189234a94eb93a5574389bd4e19abded4	1	fix(ui): filter small icons before the GPU samples them (#679)	pending					
-a0e72cccb0727142b0bbb40bdd6eaa897476c4ca	1	feat(screen): offer display quality and a sharp local preview (#687)	pending					
-0c0a0587616717811abc0c09f955397e5269c3f5	1	feat(linux): add a GTK 4 style custom title bar	pending					
-f94703bedc221692c5a99c1b36364e56756e78f3	1	feat(linux): round the corners of the custom title bar window	pending					
-291fe1acc5a4dff6e44a8764ca0209aca48b9ae4	1	fix(linux): keep Wayland blur inside the rounded window	pending					
-7ecb7619db5281e0dd07b829374c60d48cca3047	1	feat(linux): show a monochrome tray icon	pending					
-b752e997d0f01d481762ac31047fe60319088f05	1	fix(ui): tighten reply and group spacing to match Discord	pending					
-4d753bf94038aed56f6a14cae6f63c804d4d6a69	1	fix(ui): widen message group gap so the hover toolbar clears the previous message	pending					
-781c480c5658ee7a1959042847ee076c0a0866c1	1	fix(games): resolve manually added games to Discord applications	pending					
-a8e0c0001a74b7993c448f0ac0378b1188e076fa	1	fix(ui): send on Enter passed on by Korean IME after commit	pending					
-5c6a9b72b67043f513fc20955ff4c6eb7a9b996b	1	fix(ui): keep text field focus after context menu Paste and Select All	pending					
-3773f364b1faeb1fa9bb693832945ad54d9fcb7c	1	fix(clipboard): paste images on native Wayland without data-control	pending					
-90fd2020af1802e8c6948b5846dfbebadf554071	1	fix(notifications): request macOS badge permission	pending					
-9f7ce4b2fd4acd9f038e9097942c78737f932345	1	fix(timeline): align compact authors under a fixed-width time column	pending					
+8d5db0c189234a94eb93a5574389bd4e19abded4	1	fix(ui): filter small icons before the GPU samples them (#679)	scanned	4	4	0	0	d1244f510d5074c1
+a0e72cccb0727142b0bbb40bdd6eaa897476c4ca	1	feat(screen): offer display quality and a sharp local preview (#687)	scanned	24	24	0	0	0ff5d64e035980a2
+0c0a0587616717811abc0c09f955397e5269c3f5	1	feat(linux): add a GTK 4 style custom title bar	scanned	20	20	0	0	e621f225eec90a46
+f94703bedc221692c5a99c1b36364e56756e78f3	1	feat(linux): round the corners of the custom title bar window	scanned	2	2	0	0	cdfd49313bd421e8
+291fe1acc5a4dff6e44a8764ca0209aca48b9ae4	1	fix(linux): keep Wayland blur inside the rounded window	scanned	3	3	0	0	45fdb6ede8a554fb
+7ecb7619db5281e0dd07b829374c60d48cca3047	1	feat(linux): show a monochrome tray icon	scanned	1	1	0	0	45ac48422c93cc94
+b752e997d0f01d481762ac31047fe60319088f05	1	fix(ui): tighten reply and group spacing to match Discord	scanned	1	1	0	0	79665eea0bc4db77
+4d753bf94038aed56f6a14cae6f63c804d4d6a69	1	fix(ui): widen message group gap so the hover toolbar clears the previous message	scanned	1	1	0	0	5274dcdf3cb29800
+781c480c5658ee7a1959042847ee076c0a0866c1	1	fix(games): resolve manually added games to Discord applications	scanned	4	4	0	0	29f71cdcdfe695f2
+a8e0c0001a74b7993c448f0ac0378b1188e076fa	1	fix(ui): send on Enter passed on by Korean IME after commit	scanned	1	1	0	0	418a93baca4f8aac
+5c6a9b72b67043f513fc20955ff4c6eb7a9b996b	1	fix(ui): keep text field focus after context menu Paste and Select All	scanned	7	6	1	0	
+3773f364b1faeb1fa9bb693832945ad54d9fcb7c	1	fix(clipboard): paste images on native Wayland without data-control	scanned	15	15	0	0	25fa5a49f83a1735
+90fd2020af1802e8c6948b5846dfbebadf554071	1	fix(notifications): request macOS badge permission	scanned	3	3	0	0	8e2f1eebce0cef1c
+9f7ce4b2fd4acd9f038e9097942c78737f932345	1	fix(timeline): align compact authors under a fixed-width time column	scanned	2	2	0	0	c884c69a6f2cbd97
 4e11e93d36cb07ffc93ad2bb7bf859bfb648acfa	1	feat(ui): quieter sign-in and a first-run setup for common settings	pending					
 a53648156a5b4b4e75ad9dc59ca2f4b71a2992eb	1	test: update stale IME edit and setup preference expectations	pending					
 38e4d74dfed8a7d5b527d7c1aede053ba5a1d0a1	1	feat(emoji): frequently used emoji in the composer picker	pending					
