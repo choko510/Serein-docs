@@ -1,0 +1,5554 @@
+{
+  "base": "6d1fa13f776545492a0250ca3973c54890d8a286",
+  "records": [
+    {
+      "repo": "myamusashi/Serein",
+      "sha": "fd92226e971051d8f43dc2b48b1fc641e90075ba",
+      "aliases": [
+        "https://github.com/myamusashi/Serein",
+        "https://github.com/LordMerc/Serein",
+        "https://github.com/rnqg/Serein",
+        "https://github.com/FMDigitech/Wiredusk",
+        "https://github.com/ReyHatsat/Serein",
+        "https://github.com/gf0zzzsg-cpu/Serein",
+        "https://github.com/DatSass/Serein"
+      ],
+      "ahead": 0,
+      "behind": 23,
+      "merge_base": "fd92226e971051d8f43dc2b48b1fc641e90075ba",
+      "files": [],
+      "too_large": null
+    },
+    {
+      "repo": "euxarist/Serein",
+      "sha": "0859ea8813db2e887f8d4dfb1cd643a9457101f2",
+      "aliases": [
+        "https://github.com/euxarist/Serein"
+      ],
+      "ahead": 0,
+      "behind": 3,
+      "merge_base": "0859ea8813db2e887f8d4dfb1cd643a9457101f2",
+      "files": [],
+      "too_large": null
+    },
+    {
+      "repo": "stefan1495/Serein",
+      "sha": "e5fe9f0b58a53237a338aca36351d6325420199e",
+      "aliases": [
+        "https://github.com/stefan1495/Serein",
+        "https://github.com/M7mdJs/Serein",
+        "https://github.com/yuv41/Serein",
+        "https://github.com/bradhallett/Serein",
+        "https://github.com/asepkh/Serein",
+        "https://github.com/aloneangel45/Serein",
+        "https://github.com/catalystrip/Serein"
+      ],
+      "ahead": 0,
+      "behind": 21,
+      "merge_base": "e5fe9f0b58a53237a338aca36351d6325420199e",
+      "files": [],
+      "too_large": null
+    },
+    {
+      "repo": "rrSacer/Serein",
+      "sha": "31953b4b073e45432353e96c224b4b5ee4264751",
+      "aliases": [
+        "https://github.com/rrSacer/Serein"
+      ],
+      "ahead": 16,
+      "behind": 0,
+      "merge_base": "6d1fa13f776545492a0250ca3973c54890d8a286",
+      "files": [
+        {
+          "filename": ".github/workflows/p2p-release.yml",
+          "status": "added",
+          "additions": 79,
+          "deletions": 0,
+          "changes": 79,
+          "previous_filename": null
+        },
+        {
+          "filename": "Cargo.lock",
+          "status": "modified",
+          "additions": 295,
+          "deletions": 11,
+          "changes": 306,
+          "previous_filename": null
+        },
+        {
+          "filename": "README.md",
+          "status": "modified",
+          "additions": 32,
+          "deletions": 0,
+          "changes": 32,
+          "previous_filename": null
+        },
+        {
+          "filename": "THIRD_PARTY_NOTICES.md",
+          "status": "modified",
+          "additions": 7,
+          "deletions": 0,
+          "changes": 7,
+          "previous_filename": null
+        },
+        {
+          "filename": "apps/desktop/src/screen.rs",
+          "status": "modified",
+          "additions": 333,
+          "deletions": 59,
+          "changes": 392,
+          "previous_filename": null
+        },
+        {
+          "filename": "apps/desktop/src/watch.rs",
+          "status": "modified",
+          "additions": 459,
+          "deletions": 96,
+          "changes": 555,
+          "previous_filename": null
+        },
+        {
+          "filename": "assets/licenses/voice/PROVENANCE.md",
+          "status": "modified",
+          "additions": 22,
+          "deletions": 0,
+          "changes": 22,
+          "previous_filename": null
+        },
+        {
+          "filename": "assets/licenses/voice/p2p/quinn-0.11.12-LICENSE-APACHE",
+          "status": "added",
+          "additions": 201,
+          "deletions": 0,
+          "changes": 201,
+          "previous_filename": null
+        },
+        {
+          "filename": "assets/licenses/voice/p2p/quinn-0.11.12-LICENSE-MIT",
+          "status": "added",
+          "additions": 7,
+          "deletions": 0,
+          "changes": 7,
+          "previous_filename": null
+        },
+        {
+          "filename": "assets/licenses/voice/p2p/quinn-proto-0.11.19-LICENSE-APACHE",
+          "status": "added",
+          "additions": 201,
+          "deletions": 0,
+          "changes": 201,
+          "previous_filename": null
+        },
+        {
+          "filename": "assets/licenses/voice/p2p/quinn-proto-0.11.19-LICENSE-MIT",
+          "status": "added",
+          "additions": 7,
+          "deletions": 0,
+          "changes": 7,
+          "previous_filename": null
+        },
+        {
+          "filename": "assets/licenses/voice/p2p/quinn-udp-0.5.16-LICENSE-APACHE",
+          "status": "added",
+          "additions": 201,
+          "deletions": 0,
+          "changes": 201,
+          "previous_filename": null
+        },
+        {
+          "filename": "assets/licenses/voice/p2p/quinn-udp-0.5.16-LICENSE-MIT",
+          "status": "added",
+          "additions": 7,
+          "deletions": 0,
+          "changes": 7,
+          "previous_filename": null
+        },
+        {
+          "filename": "assets/licenses/voice/p2p/rcgen-0.14.10-LICENSE",
+          "status": "added",
+          "additions": 214,
+          "deletions": 0,
+          "changes": 214,
+          "previous_filename": null
+        },
+        {
+          "filename": "assets/licenses/voice/p2p/ring-0.17.14-LICENSE",
+          "status": "added",
+          "additions": 9,
+          "deletions": 0,
+          "changes": 9,
+          "previous_filename": null
+        },
+        {
+          "filename": "assets/licenses/voice/p2p/ring-0.17.14-LICENSE-BoringSSL",
+          "status": "added",
+          "additions": 272,
+          "deletions": 0,
+          "changes": 272,
+          "previous_filename": null
+        },
+        {
+          "filename": "assets/licenses/voice/p2p/ring-0.17.14-LICENSE-other-bits",
+          "status": "added",
+          "additions": 13,
+          "deletions": 0,
+          "changes": 13,
+          "previous_filename": null
+        },
+        {
+          "filename": "assets/licenses/voice/p2p/rustls-0.23.46-LICENSE-APACHE",
+          "status": "added",
+          "additions": 201,
+          "deletions": 0,
+          "changes": 201,
+          "previous_filename": null
+        },
+        {
+          "filename": "assets/licenses/voice/p2p/rustls-0.23.46-LICENSE-ISC",
+          "status": "added",
+          "additions": 15,
+          "deletions": 0,
+          "changes": 15,
+          "previous_filename": null
+        },
+        {
+          "filename": "assets/licenses/voice/p2p/rustls-0.23.46-LICENSE-MIT",
+          "status": "added",
+          "additions": 25,
+          "deletions": 0,
+          "changes": 25,
+          "previous_filename": null
+        },
+        {
+          "filename": "assets/licenses/voice/p2p/rustls-webpki-0.103.17-LICENSE",
+          "status": "added",
+          "additions": 19,
+          "deletions": 0,
+          "changes": 19,
+          "previous_filename": null
+        },
+        {
+          "filename": "assets/licenses/voice/p2p/subtle-2.6.1-LICENSE",
+          "status": "added",
+          "additions": 29,
+          "deletions": 0,
+          "changes": 29,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/client-core/src/lib.rs",
+          "status": "modified",
+          "additions": 84,
+          "deletions": 0,
+          "changes": 84,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/client-core/src/screen.rs",
+          "status": "modified",
+          "additions": 301,
+          "deletions": 2,
+          "changes": 303,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/client-core/src/voice.rs",
+          "status": "modified",
+          "additions": 51,
+          "deletions": 11,
+          "changes": 62,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/discord-voice/Cargo.toml",
+          "status": "modified",
+          "additions": 5,
+          "deletions": 0,
+          "changes": 5,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/discord-voice/examples/linux_screen.rs",
+          "status": "modified",
+          "additions": 22,
+          "deletions": 4,
+          "changes": 26,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/discord-voice/src/lib.rs",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 0,
+          "changes": 2,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/discord-voice/src/p2p_fec.rs",
+          "status": "added",
+          "additions": 489,
+          "deletions": 0,
+          "changes": 489,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/discord-voice/src/p2p_stream.rs",
+          "status": "added",
+          "additions": 2306,
+          "deletions": 0,
+          "changes": 2306,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/discord-voice/src/screen.rs",
+          "status": "modified",
+          "additions": 136,
+          "deletions": 27,
+          "changes": 163,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/discord-voice/src/screen/gstreamer.rs",
+          "status": "modified",
+          "additions": 375,
+          "deletions": 67,
+          "changes": 442,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/discord-voice/src/screen/linux.rs",
+          "status": "modified",
+          "additions": 120,
+          "deletions": 43,
+          "changes": 163,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/discord-voice/src/test_stream.rs",
+          "status": "modified",
+          "additions": 3,
+          "deletions": 0,
+          "changes": 3,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/discord-voice/src/transport.rs",
+          "status": "modified",
+          "additions": 3,
+          "deletions": 0,
+          "changes": 3,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/discord-voice/src/video_codec.rs",
+          "status": "modified",
+          "additions": 41,
+          "deletions": 0,
+          "changes": 41,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/discord-voice/src/video_receive.rs",
+          "status": "modified",
+          "additions": 71,
+          "deletions": 11,
+          "changes": 82,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/platform/src/video/live_apple.rs",
+          "status": "modified",
+          "additions": 9,
+          "deletions": 1,
+          "changes": 10,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/platform/src/video/live_gst.rs",
+          "status": "modified",
+          "additions": 85,
+          "deletions": 6,
+          "changes": 91,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/platform/src/video/live_windows.rs",
+          "status": "modified",
+          "additions": 9,
+          "deletions": 1,
+          "changes": 10,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/ui/locales/en-US/main.ftl",
+          "status": "modified",
+          "additions": 40,
+          "deletions": 0,
+          "changes": 40,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/ui/locales/ko/main.ftl",
+          "status": "modified",
+          "additions": 40,
+          "deletions": 0,
+          "changes": 40,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/ui/locales/pt-BR/main.ftl",
+          "status": "modified",
+          "additions": 40,
+          "deletions": 0,
+          "changes": 40,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/ui/locales/vi/main.ftl",
+          "status": "modified",
+          "additions": 40,
+          "deletions": 0,
+          "changes": 40,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/ui/src/lib.rs",
+          "status": "modified",
+          "additions": 40,
+          "deletions": 0,
+          "changes": 40,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/ui/src/p2p_cards.rs",
+          "status": "added",
+          "additions": 326,
+          "deletions": 0,
+          "changes": 326,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/ui/src/screen.rs",
+          "status": "modified",
+          "additions": 138,
+          "deletions": 17,
+          "changes": 155,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/ui/src/timeline.rs",
+          "status": "modified",
+          "additions": 12,
+          "deletions": 0,
+          "changes": 12,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/ui/src/voice.rs",
+          "status": "modified",
+          "additions": 412,
+          "deletions": 52,
+          "changes": 464,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/platform-support.md",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/pr-evidence/direct-screen-p2p/after.png",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/voice.md",
+          "status": "modified",
+          "additions": 24,
+          "deletions": 0,
+          "changes": 24,
+          "previous_filename": null
+        },
+        {
+          "filename": "install.sh",
+          "status": "added",
+          "additions": 160,
+          "deletions": 0,
+          "changes": 160,
+          "previous_filename": null
+        },
+        {
+          "filename": "packaging/p2p/serein-p2p.png",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        }
+      ],
+      "too_large": null
+    },
+    {
+      "repo": "Jess4da/Serein",
+      "sha": "1b2f8942910436f9a488a0cf0f806776f02a074f",
+      "aliases": [
+        "https://github.com/Jess4da/Serein",
+        "https://github.com/orkeilius/Serein",
+        "https://github.com/milan483/Serein",
+        "https://github.com/Popilworck/Serein",
+        "https://github.com/EDest100/Serein",
+        "https://github.com/Mateusst3/Serein",
+        "https://github.com/Lycaennaa/Serein",
+        "https://github.com/CosmoCreeper/Serein",
+        "https://github.com/databoose/Serein",
+        "https://github.com/kAi-Xin-02/Serein"
+      ],
+      "ahead": 0,
+      "behind": 247,
+      "merge_base": "1b2f8942910436f9a488a0cf0f806776f02a074f",
+      "files": [],
+      "too_large": null
+    },
+    {
+      "repo": "hrishike-sh/Serein",
+      "sha": "16b235feb309d6cf6071d19dfd939ea9af18b73f",
+      "aliases": [
+        "https://github.com/hrishike-sh/Serein",
+        "https://github.com/lucasapolinarioo/Serein",
+        "https://github.com/TaxMachine/Serein",
+        "https://github.com/makquella/Serein",
+        "https://github.com/Jazzmedo/Serein",
+        "https://github.com/CC-David-CC/Serein"
+      ],
+      "ahead": 0,
+      "behind": 29,
+      "merge_base": "16b235feb309d6cf6071d19dfd939ea9af18b73f",
+      "files": [],
+      "too_large": null
+    },
+    {
+      "repo": "BRUHItsABunny/Serein",
+      "sha": "928e6e87999ad30efce1891b39eb74c54aafbb66",
+      "aliases": [
+        "https://github.com/BRUHItsABunny/Serein"
+      ],
+      "ahead": 53,
+      "behind": 21,
+      "merge_base": "e5fe9f0b58a53237a338aca36351d6325420199e",
+      "files": [
+        {
+          "filename": ".agents/skills/serein-sdk-wiki/SKILL.md",
+          "status": "modified",
+          "additions": 3,
+          "deletions": 2,
+          "changes": 5,
+          "previous_filename": null
+        },
+        {
+          "filename": ".agents/skills/serein-sdk-wiki/scripts/sync.py",
+          "status": "modified",
+          "additions": 4,
+          "deletions": 3,
+          "changes": 7,
+          "previous_filename": null
+        },
+        {
+          "filename": ".cargo/config.toml",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 2,
+          "changes": 4,
+          "previous_filename": null
+        },
+        {
+          "filename": ".github/release/check.mjs",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "previous_filename": null
+        },
+        {
+          "filename": ".github/release/version.py",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 2,
+          "changes": 4,
+          "previous_filename": null
+        },
+        {
+          "filename": ".github/upstream-sync/prompt.md",
+          "status": "added",
+          "additions": 41,
+          "deletions": 0,
+          "changes": 41,
+          "previous_filename": null
+        },
+        {
+          "filename": ".github/workflows/fork-release.yml",
+          "status": "added",
+          "additions": 169,
+          "deletions": 0,
+          "changes": 169,
+          "previous_filename": null
+        },
+        {
+          "filename": ".github/workflows/upstream-sync.yml",
+          "status": "added",
+          "additions": 327,
+          "deletions": 0,
+          "changes": 327,
+          "previous_filename": null
+        },
+        {
+          "filename": "AGENTS.md",
+          "status": "modified",
+          "additions": 20,
+          "deletions": 0,
+          "changes": 20,
+          "previous_filename": null
+        },
+        {
+          "filename": "Cargo.lock",
+          "status": "modified",
+          "additions": 27,
+          "deletions": 1,
+          "changes": 28,
+          "previous_filename": null
+        },
+        {
+          "filename": "Cargo.toml",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 0,
+          "changes": 1,
+          "previous_filename": null
+        },
+        {
+          "filename": "apps/desktop/Cargo.toml",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 1,
+          "changes": 3,
+          "previous_filename": null
+        },
+        {
+          "filename": "apps/desktop/examples/protector_lifecycle.rs",
+          "status": "modified",
+          "additions": 5,
+          "deletions": 6,
+          "changes": 11,
+          "previous_filename": null
+        },
+        {
+          "filename": "apps/desktop/src/cache.rs",
+          "status": "modified",
+          "additions": 12,
+          "deletions": 1,
+          "changes": 13,
+          "previous_filename": null
+        },
+        {
+          "filename": "apps/desktop/src/extension_bridge.rs",
+          "status": "modified",
+          "additions": 1311,
+          "deletions": 48,
+          "changes": 1359,
+          "previous_filename": null
+        },
+        {
+          "filename": "apps/desktop/src/extension_snapshot_tests.rs",
+          "status": "added",
+          "additions": 1116,
+          "deletions": 0,
+          "changes": 1116,
+          "previous_filename": null
+        },
+        {
+          "filename": "apps/desktop/src/extension_start_screen.rs",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "previous_filename": null
+        },
+        {
+          "filename": "apps/desktop/src/extensions.rs",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 2448,
+          "changes": 2448,
+          "previous_filename": null
+        },
+        {
+          "filename": "apps/desktop/src/main.rs",
+          "status": "modified",
+          "additions": 90,
+          "deletions": 30,
+          "changes": 120,
+          "previous_filename": null
+        },
+        {
+          "filename": "apps/desktop/src/media_tap.rs",
+          "status": "added",
+          "additions": 329,
+          "deletions": 0,
+          "changes": 329,
+          "previous_filename": null
+        },
+        {
+          "filename": "apps/desktop/src/notification_runtime.rs",
+          "status": "modified",
+          "additions": 6,
+          "deletions": 0,
+          "changes": 6,
+          "previous_filename": null
+        },
+        {
+          "filename": "apps/desktop/src/updater.rs",
+          "status": "modified",
+          "additions": 4,
+          "deletions": 2,
+          "changes": 6,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/client-core/src/lib.rs",
+          "status": "modified",
+          "additions": 48,
+          "deletions": 0,
+          "changes": 48,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/client-core/src/notifications.rs",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 0,
+          "changes": 2,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/discord-voice/src/lib.rs",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 0,
+          "changes": 1,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/discord-voice/src/tap.rs",
+          "status": "added",
+          "additions": 262,
+          "deletions": 0,
+          "changes": 262,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/discord-voice/src/transport.rs",
+          "status": "modified",
+          "additions": 42,
+          "deletions": 5,
+          "changes": 47,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/discord-voice/src/video_receive.rs",
+          "status": "modified",
+          "additions": 3,
+          "deletions": 0,
+          "changes": 3,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/extension-host/Cargo.toml",
+          "status": "added",
+          "additions": 36,
+          "deletions": 0,
+          "changes": 36,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/extension-host/src/archive.rs",
+          "status": "added",
+          "additions": 445,
+          "deletions": 0,
+          "changes": 445,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/extension-host/src/broker.rs",
+          "status": "added",
+          "additions": 464,
+          "deletions": 0,
+          "changes": 464,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/extension-host/src/captions.rs",
+          "status": "added",
+          "additions": 89,
+          "deletions": 0,
+          "changes": 89,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/extension-host/src/data_events.rs",
+          "status": "renamed",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": "apps/desktop/src/extension_data_events.rs"
+        },
+        {
+          "filename": "crates/extension-host/src/database.rs",
+          "status": "added",
+          "additions": 513,
+          "deletions": 0,
+          "changes": 513,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/extension-host/src/files.rs",
+          "status": "added",
+          "additions": 661,
+          "deletions": 0,
+          "changes": 661,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/extension-host/src/forum_data.rs",
+          "status": "renamed",
+          "additions": 2,
+          "deletions": 2,
+          "changes": 4,
+          "previous_filename": "apps/desktop/src/extension_forum_data.rs"
+        },
+        {
+          "filename": "crates/extension-host/src/hooks.rs",
+          "status": "added",
+          "additions": 732,
+          "deletions": 0,
+          "changes": 732,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/extension-host/src/journal.rs",
+          "status": "added",
+          "additions": 1130,
+          "deletions": 0,
+          "changes": 1130,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/extension-host/src/lib.rs",
+          "status": "added",
+          "additions": 30,
+          "deletions": 0,
+          "changes": 30,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/extension-host/src/media.rs",
+          "status": "added",
+          "additions": 292,
+          "deletions": 0,
+          "changes": 292,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/extension-host/src/member_details.rs",
+          "status": "renamed",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "previous_filename": "apps/desktop/src/extension_member_details.rs"
+        },
+        {
+          "filename": "crates/extension-host/src/message_content.rs",
+          "status": "renamed",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "previous_filename": "apps/desktop/src/extension_message_content.rs"
+        },
+        {
+          "filename": "crates/extension-host/src/message_events.rs",
+          "status": "renamed",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": "apps/desktop/src/extension_events.rs"
+        },
+        {
+          "filename": "crates/extension-host/src/network.rs",
+          "status": "added",
+          "additions": 811,
+          "deletions": 0,
+          "changes": 811,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/extension-host/src/notify.rs",
+          "status": "added",
+          "additions": 444,
+          "deletions": 0,
+          "changes": 444,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/extension-host/src/secrets.rs",
+          "status": "added",
+          "additions": 62,
+          "deletions": 0,
+          "changes": 62,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/extension-host/src/snapshot.rs",
+          "status": "renamed",
+          "additions": 66,
+          "deletions": 1170,
+          "changes": 1236,
+          "previous_filename": "apps/desktop/src/extension_app.rs"
+        },
+        {
+          "filename": "crates/extension-host/src/sources.rs",
+          "status": "added",
+          "additions": 312,
+          "deletions": 0,
+          "changes": 312,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/extension-host/src/store.rs",
+          "status": "added",
+          "additions": 4779,
+          "deletions": 0,
+          "changes": 4779,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/extensions/src/app.rs",
+          "status": "modified",
+          "additions": 46,
+          "deletions": 0,
+          "changes": 46,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/extensions/src/captions.rs",
+          "status": "added",
+          "additions": 44,
+          "deletions": 0,
+          "changes": 44,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/extensions/src/discovery.rs",
+          "status": "modified",
+          "additions": 26,
+          "deletions": 0,
+          "changes": 26,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/extensions/src/files.rs",
+          "status": "added",
+          "additions": 204,
+          "deletions": 0,
+          "changes": 204,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/extensions/src/imports.rs",
+          "status": "added",
+          "additions": 250,
+          "deletions": 0,
+          "changes": 250,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/extensions/src/lib.rs",
+          "status": "modified",
+          "additions": 543,
+          "deletions": 19,
+          "changes": 562,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/extensions/src/media.rs",
+          "status": "added",
+          "additions": 170,
+          "deletions": 0,
+          "changes": 170,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/extensions/src/message_hooks.rs",
+          "status": "added",
+          "additions": 289,
+          "deletions": 0,
+          "changes": 289,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/extensions/src/network.rs",
+          "status": "added",
+          "additions": 209,
+          "deletions": 0,
+          "changes": 209,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/extensions/src/notification_hook.rs",
+          "status": "added",
+          "additions": 95,
+          "deletions": 0,
+          "changes": 95,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/extensions/src/pages.rs",
+          "status": "added",
+          "additions": 223,
+          "deletions": 0,
+          "changes": 223,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/extensions/src/rich_presence.rs",
+          "status": "modified",
+          "additions": 4,
+          "deletions": 0,
+          "changes": 4,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/extensions/src/runtime.rs",
+          "status": "modified",
+          "additions": 572,
+          "deletions": 30,
+          "changes": 602,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/extensions/src/topics.rs",
+          "status": "added",
+          "additions": 83,
+          "deletions": 0,
+          "changes": 83,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/extensions/tests/api_proxy.rs",
+          "status": "modified",
+          "additions": 4,
+          "deletions": 0,
+          "changes": 4,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/extensions/tests/app_contract.rs",
+          "status": "modified",
+          "additions": 83,
+          "deletions": 2,
+          "changes": 85,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/extensions/tests/sandbox.rs",
+          "status": "modified",
+          "additions": 1265,
+          "deletions": 0,
+          "changes": 1265,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/extensions/tests/sdk.rs",
+          "status": "modified",
+          "additions": 20,
+          "deletions": 2,
+          "changes": 22,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/local-store/src/lib.rs",
+          "status": "modified",
+          "additions": 82,
+          "deletions": 0,
+          "changes": 82,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/model/src/voice_settings.rs",
+          "status": "modified",
+          "additions": 4,
+          "deletions": 4,
+          "changes": 8,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/platform/src/lib.rs",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 0,
+          "changes": 1,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/platform/src/plugin_secrets.rs",
+          "status": "added",
+          "additions": 47,
+          "deletions": 0,
+          "changes": 47,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/platform/src/save.rs",
+          "status": "modified",
+          "additions": 28,
+          "deletions": 0,
+          "changes": 28,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/ui/Cargo.toml",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 0,
+          "changes": 1,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/ui/locales/en-US/main.ftl",
+          "status": "modified",
+          "additions": 91,
+          "deletions": 1,
+          "changes": 92,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/ui/locales/ko/main.ftl",
+          "status": "modified",
+          "additions": 91,
+          "deletions": 1,
+          "changes": 92,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/ui/locales/vi/main.ftl",
+          "status": "modified",
+          "additions": 91,
+          "deletions": 1,
+          "changes": 92,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/ui/src/extension_app.rs",
+          "status": "modified",
+          "additions": 121,
+          "deletions": 0,
+          "changes": 121,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/ui/src/extensions_ui.rs",
+          "status": "modified",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/ui/src/extensions_ui/hooks.rs",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/ui/src/extensions_ui/pages.rs",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/ui/src/extensions_ui/picker.rs",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/ui/src/extensions_ui/sources.rs",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/ui/src/interface_ui.rs",
+          "status": "modified",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/ui/src/lib.rs",
+          "status": "modified",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/ui/src/rich_presence.rs",
+          "status": "modified",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/ui/src/theme_editor.rs",
+          "status": "modified",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/ui/src/timeline.rs",
+          "status": "modified",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/ui/src/voice.rs",
+          "status": "modified",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/extension-sdk-actions.md",
+          "status": "modified",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/extension-sdk-overview.md",
+          "status": "modified",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/extension-sdk-reference.md",
+          "status": "modified",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/extension-sdk-troubleshooting.md",
+          "status": "modified",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/extension-topics.md",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/extensions.md",
+          "status": "modified",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/storage-policy.md",
+          "status": "modified",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/threat-model.md",
+          "status": "modified",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/voice.md",
+          "status": "modified",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "examples/extensions/README.md",
+          "status": "modified",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "extensions/README.md",
+          "status": "modified",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "extensions/sdk/src/app.rs",
+          "status": "modified",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "extensions/sdk/src/captions.rs",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "extensions/sdk/src/discovery.rs",
+          "status": "modified",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "extensions/sdk/src/files.rs",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "extensions/sdk/src/host.rs",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "extensions/sdk/src/lib.rs",
+          "status": "modified",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "extensions/sdk/src/manifest.rs",
+          "status": "modified",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "extensions/sdk/src/media.rs",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "extensions/sdk/src/message_action.rs",
+          "status": "modified",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "extensions/sdk/src/message_hooks.rs",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "extensions/sdk/src/notification_hook.rs",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "extensions/sdk/src/pages.rs",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "extensions/templates/publish-plugin.yml",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "fuzz/Cargo.lock",
+          "status": "modified",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "packaging/appimage/build.py",
+          "status": "modified",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        }
+      ],
+      "too_large": null
+    },
+    {
+      "repo": "AndrewTG5/Serein",
+      "sha": "91b1e67f6063de65b90e48af981470d70e31a7e8",
+      "aliases": [
+        "https://github.com/AndrewTG5/Serein"
+      ],
+      "ahead": 2,
+      "behind": 41,
+      "merge_base": "058e3357b251bf22f53fda4a387c22fd956790f9",
+      "files": [
+        {
+          "filename": ".agents/skills/serein-sdk-wiki/SKILL.md",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 93,
+          "changes": 93,
+          "previous_filename": null
+        },
+        {
+          "filename": ".agents/skills/serein-sdk-wiki/scripts/sync.py",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 326,
+          "changes": 326,
+          "previous_filename": null
+        },
+        {
+          "filename": ".agents/skills/serein-sdk-wiki/scripts/test_sync.py",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 88,
+          "changes": 88,
+          "previous_filename": null
+        },
+        {
+          "filename": ".alejandra.toml",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 1,
+          "changes": 1,
+          "previous_filename": null
+        },
+        {
+          "filename": ".cargo/config.toml",
+          "status": "modified",
+          "additions": 30,
+          "deletions": 2,
+          "changes": 32,
+          "previous_filename": null
+        },
+        {
+          "filename": ".github/release/bun.lock",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 946,
+          "changes": 946,
+          "previous_filename": null
+        },
+        {
+          "filename": ".github/release/check.mjs",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 89,
+          "changes": 89,
+          "previous_filename": null
+        },
+        {
+          "filename": ".github/release/notes.mjs",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 185,
+          "changes": 185,
+          "previous_filename": null
+        },
+        {
+          "filename": ".github/release/package.json",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 15,
+          "changes": 15,
+          "previous_filename": null
+        },
+        {
+          "filename": ".github/release/release.mjs",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 137,
+          "changes": 137,
+          "previous_filename": null
+        },
+        {
+          "filename": ".github/release/version.py",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 53,
+          "changes": 53,
+          "previous_filename": null
+        },
+        {
+          "filename": ".github/workflows/ci.yml",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 174,
+          "changes": 174,
+          "previous_filename": null
+        },
+        {
+          "filename": ".github/workflows/extension-catalog.yml",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 56,
+          "changes": 56,
+          "previous_filename": null
+        },
+        {
+          "filename": ".github/workflows/linux-packages.yml",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 207,
+          "changes": 207,
+          "previous_filename": null
+        },
+        {
+          "filename": ".github/workflows/nix.yml",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 77,
+          "changes": 77,
+          "previous_filename": null
+        },
+        {
+          "filename": ".github/workflows/package-repositories.yml",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 232,
+          "changes": 232,
+          "previous_filename": null
+        },
+        {
+          "filename": ".github/workflows/release.yml",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 208,
+          "changes": 208,
+          "previous_filename": null
+        },
+        {
+          "filename": "AGENTS.md",
+          "status": "modified",
+          "additions": 132,
+          "deletions": 43,
+          "changes": 175,
+          "previous_filename": null
+        },
+        {
+          "filename": "Cargo.lock",
+          "status": "modified",
+          "additions": 8,
+          "deletions": 493,
+          "changes": 501,
+          "previous_filename": null
+        },
+        {
+          "filename": "Cargo.toml",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 3,
+          "changes": 4,
+          "previous_filename": null
+        },
+        {
+          "filename": "Casks/serein.rb",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 18,
+          "changes": 18,
+          "previous_filename": null
+        },
+        {
+          "filename": "apps/desktop/Cargo.toml",
+          "status": "modified",
+          "additions": 0,
+          "deletions": 10,
+          "changes": 10,
+          "previous_filename": null
+        },
+        {
+          "filename": "apps/desktop/build.rs",
+          "status": "modified",
+          "additions": 5,
+          "deletions": 36,
+          "changes": 41,
+          "previous_filename": null
+        },
+        {
+          "filename": "apps/desktop/examples/extension_settings.rs",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 190,
+          "changes": 190,
+          "previous_filename": null
+        },
+        {
+          "filename": "apps/desktop/examples/focused_keybinds.rs",
+          "status": "modified",
+          "additions": 11,
+          "deletions": 26,
+          "changes": 37,
+          "previous_filename": null
+        },
+        {
+          "filename": "apps/desktop/examples/profile_preview.rs",
+          "status": "modified",
+          "additions": 3,
+          "deletions": 329,
+          "changes": 332,
+          "previous_filename": null
+        },
+        {
+          "filename": "apps/desktop/examples/protector_lifecycle.rs",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 155,
+          "changes": 155,
+          "previous_filename": null
+        },
+        {
+          "filename": "apps/desktop/examples/scrolling_preferences.rs",
+          "status": "modified",
+          "additions": 34,
+          "deletions": 12,
+          "changes": 46,
+          "previous_filename": null
+        },
+        {
+          "filename": "apps/desktop/examples/spotify_activity.rs",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 113,
+          "changes": 113,
+          "previous_filename": null
+        },
+        {
+          "filename": "apps/desktop/examples/video_formats.rs",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 115,
+          "changes": 115,
+          "previous_filename": null
+        },
+        {
+          "filename": "apps/desktop/src/app_settings.rs",
+          "status": "modified",
+          "additions": 4,
+          "deletions": 186,
+          "changes": 190,
+          "previous_filename": null
+        },
+        {
+          "filename": "apps/desktop/src/cache.rs",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 65,
+          "changes": 66,
+          "previous_filename": null
+        },
+        {
+          "filename": "apps/desktop/src/captcha.rs",
+          "status": "modified",
+          "additions": 0,
+          "deletions": 18,
+          "changes": 18,
+          "previous_filename": null
+        },
+        {
+          "filename": "apps/desktop/src/connection.rs",
+          "status": "modified",
+          "additions": 3,
+          "deletions": 165,
+          "changes": 168,
+          "previous_filename": null
+        },
+        {
+          "filename": "apps/desktop/src/extension_app.rs",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 2495,
+          "changes": 2495,
+          "previous_filename": null
+        },
+        {
+          "filename": "apps/desktop/src/extension_bridge.rs",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 2769,
+          "changes": 2769,
+          "previous_filename": null
+        },
+        {
+          "filename": "apps/desktop/src/extension_data_events.rs",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 966,
+          "changes": 966,
+          "previous_filename": null
+        },
+        {
+          "filename": "apps/desktop/src/extension_events.rs",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 337,
+          "changes": 337,
+          "previous_filename": null
+        },
+        {
+          "filename": "apps/desktop/src/extension_forum_data.rs",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 162,
+          "changes": 162,
+          "previous_filename": null
+        },
+        {
+          "filename": "apps/desktop/src/extension_member_details.rs",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 274,
+          "changes": 274,
+          "previous_filename": null
+        },
+        {
+          "filename": "apps/desktop/src/extension_message_content.rs",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 227,
+          "changes": 227,
+          "previous_filename": null
+        },
+        {
+          "filename": "apps/desktop/src/extension_start_screen.rs",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 376,
+          "changes": 376,
+          "previous_filename": null
+        },
+        {
+          "filename": "apps/desktop/src/extensions.rs",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 2448,
+          "changes": 2448,
+          "previous_filename": null
+        },
+        {
+          "filename": "apps/desktop/src/game_activity.rs",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 1746,
+          "changes": 1746,
+          "previous_filename": null
+        },
+        {
+          "filename": "apps/desktop/src/game_activity/custom.rs",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 206,
+          "changes": 206,
+          "previous_filename": null
+        },
+        {
+          "filename": "apps/desktop/src/game_mentions.rs",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 2,
+          "changes": 3,
+          "previous_filename": null
+        },
+        {
+          "filename": "apps/desktop/src/gpu.rs",
+          "status": "modified",
+          "additions": 0,
+          "deletions": 1,
+          "changes": 1,
+          "previous_filename": null
+        },
+        {
+          "filename": "apps/desktop/src/main.rs",
+          "status": "modified",
+          "additions": 25,
+          "deletions": 1145,
+          "changes": 1170,
+          "previous_filename": null
+        },
+        {
+          "filename": "apps/desktop/src/native_login.rs",
+          "status": "modified",
+          "additions": 3,
+          "deletions": 11,
+          "changes": 14,
+          "previous_filename": null
+        },
+        {
+          "filename": "apps/desktop/src/notification_runtime.rs",
+          "status": "modified",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "apps/desktop/src/proxy_auth.rs",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "apps/desktop/src/reading_settings.rs",
+          "status": "modified",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "apps/desktop/src/registered_games.rs",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "apps/desktop/src/screen.rs",
+          "status": "modified",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "apps/desktop/src/sign_in.rs",
+          "status": "modified",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "apps/desktop/src/spotify.rs",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "apps/desktop/src/tray_window.rs",
+          "status": "modified",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "apps/desktop/src/updater.rs",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "apps/desktop/src/updater_delta.rs",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "apps/desktop/src/updater_install.rs",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "apps/desktop/src/updater_linux.sh",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "apps/desktop/src/video.rs",
+          "status": "modified",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "apps/desktop/src/video/fallback.rs",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/client-core/src/fingerprint.rs",
+          "status": "modified",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/client-core/src/fingerprint/os.rs",
+          "status": "modified",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/client-core/src/fingerprint/transport.rs",
+          "status": "modified",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/client-core/src/lib.rs",
+          "status": "modified",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/client-core/src/presence.rs",
+          "status": "modified",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/client-core/src/screen.rs",
+          "status": "modified",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/diagnostics/src/lib.rs",
+          "status": "modified",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/discord-api/src/activity_sharing.rs",
+          "status": "modified",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/discord-api/src/detectable.rs",
+          "status": "modified",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/discord-api/src/external_assets.rs",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/discord-api/src/lib.rs",
+          "status": "modified",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/discord-api/src/login.rs",
+          "status": "modified",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/discord-api/src/proxy.rs",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/discord-api/src/proxy_tests.rs",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/discord-api/src/rpc.rs",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/discord-api/src/spotify.rs",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/discord-gateway/src/activity.rs",
+          "status": "modified",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/discord-gateway/src/lib.rs",
+          "status": "modified",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/discord-protocol/src/activity_sessions.rs",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/discord-protocol/src/activity_sharing.rs",
+          "status": "modified",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/discord-protocol/src/lib.rs",
+          "status": "modified",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/discord-protocol/src/rpc.rs",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/discord-protocol/src/spotify.rs",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/discord-voice/Cargo.toml",
+          "status": "modified",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/discord-voice/build.rs",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/discord-voice/examples/linux_screen.rs",
+          "status": "modified",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/discord-voice/examples/stream_playback.rs",
+          "status": "modified",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/discord-voice/src/audio.rs",
+          "status": "modified",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/discord-voice/src/audio/permission_macos.rs",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/discord-voice/src/camera.rs",
+          "status": "modified",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/discord-voice/src/camera/encode_linux.rs",
+          "status": "modified",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/discord-voice/src/lib.rs",
+          "status": "modified",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/discord-voice/src/screen.rs",
+          "status": "modified",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/discord-voice/src/screen/audio_linux.rs",
+          "status": "modified",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/discord-voice/src/screen/audio_windows.rs",
+          "status": "modified",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/discord-voice/src/screen/capture.rs",
+          "status": "modified",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/discord-voice/src/screen/capture_macos.rs",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/discord-voice/src/screen/convert.rs",
+          "status": "modified",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/discord-voice/src/screen/gstreamer.rs",
+          "status": "modified",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/discord-voice/src/screen/linux.rs",
+          "status": "modified",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/discord-voice/src/teardown.rs",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/discord-voice/src/video_encode.rs",
+          "status": "modified",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/discord-voice/src/video_encode_macos.rs",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/discord-voice/src/video_receive.rs",
+          "status": "modified",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/extensions/Cargo.toml",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/extensions/examples/benchmark.rs",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/extensions/examples/legacy_sdk_check.rs",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/extensions/examples/manifest_check.rs",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/extensions/examples/panel_api.rs",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/extensions/examples/sdk_check.rs",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/extensions/examples/theme_import.rs",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/extensions/src/app.rs",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/extensions/src/channel_metadata.rs",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/extensions/src/conversation_activity.rs",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/extensions/src/discovery.rs",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/extensions/src/extended.rs",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/extensions/src/forum_data.rs",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/extensions/src/interface_ui.rs",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/extensions/src/lib.rs",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/extensions/src/member_details.rs",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/extensions/src/message_content.rs",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/extensions/src/rich_presence.rs",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/extensions/src/runtime.rs",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/extensions/src/start_screen.rs",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/extensions/tests/api_proxy.rs",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/extensions/tests/app_contract.rs",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/extensions/tests/fixtures/sdk-legacy/README.md",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/extensions/tests/fixtures/sdk-legacy/app-toolbox.serein-extension",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/extensions/tests/sandbox.rs",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/extensions/tests/sdk.rs",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/local-store/src/lib.rs",
+          "status": "modified",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/model/src/graphics.rs",
+          "status": "modified",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/model/src/keybinds.rs",
+          "status": "modified",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/model/src/lib.rs",
+          "status": "modified",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/model/src/reading_preferences.rs",
+          "status": "modified",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/model/src/registered_games.rs",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/platform/Cargo.toml",
+          "status": "modified",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/platform/src/app_menu.rs",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/platform/src/badge.rs",
+          "status": "modified",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/platform/src/captcha.rs",
+          "status": "modified",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/platform/src/captcha_linux.rs",
+          "status": "modified",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/platform/src/compositor.rs",
+          "status": "modified",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/platform/src/compositor/kwin.rs",
+          "status": "modified",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/platform/src/game_activity.rs",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/platform/src/gsync.rs",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/platform/src/hotkeys.rs",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/platform/src/hotkeys/poll.rs",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/platform/src/idle.rs",
+          "status": "modified",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/platform/src/lib.rs",
+          "status": "modified",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/platform/src/login_linux.rs",
+          "status": "modified",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/platform/src/notifications.rs",
+          "status": "modified",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/platform/src/processes.rs",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/platform/src/proxy_credentials.rs",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/platform/src/save.rs",
+          "status": "modified",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/platform/src/single_instance.rs",
+          "status": "modified",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/platform/src/startup.rs",
+          "status": "modified",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/platform/src/startup/macos.rs",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/platform/src/system_theme.rs",
+          "status": "modified",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/platform/src/tray.rs",
+          "status": "modified",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/platform/src/tray/linux.rs",
+          "status": "modified",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/platform/src/tray/macos.rs",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/platform/src/video/apple.rs",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/platform/src/video/live_apple.rs",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/platform/src/video/mod.rs",
+          "status": "modified",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/platform/src/video/mp4.rs",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/platform/src/window.rs",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/platform/src/window_effects.rs",
+          "status": "modified",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/platform/src/window_effects/macos.rs",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/platform/src/window_effects/x11.rs",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/ui/Cargo.toml",
+          "status": "modified",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/ui/examples/account_presence.rs",
+          "status": "modified",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/ui/examples/theme_api.rs",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/ui/src/attachments.rs",
+          "status": "modified",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/ui/src/avatars.rs",
+          "status": "modified",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/ui/src/categories.rs",
+          "status": "modified",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/ui/src/channel_menu.rs",
+          "status": "modified",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/ui/src/design.rs",
+          "status": "modified",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/ui/src/extension_account_actions.rs",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/ui/src/extension_actions.rs",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/ui/src/extension_admin_actions.rs",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/ui/src/extension_app.rs",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/ui/src/extension_server_actions.rs",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/ui/src/extensions_ui.rs",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/ui/src/friends.rs",
+          "status": "modified",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/ui/src/group_menu.rs",
+          "status": "modified",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/ui/src/guild_folders.rs",
+          "status": "modified",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/ui/src/interface_tweaks.rs",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/ui/src/interface_ui.rs",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/ui/src/keybinds.rs",
+          "status": "modified",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/ui/src/lib.rs",
+          "status": "modified",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/ui/src/markdown.rs",
+          "status": "modified",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/ui/src/mentions.rs",
+          "status": "modified",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/ui/src/notification_settings.rs",
+          "status": "modified",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/ui/src/notifications.rs",
+          "status": "modified",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/ui/src/post_menu.rs",
+          "status": "modified",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/ui/src/profiles.rs",
+          "status": "modified",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/ui/src/reading.rs",
+          "status": "modified",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/ui/src/registered_games.rs",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/ui/src/rich_presence.rs",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/ui/src/screen.rs",
+          "status": "modified",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/ui/src/scroll.rs",
+          "status": "modified",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/ui/src/search.rs",
+          "status": "modified",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/ui/src/search_navigation_tests.rs",
+          "status": "modified",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/ui/src/select.rs",
+          "status": "modified",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/ui/src/server_menu.rs",
+          "status": "modified",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/ui/src/settings.rs",
+          "status": "modified",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/ui/src/setup.rs",
+          "status": "modified",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/ui/src/start_screen.rs",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/ui/src/theme_editor.rs",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/ui/src/timeline.rs",
+          "status": "modified",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/ui/src/typing.rs",
+          "status": "modified",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/ui/src/updates.rs",
+          "status": "modified",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/ui/src/user_menu.rs",
+          "status": "modified",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/ui/src/voice.rs",
+          "status": "modified",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/ui/tests/activity_sharing.rs",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/ui/tests/own_activity.rs",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/ui/tests/registered_games.rs",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/extension-sdk-actions.md",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/extension-sdk-overview.md",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/extension-sdk-reference.md",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/extension-sdk-troubleshooting.md",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/extensions.md",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/theme-api.md",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "examples/extensions/.gitignore",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "examples/extensions/Cargo.lock",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "examples/extensions/Cargo.toml",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "examples/extensions/README.md",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "examples/extensions/app-actions/Cargo.toml",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "examples/extensions/app-actions/manifest.json",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "examples/extensions/app-actions/src/lib.rs",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "examples/extensions/app-toolbox/Cargo.toml",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "examples/extensions/app-toolbox/manifest.json",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "examples/extensions/app-toolbox/src/lib.rs",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "examples/extensions/conversation-inspector/Cargo.toml",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "examples/extensions/conversation-inspector/fixtures/loaded.json",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "examples/extensions/conversation-inspector/fixtures/older-host.json",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "examples/extensions/conversation-inspector/manifest.json",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "examples/extensions/conversation-inspector/src/lib.rs",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "examples/extensions/guild-inspector/Cargo.toml",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "examples/extensions/guild-inspector/manifest.json",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "examples/extensions/guild-inspector/src/lib.rs",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "examples/extensions/message-counter/Cargo.toml",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "examples/extensions/message-counter/manifest.json",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "examples/extensions/message-counter/src/lib.rs",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "examples/extensions/packages/app-actions.serein-extension",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "examples/extensions/packages/app-toolbox.serein-extension",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "examples/extensions/packages/conversation-inspector.serein-extension",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "examples/extensions/packages/guild-inspector.serein-extension",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "examples/extensions/packages/message-counter.serein-extension",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "examples/extensions/packages/rgb-cycle.serein-extension",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "examples/extensions/rgb-cycle/Cargo.toml",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "examples/extensions/rgb-cycle/manifest.json",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "examples/extensions/rgb-cycle/src/lib.rs",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "extensions/.gitignore",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "extensions/Cargo.lock",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "extensions/Cargo.toml",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "extensions/README.md",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "extensions/catalog.json",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "extensions/catalog.py",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "extensions/licenses/Equicord-GPL-3.0.txt",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "extensions/pack.py",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "extensions/plugins/README.md",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "extensions/plugins/api-proxy/Cargo.toml",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "extensions/plugins/api-proxy/README.md",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "extensions/plugins/api-proxy/THIRD_PARTY_NOTICES.md",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "extensions/plugins/api-proxy/manifest.json",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "extensions/plugins/api-proxy/src/lib.rs",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "extensions/plugins/custom-rpc/Cargo.toml",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "extensions/plugins/custom-rpc/README.md",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "extensions/plugins/custom-rpc/manifest.json",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "extensions/plugins/custom-rpc/src/lib.rs",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "extensions/plugins/external-search-tools/Cargo.toml",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "extensions/plugins/external-search-tools/README.md",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "extensions/plugins/external-search-tools/manifest.json",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "extensions/plugins/external-search-tools/src/lib.rs",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "extensions/plugins/message-delete-protector/Cargo.toml",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "extensions/plugins/message-delete-protector/manifest.json",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "extensions/plugins/message-delete-protector/src/lib.rs",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "extensions/plugins/offline-composer-tools/Cargo.toml",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "extensions/plugins/offline-composer-tools/README.md",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "extensions/plugins/offline-composer-tools/manifest.json",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "extensions/plugins/offline-composer-tools/src/lib.rs",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "extensions/plugins/packages/api-proxy.serein-extension",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "extensions/plugins/packages/custom-rpc.serein-extension",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "extensions/plugins/packages/external-search-tools.serein-extension",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "extensions/plugins/packages/message-delete-protector.serein-extension",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "extensions/plugins/packages/offline-composer-tools.serein-extension",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "extensions/plugins/packages/text-commands.serein-extension",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "extensions/plugins/packages/view-raw-message.serein-extension",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "extensions/plugins/text-commands/Cargo.toml",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "extensions/plugins/text-commands/README.md",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "extensions/plugins/text-commands/manifest.json",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "extensions/plugins/text-commands/src/lib.rs",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "extensions/plugins/view-raw-message/Cargo.toml",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "extensions/plugins/view-raw-message/README.md",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "extensions/plugins/view-raw-message/manifest.json",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "extensions/plugins/view-raw-message/src/lib.rs",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        }
+      ],
+      "too_large": null
+    },
+    {
+      "repo": "chaudharyjatin115/Serein",
+      "sha": "b4a22dd7f2593073e73cef891dedea1f85d085bf",
+      "aliases": [
+        "https://github.com/chaudharyjatin115/Serein"
+      ],
+      "ahead": 4,
+      "behind": 21,
+      "merge_base": "e5fe9f0b58a53237a338aca36351d6325420199e",
+      "files": [
+        {
+          "filename": ".github/workflows/ci.yml",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "previous_filename": null
+        },
+        {
+          "filename": ".github/workflows/release.yml",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "previous_filename": null
+        },
+        {
+          "filename": "Cargo.lock",
+          "status": "modified",
+          "additions": 0,
+          "deletions": 2,
+          "changes": 2,
+          "previous_filename": null
+        },
+        {
+          "filename": "Cargo.toml",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 0,
+          "changes": 2,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/discord-api/src/server_admin.rs",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 0,
+          "changes": 2,
+          "previous_filename": null
+        },
+        {
+          "filename": "flake.nix",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 0,
+          "changes": 1,
+          "previous_filename": null
+        },
+        {
+          "filename": "packaging/macos/compile-icon.sh",
+          "status": "modified",
+          "additions": 9,
+          "deletions": 5,
+          "changes": 14,
+          "previous_filename": null
+        },
+        {
+          "filename": "vendor/apple-metal/.cargo_vcs_info.json",
+          "status": "added",
+          "additions": 6,
+          "deletions": 0,
+          "changes": 6,
+          "previous_filename": null
+        },
+        {
+          "filename": "vendor/apple-metal/CHANGELOG.md",
+          "status": "added",
+          "additions": 263,
+          "deletions": 0,
+          "changes": 263,
+          "previous_filename": null
+        },
+        {
+          "filename": "vendor/apple-metal/COVERAGE.md",
+          "status": "added",
+          "additions": 60,
+          "deletions": 0,
+          "changes": 60,
+          "previous_filename": null
+        },
+        {
+          "filename": "vendor/apple-metal/Cargo.toml",
+          "status": "added",
+          "additions": 173,
+          "deletions": 0,
+          "changes": 173,
+          "previous_filename": null
+        },
+        {
+          "filename": "vendor/apple-metal/Cargo.toml.orig",
+          "status": "added",
+          "additions": 85,
+          "deletions": 0,
+          "changes": 85,
+          "previous_filename": null
+        },
+        {
+          "filename": "vendor/apple-metal/LICENSE-APACHE",
+          "status": "added",
+          "additions": 202,
+          "deletions": 0,
+          "changes": 202,
+          "previous_filename": null
+        },
+        {
+          "filename": "vendor/apple-metal/LICENSE-MIT",
+          "status": "added",
+          "additions": 21,
+          "deletions": 0,
+          "changes": 21,
+          "previous_filename": null
+        },
+        {
+          "filename": "vendor/apple-metal/README.md",
+          "status": "added",
+          "additions": 132,
+          "deletions": 0,
+          "changes": 132,
+          "previous_filename": null
+        },
+        {
+          "filename": "vendor/apple-metal/SEREIN-PATCH.md",
+          "status": "added",
+          "additions": 9,
+          "deletions": 0,
+          "changes": 9,
+          "previous_filename": null
+        },
+        {
+          "filename": "vendor/apple-metal/build.rs",
+          "status": "added",
+          "additions": 108,
+          "deletions": 0,
+          "changes": 108,
+          "previous_filename": null
+        },
+        {
+          "filename": "vendor/apple-metal/examples/01_get_device.rs",
+          "status": "added",
+          "additions": 7,
+          "deletions": 0,
+          "changes": 7,
+          "previous_filename": null
+        },
+        {
+          "filename": "vendor/apple-metal/examples/02_caps_buffer_texture.rs",
+          "status": "added",
+          "additions": 40,
+          "deletions": 0,
+          "changes": 40,
+          "previous_filename": null
+        },
+        {
+          "filename": "vendor/apple-metal/examples/03_command_buffer_blit.rs",
+          "status": "added",
+          "additions": 32,
+          "deletions": 0,
+          "changes": 32,
+          "previous_filename": null
+        },
+        {
+          "filename": "vendor/apple-metal/examples/04_compute_shader.rs",
+          "status": "added",
+          "additions": 78,
+          "deletions": 0,
+          "changes": 78,
+          "previous_filename": null
+        },
+        {
+          "filename": "vendor/apple-metal/examples/05_render_and_explicit_encoders.rs",
+          "status": "added",
+          "additions": 159,
+          "deletions": 0,
+          "changes": 159,
+          "previous_filename": null
+        },
+        {
+          "filename": "vendor/apple-metal/examples/06_resources_and_archives.rs",
+          "status": "added",
+          "additions": 153,
+          "deletions": 0,
+          "changes": 153,
+          "previous_filename": null
+        },
+        {
+          "filename": "vendor/apple-metal/examples/07_advanced_objects.rs",
+          "status": "added",
+          "additions": 233,
+          "deletions": 0,
+          "changes": 233,
+          "previous_filename": null
+        },
+        {
+          "filename": "vendor/apple-metal/examples/common/mod.rs",
+          "status": "added",
+          "additions": 103,
+          "deletions": 0,
+          "changes": 103,
+          "previous_filename": null
+        },
+        {
+          "filename": "vendor/apple-metal/src/advanced.rs",
+          "status": "added",
+          "additions": 1595,
+          "deletions": 0,
+          "changes": 1595,
+          "previous_filename": null
+        },
+        {
+          "filename": "vendor/apple-metal/src/argument.rs",
+          "status": "added",
+          "additions": 777,
+          "deletions": 0,
+          "changes": 777,
+          "previous_filename": null
+        },
+        {
+          "filename": "vendor/apple-metal/src/command.rs",
+          "status": "added",
+          "additions": 1075,
+          "deletions": 0,
+          "changes": 1075,
+          "previous_filename": null
+        },
+        {
+          "filename": "vendor/apple-metal/src/exhaustive.rs",
+          "status": "added",
+          "additions": 1418,
+          "deletions": 0,
+          "changes": 1418,
+          "previous_filename": null
+        },
+        {
+          "filename": "vendor/apple-metal/src/ffi/advanced.rs",
+          "status": "added",
+          "additions": 364,
+          "deletions": 0,
+          "changes": 364,
+          "previous_filename": null
+        },
+        {
+          "filename": "vendor/apple-metal/src/ffi/command.rs",
+          "status": "added",
+          "additions": 169,
+          "deletions": 0,
+          "changes": 169,
+          "previous_filename": null
+        },
+        {
+          "filename": "vendor/apple-metal/src/ffi/core.rs",
+          "status": "added",
+          "additions": 122,
+          "deletions": 0,
+          "changes": 122,
+          "previous_filename": null
+        },
+        {
+          "filename": "vendor/apple-metal/src/ffi/exhaustive.rs",
+          "status": "added",
+          "additions": 31,
+          "deletions": 0,
+          "changes": 31,
+          "previous_filename": null
+        },
+        {
+          "filename": "vendor/apple-metal/src/ffi/metalfx.rs",
+          "status": "added",
+          "additions": 84,
+          "deletions": 0,
+          "changes": 84,
+          "previous_filename": null
+        },
+        {
+          "filename": "vendor/apple-metal/src/ffi/mod.rs",
+          "status": "added",
+          "additions": 27,
+          "deletions": 0,
+          "changes": 27,
+          "previous_filename": null
+        },
+        {
+          "filename": "vendor/apple-metal/src/ffi/pipeline.rs",
+          "status": "added",
+          "additions": 45,
+          "deletions": 0,
+          "changes": 45,
+          "previous_filename": null
+        },
+        {
+          "filename": "vendor/apple-metal/src/ffi/render.rs",
+          "status": "added",
+          "additions": 16,
+          "deletions": 0,
+          "changes": 16,
+          "previous_filename": null
+        },
+        {
+          "filename": "vendor/apple-metal/src/ffi/state.rs",
+          "status": "added",
+          "additions": 80,
+          "deletions": 0,
+          "changes": 80,
+          "previous_filename": null
+        },
+        {
+          "filename": "vendor/apple-metal/src/lib.rs",
+          "status": "added",
+          "additions": 1290,
+          "deletions": 0,
+          "changes": 1290,
+          "previous_filename": null
+        },
+        {
+          "filename": "vendor/apple-metal/src/metalfx.rs",
+          "status": "added",
+          "additions": 435,
+          "deletions": 0,
+          "changes": 435,
+          "previous_filename": null
+        },
+        {
+          "filename": "vendor/apple-metal/src/pipeline.rs",
+          "status": "added",
+          "additions": 441,
+          "deletions": 0,
+          "changes": 441,
+          "previous_filename": null
+        },
+        {
+          "filename": "vendor/apple-metal/src/render.rs",
+          "status": "added",
+          "additions": 131,
+          "deletions": 0,
+          "changes": 131,
+          "previous_filename": null
+        },
+        {
+          "filename": "vendor/apple-metal/src/state.rs",
+          "status": "added",
+          "additions": 384,
+          "deletions": 0,
+          "changes": 384,
+          "previous_filename": null
+        },
+        {
+          "filename": "vendor/apple-metal/src/util.rs",
+          "status": "added",
+          "additions": 23,
+          "deletions": 0,
+          "changes": 23,
+          "previous_filename": null
+        },
+        {
+          "filename": "vendor/apple-metal/swift-bridge/Package.swift",
+          "status": "added",
+          "additions": 20,
+          "deletions": 0,
+          "changes": 20,
+          "previous_filename": null
+        },
+        {
+          "filename": "vendor/apple-metal/swift-bridge/Sources/AppleMetalBridge/Advanced.swift",
+          "status": "added",
+          "additions": 1130,
+          "deletions": 0,
+          "changes": 1130,
+          "previous_filename": null
+        },
+        {
+          "filename": "vendor/apple-metal/swift-bridge/Sources/AppleMetalBridge/Argument.swift",
+          "status": "added",
+          "additions": 475,
+          "deletions": 0,
+          "changes": 475,
+          "previous_filename": null
+        },
+        {
+          "filename": "vendor/apple-metal/swift-bridge/Sources/AppleMetalBridge/Buffer.swift",
+          "status": "added",
+          "additions": 50,
+          "deletions": 0,
+          "changes": 50,
+          "previous_filename": null
+        },
+        {
+          "filename": "vendor/apple-metal/swift-bridge/Sources/AppleMetalBridge/CommandExtras.swift",
+          "status": "added",
+          "additions": 397,
+          "deletions": 0,
+          "changes": 397,
+          "previous_filename": null
+        },
+        {
+          "filename": "vendor/apple-metal/swift-bridge/Sources/AppleMetalBridge/CommandQueue.swift",
+          "status": "added",
+          "additions": 55,
+          "deletions": 0,
+          "changes": 55,
+          "previous_filename": null
+        },
+        {
+          "filename": "vendor/apple-metal/swift-bridge/Sources/AppleMetalBridge/Compute.swift",
+          "status": "added",
+          "additions": 95,
+          "deletions": 0,
+          "changes": 95,
+          "previous_filename": null
+        },
+        {
+          "filename": "vendor/apple-metal/swift-bridge/Sources/AppleMetalBridge/Core.swift",
+          "status": "added",
+          "additions": 27,
+          "deletions": 0,
+          "changes": 27,
+          "previous_filename": null
+        },
+        {
+          "filename": "vendor/apple-metal/swift-bridge/Sources/AppleMetalBridge/Device.swift",
+          "status": "added",
+          "additions": 33,
+          "deletions": 0,
+          "changes": 33,
+          "previous_filename": null
+        },
+        {
+          "filename": "vendor/apple-metal/swift-bridge/Sources/AppleMetalBridge/Exhaustive.swift",
+          "status": "added",
+          "additions": 125,
+          "deletions": 0,
+          "changes": 125,
+          "previous_filename": null
+        },
+        {
+          "filename": "vendor/apple-metal/swift-bridge/Sources/AppleMetalBridge/MetalFX.swift",
+          "status": "added",
+          "additions": 268,
+          "deletions": 0,
+          "changes": 268,
+          "previous_filename": null
+        },
+        {
+          "filename": "vendor/apple-metal/swift-bridge/Sources/AppleMetalBridge/Pipeline.swift",
+          "status": "added",
+          "additions": 173,
+          "deletions": 0,
+          "changes": 173,
+          "previous_filename": null
+        },
+        {
+          "filename": "vendor/apple-metal/swift-bridge/Sources/AppleMetalBridge/Render.swift",
+          "status": "added",
+          "additions": 31,
+          "deletions": 0,
+          "changes": 31,
+          "previous_filename": null
+        },
+        {
+          "filename": "vendor/apple-metal/swift-bridge/Sources/AppleMetalBridge/State.swift",
+          "status": "added",
+          "additions": 173,
+          "deletions": 0,
+          "changes": 173,
+          "previous_filename": null
+        },
+        {
+          "filename": "vendor/apple-metal/swift-bridge/Sources/AppleMetalBridge/Support.swift",
+          "status": "added",
+          "additions": 91,
+          "deletions": 0,
+          "changes": 91,
+          "previous_filename": null
+        },
+        {
+          "filename": "vendor/apple-metal/swift-bridge/Sources/AppleMetalBridge/Texture.swift",
+          "status": "added",
+          "additions": 101,
+          "deletions": 0,
+          "changes": 101,
+          "previous_filename": null
+        },
+        {
+          "filename": "vendor/apple-metal/tests/argument_buffer_bridge.rs",
+          "status": "added",
+          "additions": 155,
+          "deletions": 0,
+          "changes": 155,
+          "previous_filename": null
+        },
+        {
+          "filename": "vendor/apple-metal/tests/common/mod.rs",
+          "status": "added",
+          "additions": 217,
+          "deletions": 0,
+          "changes": 217,
+          "previous_filename": null
+        },
+        {
+          "filename": "vendor/apple-metal/tests/depth_stencil_bridge.rs",
+          "status": "added",
+          "additions": 36,
+          "deletions": 0,
+          "changes": 36,
+          "previous_filename": null
+        },
+        {
+          "filename": "vendor/apple-metal/tests/event_bridge.rs",
+          "status": "added",
+          "additions": 34,
+          "deletions": 0,
+          "changes": 34,
+          "previous_filename": null
+        },
+        {
+          "filename": "vendor/apple-metal/tests/exhaustive_symbols.rs",
+          "status": "added",
+          "additions": 622,
+          "deletions": 0,
+          "changes": 622,
+          "previous_filename": null
+        },
+        {
+          "filename": "vendor/apple-metal/tests/fence_bridge.rs",
+          "status": "added",
+          "additions": 29,
+          "deletions": 0,
+          "changes": 29,
+          "previous_filename": null
+        },
+        {
+          "filename": "vendor/apple-metal/tests/heap_bridge.rs",
+          "status": "added",
+          "additions": 42,
+          "deletions": 0,
+          "changes": 42,
+          "previous_filename": null
+        },
+        {
+          "filename": "vendor/apple-metal/tests/public_api_smoke.rs",
+          "status": "added",
+          "additions": 872,
+          "deletions": 0,
+          "changes": 872,
+          "previous_filename": null
+        },
+        {
+          "filename": "vendor/apple-metal/tests/safety_contracts.rs",
+          "status": "added",
+          "additions": 362,
+          "deletions": 0,
+          "changes": 362,
+          "previous_filename": null
+        },
+        {
+          "filename": "vendor/apple-metal/tests/sampler_bridge.rs",
+          "status": "added",
+          "additions": 71,
+          "deletions": 0,
+          "changes": 71,
+          "previous_filename": null
+        }
+      ],
+      "too_large": null
+    },
+    {
+      "repo": "ebaaay/Serein",
+      "sha": "a89da93a8d77577f3b22249c7aebe0e13b5c9c09",
+      "aliases": [
+        "https://github.com/ebaaay/Serein",
+        "https://github.com/xyrmango/Serein",
+        "https://github.com/QuityRolled/Serein",
+        "https://github.com/gbetokuon-stack/Serein",
+        "https://github.com/Ngochiendev/Serein"
+      ],
+      "ahead": 0,
+      "behind": 65,
+      "merge_base": "a89da93a8d77577f3b22249c7aebe0e13b5c9c09",
+      "files": [],
+      "too_large": null
+    },
+    {
+      "repo": "Tu2525/Serein",
+      "sha": "d201258bf0efb1f082bede9e59fcb43ccfbbcd22",
+      "aliases": [
+        "https://github.com/Tu2525/Serein"
+      ],
+      "ahead": 0,
+      "behind": 59,
+      "merge_base": "d201258bf0efb1f082bede9e59fcb43ccfbbcd22",
+      "files": [],
+      "too_large": null
+    },
+    {
+      "repo": "Av1anJay/Serein",
+      "sha": "223a9136f6e687304a10d5495c202816dcd0ca7a",
+      "aliases": [
+        "https://github.com/Av1anJay/Serein"
+      ],
+      "ahead": 3,
+      "behind": 30,
+      "merge_base": "8b2c993b9b6a504926c0048a7d2ddc74869489de",
+      "files": [
+        {
+          "filename": ".github/workflows/ci.yml",
+          "status": "modified",
+          "additions": 38,
+          "deletions": 8,
+          "changes": 46,
+          "previous_filename": null
+        },
+        {
+          "filename": ".github/workflows/release.yml",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/platform-support.md",
+          "status": "modified",
+          "additions": 25,
+          "deletions": 0,
+          "changes": 25,
+          "previous_filename": null
+        }
+      ],
+      "too_large": null
+    },
+    {
+      "repo": "vietlubu/Serein",
+      "sha": "12f9bb046a9c44f8953f36425cd6ecc3008992ee",
+      "aliases": [
+        "https://github.com/vietlubu/Serein"
+      ],
+      "ahead": 31,
+      "behind": 23,
+      "merge_base": "fd92226e971051d8f43dc2b48b1fc641e90075ba",
+      "files": [
+        {
+          "filename": ".agents/skills/serein-delivery/SKILL.md",
+          "status": "modified",
+          "additions": 16,
+          "deletions": 22,
+          "changes": 38,
+          "previous_filename": null
+        },
+        {
+          "filename": ".agents/skills/serein-sdk-wiki/SKILL.md",
+          "status": "modified",
+          "additions": 3,
+          "deletions": 2,
+          "changes": 5,
+          "previous_filename": null
+        },
+        {
+          "filename": ".github/workflows-disabled/ci.yml",
+          "status": "renamed",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": ".github/workflows/ci.yml"
+        },
+        {
+          "filename": ".github/workflows-disabled/extension-catalog.yml",
+          "status": "renamed",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": ".github/workflows/extension-catalog.yml"
+        },
+        {
+          "filename": ".github/workflows-disabled/linux-packages.yml",
+          "status": "renamed",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": ".github/workflows/linux-packages.yml"
+        },
+        {
+          "filename": ".github/workflows-disabled/nix.yml",
+          "status": "renamed",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": ".github/workflows/nix.yml"
+        },
+        {
+          "filename": ".github/workflows-disabled/package-repositories.yml",
+          "status": "renamed",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": ".github/workflows/package-repositories.yml"
+        },
+        {
+          "filename": ".github/workflows-disabled/release.yml",
+          "status": "renamed",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": ".github/workflows/release.yml"
+        },
+        {
+          "filename": ".github/workflows/macos-release.yml",
+          "status": "added",
+          "additions": 42,
+          "deletions": 0,
+          "changes": 42,
+          "previous_filename": null
+        },
+        {
+          "filename": "AGENTS.md",
+          "status": "modified",
+          "additions": 21,
+          "deletions": 29,
+          "changes": 50,
+          "previous_filename": null
+        },
+        {
+          "filename": "apps/desktop/src/app_settings.rs",
+          "status": "modified",
+          "additions": 10,
+          "deletions": 0,
+          "changes": 10,
+          "previous_filename": null
+        },
+        {
+          "filename": "apps/desktop/src/cache.rs",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 0,
+          "changes": 1,
+          "previous_filename": null
+        },
+        {
+          "filename": "apps/desktop/src/channel_demo.rs",
+          "status": "modified",
+          "additions": 3,
+          "deletions": 2,
+          "changes": 5,
+          "previous_filename": null
+        },
+        {
+          "filename": "apps/desktop/src/connection.rs",
+          "status": "modified",
+          "additions": 62,
+          "deletions": 3,
+          "changes": 65,
+          "previous_filename": null
+        },
+        {
+          "filename": "apps/desktop/src/main.rs",
+          "status": "modified",
+          "additions": 255,
+          "deletions": 34,
+          "changes": 289,
+          "previous_filename": null
+        },
+        {
+          "filename": "apps/desktop/src/notification_runtime.rs",
+          "status": "modified",
+          "additions": 169,
+          "deletions": 1,
+          "changes": 170,
+          "previous_filename": null
+        },
+        {
+          "filename": "apps/desktop/src/reading_settings.rs",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 0,
+          "changes": 1,
+          "previous_filename": null
+        },
+        {
+          "filename": "apps/desktop/src/summary.rs",
+          "status": "added",
+          "additions": 245,
+          "deletions": 0,
+          "changes": 245,
+          "previous_filename": null
+        },
+        {
+          "filename": "apps/desktop/src/translation.rs",
+          "status": "added",
+          "additions": 91,
+          "deletions": 0,
+          "changes": 91,
+          "previous_filename": null
+        },
+        {
+          "filename": "apps/desktop/src/updater.rs",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 2,
+          "changes": 4,
+          "previous_filename": null
+        },
+        {
+          "filename": "apps/desktop/src/updater_install.rs",
+          "status": "modified",
+          "additions": 13,
+          "deletions": 15,
+          "changes": 28,
+          "previous_filename": null
+        },
+        {
+          "filename": "assets/README.md",
+          "status": "modified",
+          "additions": 4,
+          "deletions": 0,
+          "changes": 4,
+          "previous_filename": null
+        },
+        {
+          "filename": "assets/omp/LICENSE",
+          "status": "added",
+          "additions": 23,
+          "deletions": 0,
+          "changes": 23,
+          "previous_filename": null
+        },
+        {
+          "filename": "assets/omp/omp-128.png",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/client-core/src/archives.rs",
+          "status": "modified",
+          "additions": 38,
+          "deletions": 10,
+          "changes": 48,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/client-core/src/channel_actions.rs",
+          "status": "modified",
+          "additions": 93,
+          "deletions": 14,
+          "changes": 107,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/client-core/src/forum.rs",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 1,
+          "changes": 3,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/client-core/src/forwarding.rs",
+          "status": "modified",
+          "additions": 6,
+          "deletions": 3,
+          "changes": 9,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/client-core/src/inbox.rs",
+          "status": "added",
+          "additions": 386,
+          "deletions": 0,
+          "changes": 386,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/client-core/src/interactions.rs",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 0,
+          "changes": 1,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/client-core/src/lib.rs",
+          "status": "modified",
+          "additions": 226,
+          "deletions": 18,
+          "changes": 244,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/client-core/src/member_search.rs",
+          "status": "modified",
+          "additions": 9,
+          "deletions": 2,
+          "changes": 11,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/client-core/src/message_actions.rs",
+          "status": "modified",
+          "additions": 10,
+          "deletions": 22,
+          "changes": 32,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/client-core/src/notifications.rs",
+          "status": "modified",
+          "additions": 85,
+          "deletions": 12,
+          "changes": 97,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/client-core/src/permissions.rs",
+          "status": "modified",
+          "additions": 48,
+          "deletions": 13,
+          "changes": 61,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/client-core/src/permissions_tests.rs",
+          "status": "modified",
+          "additions": 94,
+          "deletions": 0,
+          "changes": 94,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/client-core/src/preload.rs",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 0,
+          "changes": 1,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/client-core/src/reactions.rs",
+          "status": "modified",
+          "additions": 41,
+          "deletions": 48,
+          "changes": 89,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/client-core/src/read_state.rs",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 0,
+          "changes": 1,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/client-core/src/replies.rs",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 0,
+          "changes": 1,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/client-core/src/resident.rs",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 0,
+          "changes": 1,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/client-core/src/summary.rs",
+          "status": "added",
+          "additions": 311,
+          "deletions": 0,
+          "changes": 311,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/client-core/src/thread_pane.rs",
+          "status": "added",
+          "additions": 410,
+          "deletions": 0,
+          "changes": 410,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/client-core/src/thread_previews.rs",
+          "status": "modified",
+          "additions": 71,
+          "deletions": 17,
+          "changes": 88,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/client-core/src/threads.rs",
+          "status": "modified",
+          "additions": 10,
+          "deletions": 2,
+          "changes": 12,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/client-core/src/typing.rs",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 0,
+          "changes": 1,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/discord-api/src/channel_actions.rs",
+          "status": "modified",
+          "additions": 49,
+          "deletions": 2,
+          "changes": 51,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/discord-api/src/inbox.rs",
+          "status": "added",
+          "additions": 284,
+          "deletions": 0,
+          "changes": 284,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/discord-api/src/lib.rs",
+          "status": "modified",
+          "additions": 266,
+          "deletions": 24,
+          "changes": 290,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/discord-api/src/translate.rs",
+          "status": "added",
+          "additions": 310,
+          "deletions": 0,
+          "changes": 310,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/discord-gateway/src/lib.rs",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 2,
+          "changes": 4,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/discord-gateway/src/thread_events.rs",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 0,
+          "changes": 1,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/discord-protocol/src/inbox.rs",
+          "status": "added",
+          "additions": 253,
+          "deletions": 0,
+          "changes": 253,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/discord-protocol/src/lib.rs",
+          "status": "modified",
+          "additions": 19,
+          "deletions": 0,
+          "changes": 19,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/discord-protocol/src/threads.rs",
+          "status": "modified",
+          "additions": 50,
+          "deletions": 0,
+          "changes": 50,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/local-store/src/lib.rs",
+          "status": "modified",
+          "additions": 74,
+          "deletions": 11,
+          "changes": 85,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/model/src/inbox.rs",
+          "status": "added",
+          "additions": 42,
+          "deletions": 0,
+          "changes": 42,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/model/src/keybinds.rs",
+          "status": "modified",
+          "additions": 22,
+          "deletions": 1,
+          "changes": 23,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/model/src/lib.rs",
+          "status": "modified",
+          "additions": 6,
+          "deletions": 1,
+          "changes": 7,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/model/src/notification_preferences.rs",
+          "status": "modified",
+          "additions": 3,
+          "deletions": 0,
+          "changes": 3,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/model/src/reading_preferences.rs",
+          "status": "modified",
+          "additions": 5,
+          "deletions": 0,
+          "changes": 5,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/model/src/search.rs",
+          "status": "modified",
+          "additions": 32,
+          "deletions": 29,
+          "changes": 61,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/model/src/system_messages.rs",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 0,
+          "changes": 1,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/model/src/translation.rs",
+          "status": "added",
+          "additions": 161,
+          "deletions": 0,
+          "changes": 161,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/platform/src/lib.rs",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 0,
+          "changes": 1,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/platform/src/notifications.rs",
+          "status": "modified",
+          "additions": 207,
+          "deletions": 55,
+          "changes": 262,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/platform/src/translation_key.rs",
+          "status": "added",
+          "additions": 31,
+          "deletions": 0,
+          "changes": 31,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/session-cache/src/lib.rs",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 0,
+          "changes": 2,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/test-support/src/lib.rs",
+          "status": "modified",
+          "additions": 96,
+          "deletions": 0,
+          "changes": 96,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/ui/locales/cs/main.ftl",
+          "status": "modified",
+          "additions": 4,
+          "deletions": 8,
+          "changes": 12,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/ui/locales/de/main.ftl",
+          "status": "modified",
+          "additions": 4,
+          "deletions": 8,
+          "changes": 12,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/ui/locales/en-US/main.ftl",
+          "status": "modified",
+          "additions": 115,
+          "deletions": 11,
+          "changes": 126,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/ui/locales/es/main.ftl",
+          "status": "modified",
+          "additions": 4,
+          "deletions": 8,
+          "changes": 12,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/ui/locales/fr/main.ftl",
+          "status": "modified",
+          "additions": 4,
+          "deletions": 8,
+          "changes": 12,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/ui/locales/it/main.ftl",
+          "status": "modified",
+          "additions": 4,
+          "deletions": 8,
+          "changes": 12,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/ui/locales/ja/main.ftl",
+          "status": "modified",
+          "additions": 4,
+          "deletions": 8,
+          "changes": 12,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/ui/locales/ko/main.ftl",
+          "status": "modified",
+          "additions": 112,
+          "deletions": 9,
+          "changes": 121,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/ui/locales/pl/main.ftl",
+          "status": "modified",
+          "additions": 4,
+          "deletions": 8,
+          "changes": 12,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/ui/locales/pt-BR/main.ftl",
+          "status": "modified",
+          "additions": 4,
+          "deletions": 8,
+          "changes": 12,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/ui/locales/ru/main.ftl",
+          "status": "modified",
+          "additions": 4,
+          "deletions": 8,
+          "changes": 12,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/ui/locales/tr/main.ftl",
+          "status": "modified",
+          "additions": 4,
+          "deletions": 8,
+          "changes": 12,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/ui/locales/vi/main.ftl",
+          "status": "modified",
+          "additions": 96,
+          "deletions": 0,
+          "changes": 96,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/ui/locales/zh-CN/main.ftl",
+          "status": "modified",
+          "additions": 4,
+          "deletions": 8,
+          "changes": 12,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/ui/locales/zh-TW/main.ftl",
+          "status": "modified",
+          "additions": 4,
+          "deletions": 8,
+          "changes": 12,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/ui/src/attachments.rs",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 0,
+          "changes": 1,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/ui/src/avatars.rs",
+          "status": "modified",
+          "additions": 24,
+          "deletions": 0,
+          "changes": 24,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/ui/src/categories.rs",
+          "status": "modified",
+          "additions": 170,
+          "deletions": 5,
+          "changes": 175,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/ui/src/channel_menu.rs",
+          "status": "modified",
+          "additions": 17,
+          "deletions": 1,
+          "changes": 18,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/ui/src/embeds.rs",
+          "status": "modified",
+          "additions": 26,
+          "deletions": 1,
+          "changes": 27,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/ui/src/emoji_picker.rs",
+          "status": "modified",
+          "additions": 5,
+          "deletions": 8,
+          "changes": 13,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/ui/src/extension_actions.rs",
+          "status": "modified",
+          "additions": 9,
+          "deletions": 2,
+          "changes": 11,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/ui/src/formatting.rs",
+          "status": "modified",
+          "additions": 80,
+          "deletions": 0,
+          "changes": 80,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/ui/src/forwarding.rs",
+          "status": "modified",
+          "additions": 3,
+          "deletions": 3,
+          "changes": 6,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/ui/src/friends.rs",
+          "status": "modified",
+          "additions": 3,
+          "deletions": 0,
+          "changes": 3,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/ui/src/guild_folders.rs",
+          "status": "modified",
+          "additions": 97,
+          "deletions": 0,
+          "changes": 97,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/ui/src/keybinds.rs",
+          "status": "modified",
+          "additions": 127,
+          "deletions": 0,
+          "changes": 127,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/ui/src/lib.rs",
+          "status": "modified",
+          "additions": 491,
+          "deletions": 32,
+          "changes": 523,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/ui/src/markdown.rs",
+          "status": "modified",
+          "additions": 4,
+          "deletions": 17,
+          "changes": 21,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/ui/src/mentions.rs",
+          "status": "modified",
+          "additions": 19,
+          "deletions": 0,
+          "changes": 19,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/ui/src/notification_settings.rs",
+          "status": "modified",
+          "additions": 36,
+          "deletions": 0,
+          "changes": 36,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/ui/src/post_menu.rs",
+          "status": "modified",
+          "additions": 338,
+          "deletions": 278,
+          "changes": 616,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/ui/src/reading.rs",
+          "status": "modified",
+          "additions": 28,
+          "deletions": 0,
+          "changes": 28,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/ui/src/search.rs",
+          "status": "modified",
+          "additions": 39,
+          "deletions": 4,
+          "changes": 43,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/ui/src/search_inbox.rs",
+          "status": "added",
+          "additions": 790,
+          "deletions": 0,
+          "changes": 790,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/ui/src/settings.rs",
+          "status": "modified",
+          "additions": 109,
+          "deletions": 0,
+          "changes": 109,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/ui/src/slash_builtin.rs",
+          "status": "modified",
+          "additions": 64,
+          "deletions": 1,
+          "changes": 65,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/ui/src/thread_create.rs",
+          "status": "modified",
+          "additions": 265,
+          "deletions": 66,
+          "changes": 331,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/ui/src/thread_pane.rs",
+          "status": "added",
+          "additions": 1342,
+          "deletions": 0,
+          "changes": 1342,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/ui/src/timeline.rs",
+          "status": "modified",
+          "additions": 351,
+          "deletions": 180,
+          "changes": 531,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/ui/src/translation.rs",
+          "status": "added",
+          "additions": 32,
+          "deletions": 0,
+          "changes": 32,
+          "previous_filename": null
+        },
+        {
+          "filename": "crates/ui/src/typing.rs",
+          "status": "modified",
+          "additions": 14,
+          "deletions": 4,
+          "changes": 18,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/discord-compatibility.md",
+          "status": "modified",
+          "additions": 49,
+          "deletions": 4,
+          "changes": 53,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/platform-support.md",
+          "status": "modified",
+          "additions": 11,
+          "deletions": 3,
+          "changes": 14,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/pr-evidence/thread-create-pane/after.png",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/pr-evidence/thread-create-pane/before.png",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/pr-evidence/thread-create-pane/narrow-after.png",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/pr-evidence/thread-create-pane/peek-after.png",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/pr-evidence/thread-create-pane/peek-before.png",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/storage-policy.md",
+          "status": "modified",
+          "additions": 12,
+          "deletions": 5,
+          "changes": 17,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/threat-model.md",
+          "status": "modified",
+          "additions": 7,
+          "deletions": 0,
+          "changes": 7,
+          "previous_filename": null
+        },
+        {
+          "filename": "fuzz/fuzz_targets/state_transitions.rs",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 0,
+          "changes": 1,
+          "previous_filename": null
+        }
+      ],
+      "too_large": null
+    },
+    {
+      "repo": "CinnamonNug/Serein",
+      "sha": "39c7c49bbcb1d6b642ff4ce066445d8bc56ff46d",
+      "aliases": [
+        "https://github.com/CinnamonNug/Serein",
+        "https://github.com/Duong-debug492/Serein"
+      ],
+      "ahead": 0,
+      "behind": 52,
+      "merge_base": "39c7c49bbcb1d6b642ff4ce066445d8bc56ff46d",
+      "files": [],
+      "too_large": null
+    },
+    {
+      "repo": "Fusionzx/Serein",
+      "sha": "21f8870b3849f24f9b0fb0bb17b9e3e272e2b93a",
+      "aliases": [
+        "https://github.com/Fusionzx/Serein",
+        "https://github.com/MattiaPARRINELLO/Serein",
+        "https://github.com/Lyra1228/Serein"
+      ],
+      "ahead": 0,
+      "behind": 158,
+      "merge_base": "21f8870b3849f24f9b0fb0bb17b9e3e272e2b93a",
+      "files": [],
+      "too_large": null
+    },
+    {
+      "repo": "friedlw/Serein",
+      "sha": "f8b49a5681510ccf05f575d2d303bba636c74292",
+      "aliases": [
+        "https://github.com/friedlw/Serein",
+        "https://github.com/lytedev/Serein"
+      ],
+      "ahead": 0,
+      "behind": 47,
+      "merge_base": "f8b49a5681510ccf05f575d2d303bba636c74292",
+      "files": [],
+      "too_large": null
+    },
+    {
+      "repo": "idontgofirstokv2-hub/Serein",
+      "sha": "2dcebc3a9dc017957c9a5db6def0763db927be0f",
+      "aliases": [
+        "https://github.com/idontgofirstokv2-hub/Serein"
+      ],
+      "ahead": 4,
+      "behind": 52,
+      "merge_base": "39c7c49bbcb1d6b642ff4ce066445d8bc56ff46d",
+      "files": [
+        {
+          "filename": "crates/ui/src/components.rs",
+          "status": "modified",
+          "additions": 26,
+          "deletions": 3,
+          "changes": 29,
+          "previous_filename": null
+        }
+      ],
+      "too_large": null
+    }
+  ]
+}
