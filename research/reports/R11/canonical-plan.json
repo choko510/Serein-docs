@@ -840,7 +840,8 @@
         ".github/workflows/ci-isolated.yml",
         "sync/upstream-pin.json",
         "docs/ci-isolation.md"
-      ]
+      ],
+      "gate_scope": "ISOLATION_ONLY"
     },
     {
       "id": "PR-102",
@@ -951,7 +952,8 @@
         "PR-101"
       ],
       "integrate_after": [
-        "PR-101"
+        "PR-101",
+        "PR-102"
       ],
       "resources": [
         "CI",
@@ -1008,6 +1010,7 @@
         "M-01"
       ],
       "integrate_after": [
+        "M-02",
         "PR-103"
       ],
       "resources": [
@@ -1519,7 +1522,8 @@
       ],
       "allowed_paths": [
         "NONE (receipt only)"
-      ]
+      ],
+      "gate_scope": "RELEASE_RECEIPT_ONLY"
     }
   ],
   "phases": [
@@ -1775,7 +1779,9 @@
         "SEC-UPDATER",
         "LIC-ASSETS",
         "LIC-PACKAGE",
-        "LIC-PROVENANCE"
+        "LIC-PROVENANCE",
+        "EV-PROFILES",
+        "EV-HUMAN"
       ],
       "meaning": "All selected PRs and mandatory tests on exact final candidate; any change invalidates receipt"
     },
@@ -2046,7 +2052,7 @@
       "id": "EV-HUMAN",
       "kind": "EVIDENCE",
       "producer": null,
-      "criteria": "Human signed scope/ADR/commit approval; independent audit not self-approval",
+      "criteria": "Human scope/ADR authorization before work and independent exact-commit approval before each promotion; separate receipt types",
       "waivable": false,
       "scope": "APPLICABLE"
     }
@@ -2409,6 +2415,52 @@
     "final_candidate_gate_union": "M-10 gates + applicable gates of every selected PR except release-only EV-RELEASE + selected feature requirements; every gate has scope-specific exact final context receipts; harness/setup gates also require matching final run or authenticated immutable provenance where not source-dependent.",
     "approval_required_for_phase1": true,
     "blocker_policy": "BLK-01 before any product work; other blockers by explicit stage and applicable scope, no mandatory security waiver. Unknown scope blocks promotion. OUT_OF_SCOPE gates never silently count PASS.",
-    "source_evidence": "MAPPED means linkage only. A selected feature requires a reviewed candidate-specific evidence receipt from pinned source, not all unrelated source rows being semantically resolved. UNVERIFIED cannot be relied on as adoption evidence."
+    "source_evidence": "MAPPED means linkage only. A selected feature requires a reviewed candidate-specific evidence receipt from pinned source, not all unrelated source rows being semantically resolved. UNVERIFIED cannot be relied on as adoption evidence.",
+    "required_baseline_security": [
+      "PR-103",
+      "PR-106",
+      "PR-107",
+      "PR-402",
+      "PR-1101"
+    ],
+    "required_final_gates": [
+      "EV-FINAL",
+      "EV-PERF",
+      "EV-IME",
+      "EV-AUDIT",
+      "EV-ISOLATION",
+      "EV-SYNC",
+      "SEC-CRYPTO",
+      "SEC-CREDENTIAL",
+      "SEC-CACHE",
+      "SEC-REDACTION",
+      "SEC-UPDATER",
+      "LIC-ASSETS",
+      "LIC-PACKAGE",
+      "LIC-PROVENANCE",
+      "EV-PROFILES",
+      "EV-HUMAN"
+    ],
+    "receipt_context_keys": [
+      "upstream_sha",
+      "previous_main_sha",
+      "patch_stack_digest",
+      "manifest_digest",
+      "selection_digest",
+      "candidate_commit_sha",
+      "candidate_tree_oid",
+      "final_integration_commit_sha",
+      "final_integration_tree_oid",
+      "approval_target_sha",
+      "policy_version",
+      "target",
+      "profile",
+      "toolchain",
+      "fixture_digest",
+      "advisory_db_sha",
+      "artifact_set_digest",
+      "evidence_set_digest"
+    ],
+    "execution_receipt_rule": "Validation model only; actual signature, nonce ledger, trusted issuer, check API, GitHub branch rule and command evidence verification must be implemented and independently proven before promotion."
   }
 }

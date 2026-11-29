@@ -127,18 +127,19 @@
     },
     {
       "id": "RELEASE_APPROVED",
-      "ref": "protected release tag of exact approved product commit",
+      "ref": "protected main and protected release tag of exact approved final commit",
       "roles": [
         "integrator",
         "independent_reviewer",
         "human_approver"
       ],
       "operations": [
+        "promote_exact_final_commit",
         "publish_exact_approved_artifact"
       ],
       "real_account": false,
       "public_binary": true,
-      "product_main": false,
+      "product_main": true,
       "artifact_visibility": "approved package only"
     }
   ],

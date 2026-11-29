@@ -1,6 +1,6 @@
 {
   "schema_version": "2.0",
-  "acyclic_verified": false,
+  "acyclic_verified": true,
   "node_count": 48,
   "edge_count": 77,
   "nodes": [
