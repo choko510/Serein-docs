@@ -1,0 +1,1421 @@
+# R01 / Voice, video, screen and teardown source index
+
+Pinned 6d1fa13f776545492a0250ca3973c54890d8a286. UTF-8 source retrieved; declarations and selected lifecycle/limit/OS markers extracted lexically. No claim of complete control flow or live media behavior.
+
+## crates/discord-voice/src/transport.rs
+Blob 75d5d87e3f80d118927346f8ad991f03ff8290a2; 3519 split lines. [Source](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs)
+
+### Symbols
+- [L34](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L34) `type Socket = WebSocketStream<wreq::Upgraded>;`
+- [L36](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L36) `const PEER_GRACE: Duration = Duration::from_millis(500);`
+- [L38](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L38) `fn negotiation_timeout(`
+- [L60](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L60) `fn endpoint(raw: &str) -> Result<String, &'static str> {`
+- [L77](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L77) `fn public_ip(ip: IpAddr) -> bool {`
+- [L102](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L102) `async fn send(ws: &mut Socket, message: Message) -> Result<(), &'static str> {`
+- [L108](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L108) `async fn json_send(ws: &mut Socket, value: Value) -> Result<(), &'static str> {`
+- [L115](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L115) `const UDP_OUTAGE: Duration = Duration::from_secs(10);`
+- [L117](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L117) `struct UdpFailures(Option<Instant>);`
+- [L119](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L119) `fn send(`
+- [L129](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L129) `fn try_send(`
+- [L147](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L147) `fn transient_receive(error: &std::io::Error) -> bool {`
+- [L149](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L149) `const WSAEMSGSIZE: i32 = 10040;`
+- [L159](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L159) `fn udp_keepalive(`
+- [L169](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L169) `fn number(data: &Value, key: &str) -> Result<u64, &'static str> {`
+- [L172](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L172) `fn id(data: &Value, key: &str) -> Result<u64, &'static str> {`
+- [L179](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L179) `fn transition(data: &Value) -> Result<u16, &'static str> {`
+- [L188](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L188) `fn restart_camera(`
+- [L197](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L197) `fn h264_negotiated(data: &Value) -> bool {`
+- [L204](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L204) `fn stream_codecs(sending: bool, receiving: bool, hevc: bool, av1: bool) -> Vec<Value> {`
+- [L217](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L217) `fn stream_codec(data: &Value, hevc: bool, av1: bool) -> Option<Codec> {`
+- [L228](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L228) `pub(super) fn stream_video_packet(`
+- [L277](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L277) `pub(super) fn announce_video(`
+- [L319](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L319) `fn discovery(packet: &[u8], ssrc: u32) -> Result<(IpAddr, u16), &'static str> {`
+- [L341](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L341) `pub async fn run(`
+- [L366](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L366) `pub async fn run_with_identity(`
+- [L396](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L396) `async fn run_inner(`
+- [L1013](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L1013) `struct StreamReady(Arc<AtomicBool>);`
+- [L1015](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L1015) `fn new(ready: Arc<AtomicBool>) -> Self {`
+- [L1019](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L1019) `fn set(&self, value: bool) {`
+- [L1024](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L1024) `fn drop(&mut self) {`
+- [L1028](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L1028) `const STREAM_AUDIO_FRAME: usize = 1920;`
+- [L1030](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L1030) `const STREAM_AUDIO_PENDING: usize = STREAM_AUDIO_FRAME * 5;`
+- [L1032](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L1032) `struct StreamAudio {`
+- [L1039](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L1039) `fn clear(&mut self) {`
+- [L1043](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L1043) `fn next(`
+- [L1085](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L1085) `fn soundshare_announcement(audio: &mut Option<StreamAudio>, ssrc: u32) -> Option<Value> {`
+- [L1092](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L1092) `pub const DISCONNECTED_BY_DISCORD: &str = "Discord disconnected this device from the call";`
+- [L1097](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L1097) `fn acknowledges(awaiting: Option<u64>, missed: u8, nonce: Option<u64>) -> bool {`
+- [L1105](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L1105) `fn signal_of(op: u64) -> Signal {`
+- [L1120](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L1120) `const VIDEO_STALL: Duration = Duration::from_secs(1);`
+- [L1123](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L1123) `const SINK_WANTS_INTERVAL: Duration = Duration::from_secs(5);`
+- [L1124](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L1124) `const SINK_WANTS_STALLED_INTERVAL: Duration = Duration::from_secs(1);`
+- [L1128](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L1128) `fn decrypt_video(`
+- [L1177](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L1177) `fn receive_video(`
+- [L1196](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L1196) `fn receive_stream_video(`
+- [L1239](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L1239) `struct VideoWatch {`
+- [L1247](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L1247) `fn new() -> Self {`
+- [L1258](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L1258) `fn tick(`
+- [L1321](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L1321) `fn invalidate_stream(video: &mut Option<crate::screen::Video>, audio: &mut Option<StreamAudio>) {`
+- [L1345](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L1345) `pub async fn run_stream(`
+- [L1368](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L1368) `pub async fn watch_stream(`
+- [L1391](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L1391) `async fn run_stream_inner(`
+- [L1928](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L1928) `fn camera_transition_requests_a_keyframe_despite_the_feedback_throttle() {`
+- [L1952](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L1952) `fn stream_negotiation_advertises_only_available_receive_codecs_and_keeps_h264_senders() {`
+- [L2009](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L2009) `fn incoming_hevc_uses_its_payload_independently_of_h264_session_selection_and_other_sources() {`
+- [L2163](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L2163) `fn receive_routes_encrypted_hevc_and_av1_rtx_after_h264_session_selection() {`
+- [L2409](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L2409) `async fn keyframe_recovery_after_idle_targets_the_active_source_over_encrypted_udp() {`
+- [L2461](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L2461) `async fn video_gap_requests_authenticated_repair_and_accepts_rtx_after_the_next_picture() {`
+- [L2531](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L2531) `async fn udp_send_errors_drop_datagrams_without_waiting_and_recover() {`
+- [L2557](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L2557) `fn decoder_cleanup_announcement_preserves_streams_and_partial_updates() {`
+- [L2627](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L2627) `fn a_stall_asks_every_announced_sender_for_a_keyframe() {`
+- [L2658](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L2658) `async fn receive_media(socket: &UdpSocket, packet: &mut [u8]) -> (usize, SocketAddr) {`
+- [L2668](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L2668) `fn stream_audio_is_bounded_paced_and_cleared_on_rekey_or_stall() {`
+- [L2829](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L2829) `fn validated_endpoints_discovery_and_real_opus() {`
+- [L2872](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L2872) `async fn local_voice_websocket_udp_dave_and_opus_exchange() {`
+- [L2876](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L2876) `async fn local_guild_voice_waiting_mixed_audio_and_resume() {`
+- [L2881](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L2881) `async fn local_voice_exchange(guild: bool, terminal_code: u16) {`
+- [L3322](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L3322) `async fn local_voice_peer_disconnect_enters_waiting_without_timeout() {`
+
+### Lifecycle and resource markers (151)
+- [L3](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L3) `crypto::{Dave, Encryption, Identity, MAX_PACKET, MAX_SIGNAL, MODE},`
+- [L54](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L54) `"Discord DAVE transition execution timed out; no audio was enabled"`
+- [L56](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L56) `"Discord DAVE group negotiation timed out; no accepted commit or welcome was received"`
+- [L419](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L419) `.max_message_size(Some(MAX_SIGNAL))`
+- [L420](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L420) `.max_frame_size(Some(MAX_SIGNAL))`
+- [L422](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L422) `.max_write_buffer_size(MAX_SIGNAL * 2);`
+- [L438](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L438) `let mut encryption: Option<Encryption> = None;`
+- [L447](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L447) `let mut discovery_deadline = Instant::now();`
+- [L472](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L472) `let mut deadline = Some(Instant::now() + Duration::from_secs(90));`
+- [L523](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L523) `let mut packet = [0u8; MAX_PACKET + 1];`
+- [L540](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L540) `if encryption.is_none() || resume_attempts >= 2 {`
+- [L556](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L556) `deadline = Some(Instant::now() + Duration::from_secs(30));`
+- [L561](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L561) `.max_message_size(Some(MAX_SIGNAL))`
+- [L562](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L562) `.max_frame_size(Some(MAX_SIGNAL))`
+- [L564](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L564) `.max_write_buffer_size(MAX_SIGNAL * 2);`
+- [L601](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L601) `if deadline.is_some_and(|d|now>=d) {return Err(negotiation_timeout(heartbeat_ms.is_some(),udp.is_some(),encryption.is_some(),&dave,resuming));}`
+- [L602](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L602) `if discovering && now>=discovery_deadline {return Err("Discord voice UDP discovery timed out; check the network firewall");}`
+- [L620](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L620) `let enabled=dave.ready && encryption.is_some() && !discovering && !resuming;`
+- [L621](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L621) `let waiting=dave.waiting && encryption.is_some() && !discovering && !resuming;`
+- [L623](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L623) `if waiting && !waiting_announced {deadline=None;waiting_announced=true;emit(Status::WaitingForPeer).map_err(|_|"Call interface closed")?;}`
+- [L626](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L626) `deadline=None;ready_announced=true;`
+- [L632](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L632) `if enabled && let Some(crypto)=encryption.as_mut() && let Some(socket)=&udp {`
+- [L659](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L659) `if enabled && let Some(lost)=&lost && let Some(crypto)=encryption.as_mut() && let Some(socket)=&udp {`
+- [L680](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L680) `for _ in 0..crate::camera_video::MAX_QUEUED_FRAMES {`
+- [L684](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L684) `|| frame.data.len()>crate::camera_video::MAX_FRAME_BYTES {continue;}`
+- [L697](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L697) `let encrypted=dave.session.encrypt(davey::MediaType::VIDEO,davey::Codec::H264,&normalized).map_err(|_|"DAVE camera encryption failed")?;`
+- [L698](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L698) `video.packetize(&encrypted,frame.timestamp,encryption.as_mut().ok_or("Missing camera transport key")?)?;`
+- [L730](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L730) `dave.session.encrypt_opus(&encoded[..length]).map_err(|_|"DAVE audio encryption failed")?.into_owned()`
+- [L731](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L731) `} else {silence-=1;davey::OPUS_SILENCE_PACKET.to_vec()};`
+- [L733](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L733) `let wire=encryption.as_mut().ok_or("Missing voice transport key")?.seal(&header,&data)?;`
+- [L768](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L768) `if length>MAX_PACKET {continue;}`
+- [L774](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L774) `let Some(crypto)=&encryption else{continue;};`
+- [L809](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L809) `let Ok(opus)=dave.session.decrypt(user,davey::MediaType::AUDIO,&frame) else{continue;};`
+- [L853](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L853) `if !data["modes"].as_array().is_some_and(|m|m.iter().any(|m|m.as_str()==Some(MODE))){return Err("Required voice transport encryption is unavailable");}`
+- [L857](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L857) `udp=Some(socket);discovering=true;discovery_deadline=Instant::now()+Duration::from_secs(8);`
+- [L861](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L861) `if encryption.is_some() || udp.is_none() || discovering {return Err("Unexpected voice session description");}`
+- [L862](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L862) `if data["mode"].as_str()!=Some(MODE) || data["dave_protocol_version"].as_u64()!=Some(1){return Err("Required DAVE version 1 encryption was not negotiated");}`
+- [L866](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L866) `encryption=Some(Encryption::new(&key));secured_at=Some(Instant::now());`
+- [L881](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L881) `if ids.len()>crate::crypto::MAX_PARTICIPANTS {return Err("Voice channel exceeds the 64 participant limit");}`
+- [L889](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L889) `deadline=Some(Instant::now()+Duration::from_secs(90));`
+- [L905](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L905) `deadline=None;`
+- [L912](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L912) `deadline=None;`
+- [L915](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L915) `deadline=Some(Instant::now()+Duration::from_secs(30));`
+- [L923](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L923) `if number(data,"protocol_version")?!=1 {return Err("Discord requested a voice encryption downgrade; call stopped");}`
+- [L932](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L932) `deadline=None;`
+- [L946](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L946) `if number(data,"protocol_version")?!=1 {return Err("Unsupported DAVE protocol version; call stopped");}`
+- [L947](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L947) `if number(data,"epoch")?==1 {capture_reset=true;dave.reinitialize()?;deadline=Some(Instant::now()+Duration::from_secs(30));send(&mut ws,Message::Binary(dave.key_package()?.into())).await?;}`
+- [L968](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L968) `if bytes.len()<3 {return Err("Truncated DAVE signaling");}`
+- [L973](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L973) `25=>dave.session.set_external_sender(data).map_err(|_|"DAVE external sender validation failed")?,`
+- [L983](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L983) `if data.len()<2 {return Err("Truncated DAVE transition");}`
+- [L991](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L991) `deadline=None;`
+- [L994](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L994) `deadline=Some(Instant::now()+Duration::from_secs(30));`
+- [L998](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L998) `_=>return Err("Unsupported DAVE opcode; call stopped"),`
+- [L1064](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L1064) `|| chunk.len() > crate::screen::MAX_AUDIO_SAMPLES`
+- [L1128](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L1128) `fn decrypt_video(`
+- [L1141](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L1141) `let Ok(data) = dave.session.decrypt(user, davey::MediaType::VIDEO, &frame) else {`
+- [L1185](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L1185) `let Some(frame) = decrypt_video(receivers, dave, metrics, user, Codec::H264, frame) else {`
+- [L1205](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L1205) `let Some(frame) = decrypt_video(`
+- [L1220](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L1220) `let deadline = sync.deadline(`
+- [L1227](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L1227) `let Some(presentation) = sync.presentation(received.user, deadline) else {`
+- [L1464](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L1464) `.max_message_size(Some(MAX_SIGNAL))`
+- [L1465](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L1465) `.max_frame_size(Some(MAX_SIGNAL))`
+- [L1467](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L1467) `.max_write_buffer_size(MAX_SIGNAL * 2);`
+- [L1491](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L1491) `let mut encryption: Option<Encryption> = None;`
+- [L1498](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L1498) `let mut discovery_deadline = Instant::now();`
+- [L1517](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L1517) `let mut deadline = Some(Instant::now() + Duration::from_secs(90));`
+- [L1526](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L1526) `let mut packet = [0u8; MAX_PACKET + 1];`
+- [L1569](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L1569) `_=tokio::time::sleep_until(outgoing.deadline), if !outgoing.is_empty() || history.has_pending()=>{`
+- [L1570](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L1570) `let crypto=encryption.as_mut().ok_or("Missing stream transport key")?;`
+- [L1589](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L1589) `_=async { match playout.deadline() {`
+- [L1590](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L1590) `Some(deadline)=>tokio::time::sleep_until(Instant::from_std(deadline)).await,`
+- [L1593](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L1593) `if !announced || !dave.ready || dave.transitioning() || encryption.is_none() {`
+- [L1612](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L1612) `if deadline.is_some_and(|at| now>=at) {return Err(negotiation_timeout(heartbeat_ms.is_some(),udp.is_some(),encryption.is_some(),&dave,false));}`
+- [L1613](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L1613) `if discovering && now>=discovery_deadline {return Err("Discord stream UDP discovery timed out");}`
+- [L1628](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L1628) `let waiting=dave.waiting && !dave.transitioning() && encryption.is_some() && !discovering;`
+- [L1629](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L1629) `if waiting {deadline=None;}`
+- [L1634](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L1634) `let secure=dave.ready&&dave.session.is_ready()&&!dave.transitioning()&&encryption.is_some()&&!discovering;`
+- [L1636](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L1636) `if !secure && !waiting {deadline.get_or_insert(now+Duration::from_secs(30));}`
+- [L1655](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L1655) `announced=true; deadline=None;`
+- [L1659](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L1659) `encryption.is_some() && !discovering, dave.ready, dave.session.is_ready(),`
+- [L1674](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L1674) `metrics.video_max(Video::AvDeviceOffsetMs,stamp.deadline(now.into_std()).saturating_duration_since(stamp.at).as_millis() as u64);`
+- [L1707](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L1707) `if secure && let Some(crypto)=encryption.as_mut() && let Some(socket)=&udp {`
+- [L1724](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L1724) `let crypto=encryption.as_mut().ok_or("Missing stream transport key")?;`
+- [L1731](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L1731) `let crypto=encryption.as_mut().ok_or("Missing stream transport key")?;`
+- [L1744](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L1744) `if secure && let Some(lost)=&lost && let Some(crypto)=encryption.as_mut() && let Some(socket)=&udp {`
+- [L1761](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L1761) `let data=dave.session.encrypt_opus(&audio_encoded[..length]).map_err(|_|"DAVE stream audio encryption failed")?.into_owned();`
+- [L1763](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L1763) `let crypto=encryption.as_mut().ok_or("Missing stream transport key")?;`
+- [L1775](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L1775) `let secure=announced&&dave.ready&&dave.session.is_ready()&&!dave.transitioning()&&encryption.is_some()&&!discovering&&video.as_ref().is_some_and(|video|video.ready.load(Ordering::Acquire));`
+- [L1780](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L1780) `let encrypted=dave.session.encrypt(davey::MediaType::VIDEO,davey::Codec::H264,&normalized).map_err(|_|"DAVE H264 encryption failed")?;`
+- [L1781](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L1781) `let packets=crate::video::packetize(&encrypted,&mut sequence,frame.timestamp,video_ssrc)?;`
+- [L1795](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L1795) `if length>MAX_PACKET {continue;}`
+- [L1796](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L1796) `let Some(crypto)=&encryption else {continue;};`
+- [L1834](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L1834) `let Ok(opus)=dave.session.decrypt(user,davey::MediaType::AUDIO,&rtp.payload) else {metrics.poll(false,1,false,0);continue;};`
+- [L1873](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L1873) `if !data["modes"].as_array().is_some_and(|m|m.iter().any(|mode|mode.as_str()==Some(MODE))){return Err("Required stream transport encryption is unavailable");}`
+- [L1877](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L1877) `udp=Some(socket);discovering=true;discovery_deadline=Instant::now()+Duration::from_secs(8);emit(Status::Discovering).map_err(|_|"Stream interface closed")?;`
+- [L1880](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L1880) `if encryption.is_some()||udp.is_none()||discovering{return Err("Unexpected stream session description");}`
+- [L1882](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L1882) `if data["mode"].as_str()!=Some(MODE)||data["dave_protocol_version"].as_u64()!=Some(1){return Err("Discord did not negotiate encrypted stream media");}`
+- [L1886](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L1886) `encryption=Some(Encryption::new(&key));secured_at=Some(Instant::now());send(&mut ws,Message::Binary(dave.key_package()?.into())).await?;metrics.signal(Signal::KeyPackageSent,1);emit(Status::TransportReady).map_err(|_|"Stream interface closed")?;emit(Status::Securing).map_err(|_|"Stream interface closed")?;`
+- [L1889](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L1889) `if encryption.is_none() {return Err("Stream codec update preceded session description");}`
+- [L1895](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L1895) `11=>{let ids=data["user_ids"].as_array().ok_or("Missing stream participants")?;if ids.len()>crate::crypto::MAX_PARTICIPANTS{return Err("Too many stream participants");}let ids=ids.iter().map(|value|value.as_str().and_then(|value|value.parse().ok()).filter(|id|*id!=0).ok_or("Malformed stream participant")).collect::<Result<Vec<_>,_>>()?;let was_ready=dave.ready;if dave.connect(&ids)?{if was_ready{dave.ready=true;}else{deadline=Some(Instant::now()+Duration::from_secs(90));announced=false;awaiting_keyframe=true;invalidate_stream(&mut video, &mut share_audio);}}},`
+- [L1904](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L1904) `13=>{let user=id(data,"user_id")?;receivers.remove(user);if let Some(decoder)=decoder.as_ref(){remove_decoder(decoder,user);}mixer.remove(user);let was_group_member=dave.is_group_member(user);let was_ready=dave.ready;if dave.disconnect(user)?{if dave.alone(){announced=false;awaiting_keyframe=true;invalidate_stream(&mut video, &mut share_audio);dave.enter_sole_member_waiting()?;deadline=None;}else if was_group_member{deadline=Some(Instant::now()+Duration::from_secs(30));announced=false;awaiting_keyframe=true;invalidate_stream(&mut video, &mut share_audio);}else if was_ready{dave.ready=true;deadline=None;}}},`
+- [L1905](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L1905) `21=>{if number(data,"protocol_version")?!=1{return Err("Discord requested a stream encryption downgrade");}announced=false;awaiting_keyframe=true;invalidate_stream(&mut video, &mut share_audio);let id=transition(data)?;dave.prepare_protocol(id);if id==0{if dave.session.is_ready(){dave.execute(0)?;}else if dave.alone(){dave.enter_sole_member_waiting()?;deadline=None;}else{dave.pending_protocol=None;dave.ready=false;}}else{json_send(&mut ws,json!({"op":23,"d":{"transition_id":id}})).await?;}},`
+- [L1907](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L1907) `24=>{if number(data,"protocol_version")?!=1{return Err("Unsupported stream DAVE version");}`
+- [L1914](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L1914) `Message::Binary(bytes)=>{if bytes.len()<3{return Err("Truncated stream DAVE signaling");}seq_ack=i64::from(u16::from_be_bytes([bytes[0],bytes[1]]));metrics.signal(Signal::Binary,1);metrics.signal(match bytes[2]{25=>Signal::ExternalSender,27=>Signal::Proposals,29|30=>Signal::Commit,_=>Signal::Other},1);match bytes[2]{25=>dave.session.set_external_sender(&bytes[3..]).map_err(|_|"Stream DAVE external sender validation failed")?,27=>if let Some(response)=dave.proposals(&bytes[3..])?{send(&mut ws,Message::Binary(response.into())).await?;},29|30=>{announced=false;awaiting_keyframe=true;invalidate_stream(&mut video, &mut share_audio);match dave.group_changed(bytes[2],&bytes[3..]){Ok(id)=>if id!=0{json_send(&mut ws,json!({"op":23,"d":{"transition_id":id}})).await?;metrics.signal(Signal::TransitionReadySent,1);},Err(_)=>{if bytes.len()<5{return Err("Truncated stream DAVE transition");}let id=u16::from_be_bytes([bytes[3],bytes[4]]);json_send(&mut ws,json!({"op":31,"d":{"transition_id":id}})).await?;dave.reset()?;send(&mut ws,Message::Binary(dave.key_package()?.into())).await?;metrics.signal(Signal::KeyPackageSent,1);}}},_=>return Err("Unsupported stream DAVE opcode")}},`
+- [L1922](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L1922) `#[cfg(test)]`
+- [L2163](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L2163) `fn receive_routes_encrypted_hevc_and_av1_rtx_after_h264_session_selection() {`
+- [L2194](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L2194) `let encrypted = alice`
+- [L2196](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L2196) `.encrypt(davey::MediaType::VIDEO, davey::Codec::H265, &original)`
+- [L2199](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L2199) `let mut starts: Vec<_> = encrypted`
+- [L2204](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L2204) `starts.push(encrypted.len());`
+- [L2208](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L2208) `.map(|p| &encrypted[p[0] + 4..p[1]])`
+- [L2291](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L2291) `assert_eq!(received.data, encrypted);`
+- [L2303](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L2303) `.deadline()`
+- [L2336](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L2336) `let encrypted = alice`
+- [L2338](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L2338) `.encrypt(davey::MediaType::VIDEO, davey::Codec::AV1, &original)`
+- [L2342](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L2342) `first.extend_from_slice(&encrypted[2..5]);`
+- [L2343](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L2343) `first.extend_from_slice(&encrypted[5..106]);`
+- [L2344](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L2344) `let chunks: Vec<_> = encrypted[106..].chunks(117).collect();`
+- [L2388](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L2388) `assert_eq!(received.data, encrypted);`
+- [L2397](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/transport.rs#L2397) `let due = playout.deadline().unwrap();`
+- Remaining marker matches omitted from this index.
+
+## crates/discord-voice/src/crypto.rs
+Blob ceeaa31646b876bedd45736325d6e15cf11ce786; 1068 split lines. [Source](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/crypto.rs)
+
+### Symbols
+- [L14](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/crypto.rs#L14) `pub(crate) const MODE: &str = "aead_xchacha20_poly1305_rtpsize";`
+- [L15](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/crypto.rs#L15) `pub(crate) const MAX_PACKET: usize = 4096;`
+- [L16](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/crypto.rs#L16) `pub(crate) const MAX_SIGNAL: usize = 64 * 1024;`
+- [L23](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/crypto.rs#L23) `pub struct Identity(SigningKeyPair);`
+- [L25](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/crypto.rs#L25) `pub fn generate() -> Arc<Self> {`
+- [L30](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/crypto.rs#L30) `fn drop(&mut self) {`
+- [L36](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/crypto.rs#L36) `pub(crate) struct Encryption {`
+- [L41](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/crypto.rs#L41) `pub struct Rtp {`
+- [L53](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/crypto.rs#L53) `pub(crate) struct Feedback {`
+- [L60](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/crypto.rs#L60) `pub fn new(key: &[u8; 32]) -> Self {`
+- [L66](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/crypto.rs#L66) `pub fn seal(&mut self, header: &[u8; 12], frame: &[u8]) -> Result<Vec<u8>, &'static str> {`
+- [L71](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/crypto.rs#L71) `pub fn seal_soundshare(`
+- [L88](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/crypto.rs#L88) `fn seal_packet(&mut self, header: &[u8], frame: &[u8]) -> Result<Vec<u8>, &'static str> {`
+- [L113](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/crypto.rs#L113) `pub fn seal_rtcp(&mut self, header: &[u8; 8], body: &[u8]) -> Result<Vec<u8>, &'static str> {`
+- [L119](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/crypto.rs#L119) `pub fn requests_keyframe(&self, packet: &[u8], video_ssrc: u32) -> bool {`
+- [L125](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/crypto.rs#L125) `pub fn feedback(&self, packet: &[u8], video_ssrc: u32) -> Option<Feedback> {`
+- [L135](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/crypto.rs#L135) `pub fn open_rtcp(&self, packet: &[u8]) -> Option<Vec<u8>> {`
+- [L159](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/crypto.rs#L159) `pub(crate) fn parse_feedback(mut remaining: &[u8], video_ssrc: u32) -> Option<Feedback> {`
+- [L264](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/crypto.rs#L264) `pub fn open(&self, packet: &[u8]) -> Option<Rtp> {`
+- [L322](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/crypto.rs#L322) `fn transport_sequence(mut extensions: &[u8]) -> Option<u16> {`
+- [L347](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/crypto.rs#L347) `pub(crate) struct Dave {`
+- [L366](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/crypto.rs#L366) `pub fn new(own: u64, peer: Option<u64>, channel: u64) -> Result<Self, &'static str> {`
+- [L369](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/crypto.rs#L369) `pub fn with_identity(`
+- [L393](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/crypto.rs#L393) `pub fn contains(&self, user: u64) -> bool {`
+- [L397](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/crypto.rs#L397) `pub fn alone(&self) -> bool {`
+- [L403](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/crypto.rs#L403) `pub fn should_wait_for_peer(&self) -> bool {`
+- [L410](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/crypto.rs#L410) `pub fn is_group_member(&self, user: u64) -> bool {`
+- [L415](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/crypto.rs#L415) `pub fn connect(&mut self, users: &[u64]) -> Result<bool, &'static str> {`
+- [L450](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/crypto.rs#L450) `pub fn disconnect(&mut self, user: u64) -> Result<bool, &'static str> {`
+- [L468](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/crypto.rs#L468) `pub fn wait_for_peer(&mut self) -> Result<(), &'static str> {`
+- [L481](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/crypto.rs#L481) `pub fn enter_sole_member_waiting(&mut self) -> Result<(), &'static str> {`
+- [L492](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/crypto.rs#L492) `pub fn reset(&mut self) -> Result<(), &'static str> {`
+- [L499](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/crypto.rs#L499) `pub fn reinitialize(&mut self) -> Result<(), &'static str> {`
+- [L517](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/crypto.rs#L517) `pub fn key_package(&mut self) -> Result<Vec<u8>, &'static str> {`
+- [L528](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/crypto.rs#L528) `pub fn proposals(&mut self, payload: &[u8]) -> Result<Option<Vec<u8>>, &'static str> {`
+- [L598](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/crypto.rs#L598) `pub fn group_changed(&mut self, opcode: u8, payload: &[u8]) -> Result<u16, &'static str> {`
+- [L638](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/crypto.rs#L638) `fn prune(&mut self) {`
+- [L646](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/crypto.rs#L646) `fn transition_budget(&mut self) -> Result<(), &'static str> {`
+- [L657](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/crypto.rs#L657) `fn validate_group(&self) -> Result<(), &'static str> {`
+- [L676](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/crypto.rs#L676) `pub fn transitioning(&self) -> bool {`
+- [L681](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/crypto.rs#L681) `pub fn prepare_protocol(&mut self, id: u16) {`
+- [L684](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/crypto.rs#L684) `pub fn execute(&mut self, id: u16) -> Result<(), &'static str> {`
+- [L711](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/crypto.rs#L711) `fn drop(&mut self) {`
+- [L721](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/crypto.rs#L721) `fn authenticated_padding_only_video_does_not_break_the_following_picture() {`
+- [L748](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/crypto.rs#L748) `fn proposals_before_local_group_are_ignored_without_weakening_later_validation() {`
+- [L774](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/crypto.rs#L774) `fn rtcp_keyframe_requests_require_authentication_and_matching_ssrc() {`
+- [L775](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/crypto.rs#L775) `fn sealed(crypto: &mut Encryption, clear: &[u8]) -> Vec<u8> {`
+- [L826](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/crypto.rs#L826) `fn compound_feedback_authenticates_targets_bounds_and_validates_the_entire_packet() {`
+- [L827](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/crypto.rs#L827) `fn rtcp(kind: u8, count: u8, body: &[u8]) -> Vec<u8> {`
+- [L833](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/crypto.rs#L833) `fn sealed(crypto: &mut Encryption, clear: &[u8]) -> Vec<u8> {`
+- [L893](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/crypto.rs#L893) `fn soundshare_extension_is_authenticated_encrypted_and_stripped_before_dave() {`
+- [L928](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/crypto.rs#L928) `fn rtp_authentication_bounds_and_nonce_exhaustion() {`
+- [L1034](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/crypto.rs#L1034) `fn sole_member_departure_waiting_and_group_membership() {`
+
+### Lifecycle and resource markers (58)
+- [L5](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/crypto.rs#L5) `use davey::{DaveSession, ProposalsOperationType, SigningKeyPair};`
+- [L15](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/crypto.rs#L15) `pub(crate) const MAX_PACKET: usize = 4096;`
+- [L16](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/crypto.rs#L16) `pub(crate) const MAX_SIGNAL: usize = 64 * 1024;`
+- [L17](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/crypto.rs#L17) `pub(crate) use client_core::voice::MAX_PARTICIPANTS;`
+- [L76](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/crypto.rs#L76) `if frame.len() > MAX_PACKET - 40 {`
+- [L97](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/crypto.rs#L97) `.encrypt(`
+- [L104](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/crypto.rs#L104) `.map_err(|_| "Voice transport encryption failed")?;`
+- [L118](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/crypto.rs#L118) `#[cfg(test)]`
+- [L136](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/crypto.rs#L136) `if !(28..=MAX_PACKET).contains(&packet.len())`
+- [L144](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/crypto.rs#L144) `let Ok(body) = self.cipher.decrypt(`
+- [L266](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/crypto.rs#L266) `|| packet.len() > MAX_PACKET`
+- [L284](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/crypto.rs#L284) `.decrypt(`
+- [L365](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/crypto.rs#L365) `#[cfg(test)]`
+- [L377](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/crypto.rs#L377) `.map_err(|_| "DAVE initialization failed")?,`
+- [L416](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/crypto.rs#L416) `if users.len() > MAX_PARTICIPANTS`
+- [L428](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/crypto.rs#L428) `if next.len() == MAX_PARTICIPANTS {`
+- [L471](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/crypto.rs#L471) `return Err("Unexpected sole-member DAVE transition");`
+- [L495](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/crypto.rs#L495) `return Err("DAVE recovery limit reached; rejoin the call");`
+- [L513](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/crypto.rs#L513) `.map_err(|_| "DAVE reset failed")?;`
+- [L524](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/crypto.rs#L524) `.map_err(|_| "DAVE key package failed")?,`
+- [L529](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/crypto.rs#L529) `if payload.len() > MAX_SIGNAL {`
+- [L530](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/crypto.rs#L530) `return Err("DAVE proposals exceed the signaling budget");`
+- [L537](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/crypto.rs#L537) `let (&operation, data) = payload.split_first().ok_or("Truncated DAVE proposal")?;`
+- [L541](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/crypto.rs#L541) `_ => return Err("Unsupported DAVE proposal operation"),`
+- [L545](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/crypto.rs#L545) `.map_err(|_| "Invalid DAVE proposal vector")?;`
+- [L550](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/crypto.rs#L550) `if count > MAX_PARTICIPANTS * 2 {`
+- [L551](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/crypto.rs#L551) `return Err("Too many DAVE proposals");`
+- [L557](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/crypto.rs#L557) `return Err("DAVE requires external public proposals");`
+- [L562](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/crypto.rs#L562) `return Err("DAVE proposal was not sent by the external sender");`
+- [L569](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/crypto.rs#L569) `.map_err(|_| "DAVE proposal validation failed")?;`
+- [L571](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/crypto.rs#L571) `&& (group.pending_proposals().count() > MAX_PARTICIPANTS * 2`
+- [L577](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/crypto.rs#L577) `return Err("Disallowed DAVE proposal");`
+- [L587](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/crypto.rs#L587) `if frame.len() > MAX_SIGNAL {`
+- [L588](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/crypto.rs#L588) `return Err("DAVE response exceeds call budget");`
+- [L599](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/crypto.rs#L599) `if payload.len() < 3 || payload.len() > MAX_SIGNAL {`
+- [L600](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/crypto.rs#L600) `return Err("Truncated DAVE group transition");`
+- [L616](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/crypto.rs#L616) `return Err("Initial DAVE commit differs from the locally proposed commit");`
+- [L620](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/crypto.rs#L620) `.map_err(|_| "DAVE commit validation failed")?;`
+- [L624](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/crypto.rs#L624) `.map_err(|_| "DAVE welcome validation failed")?;`
+- [L658](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/crypto.rs#L658) `let group = self.session.group().ok_or("DAVE group is missing")?;`
+- [L662](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/crypto.rs#L662) `.ok_or("DAVE members are missing")?;`
+- [L665](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/crypto.rs#L665) `|| ids.len() > MAX_PARTICIPANTS`
+- [L671](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/crypto.rs#L671) `return Err("DAVE group does not match the authenticated call participants");`
+- [L688](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/crypto.rs#L688) `return Err("Unexpected DAVE encryption transition");`
+- [L697](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/crypto.rs#L697) `Err("Unexpected DAVE encryption transition")`
+- [L716](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/crypto.rs#L716) `#[cfg(test)]`
+- [L758](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/crypto.rs#L758) `assert!(alice.proposals(&vec![0; MAX_SIGNAL + 1]).is_err());`
+- [L793](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/crypto.rs#L793) `assert!(!crypto.requests_keyframe(&vec![0; MAX_PACKET + 1], 42));`
+- [L893](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/crypto.rs#L893) `fn soundshare_extension_is_authenticated_encrypted_and_stripped_before_dave() {`
+- [L896](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/crypto.rs#L896) `let frame = b"synthetic DAVE ciphertext";`
+- [L905](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/crypto.rs#L905) `.decrypt(`
+- [L923](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/crypto.rs#L923) `.seal_soundshare(&header, &vec![0; MAX_PACKET])`
+- [L930](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/crypto.rs#L930) `tracing::level_filters::STATIC_MAX_LEVEL,`
+- [L936](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/crypto.rs#L936) `.seal(&header, b"synthetic encrypted DAVE frame")`
+- [L948](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/crypto.rs#L948) `assert_eq!(opened.payload, b"synthetic encrypted DAVE frame".to_vec());`
+- [L971](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/crypto.rs#L971) `let encrypted = crypto`
+- [L973](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/crypto.rs#L973) `.encrypt(`
+- [L982](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/crypto.rs#L982) `extension_packet.extend(encrypted);`
+
+## crates/discord-voice/src/screen.rs
+Blob 5c3da67f5b961085ecd5c0c77e88caf4e21745a0; 948 split lines. [Source](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/screen.rs)
+
+### Symbols
+- [L43](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/screen.rs#L43) `pub const MAX_RAW_BYTES: usize = 3840 * 2160 * 4;`
+- [L44](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/screen.rs#L44) `pub const MAX_ENCODED_BYTES: usize = 2 * 1024 * 1024;`
+- [L46](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/screen.rs#L46) `pub struct RawFrame {`
+- [L53](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/screen.rs#L53) `pub struct EncodedFrame {`
+- [L60](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/screen.rs#L60) `pub const MAX_AUDIO_SAMPLES: usize = 4800 * 2;`
+- [L63](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/screen.rs#L63) `pub struct AudioChunk {`
+- [L69](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/screen.rs#L69) `pub struct Video {`
+- [L84](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/screen.rs#L84) `pub fn audio_supported() -> bool {`
+- [L88](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/screen.rs#L88) `pub fn supported() -> bool {`
+- [L96](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/screen.rs#L96) `pub fn sources() -> Result<Vec<Source>, &'static str> {`
+- [L121](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/screen.rs#L121) `pub struct Worker {`
+- [L133](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/screen.rs#L133) `pub fn start(`
+- [L254](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/screen.rs#L254) `pub fn set_preview_visible(&self, visible: bool) {`
+- [L259](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/screen.rs#L259) `pub fn captured(&self) -> bool {`
+- [L263](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/screen.rs#L263) `pub fn capture_status(&self) -> Option<&'static str> {`
+- [L272](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/screen.rs#L272) `pub fn result(&self) -> Option<Result<(), Cow<'static, str>>> {`
+- [L277](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/screen.rs#L277) `pub fn take_preview(&self) -> Option<image::RgbaImage> {`
+- [L282](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/screen.rs#L282) `pub fn shutdown(mut self) -> mpsc::Receiver<Result<(), Cow<'static, str>>> {`
+- [L288](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/screen.rs#L288) `fn drop(&mut self) {`
+- [L295](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/screen.rs#L295) `fn capped_bitrate(preset: u32, kbps: Option<&str>) -> u32 {`
+- [L305](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/screen.rs#L305) `fn encode_loop(`
+- [L504](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/screen.rs#L504) `fn retain_screen_frame(`
+- [L522](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/screen.rs#L522) `struct ScreenEncoder {`
+- [L534](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/screen.rs#L534) `fn new(settings: Settings, bitrate: u32) -> Result<Self, &'static str> {`
+- [L566](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/screen.rs#L566) `fn set_bitrate(&mut self, bitrate: u32) -> Result<bool, &'static str> {`
+- [L595](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/screen.rs#L595) `fn encode(`
+- [L643](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/screen.rs#L643) `pub(crate) fn software_rate_change(current: u32, target: u32) -> bool {`
+- [L650](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/screen.rs#L650) `pub(crate) fn i420_to_nv12(`
+- [L671](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/screen.rs#L671) `pub(super) fn encoder(settings: Settings, bitrate: u32) -> Result<Encoder, &'static str> {`
+- [L690](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/screen.rs#L690) `fn encoder_threads() -> u16 {`
+- [L695](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/screen.rs#L695) `pub(super) fn encode_pixels(`
+- [L706](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/screen.rs#L706) `fn encode_yuv(`
+- [L740](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/screen.rs#L740) `fn validate_frame(frame: &RawFrame) -> Result<(usize, usize), &'static str> {`
+- [L762](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/screen.rs#L762) `pub(super) fn preview_frame(frame: &RawFrame) -> Result<image::RgbaImage, &'static str> {`
+- [L777](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/screen.rs#L777) `fn fit_frame(frame: RawFrame, width: u32, height: u32) -> Result<Vec<u8>, &'static str> {`
+- [L822](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/screen.rs#L822) `fn bitrate_override_can_lower_but_not_raise_the_screen_preset() {`
+- [L829](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/screen.rs#L829) `fn idle_screen_keyframe_uses_latest_snapshot_only_when_ready() {`
+- [L854](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/screen.rs#L854) `fn local_preview_is_bounded_and_converts_padded_bgra_without_media_readiness() {`
+- [L899](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/screen.rs#L899) `fn synthetic_frame_is_bounded_and_encodes_a_keyframe() {`
+- [L941](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/screen.rs#L941) `fn interleaves_i420_chroma_for_windows_nv12() {`
+
+### Lifecycle and resource markers (60)
+- [L3](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/screen.rs#L3) `#[cfg(target_os = "linux")]`
+- [L6](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/screen.rs#L6) `#[cfg(all(test, not(target_os = "windows")))]`
+- [L9](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/screen.rs#L9) `#[cfg(not(target_os = "linux"))]`
+- [L12](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/screen.rs#L12) `#[cfg(any(test, not(target_os = "linux")))]`
+- [L15](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/screen.rs#L15) `#[cfg(target_os = "linux")]`
+- [L18](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/screen.rs#L18) `#[cfg(target_os = "linux")]`
+- [L21](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/screen.rs#L21) `#[cfg(target_os = "linux")]`
+- [L40](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/screen.rs#L40) `#[cfg(not(target_os = "linux"))]`
+- [L43](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/screen.rs#L43) `pub const MAX_RAW_BYTES: usize = 3840 * 2160 * 4;`
+- [L44](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/screen.rs#L44) `pub const MAX_ENCODED_BYTES: usize = 2 * 1024 * 1024;`
+- [L60](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/screen.rs#L60) `pub const MAX_AUDIO_SAMPLES: usize = 4800 * 2;`
+- [L97](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/screen.rs#L97) `#[cfg(target_os = "linux")]`
+- [L117](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/screen.rs#L117) `#[cfg(not(target_os = "linux"))]`
+- [L126](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/screen.rs#L126) `#[cfg(target_os = "linux")]`
+- [L146](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/screen.rs#L146) `#[cfg(target_os = "windows")]`
+- [L149](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/screen.rs#L149) `std::env::var("SEREIN_SCREEN_MAX_BITRATE_KBPS")`
+- [L157](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/screen.rs#L157) `#[cfg(target_os = "linux")]`
+- [L159](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/screen.rs#L159) `#[cfg(target_os = "linux")]`
+- [L166](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/screen.rs#L166) `let (send, frames) = tokio::sync::mpsc::channel(3);`
+- [L167](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/screen.rs#L167) `let (complete, done) = mpsc::sync_channel(1);`
+- [L169](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/screen.rs#L169) `let (send, receive) = tokio::sync::mpsc::channel(4);`
+- [L177](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/screen.rs#L177) `std::thread::Builder::new()`
+- [L179](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/screen.rs#L179) `.spawn(move || {`
+- [L185](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/screen.rs#L185) `#[cfg(target_os = "linux")]`
+- [L202](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/screen.rs#L202) `#[cfg(not(target_os = "linux"))]`
+- [L236](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/screen.rs#L236) `#[cfg(target_os = "linux")]`
+- [L264](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/screen.rs#L264) `#[cfg(target_os = "linux")]`
+- [L266](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/screen.rs#L266) `#[cfg(not(target_os = "linux"))]`
+- [L282](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/screen.rs#L282) `pub fn shutdown(mut self) -> mpsc::Receiver<Result<(), Cow<'static, str>>> {`
+- [L294](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/screen.rs#L294) `#[cfg(any(test, target_os = "windows"))]`
+- [L303](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/screen.rs#L303) `#[cfg(not(target_os = "linux"))]`
+- [L323](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/screen.rs#L323) `let (raw_send, raw) = mpsc::sync_channel(1);`
+- [L325](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/screen.rs#L325) `#[cfg(target_os = "windows")]`
+- [L327](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/screen.rs#L327) `#[cfg(target_os = "windows")]`
+- [L339](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/screen.rs#L339) `#[cfg(not(target_os = "windows"))]`
+- [L350](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/screen.rs#L350) `let mut first_frame_deadline = Some(Instant::now() + Duration::from_secs(15));`
+- [L351](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/screen.rs#L351) `#[cfg(not(target_os = "windows"))]`
+- [L353](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/screen.rs#L353) `#[cfg(not(target_os = "windows"))]`
+- [L359](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/screen.rs#L359) `#[cfg(target_os = "windows")]`
+- [L368](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/screen.rs#L368) `#[cfg(target_os = "windows")]`
+- [L374](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/screen.rs#L374) `if first_frame_deadline.is_none_or(|deadline| Instant::now() < deadline) =>`
+- [L393](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/screen.rs#L393) `if first_frame_deadline.take().is_some() {`
+- [L433](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/screen.rs#L433) `#[cfg(not(target_os = "windows"))]`
+- [L461](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/screen.rs#L461) `#[cfg(target_os = "macos")]`
+- [L503](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/screen.rs#L503) `#[cfg(any(test, not(target_os = "linux")))]`
+- [L521](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/screen.rs#L521) `#[cfg(not(target_os = "linux"))]`
+- [L532](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/screen.rs#L532) `#[cfg(not(target_os = "linux"))]`
+- [L540](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/screen.rs#L540) `max_bytes: MAX_ENCODED_BYTES,`
+- [L543](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/screen.rs#L543) `#[cfg(target_os = "macos")]`
+- [L549](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/screen.rs#L549) `#[cfg(target_os = "windows")]`
+- [L603](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/screen.rs#L603) `#[cfg(target_os = "macos")]`
+- [L605](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/screen.rs#L605) `#[cfg(target_os = "windows")]`
+- [L649](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/screen.rs#L649) `#[cfg(any(target_os = "windows", test))]`
+- [L691](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/screen.rs#L691) `std::thread::available_parallelism().map_or(2, |count| count.get().clamp(2, 8) as u16)`
+- [L731](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/screen.rs#L731) `.filter(|length| *length <= MAX_ENCODED_BYTES)`
+- [L752](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/screen.rs#L752) `|| frame.data.len() > MAX_RAW_BYTES`
+- [L776](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/screen.rs#L776) `#[cfg(any(test, target_os = "macos"))]`
+- [L817](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/screen.rs#L817) `#[cfg(test)]`
+- [L868](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/screen.rs#L868) `#[cfg(target_os = "linux")]`
+- [L922](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/screen.rs#L922) `assert!(!encoded.is_empty() && encoded.len() <= MAX_ENCODED_BYTES);`
+
+## crates/discord-voice/src/camera.rs
+Blob c16422e682208593a1088a8f4d01c1d34ec45f25; 1063 split lines. [Source](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/camera.rs)
+
+### Symbols
+- [L27](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/camera.rs#L27) `pub const WIDTH: usize = 1280;`
+- [L28](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/camera.rs#L28) `pub const HEIGHT: usize = 720;`
+- [L29](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/camera.rs#L29) `pub const BIT_RATE: u32 = 2_500_000;`
+- [L30](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/camera.rs#L30) `pub const MAX_ENCODED_BYTES: usize = 256 * 1024;`
+- [L33](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/camera.rs#L33) `const HARDWARE_STALL: Duration = Duration::from_secs(2);`
+- [L36](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/camera.rs#L36) `const fn keyframe_interval(fps: u32) -> u32 {`
+- [L39](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/camera.rs#L39) `pub const SUPPORTED: bool = cfg!(any(`
+- [L44](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/camera.rs#L44) `fn frame_interval(rate: CameraFrameRate) -> Duration {`
+- [L47](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/camera.rs#L47) `fn hardware_stalled(since: Instant, now: Instant) -> bool {`
+- [L56](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/camera.rs#L56) `struct FrameGate {`
+- [L62](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/camera.rs#L62) `fn new(rate: CameraFrameRate) -> Self {`
+- [L72](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/camera.rs#L72) `fn ready(&self, now: Instant) -> bool {`
+- [L78](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/camera.rs#L78) `fn commit(&mut self, now: Instant) {`
+- [L88](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/camera.rs#L88) `fn admit(&mut self, now: Instant) -> bool {`
+- [L103](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/camera.rs#L103) `pub fn request_keyframe() {`
+- [L111](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/camera.rs#L111) `pub struct Frame {`
+- [L118](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/camera.rs#L118) `struct Shared {`
+- [L126](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/camera.rs#L126) `pub struct Camera {`
+- [L131](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/camera.rs#L131) `pub type DeviceList = Vec<(String, String)>;`
+- [L134](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/camera.rs#L134) `pub fn devices() -> Result<DeviceList, &'static str> {`
+- [L155](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/camera.rs#L155) `pub fn start(`
+- [L164](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/camera.rs#L164) `pub fn start_with_frame_rate(`
+- [L235](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/camera.rs#L235) `pub fn stop(&self) {`
+- [L240](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/camera.rs#L240) `pub fn stopped(&self) -> bool {`
+- [L244](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/camera.rs#L244) `pub fn error(&self) -> Option<&'static str> {`
+- [L248](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/camera.rs#L248) `pub fn active(&self) -> bool {`
+- [L253](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/camera.rs#L253) `pub fn frame_rate(&self) -> CameraFrameRate {`
+- [L262](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/camera.rs#L262) `struct CameraEncoder {`
+- [L276](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/camera.rs#L276) `fn new(rate: CameraFrameRate) -> Result<Self, &'static str> {`
+- [L317](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/camera.rs#L317) `fn encode(&mut self, rgb: Vec<u8>) -> Result<Frame, &'static str> {`
+- [L381](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/camera.rs#L381) `fn note_empty(&mut self) -> bool {`
+- [L388](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/camera.rs#L388) `fn use_software(&mut self) -> Result<(), &'static str> {`
+- [L400](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/camera.rs#L400) `fn encoder(rate: CameraFrameRate) -> Result<Encoder, &'static str> {`
+- [L416](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/camera.rs#L416) `fn encode_rgb(`
+- [L450](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/camera.rs#L450) `const INVALID: &str = "Camera did not provide a bounded RGB frame";`
+- [L453](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/camera.rs#L453) `fn frame(rgb: Vec<u8>, h264: Vec<u8>) -> Result<Frame, &'static str> {`
+- [L469](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/camera.rs#L469) `fn run(`
+- [L499](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/camera.rs#L499) `fn drop(&mut self) {`
+- [L528](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/camera.rs#L528) `const DENIED: &str = "Camera access denied. Allow Serein (or your terminal) in System Settings > Privacy & Security > Camera, then try again.";`
+- [L530](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/camera.rs#L530) `pub(super) fn devices() -> Result<DeviceList, &'static str> {`
+- [L558](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/camera.rs#L558) `struct DelegateState {`
+- [L569](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/camera.rs#L569) `struct SereinCameraDelegate;`
+- [L574](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/camera.rs#L574) `fn capture(`
+- [L599](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/camera.rs#L599) `fn copy_bgra(sample: &CMSampleBuffer) -> Result<Vec<u8>, &'static str> {`
+- [L638](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/camera.rs#L638) `fn authorize(shared: &Shared) -> Result<(), &'static str> {`
+- [L670](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/camera.rs#L670) `struct CaptureSession {`
+- [L678](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/camera.rs#L678) `const FALLBACK: (usize, usize) = (3840, 2160);`
+- [L682](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/camera.rs#L682) `struct ConfigLock<'a>(&'a AVCaptureDevice);`
+- [L685](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/camera.rs#L685) `fn drop(&mut self) {`
+- [L691](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/camera.rs#L691) `fn configure(`
+- [L748](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/camera.rs#L748) `fn drop(&mut self) {`
+- [L758](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/camera.rs#L758) `pub(super) fn run(`
+- [L849](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/camera.rs#L849) `fn encode_loop(`
+- [L896](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/camera.rs#L896) `fn hardware_stall_deadline_is_elapsed_time_based() {`
+- [L907](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/camera.rs#L907) `fn camera_rejects_unbounded_or_nul_device_ids_before_starting_worker() {`
+- [L925](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/camera.rs#L925) `fn camera_frames_are_bounded_predicted_and_stop_is_immediate() {`
+- [L1006](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/camera.rs#L1006) `fn frame_gate_holds_the_average_rate_and_tolerates_jitter() {`
+- [L1049](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/camera.rs#L1049) `fn textured(value: u8) -> Vec<u8> {`
+
+### Lifecycle and resource markers (50)
+- [L18](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/camera.rs#L18) `#[cfg(target_os = "linux")]`
+- [L22](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/camera.rs#L22) `#[cfg(target_os = "linux")]`
+- [L24](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/camera.rs#L24) `#[cfg(target_os = "windows")]`
+- [L30](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/camera.rs#L30) `pub const MAX_ENCODED_BYTES: usize = 256 * 1024;`
+- [L135](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/camera.rs#L135) `#[cfg(target_os = "windows")]`
+- [L139](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/camera.rs#L139) `#[cfg(target_os = "macos")]`
+- [L143](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/camera.rs#L143) `#[cfg(target_os = "linux")]`
+- [L147](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/camera.rs#L147) `#[cfg(not(any(target_os = "macos", target_os = "windows", target_os = "linux")))]`
+- [L192](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/camera.rs#L192) `if thread::Builder::new()`
+- [L194](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/camera.rs#L194) `.spawn(move || {`
+- [L198](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/camera.rs#L198) `#[cfg(target_os = "macos")]`
+- [L204](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/camera.rs#L204) `#[cfg(any(target_os = "windows", target_os = "linux"))]`
+- [L208](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/camera.rs#L208) `#[cfg(not(any(`
+- [L235](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/camera.rs#L235) `pub fn stop(&self) {`
+- [L267](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/camera.rs#L267) `#[cfg(any(target_os = "macos", target_os = "windows"))]`
+- [L269](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/camera.rs#L269) `#[cfg(target_os = "linux")]`
+- [L271](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/camera.rs#L271) `#[cfg(any(target_os = "macos", target_os = "windows", target_os = "linux"))]`
+- [L277](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/camera.rs#L277) `#[cfg(any(target_os = "macos", target_os = "windows", target_os = "linux"))]`
+- [L283](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/camera.rs#L283) `max_bytes: MAX_ENCODED_BYTES,`
+- [L286](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/camera.rs#L286) `#[cfg(target_os = "macos")]`
+- [L292](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/camera.rs#L292) `#[cfg(target_os = "windows")]`
+- [L294](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/camera.rs#L294) `#[cfg(target_os = "linux")]`
+- [L296](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/camera.rs#L296) `#[cfg(any(target_os = "macos", target_os = "windows", target_os = "linux"))]`
+- [L302](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/camera.rs#L302) `#[cfg(not(any(target_os = "macos", target_os = "windows", target_os = "linux")))]`
+- [L309](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/camera.rs#L309) `#[cfg(any(target_os = "macos", target_os = "windows", target_os = "linux"))]`
+- [L311](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/camera.rs#L311) `#[cfg(any(target_os = "macos", target_os = "windows", target_os = "linux"))]`
+- [L323](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/camera.rs#L323) `#[cfg(target_os = "linux")]`
+- [L342](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/camera.rs#L342) `#[cfg(any(target_os = "macos", target_os = "windows"))]`
+- [L344](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/camera.rs#L344) `#[cfg(target_os = "macos")]`
+- [L346](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/camera.rs#L346) `#[cfg(target_os = "windows")]`
+- [L380](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/camera.rs#L380) `#[cfg(any(target_os = "macos", target_os = "windows", target_os = "linux"))]`
+- [L387](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/camera.rs#L387) `#[cfg(any(target_os = "macos", target_os = "windows", target_os = "linux"))]`
+- [L454](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/camera.rs#L454) `if h264.len() > MAX_ENCODED_BYTES {`
+- [L468](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/camera.rs#L468) `#[cfg(any(target_os = "windows", target_os = "linux"))]`
+- [L488](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/camera.rs#L488) `#[cfg(target_os = "windows")]`
+- [L492](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/camera.rs#L492) `#[cfg(target_os = "linux")]`
+- [L500](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/camera.rs#L500) `self.stop();`
+- [L504](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/camera.rs#L504) `#[cfg(target_os = "macos")]`
+- [L507](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/camera.rs#L507) `#[cfg(target_os = "macos")]`
+- [L646](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/camera.rs#L646) `let (send, receive) = mpsc::sync_channel(1);`
+- [L656](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/camera.rs#L656) `let deadline = Instant::now() + Duration::from_secs(20);`
+- [L657](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/camera.rs#L657) `while !shared.stopped.load(Ordering::Acquire) && Instant::now() < deadline {`
+- [L720](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/camera.rs#L720) `width > format::MAX_WIDTH || height > format::MAX_HEIGHT,`
+- [L769](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/camera.rs#L769) `let (send, receive) = mpsc::sync_channel(1);`
+- [L891](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/camera.rs#L891) `#[cfg(test)]`
+- [L896](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/camera.rs#L896) `fn hardware_stall_deadline_is_elapsed_time_based() {`
+- [L941](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/camera.rs#L941) `assert!(frame.h264.len() <= MAX_ENCODED_BYTES);`
+- [L965](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/camera.rs#L965) `camera.stop();`
+- [L976](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/camera.rs#L976) `#[cfg(any(target_os = "macos", target_os = "windows", target_os = "linux"))]`
+- [L990](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/camera.rs#L990) `assert!(frame.h264.len() <= MAX_ENCODED_BYTES);`
+
+## crates/discord-voice/src/video_receive.rs
+Blob 79f796b75ef937c73ea33279b45545c0f48d1c1e; 2483 split lines. [Source](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs)
+
+### Symbols
+- [L17](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L17) `pub(crate) type Lost = Arc<Mutex<Vec<u64>>>;`
+- [L20](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L20) `pub const MAX_FRAME_BYTES: usize = 2 * 1024 * 1024 + 64 * 1024;`
+- [L22](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L22) `pub const MAX_SOURCES: usize = 16;`
+- [L24](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L24) `const MAX_DECODERS: usize = 8;`
+- [L25](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L25) `const QUEUE_BYTES: usize = 16 * 1024 * 1024;`
+- [L26](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L26) `const START_CODE: [u8; 4] = [0, 0, 0, 1];`
+- [L27](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L27) `const MAX_DECODE_AGE: Duration = Duration::from_millis(150);`
+- [L34](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L34) `pub struct RemoteFrame<'a> {`
+- [L39](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L39) `pub type VideoSink = Arc<dyn Fn(RemoteFrame<'_>) + Send + Sync>;`
+- [L41](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L41) `pub(crate) struct DecoderQueue {`
+- [L56](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L56) `fn drop(&mut self) {`
+- [L74](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L74) `pub(crate) struct DecoderCounters {`
+- [L86](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L86) `pub(crate) struct Encoded {`
+- [L93](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L93) `enum Decode {`
+- [L108](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L108) `pub(crate) fn has_parameter_sets(frame: &[u8]) -> bool {`
+- [L112](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L112) `pub(crate) fn is_keyframe(frame: &[u8]) -> bool {`
+- [L118](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L118) `pub(crate) struct Assembler {`
+- [L132](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L132) `fn push(`
+- [L183](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L183) `fn reset_frame(&mut self) {`
+- [L193](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L193) `fn extend(&mut self, parts: &[&[u8]]) -> Result<(), ()> {`
+- [L208](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L208) `fn append(&mut self, payload: &[u8], marker: bool) -> Result<(), ()> {`
+- [L269](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L269) `fn append_h265(&mut self, payload: &[u8]) -> Result<(), ()> {`
+- [L330](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L330) `struct Source {`
+- [L340](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L340) `pub(crate) struct Receivers {`
+- [L350](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L350) `pub(crate) struct ReceiveStats {`
+- [L362](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L362) `pub(crate) struct Received {`
+- [L373](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L373) `pub fn select_codec(`
+- [L407](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L407) `pub fn announce(&mut self, user: u64, ssrc: u32) -> Result<(), &'static str> {`
+- [L427](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L427) `pub fn remove(&mut self, user: u64) {`
+- [L431](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L431) `pub fn retain_user_sources(&mut self, user: u64, keep: &[u32]) {`
+- [L440](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L440) `pub fn announce_rtx(&mut self, media: u32, rtx: u32) -> Result<(), &'static str> {`
+- [L462](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L462) `pub fn restore_rtx(&self, ssrc: u32, payload: &mut Vec<u8>) -> Option<(u32, u16)> {`
+- [L472](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L472) `pub fn require_keyframe(&mut self, user: u64) {`
+- [L478](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L478) `pub fn absorb(&mut self, lost: &Lost) {`
+- [L487](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L487) `pub fn keyframe_requests(&self) -> impl Iterator<Item = u32> + '_ {`
+- [L498](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L498) `pub fn take_keyframe_requests(&mut self, now: Instant) -> Vec<u32> {`
+- [L519](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L519) `pub fn awaiting(&self) -> bool {`
+- [L523](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L523) `pub fn has_sources(&self) -> bool {`
+- [L526](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L526) `pub fn has_source(&self, ssrc: u32) -> bool {`
+- [L529](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L529) `pub fn owner(&self, ssrc: u32) -> Option<u64> {`
+- [L537](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L537) `pub fn require_all_keyframes(&mut self) {`
+- [L543](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L543) `pub fn take_stats(&mut self) -> ReceiveStats {`
+- [L548](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L548) `pub fn accept(&mut self, user: u64, keyframe: bool) -> bool {`
+- [L557](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L557) `pub fn push(`
+- [L568](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L568) `pub fn push_timed(`
+- [L613](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L613) `pub fn pop(&mut self) -> Option<(u64, Vec<u8>)> {`
+- [L616](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L616) `fn pop_at(&mut self, now: Instant) -> Option<(u64, Vec<u8>)> {`
+- [L619](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L619) `pub fn pop_timed(&mut self) -> Option<Received> {`
+- [L622](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L622) `fn pop_timed_at(&mut self, now: Instant) -> Option<Received> {`
+- [L681](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L681) `pub fn nacks(&mut self, sender: u32, now: Instant) -> Vec<([u8; 8], Vec<u8>)> {`
+- [L697](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L697) `pub(crate) fn spawn_decoder(sink: VideoSink) -> Result<(DecoderQueue, Lost), &'static str> {`
+- [L731](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L731) `pub(crate) fn pli(sender: u32, media: u32) -> ([u8; 8], [u8; 4]) {`
+- [L739](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L739) `pub(crate) fn offer(sender: &DecoderQueue, frame: Encoded) -> Result<bool, &'static str> {`
+- [L742](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L742) `pub(crate) fn offer_timed(`
+- [L784](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L784) `pub(crate) fn remove(sender: &DecoderQueue, user: u64) {`
+- [L795](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L795) `pub(crate) fn retain_sources(sender: &DecoderQueue, receivers: &Receivers) {`
+- [L813](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L813) `enum DecodeError {`
+- [L823](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L823) `fn decode_when_ready<T>(`
+- [L850](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L850) `struct Participant {`
+- [L862](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L862) `fn mark_broken(&mut self, user: u64, lost: &Lost) {`
+- [L874](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L874) `struct Decoder {`
+- [L881](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L881) `fn record_decode_time(counters: &DecoderCounters, elapsed: std::time::Duration) {`
+- [L890](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L890) `struct Timings {`
+- [L895](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L895) `fn insert(&mut self, tag: u64, presentation: Option<crate::Presentation>) {`
+- [L905](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L905) `fn take(&mut self, tag: u64) -> Option<(Option<crate::Presentation>, std::time::Duration)> {`
+- [L914](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L914) `enum Backend {`
+- [L920](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L920) `fn new(`
+- [L937](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L937) `fn new_timed(`
+- [L993](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L993) `fn decode(`
+- [L1009](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L1009) `fn decode_timed(`
+- [L1072](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L1072) `fn flush(&self) {`
+- [L1079](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L1079) `fn decode_loop(`
+- [L1124](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L1124) `struct Worker {`
+- [L1136](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L1136) `fn release_cancelled(&mut self) {`
+- [L1147](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L1147) `fn count_decoders(&self) {`
+- [L1163](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L1163) `fn decode(`
+- [L1337](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L1337) `fn bounded(width: usize, height: usize) -> Result<(u32, u32), ()> {`
+- [L1351](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L1351) `fn sparse_native_output_keeps_its_tag_and_pressure_remains_bounded() {`
+- [L1380](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L1380) `fn software_parameter_updates_do_not_shift_later_picture_timestamps() {`
+- [L1449](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L1449) `fn native_backpressure_preserves_predictions_until_capacity_or_cancellation() {`
+- [L1513](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L1513) `fn decoder_cleanup_queue(capacity: usize) -> (DecoderQueue, Receiver<Decode>) {`
+- [L1527](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L1527) `fn decoder_cleanup_keyframe(width: usize, height: usize) -> Vec<u8> {`
+- [L1543](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L1543) `fn decoder_cleanup_sync(queue: &DecoderQueue) -> usize {`
+- [L1550](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L1550) `fn decoder_cleanup_decode(queue: &DecoderQueue, user: u64, data: &[u8]) {`
+- [L1575](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L1575) `fn decoder_cleanup_invalidates_full_queue_and_allows_restart() {`
+- [L1628](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L1628) `fn decoder_cleanup_full_queue_rapid_off_on_keeps_only_the_new_lifetime() {`
+- [L1719](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L1719) `fn decoder_cleanup_tracks_all_sources_and_reassigned_owners() {`
+- [L1776](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L1776) `fn decoder_cleanup_releases_slots_for_another_participant() {`
+- [L1864](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L1864) `fn parameter_set_detection_needs_both_sps_and_pps() {`
+- [L1876](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L1876) `fn single_stap_and_fragmented_nal_units_rebuild_annex_b() {`
+- [L1911](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L1911) `fn hevc_reassembly_rejects_invalid_fragment_headers_aggregation_and_pressure() {`
+- [L1949](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L1949) `fn packet_loss_requests_a_keyframe_before_accepting_predictions() {`
+- [L2005](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L2005) `fn rtx_repairs_an_earlier_picture_and_releases_successors_without_a_keyframe() {`
+- [L2052](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L2052) `fn completed_pictures_retain_their_source_timestamp_after_cross_picture_repair() {`
+- [L2073](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L2073) `fn empty_keepalives_between_fragments_preserve_the_picture_and_reference_chain() {`
+- [L2098](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L2098) `fn reordered_padding_repairs_a_sequence_hole_but_real_missing_media_still_needs_recovery() {`
+- [L2121](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L2121) `fn long_padding_runs_do_not_hide_or_invent_media_activity() {`
+- [L2136](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L2136) `fn keyframe_cooldowns_begin_with_real_requests_and_are_independent_per_source() {`
+- [L2179](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L2179) `fn recovery_targets_forward_media_activity_instead_of_idle_layers_or_old_rtx() {`
+- [L2201](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L2201) `fn receivers_bind_ssrcs_to_users_within_the_source_limit() {`
+- [L2228](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L2228) `fn software_decoders_reuse_scratch_across_alternating_resolutions() {`
+- [L2277](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L2277) `fn compare_alternating_software_decode() {`
+- [L2324](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L2324) `fn hardware_decoder_round_trips_an_openh264_keyframe() {`
+- [L2383](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L2383) `fn compare_decoder_backends() {`
+- [L2446](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L2446) `fn decoder_thread_rejects_garbage_and_ends_with_its_sender() {`
+
+### Lifecycle and resource markers (73)
+- [L9](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L9) `mpsc::{Receiver, SyncSender, TrySendError, sync_channel},`
+- [L20](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L20) `pub const MAX_FRAME_BYTES: usize = 2 * 1024 * 1024 + 64 * 1024;`
+- [L22](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L22) `pub const MAX_SOURCES: usize = 16;`
+- [L24](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L24) `const MAX_DECODERS: usize = 8;`
+- [L27](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L27) `const MAX_DECODE_AGE: Duration = Duration::from_millis(150);`
+- [L43](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L43) `#[cfg(test)]`
+- [L44](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L44) `worker: Option<(std::thread::JoinHandle<()>, Receiver<()>)>,`
+- [L54](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L54) `#[cfg(test)]`
+- [L61](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L61) `drop(std::mem::replace(&mut self.send, sync_channel(0).0));`
+- [L69](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L69) `worker.join().expect("Video decoder worker panicked");`
+- [L102](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L102) `#[cfg(test)]`
+- [L195](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L195) `if self.frame.len() + total > MAX_FRAME_BYTES {`
+- [L199](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L199) `&& self.frame.capacity().saturating_mul(2) > MAX_FRAME_BYTES`
+- [L201](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L201) `self.frame.reserve_exact(MAX_FRAME_BYTES - self.frame.len());`
+- [L420](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L420) `if self.sources.len() >= MAX_SOURCES {`
+- [L455](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L455) `if self.rtx.len() >= MAX_SOURCES {`
+- [L699](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L699) `let (send, receive) = sync_channel(16);`
+- [L704](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L704) `#[cfg(test)]`
+- [L705](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L705) `let (completed, completion) = sync_channel(1);`
+- [L706](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L706) `let worker = std::thread::Builder::new()`
+- [L708](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L708) `.spawn(move || {`
+- [L711](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L711) `#[cfg(test)]`
+- [L715](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L715) `#[cfg(not(test))]`
+- [L720](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L720) `#[cfg(test)]`
+- [L747](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L747) `if frame.data.len() > MAX_FRAME_BYTES || frame.data.capacity() > QUEUE_BYTES {`
+- [L762](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L762) `if !users.contains_key(&frame.user) && users.len() >= MAX_SOURCES {`
+- [L824](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L824) `deadline: Instant,`
+- [L833](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L833) `if Instant::now() >= deadline {`
+- [L838](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L838) `let remaining = deadline.saturating_duration_since(Instant::now());`
+- [L866](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L866) `&& lost.len() < MAX_SOURCES`
+- [L919](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L919) `#[cfg(all(test, target_os = "macos"))]`
+- [L973](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L973) `#[cfg(target_os = "linux")]`
+- [L981](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L981) `#[cfg(not(target_os = "linux"))]`
+- [L992](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L992) `#[cfg(test)]`
+- [L1071](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L1071) `#[cfg(all(test, target_os = "macos"))]`
+- [L1102](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L1102) `#[cfg(test)]`
+- [L1172](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L1172) `if !lifetime.load(Ordering::Acquire) || frame.data.len() > MAX_FRAME_BYTES {`
+- [L1197](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L1197) `if age > MAX_DECODE_AGE {`
+- [L1237](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L1237) `if others >= MAX_DECODERS {`
+- [L1278](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L1278) `queued + MAX_DECODE_AGE,`
+- [L1281](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L1281) `std::thread::sleep,`
+- [L1346](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L1346) `#[cfg(test)]`
+- [L1406](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L1406) `let worker = std::thread::spawn(move || {`
+- [L1445](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L1445) `worker.join().unwrap();`
+- [L1453](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L1453) `Instant::now() + MAX_DECODE_AGE,`
+- [L1479](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L1479) `Instant::now() + MAX_DECODE_AGE,`
+- [L1492](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L1492) `Instant::now() + MAX_DECODE_AGE,`
+- [L1504](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L1504) `Instant::now() + MAX_DECODE_AGE,`
+- [L1514](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L1514) `let (send, receive) = sync_channel(capacity);`
+- [L1544](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L1544) `let (send, receive) = sync_channel(1);`
+- [L1551](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L1551) `let deadline = Instant::now() + Duration::from_secs(10);`
+- [L1570](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L1570) `assert!(Instant::now() < deadline, "keyframe stayed stale");`
+- [L1631](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L1631) `let (seen, pictures) = sync_channel(8);`
+- [L1632](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L1632) `let (resume, paused) = sync_channel(1);`
+- [L1635](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L1635) `let worker = std::thread::spawn(move || {`
+- [L1696](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L1696) `let deadline = Instant::now() + Duration::from_secs(10);`
+- [L1708](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L1708) `assert!(Instant::now() < deadline, "decoder did not drain its queue");`
+- [L1709](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L1709) `std::thread::yield_now();`
+- [L1715](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L1715) `worker.join().unwrap();`
+- [L1782](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L1782) `let worker = std::thread::spawn(move || {`
+- [L1792](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L1792) `for user in 1..=MAX_DECODERS as u64 {`
+- [L1804](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L1804) `MAX_DECODERS as u64`
+- [L1816](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L1816) `MAX_DECODERS as u64`
+- [L1828](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L1828) `MAX_DECODERS as u64 - 1`
+- [L1841](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L1841) `MAX_DECODERS as u64`
+- [L1860](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L1860) `worker.join().unwrap();`
+- [L1904](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L1904) `for _ in 0..(MAX_FRAME_BYTES / 1200 + 2) {`
+- [L1942](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L1942) `let mut nal = vec![7; MAX_FRAME_BYTES];`
+- [L1945](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L1945) `assert!(assembler.frame.capacity() <= MAX_FRAME_BYTES);`
+- [L2212](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L2212) `for ssrc in 1..=MAX_SOURCES as u32 {`
+- [L2322](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L2322) `#[cfg(target_os = "macos")]`
+- [L2380](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L2380) `#[cfg(target_os = "macos")]`
+- [L2463](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_receive.rs#L2463) `std::thread::sleep(std::time::Duration::from_millis(50));`
+
+## crates/discord-voice/src/video_encode_windows.rs
+Blob deb402b3e50682798d4959921603ede00d350faf; 616 split lines. [Source](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_encode_windows.rs)
+
+### Symbols
+- [L20](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_encode_windows.rs#L20) `const UNAVAILABLE: &str = "Windows hardware video encoding is unavailable";`
+- [L21](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_encode_windows.rs#L21) `const FAILED: &str = "Windows hardware video encoding failed";`
+- [L23](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_encode_windows.rs#L23) `struct Runtime(PhantomData<Rc<()>>);`
+- [L26](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_encode_windows.rs#L26) `fn open() -> Result<Self, &'static str> {`
+- [L42](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_encode_windows.rs#L42) `fn drop(&mut self) {`
+- [L51](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_encode_windows.rs#L51) `pub(crate) struct Encoder {`
+- [L66](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_encode_windows.rs#L66) `struct Activated(IMFActivate);`
+- [L69](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_encode_windows.rs#L69) `fn drop(&mut self) {`
+- [L78](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_encode_windows.rs#L78) `pub(crate) fn new(config: Config) -> Result<Self, &'static str> {`
+- [L188](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_encode_windows.rs#L188) `pub(crate) fn set_bitrate(&mut self, bitrate: u32) -> Result<(), &'static str> {`
+- [L193](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_encode_windows.rs#L193) `pub(crate) fn encode(`
+- [L212](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_encode_windows.rs#L212) `pub(crate) fn encode_with(`
+- [L266](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_encode_windows.rs#L266) `fn wait_for_input(&mut self) -> Result<(), &'static str> {`
+- [L272](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_encode_windows.rs#L272) `fn wait_for_output(&mut self) -> Result<(), &'static str> {`
+- [L278](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_encode_windows.rs#L278) `fn wait_until(&mut self, ready: impl Fn(&Self) -> bool) -> Result<(), &'static str> {`
+- [L307](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_encode_windows.rs#L307) `fn take_output(&self) -> Result<(Vec<u8>, bool), &'static str> {`
+- [L346](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_encode_windows.rs#L346) `const SCREEN_KEYFRAME_SECONDS: u32 = 10;`
+- [L348](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_encode_windows.rs#L348) `fn keyframe_seconds(profile: Profile) -> u32 {`
+- [L357](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_encode_windows.rs#L357) `const QUALITY_VS_SPEED: u32 = 70;`
+- [L361](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_encode_windows.rs#L361) `fn peak_bits(bitrate: u32) -> u32 {`
+- [L368](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_encode_windows.rs#L368) `fn buffer_bytes(bitrate: u32) -> u32 {`
+- [L387](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_encode_windows.rs#L387) `fn force_keyframe_value() -> VARIANT {`
+- [L391](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_encode_windows.rs#L391) `fn output_buffer_size(info: &MFT_OUTPUT_STREAM_INFO, limit: usize) -> Result<u32, &'static str> {`
+- [L399](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_encode_windows.rs#L399) `fn drop(&mut self) {`
+- [L479](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_encode_windows.rs#L479) `fn sample_bytes(sample: &IMFSample, max_bytes: usize) -> Result<Vec<u8>, &'static str> {`
+- [L512](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_encode_windows.rs#L512) `fn hardware_encoder_sends_no_filler_or_periodic_keyframes() {`
+- [L569](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_encode_windows.rs#L569) `fn larger_native_buffer_does_not_relax_encoded_sample_limit() {`
+
+### Lifecycle and resource markers (8)
+- [L154](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_encode_windows.rs#L154) `.filter(|bytes| *bytes <= crate::screen::MAX_RAW_BYTES)`
+- [L279](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_encode_windows.rs#L279) `let deadline = Instant::now() + Duration::from_millis(250);`
+- [L296](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_encode_windows.rs#L296) `if Instant::now() >= deadline {`
+- [L299](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_encode_windows.rs#L299) `std::thread::sleep(Duration::from_millis(1));`
+- [L502](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_encode_windows.rs#L502) `#[cfg(test)]`
+- [L520](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_encode_windows.rs#L520) `max_bytes: crate::screen::MAX_ENCODED_BYTES,`
+- [L571](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_encode_windows.rs#L571) `let limit = crate::camera::MAX_ENCODED_BYTES;`
+- [L597](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_encode_windows.rs#L597) `assert!(info.cbSize as usize > crate::camera::MAX_ENCODED_BYTES);`
+
+## crates/discord-voice/src/video_encode_macos.rs
+Blob 2ff6b20bb60af11cda2e0026e609613c7b5b61fe; 575 split lines. [Source](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_encode_macos.rs)
+
+### Symbols
+- [L40](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_encode_macos.rs#L40) `const UNAVAILABLE: &str = "macOS hardware video encoding is unavailable";`
+- [L41](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_encode_macos.rs#L41) `const FAILED: &str = "macOS hardware video encoding failed";`
+- [L42](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_encode_macos.rs#L42) `const TIMESCALE: i32 = 90_000;`
+- [L45](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_encode_macos.rs#L45) `struct Output {`
+- [L54](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_encode_macos.rs#L54) `fn pixel_format_type(format: SourceFormat) -> u32 {`
+- [L61](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_encode_macos.rs#L61) `struct Session(CFRetained<VTCompressionSession>);`
+- [L64](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_encode_macos.rs#L64) `fn drop(&mut self) {`
+- [L71](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_encode_macos.rs#L71) `pub(crate) struct Encoder {`
+- [L80](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_encode_macos.rs#L80) `pub(crate) fn new(config: Config, format: SourceFormat) -> Result<Self, &'static str> {`
+- [L138](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_encode_macos.rs#L138) `fn configure(&self) -> Result<(), &'static str> {`
+- [L177](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_encode_macos.rs#L177) `pub(crate) fn set_bitrate(&mut self, bitrate: u32) -> Result<(), &'static str> {`
+- [L191](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_encode_macos.rs#L191) `fn set(&self, key: &CFString, value: &CFType) -> Result<(), &'static str> {`
+- [L206](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_encode_macos.rs#L206) `pub(crate) fn encode(`
+- [L272](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_encode_macos.rs#L272) `fn picture(`
+- [L492](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_encode_macos.rs#L492) `const SCREEN: Config = Config {`
+- [L500](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_encode_macos.rs#L500) `const CAMERA: Config = Config {`
+- [L510](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_encode_macos.rs#L510) `fn encodes_annex_b_keyframes_when_hardware_is_present() {`
+
+### Lifecycle and resource markers (1)
+- [L488](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_encode_macos.rs#L488) `#[cfg(test)]`
+
+## crates/discord-voice/src/video_codec.rs
+Blob 15d91be09ac33475f8dfcae0e4c496e492f9d7a7; 124 split lines. [Source](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_codec.rs)
+
+### Symbols
+- [L4](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_codec.rs#L4) `pub(crate) enum Codec {`
+- [L12](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_codec.rs#L12) `pub fn from_name(name: &str) -> Option<Self> {`
+- [L23](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_codec.rs#L23) `pub fn payload(self) -> u8 {`
+- [L30](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_codec.rs#L30) `pub fn available_h265() -> bool {`
+- [L36](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_codec.rs#L36) `pub fn available_av1() -> bool {`
+- [L42](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_codec.rs#L42) `pub fn is_keyframe(self, frame: &[u8]) -> bool {`
+- [L53](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_codec.rs#L53) `pub fn has_parameter_sets(self, frame: &[u8]) -> bool {`
+- [L73](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_codec.rs#L73) `pub fn bounded_parameters(self, frame: &[u8]) -> bool {`
+- [L83](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_codec.rs#L83) `pub(crate) fn nals(self, frame: &[u8]) -> impl Iterator<Item = &[u8]> {`
+- [L98](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_codec.rs#L98) `fn start_code(frame: &[u8], mut at: usize) -> Option<(usize, usize)> {`
+- [L115](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_codec.rs#L115) `fn truncated_hevc_parameter_sets_cannot_read_into_following_nals() {`
+
+### Lifecycle and resource markers (5)
+- [L31](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_codec.rs#L31) `#[cfg(target_os = "linux")]`
+- [L33](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_codec.rs#L33) `#[cfg(not(target_os = "linux"))]`
+- [L37](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_codec.rs#L37) `#[cfg(target_os = "linux")]`
+- [L39](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_codec.rs#L39) `#[cfg(not(target_os = "linux"))]`
+- [L111](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/video_codec.rs#L111) `#[cfg(test)]`
+
+## crates/discord-voice/src/teardown.rs
+Blob 6a0c5fd251d513627abb9c649b8ceb9a0392dd9e; 75 split lines. [Source](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/teardown.rs)
+
+### Symbols
+- [L17](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/teardown.rs#L17) `pub(crate) struct Thread(());`
+- [L20](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/teardown.rs#L20) `pub(crate) fn start() -> Self {`
+- [L29](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/teardown.rs#L29) `fn drop(&mut self) {`
+- [L39](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/teardown.rs#L39) `pub fn wait_for_media_threads(timeout: Duration) -> bool {`
+- [L62](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/teardown.rs#L62) `fn waits_for_a_stopped_thread_counted_before_it_was_spawned() {`
+
+### Lifecycle and resource markers (6)
+- [L40](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/teardown.rs#L40) `let deadline = Instant::now() + timeout;`
+- [L45](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/teardown.rs#L45) `let left = deadline.saturating_duration_since(Instant::now());`
+- [L57](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/teardown.rs#L57) `#[cfg(test)]`
+- [L64](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/teardown.rs#L64) `let (release, released) = std::sync::mpsc::channel::<()>();`
+- [L65](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/teardown.rs#L65) `let worker = std::thread::spawn(move || {`
+- [L72](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/teardown.rs#L72) `worker.join().unwrap();`
+
+## crates/discord-voice/src/audio.rs
+Blob ef1308c1ceb96b7e03636fe0b40e5d30be5da314; 1747 split lines. [Source](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/audio.rs)
+
+### Symbols
+- [L18](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/audio.rs#L18) `pub struct Devices {`
+- [L22](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/audio.rs#L22) `pub struct DeviceList {`
+- [L26](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/audio.rs#L26) `pub fn devices() -> Result<DeviceList, &'static str> {`
+- [L54](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/audio.rs#L54) `pub struct Gate {`
+- [L86](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/audio.rs#L86) `fn default() -> Self {`
+- [L115](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/audio.rs#L115) `fn is_ready(&self) -> bool {`
+- [L122](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/audio.rs#L122) `fn acknowledge(&self, revision: u64) -> bool {`
+- [L133](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/audio.rs#L133) `fn reopen_input<T>(`
+- [L149](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/audio.rs#L149) `fn capture(&self) -> bool {`
+- [L158](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/audio.rs#L158) `fn playback(&self) -> bool {`
+- [L164](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/audio.rs#L164) `pub struct Audio {`
+- [L172](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/audio.rs#L172) `pub fn start(`
+- [L181](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/audio.rs#L181) `pub fn preview(`
+- [L189](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/audio.rs#L189) `pub fn preview_level_db(&self) -> f32 {`
+- [L195](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/audio.rs#L195) `fn start_inner(`
+- [L484](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/audio.rs#L484) `pub fn is_stopped(&self) -> bool {`
+- [L489](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/audio.rs#L489) `pub fn devices_missing(&self) -> bool {`
+- [L494](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/audio.rs#L494) `pub fn opened_once(&self) -> bool {`
+- [L497](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/audio.rs#L497) `pub fn shutdown(mut self) -> mpsc::Receiver<()> {`
+- [L500](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/audio.rs#L500) `pub fn set_devices(&self, settings: Devices) {`
+- [L511](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/audio.rs#L511) `pub fn set_ready(&self, ready: bool) {`
+- [L525](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/audio.rs#L525) `pub fn set_input_enabled(&self, enabled: bool) {`
+- [L532](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/audio.rs#L532) `pub fn is_ready(&self) -> bool {`
+- [L536](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/audio.rs#L536) `pub fn suppression_fell_back(&self) -> bool {`
+- [L539](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/audio.rs#L539) `pub fn microphone_unavailable(&self) -> bool {`
+- [L548](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/audio.rs#L548) `pub fn set_controls(&self, muted: bool, deafened: bool) {`
+- [L563](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/audio.rs#L563) `pub fn set_processing(&self, mut settings: Processing) {`
+- [L577](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/audio.rs#L577) `pub fn set_gain(&self, input_percent: u16, output_percent: u16) {`
+- [L587](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/audio.rs#L587) `fn drop(&mut self) {`
+- [L597](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/audio.rs#L597) `const MAX_RECOVERY_ATTEMPTS: u8 = 24;`
+- [L598](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/audio.rs#L598) `const RECOVERY_DELAY: Duration = Duration::from_millis(250);`
+- [L600](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/audio.rs#L600) `const RECOVERY_PATIENCE: Duration = Duration::from_secs(5);`
+- [L602](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/audio.rs#L602) `struct Streams {`
+- [L620](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/audio.rs#L620) `fn open_with_fallback(`
+- [L657](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/audio.rs#L657) `fn default_changed(&self, settings: &Devices) -> bool {`
+- [L669](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/audio.rs#L669) `fn open(settings: &Devices, gate: Arc<Gate>, revision: u64) -> Result<Self, &'static str> {`
+- [L749](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/audio.rs#L749) `fn try_reopen_input(&mut self, settings: &Devices, gate: &Arc<Gate>, revision: u64) -> bool {`
+- [L768](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/audio.rs#L768) `fn default_device_changed(`
+- [L776](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/audio.rs#L776) `fn open_input_stream(`
+- [L820](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/audio.rs#L820) `fn choose(host: &cpal::Host, id: Option<&str>, input: bool) -> Result<cpal::Device, &'static str> {`
+- [L838](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/audio.rs#L838) `fn input_config(device: &cpal::Device) -> Result<cpal::SupportedStreamConfig, &'static str> {`
+- [L865](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/audio.rs#L865) `fn supported_format(format: cpal::SampleFormat) -> bool {`
+- [L874](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/audio.rs#L874) `fn is_fatal_error(error: &cpal::Error) -> bool {`
+- [L880](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/audio.rs#L880) `fn input_stream<T>(`
+- [L913](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/audio.rs#L913) `fn output_stream<T>(`
+- [L961](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/audio.rs#L961) `fn amplify(sample: f32, gain: f32) -> f32 {`
+- [L969](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/audio.rs#L969) `struct Capture {`
+- [L980](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/audio.rs#L980) `fn process<T: cpal::SizedSample>(&mut self, data: &[T], channels: usize, gate: &Gate)`
+- [L1002](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/audio.rs#L1002) `fn new(rate: u32, output: rtrb::Producer<Frame>) -> Self {`
+- [L1014](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/audio.rs#L1014) `fn reset(&mut self) {`
+- [L1020](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/audio.rs#L1020) `fn sample(&mut self, sample: f32) {`
+- [L1036](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/audio.rs#L1036) `struct Playback {`
+- [L1051](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/audio.rs#L1051) `fn render<T: cpal::SizedSample + cpal::FromSample<f32>>(`
+- [L1059](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/audio.rs#L1059) `fn render_at<T: cpal::SizedSample + cpal::FromSample<f32>>(`
+- [L1098](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/audio.rs#L1098) `fn new(`
+- [L1117](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/audio.rs#L1117) `fn reset(&mut self) {`
+- [L1130](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/audio.rs#L1130) `fn pull(&mut self, at: Option<Instant>) -> f32 {`
+- [L1164](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/audio.rs#L1164) `fn sample(&mut self) -> f32 {`
+- [L1167](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/audio.rs#L1167) `fn sample_at(&mut self, at: Option<Instant>) -> f32 {`
+- [L1180](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/audio.rs#L1180) `pub fn debug_processing_check() {`
+- [L1262](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/audio.rs#L1262) `fn deepfilternet_caps_strength_and_resets_history() {`
+- [L1277](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/audio.rs#L1277) `fn residual(dsp: &mut echo::Echo, noise: &mut impl FnMut() -> Frame) -> f32 {`
+- [L1309](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/audio.rs#L1309) `fn audio_without_devices() -> Audio {`
+- [L1323](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/audio.rs#L1323) `fn rapid_mute_toggles_never_flush_playback_and_end_in_the_latest_state() {`
+- [L1359](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/audio.rs#L1359) `fn default_device_polling_preserves_ready_streams_until_a_confirmed_change() {`
+- [L1388](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/audio.rs#L1388) `fn explicit_or_unopened_devices_do_not_query_system_defaults() {`
+- [L1400](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/audio.rs#L1400) `fn device_readiness_rejects_stale_open_and_fast_security_transitions() {`
+- [L1446](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/audio.rs#L1446) `fn listen_only_keeps_playback_without_input_and_mute_does_not_reopen_devices() {`
+- [L1472](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/audio.rs#L1472) `fn callback_gain_defaults_clamps_and_sanitizes_without_devices() {`
+- [L1518](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/audio.rs#L1518) `fn runtime_gain_updates_preserve_gates_and_discard_buffered_audio() {`
+- [L1583](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/audio.rs#L1583) `fn resampling_buffers_and_capture_gate_are_bounded_without_devices() {`
+- [L1621](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/audio.rs#L1621) `fn microphone_recovery_preserves_startup_failures() {`
+- [L1673](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/audio.rs#L1673) `fn stream_retirement_preserves_queued_call_speech_and_rejects_unmixed_pcm() {`
+- [L1704](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/audio.rs#L1704) `fn resampled_output_reports_device_time_for_the_matching_stream_frame() {`
+
+### Lifecycle and resource markers (32)
+- [L7](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/audio.rs#L7) `#[cfg(target_os = "macos")]`
+- [L168](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/audio.rs#L168) `thread: std::thread::Thread,`
+- [L185](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/audio.rs#L185) `let (capture, _) = mpsc::sync_channel(1);`
+- [L186](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/audio.rs#L186) `let (_, playback) = mpsc::sync_channel(1);`
+- [L204](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/audio.rs#L204) `let (settings, mut selected) = tokio::sync::watch::channel(settings);`
+- [L206](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/audio.rs#L206) `tokio::sync::watch::channel(VoiceProcessing::from_legacy(false).effective());`
+- [L207](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/audio.rs#L207) `let (finished, done) = mpsc::sync_channel(1);`
+- [L208](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/audio.rs#L208) `let thread = std::thread::Builder::new()`
+- [L210](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/audio.rs#L210) `.spawn(move || {`
+- [L259](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/audio.rs#L259) `std::thread::park_timeout(Duration::from_millis(10));`
+- [L270](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/audio.rs#L270) `if recovery_attempts >= MAX_RECOVERY_ATTEMPTS {`
+- [L274](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/audio.rs#L274) `std::thread::park_timeout(RECOVERY_PATIENCE);`
+- [L276](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/audio.rs#L276) `std::thread::park_timeout(RECOVERY_DELAY);`
+- [L311](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/audio.rs#L311) `std::thread::park_timeout(RECOVERY_PATIENCE);`
+- [L314](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/audio.rs#L314) `if recovery_attempts < MAX_RECOVERY_ATTEMPTS {`
+- [L316](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/audio.rs#L316) `std::thread::park_timeout(RECOVERY_DELAY);`
+- [L468](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/audio.rs#L468) `std::thread::park_timeout(Duration::from_millis(5));`
+- [L497](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/audio.rs#L497) `pub fn shutdown(mut self) -> mpsc::Receiver<()> {`
+- [L597](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/audio.rs#L597) `const MAX_RECOVERY_ATTEMPTS: u8 = 24;`
+- [L697](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/audio.rs#L697) `#[cfg(target_os = "linux")]`
+- [L782](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/audio.rs#L782) `#[cfg(target_os = "macos")]`
+- [L788](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/audio.rs#L788) `#[cfg(target_os = "linux")]`
+- [L1050](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/audio.rs#L1050) `#[cfg(test)]`
+- [L1163](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/audio.rs#L1163) `#[cfg(test)]`
+- [L1179](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/audio.rs#L1179) `#[cfg(debug_assertions)]`
+- [L1258](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/audio.rs#L1258) `#[cfg(test)]`
+- [L1310](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/audio.rs#L1310) `let (settings, _) = tokio::sync::watch::channel(Devices::default());`
+- [L1312](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/audio.rs#L1312) `tokio::sync::watch::channel(VoiceProcessing::from_legacy(false).effective());`
+- [L1317](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/audio.rs#L1317) `thread: std::thread::current(),`
+- [L1701](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/audio.rs#L1701) `assert_eq!(clock.stamp(now).deadline(now), now);`
+- [L1728](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/audio.rs#L1728) `.deadline(now + Duration::from_millis(74)),`
+- [L1742](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/audio.rs#L1742) `clock.stamp(now).deadline(now + Duration::from_millis(94)),`
+
+## crates/discord-voice/src/audio/echo.rs
+Blob 2ed4a6f19a50aa9653c0743bad58eb9d75cfcf58; 411 split lines. [Source](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/audio/echo.rs)
+
+### Symbols
+- [L12](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/audio/echo.rs#L12) `const RECENT: usize = 8;`
+- [L14](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/audio/echo.rs#L14) `const BEHIND: usize = 2;`
+- [L16](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/audio/echo.rs#L16) `pub struct Echo {`
+- [L31](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/audio/echo.rs#L31) `struct Budget {`
+- [L43](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/audio/echo.rs#L43) `const WINDOW: usize = 50;`
+- [L46](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/audio/echo.rs#L46) `const HOP: u16 = 10_000;`
+- [L48](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/audio/echo.rs#L48) `const LIMIT: u32 = 3_000 * Self::WINDOW as u32;`
+- [L51](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/audio/echo.rs#L51) `const PAUSE: Duration = Duration::from_secs(1);`
+- [L53](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/audio/echo.rs#L53) `fn new() -> Self {`
+- [L64](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/audio/echo.rs#L64) `fn observe(&mut self, start: Instant, elapsed: Duration) -> bool {`
+- [L80](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/audio/echo.rs#L80) `fn processor(config: Config) -> AudioProcessing {`
+- [L87](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/audio/echo.rs#L87) `fn noise_state() -> Box<DenoiseState<'static>> {`
+- [L92](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/audio/echo.rs#L92) `fn rnnoise(noise: &mut DenoiseState<'static>, hop: &mut [f32; 480]) {`
+- [L100](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/audio/echo.rs#L100) `pub fn new() -> Self {`
+- [L116](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/audio/echo.rs#L116) `pub fn configure(&mut self, settings: Processing) -> Result<(), &'static str> {`
+- [L201](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/audio/echo.rs#L201) `pub fn fell_back(&self) -> bool {`
+- [L205](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/audio/echo.rs#L205) `pub fn reset(&mut self) {`
+- [L221](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/audio/echo.rs#L221) `pub fn render(&mut self, frame: &[f32; 960]) -> Result<(), &'static str> {`
+- [L234](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/audio/echo.rs#L234) `pub fn capture(`
+- [L320](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/audio/echo.rs#L320) `fn automatic() -> Processing {`
+- [L326](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/audio/echo.rs#L326) `fn energy(samples: &[f32]) -> f32 {`
+- [L331](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/audio/echo.rs#L331) `fn automatic_budget_ignores_stalls_and_pauses_but_bounds_sustained_load() {`
+- [L359](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/audio/echo.rs#L359) `fn automatic_selection_falls_back_to_rnnoise_until_the_choice_changes() {`
+
+### Lifecycle and resource markers (1)
+- [L316](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/audio/echo.rs#L316) `#[cfg(test)]`
+
+## crates/discord-voice/src/mixer.rs
+Blob 718d7da4afc9ae1aeb5c3d35a73a1b372b039a92; 350 split lines. [Source](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/mixer.rs)
+
+### Symbols
+- [L5](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/mixer.rs#L5) `struct Speaker {`
+- [L16](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/mixer.rs#L16) `pub(crate) struct Mixer {`
+- [L20](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/mixer.rs#L20) `pub fn announce(&mut self, user: u64, ssrc: u32) -> Result<(), &'static str> {`
+- [L52](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/mixer.rs#L52) `pub fn remove(&mut self, user: u64) {`
+- [L55](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/mixer.rs#L55) `pub fn user(&self, ssrc: u32) -> Option<u64> {`
+- [L61](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/mixer.rs#L61) `pub fn push(&mut self, ssrc: u32, sequence: u16, opus: Vec<u8>) {`
+- [L66](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/mixer.rs#L66) `pub fn clear(&mut self) {`
+- [L75](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/mixer.rs#L75) `pub fn speaking(&self) -> impl Iterator<Item = u64> + '_ {`
+- [L83](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/mixer.rs#L83) `pub fn pop(&mut self) -> (Option<Frame>, bool) {`
+- [L86](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/mixer.rs#L86) `pub fn pop_with_volumes(&mut self, volumes: &[(u64, u16)]) -> (Option<Frame>, bool) {`
+- [L160](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/mixer.rs#L160) `fn opus(frequency: f32) -> Vec<u8> {`
+- [L168](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/mixer.rs#L168) `fn independent_streams_mix_on_one_clock_and_release_on_leave() {`
+- [L246](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/mixer.rs#L246) `fn short_packets_fill_realtime_ticks_without_silence_or_reorder_starvation() {`
+- [L299](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/mixer.rs#L299) `fn packet_loss_preserves_short_and_long_packet_timing() {`
+
+### Lifecycle and resource markers (5)
+- [L2](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/mixer.rs#L2) `use crate::{Frame, crypto::MAX_PARTICIPANTS, jitter::Jitter};`
+- [L36](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/mixer.rs#L36) `if self.speakers.len() >= MAX_PARTICIPANTS - 1 {`
+- [L82](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/mixer.rs#L82) `#[cfg(test)]`
+- [L130](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/mixer.rs#L130) `heard |= !opus.is_empty() && opus != davey::OPUS_SILENCE_PACKET;`
+- [L156](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/mixer.rs#L156) `#[cfg(test)]`
+
+## crates/discord-voice/src/jitter.rs
+Blob 31ed5ca98aacd647b6c60e794f242f66730d62aa; 127 split lines. [Source](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/jitter.rs)
+
+### Symbols
+- [L2](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/jitter.rs#L2) `const SLOTS: usize = 8;`
+- [L4](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/jitter.rs#L4) `pub(crate) struct Jitter {`
+- [L11](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/jitter.rs#L11) `pub fn clear(&mut self) {`
+- [L14](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/jitter.rs#L14) `pub fn push(&mut self, sequence: u16, opus: Vec<u8>) {`
+- [L37](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/jitter.rs#L37) `pub fn pop(&mut self) -> Option<Vec<u8>> {`
+- [L76](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/jitter.rs#L76) `fn burst_loss_preserves_buffered_recovery_and_resets_on_far_jump() {`
+- [L103](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/jitter.rs#L103) `fn bounded_reordering_loss_duplicates_and_wrap() {`
+
+### Lifecycle and resource markers (1)
+- [L72](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/jitter.rs#L72) `#[cfg(test)]`
+
+## crates/discord-voice/src/stream_sync.rs
+Blob e7b8487d8d19418464ed728a5568520341419e53; 803 split lines. [Source](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/stream_sync.rs)
+
+### Symbols
+- [L9](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/stream_sync.rs#L9) `pub(crate) const BUFFER: Duration = crate::presentation::INITIAL;`
+- [L10](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/stream_sync.rs#L10) `const MAX_TRACKS: usize = super::video_receive::MAX_SOURCES * 2;`
+- [L11](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/stream_sync.rs#L11) `const MAX_REPORT_AGE: Duration = Duration::from_secs(30);`
+- [L12](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/stream_sync.rs#L12) `const MAX_PHASE_STEP: Duration = Duration::from_millis(100);`
+- [L15](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/stream_sync.rs#L15) `pub(crate) struct SenderReport {`
+- [L20](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/stream_sync.rs#L20) `struct Track {`
+- [L32](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/stream_sync.rs#L32) `struct Reference {`
+- [L40](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/stream_sync.rs#L40) `pub(crate) struct Stats {`
+- [L48](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/stream_sync.rs#L48) `pub(crate) struct Sync {`
+- [L53](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/stream_sync.rs#L53) `fn ticks(delta: i32, rate: u32) -> i128 {`
+- [L57](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/stream_sync.rs#L57) `pub fn take_stats(&mut self) -> Stats {`
+- [L60](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/stream_sync.rs#L60) `pub fn clear(&mut self) {`
+- [L70](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/stream_sync.rs#L70) `pub fn restart_audio(&mut self, ssrc: u32) {`
+- [L89](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/stream_sync.rs#L89) `pub fn retain(&mut self, mut keep: impl FnMut(u64, u32, u32) -> bool) {`
+- [L104](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/stream_sync.rs#L104) `pub fn deadline(`
+- [L280](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/stream_sync.rs#L280) `pub fn audio_frame(`
+- [L294](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/stream_sync.rs#L294) `pub fn observe_audio(&mut self, ssrc: u32, timestamp: u32, now: Instant) {`
+- [L304](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/stream_sync.rs#L304) `pub fn target(&self, ssrc: u32) -> Duration {`
+- [L310](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/stream_sync.rs#L310) `pub fn presentation(&self, user: u64, at: Instant) -> Option<crate::Presentation> {`
+- [L316](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/stream_sync.rs#L316) `pub fn sender_report(&mut self, report: SenderReport, now: Instant) {`
+- [L368](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/stream_sync.rs#L368) `fn drop(&mut self) {`
+- [L377](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/stream_sync.rs#L377) `fn timestamp_phase_changes_preserve_the_queued_reference_chain() {`
+- [L446](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/stream_sync.rs#L446) `fn independent_rtp_epochs_converge_at_30_and_60_fps_without_changing_audio_cadence() {`
+- [L489](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/stream_sync.rs#L489) `fn unannounced_stale_wrong_owner_and_reordered_reports_cannot_redirect_clocks() {`
+- [L541](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/stream_sync.rs#L541) `fn received_audio_and_video_share_playback_time_after_sender_clock_acquisition() {`
+- [L628](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/stream_sync.rs#L628) `fn delayed_audio_master_does_not_force_sixty_fps_video_into_keyframe_recovery() {`
+- [L727](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/stream_sync.rs#L727) `fn lookahead_ceiling_jitter_does_not_rewind_video_behind_queued_pictures() {`
+- [L760](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/stream_sync.rs#L760) `fn an_hour_of_sender_drift_tracks_actual_audio_output_without_clock_resets() {`
+
+### Lifecycle and resource markers (63)
+- [L3](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/stream_sync.rs#L3) `use crate::presentation::{Clock, Delay, MAX_AHEAD, MAX_LATE, difference, shift};`
+- [L10](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/stream_sync.rs#L10) `const MAX_TRACKS: usize = super::video_receive::MAX_SOURCES * 2;`
+- [L11](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/stream_sync.rs#L11) `const MAX_REPORT_AGE: Duration = Duration::from_secs(30);`
+- [L12](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/stream_sync.rs#L12) `const MAX_PHASE_STEP: Duration = Duration::from_millis(100);`
+- [L36](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/stream_sync.rs#L36) `deadline: Instant,`
+- [L104](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/stream_sync.rs#L104) `pub fn deadline(`
+- [L121](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/stream_sync.rs#L121) `None if self.tracks.len() < MAX_TRACKS => {`
+- [L153](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/stream_sync.rs#L153) `if let Some((last, deadline)) = track.last`
+- [L156](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/stream_sync.rs#L156) `return deadline;`
+- [L161](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/stream_sync.rs#L161) `.and_then(|(last, deadline)| {`
+- [L172](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/stream_sync.rs#L172) `&& advance > (arrival_elapsed + MAX_PHASE_STEP).as_nanos() as i128`
+- [L182](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/stream_sync.rs#L182) `shift(deadline, advance).and_then(|deadline| {`
+- [L183](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/stream_sync.rs#L183) `if deadline <= now + MAX_AHEAD {`
+- [L184](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/stream_sync.rs#L184) `Some(deadline)`
+- [L188](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/stream_sync.rs#L188) `Some(now + MAX_AHEAD)`
+- [L196](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/stream_sync.rs#L196) `.filter(|deadline| now.saturating_duration_since(*deadline) <= MAX_LATE);`
+- [L197](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/stream_sync.rs#L197) `let mut deadline = previous.unwrap_or(now + BUFFER);`
+- [L201](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/stream_sync.rs#L201) `&& now.saturating_duration_since(reference.seen) <= MAX_REPORT_AGE`
+- [L212](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/stream_sync.rs#L212) `deadline = shift(deadline, change).unwrap_or(deadline);`
+- [L221](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/stream_sync.rs#L221) `&& now.saturating_duration_since(seen) <= MAX_REPORT_AGE`
+- [L224](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/stream_sync.rs#L224) `&& now.saturating_duration_since(reference.seen) <= MAX_REPORT_AGE`
+- [L230](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/stream_sync.rs#L230) `reference.deadline,`
+- [L233](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/stream_sync.rs#L233) `&& now.saturating_duration_since(desired) <= MAX_LATE`
+- [L237](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/stream_sync.rs#L237) `let desired = desired.min(now + MAX_AHEAD);`
+- [L238](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/stream_sync.rs#L238) `let correction = difference(desired, deadline);`
+- [L252](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/stream_sync.rs#L252) `deadline = shift(deadline, (track.correction as i128).clamp(-budget, budget))`
+- [L253](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/stream_sync.rs#L253) `.unwrap_or(deadline);`
+- [L257](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/stream_sync.rs#L257) `deadline = deadline.min(now + MAX_AHEAD);`
+- [L260](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/stream_sync.rs#L260) `&& deadline < last_due`
+- [L267](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/stream_sync.rs#L267) `deadline = (last_due + elapsed.mul_f64(0.94)).min(now + MAX_AHEAD);`
+- [L274](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/stream_sync.rs#L274) `track.last = Some((timestamp, deadline));`
+- [L275](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/stream_sync.rs#L275) `deadline`
+- [L332](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/stream_sync.rs#L332) `let Some((timestamp, deadline)) = track.last else {`
+- [L345](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/stream_sync.rs#L345) `let Some(deadline) = shift(deadline, ticks(delta, track.rate)) else {`
+- [L352](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/stream_sync.rs#L352) `deadline,`
+- [L361](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/stream_sync.rs#L361) `} else if self.references.len() < super::video_receive::MAX_SOURCES {`
+- [L373](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/stream_sync.rs#L373) `#[cfg(test)]`
+- [L383](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/stream_sync.rs#L383) `sync.deadline(7, 70, 48_000, 0, start);`
+- [L392](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/stream_sync.rs#L392) `let due = sync.deadline(7, 71, 90_000, timestamp, now);`
+- [L400](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/stream_sync.rs#L400) `assert!(due <= now + MAX_AHEAD);`
+- [L429](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/stream_sync.rs#L429) `while queue.deadline().is_some_and(|due| due <= now) {`
+- [L439](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/stream_sync.rs#L439) `sparse.deadline(7, 71, 90_000, 0, start);`
+- [L441](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/stream_sync.rs#L441) `let due = sparse.deadline(7, 71, 90_000, 90_000, now);`
+- [L452](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/stream_sync.rs#L452) `assert_eq!(sync.deadline(7, 70, 48_000, audio, start), start + BUFFER);`
+- [L453](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/stream_sync.rs#L453) `sync.deadline(7, 71, 90_000, video, start + Duration::from_millis(60));`
+- [L475](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/stream_sync.rs#L475) `sync.deadline(7, 70, 48_000, audio.wrapping_add(n * 48_000 / fps), now);`
+- [L478](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/stream_sync.rs#L478) `let due = sync.deadline(7, 71, 90_000, video + n * 90_000 / fps, now);`
+- [L501](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/stream_sync.rs#L501) `sync.deadline(7, 70, 48_000, 0, now);`
+- [L519](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/stream_sync.rs#L519) `sync.deadline(8, 71, 90_000, 100, now);`
+- [L529](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/stream_sync.rs#L529) `unrelated.deadline(8, 71, 90_000, 100, now);`
+- [L531](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/stream_sync.rs#L531) `sync.deadline(8, 71, 90_000, 1900, now + Duration::from_millis(20)),`
+- [L532](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/stream_sync.rs#L532) `unrelated.deadline(8, 71, 90_000, 1900, now + Duration::from_millis(20))`
+- [L534](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/stream_sync.rs#L534) `sync.deadline(7, 72, 48_000, 0, now);`
+- [L574](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/stream_sync.rs#L574) `let due = sync.deadline(7, 71, 90_000, timestamp, now);`
+- [L673](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/stream_sync.rs#L673) `let due = sync.deadline(7, 71, 90_000, timestamp, now);`
+- [L730](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/stream_sync.rs#L730) `sync.deadline(7, 71, 90_000, 0, start);`
+- [L731](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/stream_sync.rs#L731) `sync.deadline(7, 70, 48_000, 0, start + Duration::from_millis(401));`
+- [L751](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/stream_sync.rs#L751) `let due = sync.deadline(7, 71, 90_000, n * 1500, now);`
+- [L753](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/stream_sync.rs#L753) `assert!(due <= now + MAX_AHEAD);`
+- [L764](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/stream_sync.rs#L764) `sync.deadline(7, 70, 48_000, 0, start);`
+- [L781](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/stream_sync.rs#L781) `sync.deadline(7, 71, 90_000, video, now);`
+- [L791](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/stream_sync.rs#L791) `let due = sync.deadline(7, 71, 90_000, video, now);`
+- [L793](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/discord-voice/src/stream_sync.rs#L793) `let actual = sync.presentation(7, due).unwrap().deadline(now);`
+
+## apps/desktop/src/voice.rs
+Blob fe304ffa39def5f07929044ca9c6897805355c44; 3443 split lines. [Source](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs)
+
+### Symbols
+- [L20](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L20) `fn permission_mutes_microphone(`
+- [L31](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L31) `fn negotiated_media(confirmed: bool, media_ready: bool) -> bool {`
+- [L34](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L34) `fn negotiated_phase(confirmed: bool, phase: Phase) -> Phase {`
+- [L42](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L42) `fn end_negotiation(channel: Id, request: u64, established: bool) -> voice::Command {`
+- [L50](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L50) `const DEVICE_OPEN_TIMEOUT: Duration = Duration::from_secs(20);`
+- [L52](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L52) `fn device_wait(`
+- [L71](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L71) `struct Pending {`
+- [L86](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L86) `fn confirm_transport(&self, revision: u64) -> Option<Command> {`
+- [L98](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L98) `fn accepts_confirmation(&self, channel: Id, request: u64, revision: u64) -> bool {`
+- [L103](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L103) `fn changed(&self, event: &voice::Event) -> bool {`
+- [L140](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L140) `enum Notice {`
+- [L149](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L149) `struct Live {`
+- [L188](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L188) `struct CallCues {`
+- [L195](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L195) `fn poll(`
+- [L258](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L258) `const MAX_REMOTE_VIDEO: usize = 16;`
+- [L260](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L260) `type RemotePictures = Vec<(u64, platform::video::Picture, bool)>;`
+- [L261](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L261) `type CameraPicture = Option<(Arc<egui::ColorImage>, bool)>;`
+- [L265](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L265) `fn store_remote_frame(`
+- [L289](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L289) `fn store_camera_frame(picture: &mut CameraPicture, rgb: &[u8]) -> bool {`
+- [L309](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L309) `struct MicPreview {`
+- [L316](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L316) `struct CameraTest {`
+- [L324](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L324) `const REJOIN_DELAYS: [Duration; voice::MAX_REJOIN_ATTEMPTS as usize] = [`
+- [L330](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L330) `const REJOIN_STABLE: Duration = Duration::from_secs(30);`
+- [L332](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L332) `const REJOIN_DEPARTURE_TIMEOUT: Duration = Duration::from_secs(5);`
+- [L335](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L335) `const MOVE_WINDOW: Duration = Duration::from_secs(10);`
+- [L338](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L338) `const MOVE_GRACE: Duration = Duration::from_secs(2);`
+- [L340](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L340) `const AUDIO_UNAVAILABLE: &str =`
+- [L345](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L345) `fn note(level: Level, label: &'static str, fields: &[(&'static str, Value)]) {`
+- [L349](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L349) `struct Rejoin {`
+- [L366](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L366) `pub struct Voice {`
+- [L394](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L394) `pub fn set_presenter(&mut self, presenter: Option<eframe::PaintOnlyRequester>) {`
+- [L402](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L402) `pub fn shows_video(&self) -> bool {`
+- [L408](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L408) `pub fn paint_only(&mut self, ctx: &egui::Context) -> bool {`
+- [L439](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L439) `pub fn stop(&mut self) {`
+- [L457](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L457) `pub fn hang_up(&mut self, state: &State) {`
+- [L464](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L464) `pub fn stop_camera(&mut self) {`
+- [L478](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L478) `fn reap(&mut self) {`
+- [L492](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L492) `pub fn begin(&mut self, state: &State, ring: bool) -> Result<(), &'static str> {`
+- [L553](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L553) `pub fn observe(&mut self, state: &State, event: &mut Event) -> Option<&'static str> {`
+- [L791](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L791) `fn follow_move(&mut self, state: &State) -> bool {`
+- [L820](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L820) `fn end_control(&self, channel: Id, request: u64) -> Command {`
+- [L826](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L826) `pub fn fail(&mut self, state: &mut State, message: &'static str) -> Option<Command> {`
+- [L845](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L845) `pub fn fail_or_rejoin(&mut self, state: &mut State, message: &'static str) -> Option<Command> {`
+- [L905](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L905) `fn give_up_rejoin(`
+- [L932](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L932) `fn poll_rejoin(`
+- [L1020](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L1020) `pub fn poll(`
+- [L1540](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L1540) `fn poll_mic_preview(&mut self, state: &State, ui: &mut ui::MessagingUi, ctx: &egui::Context) {`
+- [L1640](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L1640) `fn poll_camera_test(&mut self, state: &State, ui: &mut ui::MessagingUi, ctx: &egui::Context) {`
+- [L1725](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L1725) `fn poll_camera_devices(&mut self, demo: bool, ui: &mut ui::MessagingUi, ctx: &egui::Context) {`
+- [L1777](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L1777) `fn poll_camera(`
+- [L1929](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L1929) `fn start_media(`
+- [L2122](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L2122) `fn drop(&mut self) {`
+- [L2128](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L2128) `pub(crate) fn camera_preview_allowed(state: &State) -> bool {`
+- [L2139](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L2139) `pub fn debug_mic_preview_check() {`
+- [L2217](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L2217) `pub fn debug_call_cues_check() {`
+- [L2314](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L2314) `pub fn takeover_notice(state: &State, event: &Event) -> Option<&'static str> {`
+- [L2331](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L2331) `fn call_cues_track_joins_and_departures_without_reconnect_noise() {`
+- [L2336](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L2336) `fn optimization_remote_video_reuses_the_latest_frame_buffer() {`
+- [L2350](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L2350) `const TWO: [u8; 6] = [16, 16, 16, 16, 128, 128];`
+- [L2369](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L2369) `fn camera_discovery_updates_selection_without_starting_capture_and_demo_does_not_scan() {`
+- [L2402](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L2402) `fn local_camera_survives_peer_rekeys_but_requires_join_and_permission() {`
+- [L2491](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L2491) `fn audio_opening_has_a_deadline_that_clears_on_readiness_or_security_pause() {`
+- [L2515](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L2515) `fn microphone_requires_speak_and_focused_push_to_talk_without_vad() {`
+- [L2580](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L2580) `fn group_negotiation_uses_the_voice_roster_and_preserves_one_to_one_peer_pinning() {`
+- [L2603](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L2603) `fn guild_negotiation_has_no_dm_peer_or_ringing_and_opens_no_devices() {`
+- [L2627](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L2627) `fn a_departure_that_arrives_during_backoff_still_confirms_the_rejoin() {`
+- [L2668](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L2668) `fn a_stored_departure_for_another_request_does_not_skip_leaving() {`
+- [L2699](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L2699) `fn a_failed_rejoin_leaves_the_channel_and_plays_the_leave_cue() {`
+- [L2728](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L2728) `fn an_exhausted_rejoin_that_had_connected_still_plays_the_leave_cue() {`
+- [L2759](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L2759) `fn a_gateway_outage_during_rejoin_asks_again_without_spending_an_attempt() {`
+- [L2837](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L2837) `fn a_rejoin_budget_renews_only_after_uninterrupted_health() {`
+- [L2884](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L2884) `fn invalidation_leaves_service_but_never_sends_old_account_commands() {`
+- [L2917](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L2917) `fn takeover_notice_is_only_for_the_current_call_request() {`
+- [L2936](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L2936) `fn takeover_stops_local_negotiation_without_sending_a_service_hangup() {`
+- [L2971](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L2971) `fn confirmation_failure_abandons_only_the_current_unconfirmed_candidate() {`
+- [L3081](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L3081) `fn confirmation_failure_stops_live_unconfirmed_transport_and_audio_worker() {`
+- [L3111](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L3111) `struct OnDrop(Option<tokio::sync::oneshot::Sender<()>>);`
+- [L3113](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L3113) `fn drop(&mut self) {`
+- [L3208](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L3208) `fn takeover_join_reconciles_both_credential_orders_and_rejects_stale_transport_readiness() {`
+- [L3349](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L3349) `fn unconfirmed_startup_failure_abandons_locally_and_established_failure_keeps_hangup() {`
+- [L3365](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L3365) `fn negotiation_requires_matching_request_owner_and_session_without_opening_devices() {`
+
+### Lifecycle and resource markers (108)
+- [L53](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L53) `deadline: &mut Option<Instant>,`
+- [L58](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L58) `*deadline = None;`
+- [L61](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L61) `deadline`
+- [L177](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L177) `device_deadline: Option<Instant>,`
+- [L190](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L190) `peers: Option<[u64; voice::MAX_PARTICIPANTS]>,`
+- [L192](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L192) `streamers: Option<[u64; voice::MAX_PARTICIPANTS]>,`
+- [L212](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L212) `let mut peers = [0; voice::MAX_PARTICIPANTS];`
+- [L213](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L213) `let mut streamers = [0; voice::MAX_PARTICIPANTS];`
+- [L230](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L230) `.unwrap_or([0; voice::MAX_PARTICIPANTS]);`
+- [L258](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L258) `const MAX_REMOTE_VIDEO: usize = 16;`
+- [L274](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L274) `} else if pictures.len() < MAX_REMOTE_VIDEO {`
+- [L324](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L324) `const REJOIN_DELAYS: [Duration; voice::MAX_REJOIN_ATTEMPTS as usize] = [`
+- [L374](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L374) `camera_restart_deadline: Option<Instant>,`
+- [L439](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L439) `pub fn stop(&mut self) {`
+- [L445](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L445) `self.screen.stop();`
+- [L446](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L446) `self.watch.stop();`
+- [L452](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L452) `self.retiring = Some(live.audio.shutdown());`
+- [L462](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L462) `self.stop();`
+- [L465](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L465) `self.camera_restart_deadline = None;`
+- [L467](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L467) `camera.stop();`
+- [L617](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L617) `self.stop();`
+- [L692](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L692) `self.stop();`
+- [L711](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L711) `self.stop();`
+- [L730](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L730) `return Some("Voice server changed; start a new encrypted call");`
+- [L816](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L816) `self.stop();`
+- [L835](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L835) `self.stop();`
+- [L845](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L845) `pub fn fail_or_rejoin(&mut self, state: &mut State, message: &'static str) -> Option<Command> {`
+- [L873](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L873) `return self.give_up_rejoin(state, message, true);`
+- [L876](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L876) `self.stop();`
+- [L905](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L905) `fn give_up_rejoin(`
+- [L932](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L932) `fn poll_rejoin(`
+- [L1002](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L1002) `return self.fail_or_rejoin(`
+- [L1013](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L1013) `None => self.give_up_rejoin(`
+- [L1035](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L1035) `if let Some(command) = self.poll_rejoin(state, ui, ctx) {`
+- [L1063](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L1063) `let (send, receive) = mpsc::sync_channel(1);`
+- [L1065](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L1065) `match std::thread::Builder::new()`
+- [L1067](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L1067) `.spawn(move || {`
+- [L1137](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L1137) `self.stop();`
+- [L1175](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L1175) `return self.fail_or_rejoin(`
+- [L1204](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L1204) `Err(error) => return self.give_up_rejoin(state, error, self.rejoin.is_some()),`
+- [L1260](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L1260) `live.device_deadline = None;`
+- [L1282](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L1282) `live.device_deadline = None;`
+- [L1294](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L1294) `live.device_deadline = None;`
+- [L1346](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L1346) `match device_wait(&mut live.device_deadline, pending, Instant::now()) {`
+- [L1411](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L1411) `None if self.remote_textures.len() < MAX_REMOTE_VIDEO => {`
+- [L1474](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L1474) `return self.give_up_rejoin(state, discord_voice::DISCONNECTED_BY_DISCORD, true);`
+- [L1484](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L1484) `self.stop();`
+- [L1508](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L1508) `self.fail_or_rejoin(state, error)`
+- [L1733](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L1733) `let (send, receive) = mpsc::sync_channel(1);`
+- [L1735](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L1735) `match std::thread::Builder::new()`
+- [L1737](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L1737) `.spawn(move || {`
+- [L1808](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L1808) `self.camera_restart_deadline = Some(Instant::now() + Duration::from_secs(5));`
+- [L1832](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L1832) `.camera_restart_deadline`
+- [L1833](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L1833) `.is_some_and(|deadline| Instant::now() < deadline)`
+- [L1838](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L1838) `self.camera_restart_deadline = None;`
+- [L1846](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L1846) `self.camera_restart_deadline = None;`
+- [L1867](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L1867) `if data.len() <= discord_voice::camera_video::MAX_FRAME_BYTES {`
+- [L1938](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L1938) `let (capture_send, capture) = mpsc::sync_channel(8);`
+- [L1941](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L1941) `mpsc::sync_channel(discord_voice::camera_video::MAX_QUEUED_FRAMES);`
+- [L1942](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L1942) `let (stream_audio, stream_audio_receive) = mpsc::sync_channel(8);`
+- [L1943](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L1943) `let (playback, playback_receive) = mpsc::sync_channel(8);`
+- [L1944](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L1944) `let (send, events) = mpsc::sync_channel(8);`
+- [L1947](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L1947) `let (speaking, speakers) = watch::channel([0; 64]);`
+- [L1948](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L1948) `let (latency_send, latency) = watch::channel(ui::VoiceLatency::default());`
+- [L1971](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L1971) `let (controls, control_receive) = watch::channel(Controls {`
+- [L2030](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L2030) `let task = runtime.spawn(async move {`
+- [L2108](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L2108) `device_deadline: None,`
+- [L2123](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L2123) `self.stop();`
+- [L2138](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L2138) `#[cfg(all(debug_assertions, feature = "demo"))]`
+- [L2216](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L2216) `#[cfg(any(test, all(debug_assertions, feature = "demo")))]`
+- [L2326](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L2326) `#[cfg(test)]`
+- [L2376](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L2376) `let (send, receive) = mpsc::sync_channel(1);`
+- [L2390](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L2390) `let (send, receive) = mpsc::sync_channel(1);`
+- [L2491](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L2491) `fn audio_opening_has_a_deadline_that_clears_on_readiness_or_security_pause() {`
+- [L2493](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L2493) `let mut deadline = None;`
+- [L2494](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L2494) `assert_eq!(device_wait(&mut deadline, false, now), Ok(None));`
+- [L2496](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L2496) `device_wait(&mut deadline, true, now),`
+- [L2500](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L2500) `device_wait(&mut deadline, true, now + Duration::from_secs(19)),`
+- [L2503](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L2503) `assert!(device_wait(&mut deadline, true, now + DEVICE_OPEN_TIMEOUT).is_err());`
+- [L2505](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L2505) `device_wait(&mut deadline, false, now + DEVICE_OPEN_TIMEOUT),`
+- [L2508](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L2508) `assert!(deadline.is_none());`
+- [L2510](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L2510) `device_wait(&mut deadline, true, now + DEVICE_OPEN_TIMEOUT),`
+- [L2627](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L2627) `fn a_departure_that_arrives_during_backoff_still_confirms_the_rejoin() {`
+- [L2687](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L2687) `let command = manager.poll_rejoin(`
+- [L2717](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L2717) `let command = manager.fail_or_rejoin(&mut state, "Rejoin failed");`
+- [L2744](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L2744) `attempt: voice::MAX_REJOIN_ATTEMPTS,`
+- [L2752](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L2752) `manager.fail_or_rejoin(&mut state, "Audio devices stopped"),`
+- [L2793](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L2793) `assert!(is_join(&manager.poll_rejoin(&mut state, &ui, &context)));`
+- [L2813](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L2813) `assert!(is_join(`
+- [L2831](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L2831) `.fail_or_rejoin(&mut state, "Rejoin timed out")`
+- [L2862](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L2862) `assert!(manager.poll_rejoin(&mut state, &ui, &context).is_none());`
+- [L2874](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L2874) `assert!(manager.poll_rejoin(&mut state, &ui, &context).is_none());`
+- [L2877](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L2877) `assert!(manager.poll_rejoin(&mut state, &ui, &context).is_none());`
+- [L3101](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L3101) `let (capture, _captured) = mpsc::sync_channel(8);`
+- [L3102](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L3102) `let (_playback, playback) = mpsc::sync_channel(8);`
+- [L3103](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L3103) `let (device_event, device_events) = mpsc::sync_channel(1);`
+- [L3119](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L3119) `let task = runtime.spawn(async move {`
+- [L3131](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L3131) `let (controls, _control_events) = watch::channel(Controls::default());`
+- [L3132](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L3132) `let (_notices, events) = mpsc::sync_channel(8);`
+- [L3133](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L3133) `let (_speaking, speakers) = watch::channel([0; 64]);`
+- [L3134](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L3134) `let (_latency, latency) = watch::channel(ui::VoiceLatency::default());`
+- [L3135](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L3135) `let (camera_frames, _camera_frames) = mpsc::sync_channel(1);`
+- [L3136](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L3136) `let (stream_audio, _stream_audio) = mpsc::sync_channel(8);`
+- [L3161](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L3161) `device_deadline: None,`
+- [L3318](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L3318) `let (closing, receive) = mpsc::channel();`
+- [L3345](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L3345) `manager.stop();`
+- [L3357](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L3357) `matches!(manager.give_up_rejoin(&mut state, "Synthetic startup failure", false), Some(Command::Voice(voice::Command::AbandonSession { channel:Id(22), request:r })) if r == request)`
+- [L3439](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/voice.rs#L3439) `manager.stop();`
+
+## apps/desktop/src/watch.rs
+Blob 12af1662564f7d0920c7517f52019421c7ea7ce4; 806 split lines. [Source](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/watch.rs)
+
+### Symbols
+- [L15](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/watch.rs#L15) `const SIGNAL_TIMEOUT: Duration = Duration::from_secs(30);`
+- [L17](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/watch.rs#L17) `const DECODED_BUDGET: usize = 128 * 1024 * 1024;`
+- [L20](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/watch.rs#L20) `type Slot = Option<(platform::video::Picture, bool)>;`
+- [L24](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/watch.rs#L24) `fn store_frame(slot: &mut Slot, frame: discord_voice::RemoteFrame<'_>) -> bool {`
+- [L46](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/watch.rs#L46) `struct Scheduled {`
+- [L52](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/watch.rs#L52) `fn store(&mut self, frame: discord_voice::RemoteFrame<'_>) -> bool {`
+- [L96](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/watch.rs#L96) `fn due(&self, now: Instant) -> Option<Instant> {`
+- [L104](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/watch.rs#L104) `fn advance(&mut self, now: Instant) -> Option<Instant> {`
+- [L120](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/watch.rs#L120) `struct Context {`
+- [L127](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/watch.rs#L127) `struct Pending {`
+- [L139](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/watch.rs#L139) `enum Notice {`
+- [L143](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/watch.rs#L143) `struct Live {`
+- [L153](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/watch.rs#L153) `fn sink(frames: Arc<Mutex<Scheduled>>, streamer: u64, wake: Wake) -> discord_voice::VideoSink {`
+- [L175](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/watch.rs#L175) `fn synthetic_stream() -> bool {`
+- [L180](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/watch.rs#L180) `fn synthetic_stream() -> bool {`
+- [L185](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/watch.rs#L185) `pub(super) struct Watch {`
+- [L199](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/watch.rs#L199) `pub fn set_presenter(&mut self, presenter: Option<eframe::PaintOnlyRequester>) {`
+- [L205](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/watch.rs#L205) `pub fn live(&self) -> bool {`
+- [L210](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/watch.rs#L210) `pub fn paint_only(&mut self, ctx: &egui::Context) -> bool {`
+- [L236](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/watch.rs#L236) `pub fn stop(&mut self) {`
+- [L245](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/watch.rs#L245) `fn context(&self) -> Option<Context> {`
+- [L252](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/watch.rs#L252) `pub fn observe(&mut self, state: &State, event: &mut Event) {`
+- [L312](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/watch.rs#L312) `pub fn poll(`
+- [L489](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/watch.rs#L489) `fn start(`
+- [L555](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/watch.rs#L555) `fn start_synthetic(&mut self, runtime: &Runtime, context: Context, ctx: &egui::Context) {`
+- [L557](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/watch.rs#L557) `const SIZE: (u32, u32) = (1920, 1080);`
+- [L604](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/watch.rs#L604) `fn drop(&mut self) {`
+- [L614](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/watch.rs#L614) `fn watch_survives_call_recovery_until_its_selection_ends() {`
+- [L681](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/watch.rs#L681) `fn frame(width: u32, height: u32, data: &[u8]) -> discord_voice::RemoteFrame<'_> {`
+- [L696](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/watch.rs#L696) `fn i420(width: u32, height: u32, value: u8) -> Vec<u8> {`
+- [L701](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/watch.rs#L701) `fn watch_reuses_the_frame_buffer_and_flags_only_updates() {`
+- [L721](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/watch.rs#L721) `fn watch_invalid_frames_preserve_the_last_valid_picture() {`
+- [L739](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/watch.rs#L739) `fn watch_releases_large_capacity_after_a_resolution_drop() {`
+- [L752](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/watch.rs#L752) `fn watch_resolution_growth_does_not_double_the_capacity() {`
+- [L767](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/watch.rs#L767) `fn decoded_stream_pictures_wait_for_presentation_and_pressure_skips_only_decoded_frames() {`
+
+### Lifecycle and resource markers (24)
+- [L101](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/watch.rs#L101) `let deadline = stamp.deadline(now);`
+- [L102](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/watch.rs#L102) `(stamp.is_current() && deadline > now).then_some(deadline)`
+- [L106](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/watch.rs#L106) `if stamp.is_current() && stamp.deadline(now) > now {`
+- [L107](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/watch.rs#L107) `return Some(stamp.deadline(now));`
+- [L164](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/watch.rs#L164) `Some(Some(deadline)) => wake.picture_after(deadline.saturating_duration_since(now)),`
+- [L174](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/watch.rs#L174) `#[cfg(feature = "demo")]`
+- [L179](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/watch.rs#L179) `#[cfg(not(feature = "demo"))]`
+- [L219](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/watch.rs#L219) `if let Some(deadline) = slot.advance(now) {`
+- [L221](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/watch.rs#L221) `.picture_after(deadline.saturating_duration_since(now));`
+- [L236](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/watch.rs#L236) `pub fn stop(&mut self) {`
+- [L343](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/watch.rs#L343) `self.stop();`
+- [L355](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/watch.rs#L355) `self.stop();`
+- [L380](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/watch.rs#L380) `#[cfg(feature = "demo")]`
+- [L469](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/watch.rs#L469) `if let Some(deadline) = slot.advance(now) {`
+- [L471](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/watch.rs#L471) `.picture_after(deadline.saturating_duration_since(now));`
+- [L512](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/watch.rs#L512) `let (send, events) = watch::channel(None);`
+- [L516](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/watch.rs#L516) `let task = runtime.spawn(async move {`
+- [L554](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/watch.rs#L554) `#[cfg(feature = "demo")]`
+- [L562](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/watch.rs#L562) `let task = runtime.spawn(async move {`
+- [L597](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/watch.rs#L597) `events: watch::channel(None).1,`
+- [L605](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/watch.rs#L605) `self.stop();`
+- [L609](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/watch.rs#L609) `#[cfg(test)]`
+- [L634](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/watch.rs#L634) `let (_send, events) = watch::channel(None);`
+- [L639](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/watch.rs#L639) `task: runtime.spawn(std::future::pending()),`
+
+## apps/desktop/src/screen.rs
+Blob 08c94274b2c306d07142a303d3daba4825d08582; 886 split lines. [Source](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/screen.rs)
+
+### Symbols
+- [L18](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/screen.rs#L18) `const SIGNAL_TIMEOUT: Duration = Duration::from_secs(30);`
+- [L22](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/screen.rs#L22) `fn note(event: &str, reason: &str) {`
+- [L28](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/screen.rs#L28) `pub(super) struct Call<'a> {`
+- [L39](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/screen.rs#L39) `struct Context {`
+- [L45](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/screen.rs#L45) `struct Pending {`
+- [L57](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/screen.rs#L57) `enum Notice {`
+- [L61](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/screen.rs#L61) `struct Live {`
+- [L67](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/screen.rs#L67) `struct Closing {`
+- [L75](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/screen.rs#L75) `struct SourceScan {`
+- [L82](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/screen.rs#L82) `pub(super) struct Screen {`
+- [L100](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/screen.rs#L100) `pub fn stop(&mut self) {`
+- [L111](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/screen.rs#L111) `fn retire_live(&mut self) {`
+- [L118](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/screen.rs#L118) `fn context(&self) -> Option<Context> {`
+- [L127](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/screen.rs#L127) `fn fail(&mut self, message: impl Into<Cow<'static, str>>) {`
+- [L146](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/screen.rs#L146) `fn request_stop(&mut self, message: impl Into<Cow<'static, str>>) {`
+- [L157](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/screen.rs#L157) `fn close(&mut self, context: Context, message: impl Into<Cow<'static, str>>) {`
+- [L177](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/screen.rs#L177) `pub fn observe(&mut self, state: &State, event: &mut Event) {`
+- [L256](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/screen.rs#L256) `pub fn poll(`
+- [L580](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/screen.rs#L580) `fn finish_start(&mut self, runtime: &Runtime, ctx: &egui::Context) {`
+- [L589](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/screen.rs#L589) `fn start(`
+- [L660](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/screen.rs#L660) `fn waiting_dm_and_guild_calls_can_request_sharing_without_opening_capture() {`
+- [L734](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/screen.rs#L734) `fn pending(context: Context, settings: Settings) -> Pending {`
+- [L752](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/screen.rs#L752) `fn startup_failure_and_permission_revocation_request_stream_cleanup() {`
+
+### Lifecycle and resource markers (13)
+- [L100](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/screen.rs#L100) `pub fn stop(&mut self) {`
+- [L114](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/screen.rs#L114) `self.retiring = Some(live.worker.shutdown());`
+- [L142](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/screen.rs#L142) `self.request_stop(message);`
+- [L146](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/screen.rs#L146) `fn request_stop(&mut self, message: impl Into<Cow<'static, str>>) {`
+- [L273](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/screen.rs#L273) `self.stop();`
+- [L299](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/screen.rs#L299) `let (send, receive) = mpsc::sync_channel(1);`
+- [L302](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/screen.rs#L302) `match std::thread::Builder::new()`
+- [L304](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/screen.rs#L304) `.spawn(move || {`
+- [L374](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/screen.rs#L374) `self.stop();`
+- [L447](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/screen.rs#L447) `self.request_stop("Stopping screen sharing…")`
+- [L611](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/screen.rs#L611) `let (send, events) = watch::channel(None);`
+- [L614](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/screen.rs#L614) `let task = runtime.spawn(async move {`
+- [L655](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/screen.rs#L655) `#[cfg(test)]`

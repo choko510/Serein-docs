@@ -1,0 +1,77 @@
+{
+  "queries": [
+    {
+      "q": "Serein fork:only language:Rust",
+      "page": 1,
+      "error": "INVALID_ARGUMENT: Error code: INVALID_ARGUMENT; Error: HTTPError: 400: GitHub Fetch URL is not an allowed public GitHub repository or search endpoint. (Response: None)",
+      "items": []
+    },
+    {
+      "q": "Serein fork:only language:Rust",
+      "page": 2,
+      "error": "INVALID_ARGUMENT: Error code: INVALID_ARGUMENT; Error: HTTPError: 400: GitHub Fetch URL is not an allowed public GitHub repository or search endpoint. (Response: None)",
+      "items": []
+    },
+    {
+      "q": "Serein fork:only language:Rust",
+      "page": 3,
+      "error": "INVALID_ARGUMENT: Error code: INVALID_ARGUMENT; Error: HTTPError: 400: GitHub Fetch URL is not an allowed public GitHub repository or search endpoint. (Response: None)",
+      "items": []
+    },
+    {
+      "q": "Serein in:name fork:only language:Rust",
+      "page": 1,
+      "error": "INVALID_ARGUMENT: Error code: INVALID_ARGUMENT; Error: HTTPError: 400: GitHub Fetch URL is not an allowed public GitHub repository or search endpoint. (Response: None)",
+      "items": []
+    },
+    {
+      "q": "Serein in:name fork:only language:Rust",
+      "page": 2,
+      "error": "INVALID_ARGUMENT: Error code: INVALID_ARGUMENT; Error: HTTPError: 400: GitHub Fetch URL is not an allowed public GitHub repository or search endpoint. (Response: None)",
+      "items": []
+    },
+    {
+      "q": "Serein in:name fork:only language:Rust",
+      "page": 3,
+      "error": "INVALID_ARGUMENT: Error code: INVALID_ARGUMENT; Error: HTTPError: 400: GitHub Fetch URL is not an allowed public GitHub repository or search endpoint. (Response: None)",
+      "items": []
+    },
+    {
+      "q": "\"native Discord\" fork:only language:Rust",
+      "page": 1,
+      "error": "INVALID_ARGUMENT: Error code: INVALID_ARGUMENT; Error: HTTPError: 400: GitHub Fetch URL is not an allowed public GitHub repository or search endpoint. (Response: None)",
+      "items": []
+    },
+    {
+      "q": "\"native Discord\" fork:only language:Rust",
+      "page": 2,
+      "error": "INVALID_ARGUMENT: Error code: INVALID_ARGUMENT; Error: HTTPError: 400: GitHub Fetch URL is not an allowed public GitHub repository or search endpoint. (Response: None)",
+      "items": []
+    },
+    {
+      "q": "\"native Discord\" fork:only language:Rust",
+      "page": 3,
+      "error": "INVALID_ARGUMENT: Error code: INVALID_ARGUMENT; Error: HTTPError: 400: GitHub Fetch URL is not an allowed public GitHub repository or search endpoint. (Response: None)",
+      "items": []
+    },
+    {
+      "q": "\"Serein\" in:description fork:only",
+      "page": 1,
+      "error": "INVALID_ARGUMENT: Error code: INVALID_ARGUMENT; Error: HTTPError: 400: GitHub Fetch URL is not an allowed public GitHub repository or search endpoint. (Response: None)",
+      "items": []
+    },
+    {
+      "q": "\"Serein\" in:description fork:only",
+      "page": 2,
+      "error": "INVALID_ARGUMENT: Error code: INVALID_ARGUMENT; Error: HTTPError: 400: GitHub Fetch URL is not an allowed public GitHub repository or search endpoint. (Response: None)",
+      "items": []
+    },
+    {
+      "q": "\"Serein\" in:description fork:only",
+      "page": 3,
+      "error": "INVALID_ARGUMENT: Error code: INVALID_ARGUMENT; Error: HTTPError: 400: GitHub Fetch URL is not an allowed public GitHub repository or search endpoint. (Response: None)",
+      "items": []
+    }
+  ],
+  "unlisted": []
+}

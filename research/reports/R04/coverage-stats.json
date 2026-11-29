@@ -1,0 +1,34 @@
+{
+  "total": 937,
+  "source_counts": {
+    "dsrp": 166,
+    "Vencord": 174,
+    "Equicord": 376,
+    "BetterDiscord": 221
+  },
+  "unique_entrypoint_blobs": 491,
+  "sha_mismatch": 0,
+  "unjoined_external": 0,
+  "duplicate_blob_groups": 59,
+  "manual_claims": 31,
+  "dsrp_label_counts": {
+    "Planned": 128,
+    "Partial": 4,
+    "Native": 19,
+    "NativeOptIn": 8,
+    "Unsupported": 7
+  },
+  "screening_counts": {
+    "native_reimplementation_review": 341,
+    "capability_and_policy_review": 118,
+    "hold": 15,
+    "sdk_or_native_review": 17
+  },
+  "policy_counts": {
+    "review": 907,
+    "reject": 13,
+    "policy_review": 17
+  },
+  "core_paths": 13,
+  "scope": "source candidates, not unique semantic features; heuristic policy review is not a final decision; all runtime tests not run"
+}

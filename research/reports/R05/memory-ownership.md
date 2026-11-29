@@ -1,0 +1,27 @@
+# R05 — Memory ownership
+
+## YapFast
+
+[crates/yapfast-discord/src/service/tracker.rs:38-78](https://github.com/yapfast/yapfast/blob/cfa11e7cad4849dd4b29307ef862ac4216deb6c7/crates/yapfast-discord/src/service/tracker.rs#L38-L78): Kept の conversation/people を Arc と fingerprint で再利用し、変更入力だけ再構成。[crates/yapfast-discord/src/service/publisher.rs:13-61](https://github.com/yapfast/yapfast/blob/cfa11e7cad4849dd4b29307ef862ac4216deb6c7/crates/yapfast-discord/src/service/publisher.rs#L13-L61): 100 ms 合流、watch の最新 Arc<Snapshot> を置換する。quiet 後の変更は直ちに公開する設計。watch は最新値向きで、全イベントを確実に配送する仕組みの代用ではない。古い Arc が receiver/task で保持される場合に lifetime は延びる。hash collision、recompute cost、同一入力判定の完全性は追加監査対象。
+[crates/yapfast-core/src/discord.rs:40-41](https://github.com/yapfast/yapfast/blob/cfa11e7cad4849dd4b29307ef862ac4216deb6c7/crates/yapfast-core/src/discord.rs#L40-L41) は最近 channel 40、message 200 の定数。[crates/yapfast-core/src/discord.rs:424-454](https://github.com/yapfast/yapfast/blob/cfa11e7cad4849dd4b29307ef862ac4216deb6c7/crates/yapfast-core/src/discord.rs#L424-L454) は共有参照/比較。[crates/yapfast-core/src/discord.rs:2678-2722](https://github.com/yapfast/yapfast/blob/cfa11e7cad4849dd4b29307ef862ac4216deb6c7/crates/yapfast-core/src/discord.rs#L2678-L2722) に同じ room の Arc identity を検査するテスト定義（未実行）。
+[docs/architecture.md:68-116](https://github.com/yapfast/yapfast/blob/cfa11e7cad4849dd4b29307ef862ac4216deb6c7/docs/architecture.md#L68-L116) は AppState の Arc<Vec<Arc<ChatMessage>>>、変更時のみ room/server 更新、UI の visible messages +6 行 overscan、50ms報告、古いroom排除を説明（DOC）。[crates/yapfast-core/src/discord_text.rs:178-232](https://github.com/yapfast/yapfast/blob/cfa11e7cad4849dd4b29307ef862ac4216deb6c7/crates/yapfast-core/src/discord_text.rs#L178-L232) には watch receiver と unbounded completion channel。100 MiB 保存、動画1GiB、voice16MiB の別上限は [crates/yapfast-core/src/discord_text.rs:91-100](https://github.com/yapfast/yapfast/blob/cfa11e7cad4849dd4b29307ef862ac4216deb6c7/crates/yapfast-core/src/discord_text.rs#L91-L100)。unbounded queue が安全かは producer/rate/lifetime の全確認が必要で、watch の存在だけでは保証できない。
+
+## Serein の現状と改善候補
+
+| 境界 | 既存証拠 | 問題の仮説と検証 |
+|---|---|---|
+| timeline | [crates/session-cache/src/lib.rs:5-31](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/session-cache/src/lib.rs#L5-L31), [crates/session-cache/src/lib.rs:163-179](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/session-cache/src/lib.rs#L163-L179) 500 messages/4MiB、retained charge | 動的 payload、capacity、mutation ledger、検索結果の二重保持を heap profile |
+| resident windows | [crates/client-core/src/resident.rs:13-21](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/client-core/src/resident.rs#L13-L21), [crates/client-core/src/resident.rs:120-159](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/client-core/src/resident.rs#L120-L159) 8 windows、約16MiB/1475 rows、移動方式 | 既に move ownership。Arc全面移行は不要。active/parked/pin/search にまたがる lifetime と eviction 後の再読込を測定 |
+| network/UI queue | [crates/client-core/src/lib.rs:64-77](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/crates/client-core/src/lib.rs#L64-L77) event 最大4MiB、8 slots drain、32MiB reliable budget のコメント | 実 charge と in-flight serialize/parse の重複、READY 大 frame 後の retained capacity |
+| storage worker | [apps/desktop/src/cache.rs:12-50](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/cache.rs#L12-L50) 48MiB queue/4MiB window と RAII reservation | CJK font/DB write の peak、待ちで UI 停止しないか |
+| media worker result | [apps/desktop/src/avatars.rs:22-29](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/src/avatars.rs#L22-L29) RESULT_BYTES 128MiB | 定数は使用量ではない。最大 queue + decoded + GPU copies を測定 |
+
+不要 clone の確定箇所は未特定。上記は profiling hotspot。clone 呼び出し数ではなく allocation bytes×lifetime、peak、unique owner と retained owner、String capacity、HashMap spare capacity を集める。User/Guild/Channel/Message の canonical ID・shared immutable fields は重複が計測された場合に限り採用。参照の cycle（Weakで切断）、account switch/logout 時の破棄、delete/update ordering、世代番号、ID の再利用、permissions 変更で stale projection が残らないことをテスト。allocator 変更は独立 A/B にし、drop 後も OS が page を返さない現象を leak と断定しない。
+
+提案: lossless reliable event は既存 byte budget + bounded producer backpressure、typing/presence/preview は latest/coalesced policy、critical mutation は順序保持。overflow 時に無言で drop せず resync/retry。UI スレッドで blocking queue reserve をしない。snapshot/Arc の導入より先に所有権表 (producer→queue→consumer→evict) と counters を作る。feature-off は既存 events/state。変更が client-core 全体に波及する場合 defer。上流の resident budget 調整/診断を優先して還元。
+
+試験: synthetic 1000 messages、100 guilds、10k member roster、rapid switch、edit/delete/reconnect、slow UI、logout+relogin、24h soak、heap allocation sampling と OS private/commit。同一 workload / flags / build。試験 not run、削減量 unknown。
+
+## 第二次精査: allocator・network・pool
+
+D06/D12/D13/D16/D18/D23を[反証台帳](deep-audit.md)参照。SereinはLinux/glibcに限定しmmap threshold256KiB、4 arenas、THP disable、30秒/要求時malloc_trimの専用threadを持つ。既存tuningは保持、Windowsへの一般化や追加allocatorは測定後。Gateway圧縮pending bufferは128KiBに戻す既存処理がある。YapFastのWS frame bufferの縮小とは別層で、比較時にdictionary/fragmentation/remaining bytesを維持する。YapFast encoded poolは3本を保持するが貸出分追加allocation可能、Feedは4 buffers。総in-flightのbyte chargeが必要。Nivraの2 resident windowsとSerein8を同じfixtureで比較し、window数変更の価値を実測する。

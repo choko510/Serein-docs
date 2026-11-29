@@ -1,0 +1,1406 @@
+{
+  "database": "3eebb903ba6c43f60c57dc0e15fa61eef06231d1",
+  "method": "all 11 tracked non-root Cargo.lock files in five pinned trees; exact-name match",
+  "locks": [
+    {
+      "repo": "Serein",
+      "path": "examples/extensions/Cargo.lock",
+      "head": "6d1fa13f776545492a0250ca3973c54890d8a286",
+      "count": 46
+    },
+    {
+      "repo": "Serein",
+      "path": "extensions/Cargo.lock",
+      "head": "6d1fa13f776545492a0250ca3973c54890d8a286",
+      "count": 47
+    },
+    {
+      "repo": "Serein",
+      "path": "fuzz/Cargo.lock",
+      "head": "6d1fa13f776545492a0250ca3973c54890d8a286",
+      "count": 90
+    },
+    {
+      "repo": "NuSerein",
+      "path": "examples/extensions/Cargo.lock",
+      "head": "d63ec3b7055b6a122ea4df469e6c6be82c7fa4e3",
+      "count": 47
+    },
+    {
+      "repo": "NuSerein",
+      "path": "extensions/Cargo.lock",
+      "head": "d63ec3b7055b6a122ea4df469e6c6be82c7fa4e3",
+      "count": 45
+    },
+    {
+      "repo": "NuSerein",
+      "path": "fuzz/Cargo.lock",
+      "head": "d63ec3b7055b6a122ea4df469e6c6be82c7fa4e3",
+      "count": 66
+    },
+    {
+      "repo": "Nivra",
+      "path": "examples/extensions/Cargo.lock",
+      "head": "53f89bf4f7e2a64f3d57093ab505716ac163ae37",
+      "count": 19
+    },
+    {
+      "repo": "Nivra",
+      "path": "fuzz/Cargo.lock",
+      "head": "53f89bf4f7e2a64f3d57093ab505716ac163ae37",
+      "count": 37
+    },
+    {
+      "repo": "dsrp",
+      "path": "examples/extensions/Cargo.lock",
+      "head": "f5a8dfec0dfbfd345ad94dac980251783d90ac61",
+      "count": 46
+    },
+    {
+      "repo": "dsrp",
+      "path": "extensions/Cargo.lock",
+      "head": "f5a8dfec0dfbfd345ad94dac980251783d90ac61",
+      "count": 43
+    },
+    {
+      "repo": "dsrp",
+      "path": "fuzz/Cargo.lock",
+      "head": "f5a8dfec0dfbfd345ad94dac980251783d90ac61",
+      "count": 65
+    }
+  ],
+  "candidates": [
+    {
+      "path": "crates/base64/RUSTSEC-2017-0004.md",
+      "sha": "9f23ea17de30b520b444d781f018e293ee0726c1",
+      "locks": [
+        {
+          "repo": "Serein",
+          "lock": "fuzz/Cargo.lock",
+          "versions": [
+            {
+              "name": "base64",
+              "version": "0.22.1",
+              "source": "registry+https://github.com/rust-lang/crates.io-index"
+            }
+          ]
+        },
+        {
+          "repo": "NuSerein",
+          "lock": "fuzz/Cargo.lock",
+          "versions": [
+            {
+              "name": "base64",
+              "version": "0.22.1",
+              "source": "registry+https://github.com/rust-lang/crates.io-index"
+            }
+          ]
+        },
+        {
+          "repo": "Nivra",
+          "lock": "fuzz/Cargo.lock",
+          "versions": [
+            {
+              "name": "base64",
+              "version": "0.22.1",
+              "source": "registry+https://github.com/rust-lang/crates.io-index"
+            }
+          ]
+        },
+        {
+          "repo": "dsrp",
+          "lock": "fuzz/Cargo.lock",
+          "versions": [
+            {
+              "name": "base64",
+              "version": "0.22.1",
+              "source": "registry+https://github.com/rust-lang/crates.io-index"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "crates/bumpalo/RUSTSEC-2020-0006.md",
+      "sha": "e5da37434bf40f29c66ad73fc853ed50f049c0a4",
+      "locks": [
+        {
+          "repo": "Serein",
+          "lock": "fuzz/Cargo.lock",
+          "versions": [
+            {
+              "name": "bumpalo",
+              "version": "3.20.3",
+              "source": "registry+https://github.com/rust-lang/crates.io-index"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "crates/bumpalo/RUSTSEC-2022-0078.md",
+      "sha": "ca9ecaf41598f2f347704f0495607ef226afc784",
+      "locks": [
+        {
+          "repo": "Serein",
+          "lock": "fuzz/Cargo.lock",
+          "versions": [
+            {
+              "name": "bumpalo",
+              "version": "3.20.3",
+              "source": "registry+https://github.com/rust-lang/crates.io-index"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "crates/futures-task/RUSTSEC-2020-0060.md",
+      "sha": "11191c2a7708d4a237ad37de3dc10cd5ae322b7a",
+      "locks": [
+        {
+          "repo": "Serein",
+          "lock": "fuzz/Cargo.lock",
+          "versions": [
+            {
+              "name": "futures-task",
+              "version": "0.3.34",
+              "source": "registry+https://github.com/rust-lang/crates.io-index"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "crates/futures-task/RUSTSEC-2020-0061.md",
+      "sha": "ca56af5726ce6b8a4143210fc2808c44db338ec3",
+      "locks": [
+        {
+          "repo": "Serein",
+          "lock": "fuzz/Cargo.lock",
+          "versions": [
+            {
+              "name": "futures-task",
+              "version": "0.3.34",
+              "source": "registry+https://github.com/rust-lang/crates.io-index"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "crates/futures-util/RUSTSEC-2020-0059.md",
+      "sha": "45a2203bce0d00bfb9dadb3030b499767a4a509b",
+      "locks": [
+        {
+          "repo": "Serein",
+          "lock": "fuzz/Cargo.lock",
+          "versions": [
+            {
+              "name": "futures-util",
+              "version": "0.3.34",
+              "source": "registry+https://github.com/rust-lang/crates.io-index"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "crates/futures-util/RUSTSEC-2020-0062.md",
+      "sha": "68ba1a7847959aa0327b89180cdbd120f00e77e9",
+      "locks": [
+        {
+          "repo": "Serein",
+          "lock": "fuzz/Cargo.lock",
+          "versions": [
+            {
+              "name": "futures-util",
+              "version": "0.3.34",
+              "source": "registry+https://github.com/rust-lang/crates.io-index"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "crates/iana-time-zone/RUSTSEC-2022-0049.md",
+      "sha": "495019e43a58ee9e7c9cc6835752cc530cd8b3ec",
+      "locks": [
+        {
+          "repo": "Serein",
+          "lock": "fuzz/Cargo.lock",
+          "versions": [
+            {
+              "name": "iana-time-zone",
+              "version": "0.1.65",
+              "source": "registry+https://github.com/rust-lang/crates.io-index"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "crates/idna/RUSTSEC-2024-0421.md",
+      "sha": "2eeb07ee8fa4633ffed401749a680bc238ffc575",
+      "locks": [
+        {
+          "repo": "Serein",
+          "lock": "examples/extensions/Cargo.lock",
+          "versions": [
+            {
+              "name": "idna",
+              "version": "1.1.0",
+              "source": "registry+https://github.com/rust-lang/crates.io-index"
+            }
+          ]
+        },
+        {
+          "repo": "Serein",
+          "lock": "extensions/Cargo.lock",
+          "versions": [
+            {
+              "name": "idna",
+              "version": "1.1.0",
+              "source": "registry+https://github.com/rust-lang/crates.io-index"
+            }
+          ]
+        },
+        {
+          "repo": "Serein",
+          "lock": "fuzz/Cargo.lock",
+          "versions": [
+            {
+              "name": "idna",
+              "version": "1.1.0",
+              "source": "registry+https://github.com/rust-lang/crates.io-index"
+            }
+          ]
+        },
+        {
+          "repo": "NuSerein",
+          "lock": "examples/extensions/Cargo.lock",
+          "versions": [
+            {
+              "name": "idna",
+              "version": "1.1.0",
+              "source": "registry+https://github.com/rust-lang/crates.io-index"
+            }
+          ]
+        },
+        {
+          "repo": "NuSerein",
+          "lock": "extensions/Cargo.lock",
+          "versions": [
+            {
+              "name": "idna",
+              "version": "1.1.0",
+              "source": "registry+https://github.com/rust-lang/crates.io-index"
+            }
+          ]
+        },
+        {
+          "repo": "NuSerein",
+          "lock": "fuzz/Cargo.lock",
+          "versions": [
+            {
+              "name": "idna",
+              "version": "1.1.0",
+              "source": "registry+https://github.com/rust-lang/crates.io-index"
+            }
+          ]
+        },
+        {
+          "repo": "dsrp",
+          "lock": "examples/extensions/Cargo.lock",
+          "versions": [
+            {
+              "name": "idna",
+              "version": "1.1.0",
+              "source": "registry+https://github.com/rust-lang/crates.io-index"
+            }
+          ]
+        },
+        {
+          "repo": "dsrp",
+          "lock": "extensions/Cargo.lock",
+          "versions": [
+            {
+              "name": "idna",
+              "version": "1.1.0",
+              "source": "registry+https://github.com/rust-lang/crates.io-index"
+            }
+          ]
+        },
+        {
+          "repo": "dsrp",
+          "lock": "fuzz/Cargo.lock",
+          "versions": [
+            {
+              "name": "idna",
+              "version": "1.1.0",
+              "source": "registry+https://github.com/rust-lang/crates.io-index"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "crates/model/RUSTSEC-2020-0140.md",
+      "sha": "42f3def168fa640dfe238a266ace9f7c70d3f90c",
+      "locks": [
+        {
+          "repo": "Serein",
+          "lock": "fuzz/Cargo.lock",
+          "versions": [
+            {
+              "name": "model",
+              "version": "0.1.0",
+              "source": "path/workspace"
+            }
+          ]
+        },
+        {
+          "repo": "NuSerein",
+          "lock": "fuzz/Cargo.lock",
+          "versions": [
+            {
+              "name": "model",
+              "version": "0.1.1-nightly.20261118.1",
+              "source": "path/workspace"
+            }
+          ]
+        },
+        {
+          "repo": "Nivra",
+          "lock": "fuzz/Cargo.lock",
+          "versions": [
+            {
+              "name": "model",
+              "version": "1.0.22",
+              "source": "path/workspace"
+            }
+          ]
+        },
+        {
+          "repo": "dsrp",
+          "lock": "fuzz/Cargo.lock",
+          "versions": [
+            {
+              "name": "model",
+              "version": "0.3.12",
+              "source": "path/workspace"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "crates/shlex/RUSTSEC-2024-0006.md",
+      "sha": "bd8bf3c6279427d4bab940fd76f20bb5dc388cb6",
+      "locks": [
+        {
+          "repo": "Serein",
+          "lock": "fuzz/Cargo.lock",
+          "versions": [
+            {
+              "name": "shlex",
+              "version": "2.0.1",
+              "source": "registry+https://github.com/rust-lang/crates.io-index"
+            }
+          ]
+        },
+        {
+          "repo": "NuSerein",
+          "lock": "fuzz/Cargo.lock",
+          "versions": [
+            {
+              "name": "shlex",
+              "version": "2.0.1",
+              "source": "registry+https://github.com/rust-lang/crates.io-index"
+            }
+          ]
+        },
+        {
+          "repo": "Nivra",
+          "lock": "fuzz/Cargo.lock",
+          "versions": [
+            {
+              "name": "shlex",
+              "version": "2.0.1",
+              "source": "registry+https://github.com/rust-lang/crates.io-index"
+            }
+          ]
+        },
+        {
+          "repo": "dsrp",
+          "lock": "fuzz/Cargo.lock",
+          "versions": [
+            {
+              "name": "shlex",
+              "version": "2.0.1",
+              "source": "registry+https://github.com/rust-lang/crates.io-index"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "crates/slab/RUSTSEC-2025-0047.md",
+      "sha": "a8275406c14c328c51de5dd30b69bf880238b53f",
+      "locks": [
+        {
+          "repo": "Serein",
+          "lock": "fuzz/Cargo.lock",
+          "versions": [
+            {
+              "name": "slab",
+              "version": "0.4.12",
+              "source": "registry+https://github.com/rust-lang/crates.io-index"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "crates/smallvec/RUSTSEC-2018-0003.md",
+      "sha": "1eca2b3653dc552d342130d1a5b1c4a3c86ddd69",
+      "locks": [
+        {
+          "repo": "Serein",
+          "lock": "examples/extensions/Cargo.lock",
+          "versions": [
+            {
+              "name": "smallvec",
+              "version": "1.16.2",
+              "source": "registry+https://github.com/rust-lang/crates.io-index"
+            }
+          ]
+        },
+        {
+          "repo": "Serein",
+          "lock": "extensions/Cargo.lock",
+          "versions": [
+            {
+              "name": "smallvec",
+              "version": "1.16.2",
+              "source": "registry+https://github.com/rust-lang/crates.io-index"
+            }
+          ]
+        },
+        {
+          "repo": "Serein",
+          "lock": "fuzz/Cargo.lock",
+          "versions": [
+            {
+              "name": "smallvec",
+              "version": "1.16.2",
+              "source": "registry+https://github.com/rust-lang/crates.io-index"
+            }
+          ]
+        },
+        {
+          "repo": "NuSerein",
+          "lock": "examples/extensions/Cargo.lock",
+          "versions": [
+            {
+              "name": "smallvec",
+              "version": "1.16.6",
+              "source": "registry+https://github.com/rust-lang/crates.io-index"
+            }
+          ]
+        },
+        {
+          "repo": "NuSerein",
+          "lock": "extensions/Cargo.lock",
+          "versions": [
+            {
+              "name": "smallvec",
+              "version": "1.16.6",
+              "source": "registry+https://github.com/rust-lang/crates.io-index"
+            }
+          ]
+        },
+        {
+          "repo": "NuSerein",
+          "lock": "fuzz/Cargo.lock",
+          "versions": [
+            {
+              "name": "smallvec",
+              "version": "1.16.6",
+              "source": "registry+https://github.com/rust-lang/crates.io-index"
+            }
+          ]
+        },
+        {
+          "repo": "dsrp",
+          "lock": "examples/extensions/Cargo.lock",
+          "versions": [
+            {
+              "name": "smallvec",
+              "version": "1.16.2",
+              "source": "registry+https://github.com/rust-lang/crates.io-index"
+            }
+          ]
+        },
+        {
+          "repo": "dsrp",
+          "lock": "extensions/Cargo.lock",
+          "versions": [
+            {
+              "name": "smallvec",
+              "version": "1.16.2",
+              "source": "registry+https://github.com/rust-lang/crates.io-index"
+            }
+          ]
+        },
+        {
+          "repo": "dsrp",
+          "lock": "fuzz/Cargo.lock",
+          "versions": [
+            {
+              "name": "smallvec",
+              "version": "1.16.2",
+              "source": "registry+https://github.com/rust-lang/crates.io-index"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "crates/smallvec/RUSTSEC-2018-0018.md",
+      "sha": "ce95f4a97db04eadbd0876136c1d486d262b7ae2",
+      "locks": [
+        {
+          "repo": "Serein",
+          "lock": "examples/extensions/Cargo.lock",
+          "versions": [
+            {
+              "name": "smallvec",
+              "version": "1.16.2",
+              "source": "registry+https://github.com/rust-lang/crates.io-index"
+            }
+          ]
+        },
+        {
+          "repo": "Serein",
+          "lock": "extensions/Cargo.lock",
+          "versions": [
+            {
+              "name": "smallvec",
+              "version": "1.16.2",
+              "source": "registry+https://github.com/rust-lang/crates.io-index"
+            }
+          ]
+        },
+        {
+          "repo": "Serein",
+          "lock": "fuzz/Cargo.lock",
+          "versions": [
+            {
+              "name": "smallvec",
+              "version": "1.16.2",
+              "source": "registry+https://github.com/rust-lang/crates.io-index"
+            }
+          ]
+        },
+        {
+          "repo": "NuSerein",
+          "lock": "examples/extensions/Cargo.lock",
+          "versions": [
+            {
+              "name": "smallvec",
+              "version": "1.16.6",
+              "source": "registry+https://github.com/rust-lang/crates.io-index"
+            }
+          ]
+        },
+        {
+          "repo": "NuSerein",
+          "lock": "extensions/Cargo.lock",
+          "versions": [
+            {
+              "name": "smallvec",
+              "version": "1.16.6",
+              "source": "registry+https://github.com/rust-lang/crates.io-index"
+            }
+          ]
+        },
+        {
+          "repo": "NuSerein",
+          "lock": "fuzz/Cargo.lock",
+          "versions": [
+            {
+              "name": "smallvec",
+              "version": "1.16.6",
+              "source": "registry+https://github.com/rust-lang/crates.io-index"
+            }
+          ]
+        },
+        {
+          "repo": "dsrp",
+          "lock": "examples/extensions/Cargo.lock",
+          "versions": [
+            {
+              "name": "smallvec",
+              "version": "1.16.2",
+              "source": "registry+https://github.com/rust-lang/crates.io-index"
+            }
+          ]
+        },
+        {
+          "repo": "dsrp",
+          "lock": "extensions/Cargo.lock",
+          "versions": [
+            {
+              "name": "smallvec",
+              "version": "1.16.2",
+              "source": "registry+https://github.com/rust-lang/crates.io-index"
+            }
+          ]
+        },
+        {
+          "repo": "dsrp",
+          "lock": "fuzz/Cargo.lock",
+          "versions": [
+            {
+              "name": "smallvec",
+              "version": "1.16.2",
+              "source": "registry+https://github.com/rust-lang/crates.io-index"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "crates/smallvec/RUSTSEC-2019-0009.md",
+      "sha": "99adbc419985f097e56b661c333b48e819b0d2ce",
+      "locks": [
+        {
+          "repo": "Serein",
+          "lock": "examples/extensions/Cargo.lock",
+          "versions": [
+            {
+              "name": "smallvec",
+              "version": "1.16.2",
+              "source": "registry+https://github.com/rust-lang/crates.io-index"
+            }
+          ]
+        },
+        {
+          "repo": "Serein",
+          "lock": "extensions/Cargo.lock",
+          "versions": [
+            {
+              "name": "smallvec",
+              "version": "1.16.2",
+              "source": "registry+https://github.com/rust-lang/crates.io-index"
+            }
+          ]
+        },
+        {
+          "repo": "Serein",
+          "lock": "fuzz/Cargo.lock",
+          "versions": [
+            {
+              "name": "smallvec",
+              "version": "1.16.2",
+              "source": "registry+https://github.com/rust-lang/crates.io-index"
+            }
+          ]
+        },
+        {
+          "repo": "NuSerein",
+          "lock": "examples/extensions/Cargo.lock",
+          "versions": [
+            {
+              "name": "smallvec",
+              "version": "1.16.6",
+              "source": "registry+https://github.com/rust-lang/crates.io-index"
+            }
+          ]
+        },
+        {
+          "repo": "NuSerein",
+          "lock": "extensions/Cargo.lock",
+          "versions": [
+            {
+              "name": "smallvec",
+              "version": "1.16.6",
+              "source": "registry+https://github.com/rust-lang/crates.io-index"
+            }
+          ]
+        },
+        {
+          "repo": "NuSerein",
+          "lock": "fuzz/Cargo.lock",
+          "versions": [
+            {
+              "name": "smallvec",
+              "version": "1.16.6",
+              "source": "registry+https://github.com/rust-lang/crates.io-index"
+            }
+          ]
+        },
+        {
+          "repo": "dsrp",
+          "lock": "examples/extensions/Cargo.lock",
+          "versions": [
+            {
+              "name": "smallvec",
+              "version": "1.16.2",
+              "source": "registry+https://github.com/rust-lang/crates.io-index"
+            }
+          ]
+        },
+        {
+          "repo": "dsrp",
+          "lock": "extensions/Cargo.lock",
+          "versions": [
+            {
+              "name": "smallvec",
+              "version": "1.16.2",
+              "source": "registry+https://github.com/rust-lang/crates.io-index"
+            }
+          ]
+        },
+        {
+          "repo": "dsrp",
+          "lock": "fuzz/Cargo.lock",
+          "versions": [
+            {
+              "name": "smallvec",
+              "version": "1.16.2",
+              "source": "registry+https://github.com/rust-lang/crates.io-index"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "crates/smallvec/RUSTSEC-2019-0012.md",
+      "sha": "fdbbf8afb06ae1209fef40e391a23fba1dd97452",
+      "locks": [
+        {
+          "repo": "Serein",
+          "lock": "examples/extensions/Cargo.lock",
+          "versions": [
+            {
+              "name": "smallvec",
+              "version": "1.16.2",
+              "source": "registry+https://github.com/rust-lang/crates.io-index"
+            }
+          ]
+        },
+        {
+          "repo": "Serein",
+          "lock": "extensions/Cargo.lock",
+          "versions": [
+            {
+              "name": "smallvec",
+              "version": "1.16.2",
+              "source": "registry+https://github.com/rust-lang/crates.io-index"
+            }
+          ]
+        },
+        {
+          "repo": "Serein",
+          "lock": "fuzz/Cargo.lock",
+          "versions": [
+            {
+              "name": "smallvec",
+              "version": "1.16.2",
+              "source": "registry+https://github.com/rust-lang/crates.io-index"
+            }
+          ]
+        },
+        {
+          "repo": "NuSerein",
+          "lock": "examples/extensions/Cargo.lock",
+          "versions": [
+            {
+              "name": "smallvec",
+              "version": "1.16.6",
+              "source": "registry+https://github.com/rust-lang/crates.io-index"
+            }
+          ]
+        },
+        {
+          "repo": "NuSerein",
+          "lock": "extensions/Cargo.lock",
+          "versions": [
+            {
+              "name": "smallvec",
+              "version": "1.16.6",
+              "source": "registry+https://github.com/rust-lang/crates.io-index"
+            }
+          ]
+        },
+        {
+          "repo": "NuSerein",
+          "lock": "fuzz/Cargo.lock",
+          "versions": [
+            {
+              "name": "smallvec",
+              "version": "1.16.6",
+              "source": "registry+https://github.com/rust-lang/crates.io-index"
+            }
+          ]
+        },
+        {
+          "repo": "dsrp",
+          "lock": "examples/extensions/Cargo.lock",
+          "versions": [
+            {
+              "name": "smallvec",
+              "version": "1.16.2",
+              "source": "registry+https://github.com/rust-lang/crates.io-index"
+            }
+          ]
+        },
+        {
+          "repo": "dsrp",
+          "lock": "extensions/Cargo.lock",
+          "versions": [
+            {
+              "name": "smallvec",
+              "version": "1.16.2",
+              "source": "registry+https://github.com/rust-lang/crates.io-index"
+            }
+          ]
+        },
+        {
+          "repo": "dsrp",
+          "lock": "fuzz/Cargo.lock",
+          "versions": [
+            {
+              "name": "smallvec",
+              "version": "1.16.2",
+              "source": "registry+https://github.com/rust-lang/crates.io-index"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "crates/smallvec/RUSTSEC-2021-0003.md",
+      "sha": "8525aa2ba20aa1fb037bfa30a24fc462082caca6",
+      "locks": [
+        {
+          "repo": "Serein",
+          "lock": "examples/extensions/Cargo.lock",
+          "versions": [
+            {
+              "name": "smallvec",
+              "version": "1.16.2",
+              "source": "registry+https://github.com/rust-lang/crates.io-index"
+            }
+          ]
+        },
+        {
+          "repo": "Serein",
+          "lock": "extensions/Cargo.lock",
+          "versions": [
+            {
+              "name": "smallvec",
+              "version": "1.16.2",
+              "source": "registry+https://github.com/rust-lang/crates.io-index"
+            }
+          ]
+        },
+        {
+          "repo": "Serein",
+          "lock": "fuzz/Cargo.lock",
+          "versions": [
+            {
+              "name": "smallvec",
+              "version": "1.16.2",
+              "source": "registry+https://github.com/rust-lang/crates.io-index"
+            }
+          ]
+        },
+        {
+          "repo": "NuSerein",
+          "lock": "examples/extensions/Cargo.lock",
+          "versions": [
+            {
+              "name": "smallvec",
+              "version": "1.16.6",
+              "source": "registry+https://github.com/rust-lang/crates.io-index"
+            }
+          ]
+        },
+        {
+          "repo": "NuSerein",
+          "lock": "extensions/Cargo.lock",
+          "versions": [
+            {
+              "name": "smallvec",
+              "version": "1.16.6",
+              "source": "registry+https://github.com/rust-lang/crates.io-index"
+            }
+          ]
+        },
+        {
+          "repo": "NuSerein",
+          "lock": "fuzz/Cargo.lock",
+          "versions": [
+            {
+              "name": "smallvec",
+              "version": "1.16.6",
+              "source": "registry+https://github.com/rust-lang/crates.io-index"
+            }
+          ]
+        },
+        {
+          "repo": "dsrp",
+          "lock": "examples/extensions/Cargo.lock",
+          "versions": [
+            {
+              "name": "smallvec",
+              "version": "1.16.2",
+              "source": "registry+https://github.com/rust-lang/crates.io-index"
+            }
+          ]
+        },
+        {
+          "repo": "dsrp",
+          "lock": "extensions/Cargo.lock",
+          "versions": [
+            {
+              "name": "smallvec",
+              "version": "1.16.2",
+              "source": "registry+https://github.com/rust-lang/crates.io-index"
+            }
+          ]
+        },
+        {
+          "repo": "dsrp",
+          "lock": "fuzz/Cargo.lock",
+          "versions": [
+            {
+              "name": "smallvec",
+              "version": "1.16.2",
+              "source": "registry+https://github.com/rust-lang/crates.io-index"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "crates/time/RUSTSEC-2020-0071.md",
+      "sha": "cc1eeda40b9ec6a214c0ccf37a31f458e61abe77",
+      "locks": [
+        {
+          "repo": "Serein",
+          "lock": "fuzz/Cargo.lock",
+          "versions": [
+            {
+              "name": "time",
+              "version": "0.3.55",
+              "source": "registry+https://github.com/rust-lang/crates.io-index"
+            }
+          ]
+        },
+        {
+          "repo": "NuSerein",
+          "lock": "fuzz/Cargo.lock",
+          "versions": [
+            {
+              "name": "time",
+              "version": "0.3.55",
+              "source": "registry+https://github.com/rust-lang/crates.io-index"
+            }
+          ]
+        },
+        {
+          "repo": "Nivra",
+          "lock": "fuzz/Cargo.lock",
+          "versions": [
+            {
+              "name": "time",
+              "version": "0.3.55",
+              "source": "registry+https://github.com/rust-lang/crates.io-index"
+            }
+          ]
+        },
+        {
+          "repo": "dsrp",
+          "lock": "fuzz/Cargo.lock",
+          "versions": [
+            {
+              "name": "time",
+              "version": "0.3.55",
+              "source": "registry+https://github.com/rust-lang/crates.io-index"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "crates/time/RUSTSEC-2026-0009.md",
+      "sha": "842539179c68797803f31c0da4613962de667bfb",
+      "locks": [
+        {
+          "repo": "Serein",
+          "lock": "fuzz/Cargo.lock",
+          "versions": [
+            {
+              "name": "time",
+              "version": "0.3.55",
+              "source": "registry+https://github.com/rust-lang/crates.io-index"
+            }
+          ]
+        },
+        {
+          "repo": "NuSerein",
+          "lock": "fuzz/Cargo.lock",
+          "versions": [
+            {
+              "name": "time",
+              "version": "0.3.55",
+              "source": "registry+https://github.com/rust-lang/crates.io-index"
+            }
+          ]
+        },
+        {
+          "repo": "Nivra",
+          "lock": "fuzz/Cargo.lock",
+          "versions": [
+            {
+              "name": "time",
+              "version": "0.3.55",
+              "source": "registry+https://github.com/rust-lang/crates.io-index"
+            }
+          ]
+        },
+        {
+          "repo": "dsrp",
+          "lock": "fuzz/Cargo.lock",
+          "versions": [
+            {
+              "name": "time",
+              "version": "0.3.55",
+              "source": "registry+https://github.com/rust-lang/crates.io-index"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "crates/url/RUSTSEC-2026-0592.md",
+      "sha": "1e509a7c084d13aabbdc5e60349f9bf4e70d0a3d",
+      "locks": [
+        {
+          "repo": "Serein",
+          "lock": "examples/extensions/Cargo.lock",
+          "versions": [
+            {
+              "name": "url",
+              "version": "2.5.8",
+              "source": "registry+https://github.com/rust-lang/crates.io-index"
+            }
+          ]
+        },
+        {
+          "repo": "Serein",
+          "lock": "extensions/Cargo.lock",
+          "versions": [
+            {
+              "name": "url",
+              "version": "2.5.8",
+              "source": "registry+https://github.com/rust-lang/crates.io-index"
+            }
+          ]
+        },
+        {
+          "repo": "Serein",
+          "lock": "fuzz/Cargo.lock",
+          "versions": [
+            {
+              "name": "url",
+              "version": "2.5.8",
+              "source": "registry+https://github.com/rust-lang/crates.io-index"
+            }
+          ]
+        },
+        {
+          "repo": "NuSerein",
+          "lock": "examples/extensions/Cargo.lock",
+          "versions": [
+            {
+              "name": "url",
+              "version": "2.5.9",
+              "source": "registry+https://github.com/rust-lang/crates.io-index"
+            }
+          ]
+        },
+        {
+          "repo": "NuSerein",
+          "lock": "extensions/Cargo.lock",
+          "versions": [
+            {
+              "name": "url",
+              "version": "2.5.9",
+              "source": "registry+https://github.com/rust-lang/crates.io-index"
+            }
+          ]
+        },
+        {
+          "repo": "NuSerein",
+          "lock": "fuzz/Cargo.lock",
+          "versions": [
+            {
+              "name": "url",
+              "version": "2.5.9",
+              "source": "registry+https://github.com/rust-lang/crates.io-index"
+            }
+          ]
+        },
+        {
+          "repo": "dsrp",
+          "lock": "examples/extensions/Cargo.lock",
+          "versions": [
+            {
+              "name": "url",
+              "version": "2.5.8",
+              "source": "registry+https://github.com/rust-lang/crates.io-index"
+            }
+          ]
+        },
+        {
+          "repo": "dsrp",
+          "lock": "extensions/Cargo.lock",
+          "versions": [
+            {
+              "name": "url",
+              "version": "2.5.8",
+              "source": "registry+https://github.com/rust-lang/crates.io-index"
+            }
+          ]
+        },
+        {
+          "repo": "dsrp",
+          "lock": "fuzz/Cargo.lock",
+          "versions": [
+            {
+              "name": "url",
+              "version": "2.5.8",
+              "source": "registry+https://github.com/rust-lang/crates.io-index"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "crates/zerovec-derive/RUSTSEC-2024-0346.md",
+      "sha": "3b9b39b7408785c9f37a0e0c726925d82b83a5f7",
+      "locks": [
+        {
+          "repo": "Serein",
+          "lock": "examples/extensions/Cargo.lock",
+          "versions": [
+            {
+              "name": "zerovec-derive",
+              "version": "0.11.6",
+              "source": "registry+https://github.com/rust-lang/crates.io-index"
+            }
+          ]
+        },
+        {
+          "repo": "Serein",
+          "lock": "extensions/Cargo.lock",
+          "versions": [
+            {
+              "name": "zerovec-derive",
+              "version": "0.11.6",
+              "source": "registry+https://github.com/rust-lang/crates.io-index"
+            }
+          ]
+        },
+        {
+          "repo": "Serein",
+          "lock": "fuzz/Cargo.lock",
+          "versions": [
+            {
+              "name": "zerovec-derive",
+              "version": "0.11.6",
+              "source": "registry+https://github.com/rust-lang/crates.io-index"
+            }
+          ]
+        },
+        {
+          "repo": "NuSerein",
+          "lock": "examples/extensions/Cargo.lock",
+          "versions": [
+            {
+              "name": "zerovec-derive",
+              "version": "0.11.7",
+              "source": "registry+https://github.com/rust-lang/crates.io-index"
+            }
+          ]
+        },
+        {
+          "repo": "NuSerein",
+          "lock": "extensions/Cargo.lock",
+          "versions": [
+            {
+              "name": "zerovec-derive",
+              "version": "0.11.7",
+              "source": "registry+https://github.com/rust-lang/crates.io-index"
+            }
+          ]
+        },
+        {
+          "repo": "NuSerein",
+          "lock": "fuzz/Cargo.lock",
+          "versions": [
+            {
+              "name": "zerovec-derive",
+              "version": "0.11.7",
+              "source": "registry+https://github.com/rust-lang/crates.io-index"
+            }
+          ]
+        },
+        {
+          "repo": "dsrp",
+          "lock": "examples/extensions/Cargo.lock",
+          "versions": [
+            {
+              "name": "zerovec-derive",
+              "version": "0.11.6",
+              "source": "registry+https://github.com/rust-lang/crates.io-index"
+            }
+          ]
+        },
+        {
+          "repo": "dsrp",
+          "lock": "extensions/Cargo.lock",
+          "versions": [
+            {
+              "name": "zerovec-derive",
+              "version": "0.11.6",
+              "source": "registry+https://github.com/rust-lang/crates.io-index"
+            }
+          ]
+        },
+        {
+          "repo": "dsrp",
+          "lock": "fuzz/Cargo.lock",
+          "versions": [
+            {
+              "name": "zerovec-derive",
+              "version": "0.11.6",
+              "source": "registry+https://github.com/rust-lang/crates.io-index"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "crates/zerovec/RUSTSEC-2024-0347.md",
+      "sha": "31dd020b39b71daa2031cb48514df820b248370a",
+      "locks": [
+        {
+          "repo": "Serein",
+          "lock": "examples/extensions/Cargo.lock",
+          "versions": [
+            {
+              "name": "zerovec",
+              "version": "0.11.8",
+              "source": "registry+https://github.com/rust-lang/crates.io-index"
+            }
+          ]
+        },
+        {
+          "repo": "Serein",
+          "lock": "extensions/Cargo.lock",
+          "versions": [
+            {
+              "name": "zerovec",
+              "version": "0.11.8",
+              "source": "registry+https://github.com/rust-lang/crates.io-index"
+            }
+          ]
+        },
+        {
+          "repo": "Serein",
+          "lock": "fuzz/Cargo.lock",
+          "versions": [
+            {
+              "name": "zerovec",
+              "version": "0.11.8",
+              "source": "registry+https://github.com/rust-lang/crates.io-index"
+            }
+          ]
+        },
+        {
+          "repo": "NuSerein",
+          "lock": "examples/extensions/Cargo.lock",
+          "versions": [
+            {
+              "name": "zerovec",
+              "version": "0.11.9",
+              "source": "registry+https://github.com/rust-lang/crates.io-index"
+            }
+          ]
+        },
+        {
+          "repo": "NuSerein",
+          "lock": "extensions/Cargo.lock",
+          "versions": [
+            {
+              "name": "zerovec",
+              "version": "0.11.9",
+              "source": "registry+https://github.com/rust-lang/crates.io-index"
+            }
+          ]
+        },
+        {
+          "repo": "NuSerein",
+          "lock": "fuzz/Cargo.lock",
+          "versions": [
+            {
+              "name": "zerovec",
+              "version": "0.11.9",
+              "source": "registry+https://github.com/rust-lang/crates.io-index"
+            }
+          ]
+        },
+        {
+          "repo": "dsrp",
+          "lock": "examples/extensions/Cargo.lock",
+          "versions": [
+            {
+              "name": "zerovec",
+              "version": "0.11.8",
+              "source": "registry+https://github.com/rust-lang/crates.io-index"
+            }
+          ]
+        },
+        {
+          "repo": "dsrp",
+          "lock": "extensions/Cargo.lock",
+          "versions": [
+            {
+              "name": "zerovec",
+              "version": "0.11.8",
+              "source": "registry+https://github.com/rust-lang/crates.io-index"
+            }
+          ]
+        },
+        {
+          "repo": "dsrp",
+          "lock": "fuzz/Cargo.lock",
+          "versions": [
+            {
+              "name": "zerovec",
+              "version": "0.11.8",
+              "source": "registry+https://github.com/rust-lang/crates.io-index"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "newCandidates": []
+}

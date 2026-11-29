@@ -1,0 +1,279 @@
+{
+  "database": "3eebb903ba6c43f60c57dc0e15fa61eef06231d1",
+  "start": 54,
+  "end": 71,
+  "records": [
+    {
+      "path": "crates/pulldown-cmark/RUSTSEC-2026-0414.md",
+      "title": "Exponential event growth with `ENABLE_WIKILINKS`",
+      "patched": [
+        ">= 0.13.5"
+      ],
+      "unaffected": [
+        "< 0.13.0"
+      ],
+      "informational": null,
+      "withdrawn": null,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "aliases": []
+    },
+    {
+      "path": "crates/pulldown-cmark/RUSTSEC-2026-0433.md",
+      "title": "Quadratic parsing of nested image wikilinks with `ENABLE_WIKILINKS`",
+      "patched": [
+        ">= 0.13.6"
+      ],
+      "unaffected": [
+        "< 0.13.0"
+      ],
+      "informational": null,
+      "withdrawn": null,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "aliases": []
+    },
+    {
+      "path": "crates/quick-xml/RUSTSEC-2026-0194.md",
+      "title": "Quadratic run time when checking a start tag for duplicate attribute names",
+      "patched": [
+        ">= 0.41.0"
+      ],
+      "unaffected": null,
+      "informational": null,
+      "withdrawn": null,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "aliases": []
+    },
+    {
+      "path": "crates/quick-xml/RUSTSEC-2026-0195.md",
+      "title": "Unbounded namespace-declaration allocation in `NsReader` enables memory-exhaustion denial of service",
+      "patched": [
+        ">= 0.41.0"
+      ],
+      "unaffected": null,
+      "informational": null,
+      "withdrawn": null,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "aliases": []
+    },
+    {
+      "path": "crates/quinn-proto/RUSTSEC-2026-0037.md",
+      "title": "Denial of service in Quinn endpoints",
+      "patched": [
+        ">= 0.11.14"
+      ],
+      "unaffected": [
+        "< 0.5.0"
+      ],
+      "informational": null,
+      "withdrawn": null,
+      "cvss": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N",
+      "aliases": [
+        "CVE-2026-31812",
+        "GHSA-6xvm-j4wr-6v98"
+      ]
+    },
+    {
+      "path": "crates/quinn-proto/RUSTSEC-2026-0185.md",
+      "title": " Remote memory exhaustion in quinn-proto from unbounded out-of-order stream reassembly",
+      "patched": [
+        ">= 0.11.15"
+      ],
+      "unaffected": null,
+      "informational": null,
+      "withdrawn": null,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "aliases": [
+        "CVE-2026-25800",
+        "GHSA-4w2j-m93h-cj5j"
+      ]
+    },
+    {
+      "path": "crates/quinn-proto/RUSTSEC-2026-0338.md",
+      "title": "Remote peer can panic quinn-proto with zero-length STREAM frames during unordered reads",
+      "patched": [
+        ">= 0.11.18"
+      ],
+      "unaffected": [
+        "< 0.7.0"
+      ],
+      "informational": null,
+      "withdrawn": null,
+      "cvss": null,
+      "aliases": [
+        "GHSA-465w-v9q3-7j98"
+      ]
+    },
+    {
+      "path": "crates/quinn-proto/RUSTSEC-2026-0339.md",
+      "title": "Unbounded growth of pending connection ID retirements in quinn-proto",
+      "patched": [
+        ">= 0.11.17"
+      ],
+      "unaffected": [
+        "< 0.6.0"
+      ],
+      "informational": null,
+      "withdrawn": null,
+      "cvss": null,
+      "aliases": [
+        "GHSA-hmxj-32vh-65vr"
+      ]
+    },
+    {
+      "path": "crates/quinn-proto/RUSTSEC-2026-0340.md",
+      "title": "Peer minimum ACK delay can panic quinn-proto when ACK_FREQUENCY transmission is enabled",
+      "patched": [
+        ">= 0.11.18"
+      ],
+      "unaffected": [
+        "< 0.11.0"
+      ],
+      "informational": null,
+      "withdrawn": null,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "aliases": [
+        "GHSA-3g6h-r5qx-f6hq"
+      ]
+    },
+    {
+      "path": "crates/quinn-proto/RUSTSEC-2026-0341.md",
+      "title": "Stream reassembly memory-exhaustion guard in quinn-proto can be bypassed",
+      "patched": [
+        ">= 0.11.17"
+      ],
+      "unaffected": [
+        "< 0.11.15"
+      ],
+      "informational": null,
+      "withdrawn": null,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "aliases": [
+        "GHSA-qfwj-vfxf-92j2"
+      ]
+    },
+    {
+      "path": "crates/quinn-proto/RUSTSEC-2026-0342.md",
+      "title": "Zero-length DATAGRAM frames bypass the receive buffer limit in quinn-proto",
+      "patched": [
+        ">= 0.11.17"
+      ],
+      "unaffected": [
+        "< 0.5.0"
+      ],
+      "informational": null,
+      "withdrawn": null,
+      "cvss": null,
+      "aliases": [
+        "GHSA-2hv7-gw8g-gpq5"
+      ]
+    },
+    {
+      "path": "crates/quinn-proto/RUSTSEC-2026-0343.md",
+      "title": "Outgoing datagram buffer accounting can panic the sender in quinn-proto",
+      "patched": [
+        ">= 0.11.18"
+      ],
+      "unaffected": [
+        "< 0.11.17"
+      ],
+      "informational": null,
+      "withdrawn": null,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "aliases": [
+        "GHSA-ppcp-v39w-8jq2"
+      ]
+    },
+    {
+      "path": "crates/quinn-proto/RUSTSEC-2026-0523.md",
+      "title": "MAX_STREAM_DATA frame can open streams beyond the stream limit",
+      "patched": [
+        ">= 0.11.19"
+      ],
+      "unaffected": [
+        "< 0.11.0"
+      ],
+      "informational": null,
+      "withdrawn": null,
+      "cvss": null,
+      "aliases": [
+        "GHSA-53rm-773f-4q8c"
+      ]
+    },
+    {
+      "path": "crates/quinn-proto/RUSTSEC-2026-0524.md",
+      "title": "Long Retry token can panic or exhaust memory in a QUIC client",
+      "patched": [
+        ">= 0.11.19"
+      ],
+      "unaffected": [
+        "< 0.11.0"
+      ],
+      "informational": null,
+      "withdrawn": null,
+      "cvss": null,
+      "aliases": [
+        "GHSA-wppq-2f6r-wfvm"
+      ]
+    },
+    {
+      "path": "crates/quinn-udp/RUSTSEC-2026-0538.md",
+      "title": "Receive loop can spin after a truncated datagram",
+      "patched": [
+        ">= 0.5.16, < 0.6.0",
+        ">= 0.6.3"
+      ],
+      "unaffected": null,
+      "informational": null,
+      "withdrawn": null,
+      "cvss": null,
+      "aliases": [
+        "GHSA-6pp4-4cxf-xf88"
+      ]
+    },
+    {
+      "path": "crates/rand/RUSTSEC-2026-0097.md",
+      "title": "Rand is unsound with a custom logger using `rand::rng()`",
+      "patched": [
+        ">= 0.10.1",
+        "< 0.10.0, >= 0.9.3",
+        "< 0.9.0, >= 0.8.6"
+      ],
+      "unaffected": [
+        "< 0.7.0"
+      ],
+      "informational": "unsound",
+      "withdrawn": null,
+      "cvss": null,
+      "aliases": [
+        "GHSA-cq8v-f236-94qc"
+      ]
+    },
+    {
+      "path": "crates/rtrb/RUSTSEC-2026-0274.md",
+      "title": "Double free / use-after-free in `ReadChunk::commit` when an element's `Drop` panics",
+      "patched": [
+        "^0.3.5",
+        ">= 0.4.0"
+      ],
+      "unaffected": null,
+      "informational": null,
+      "withdrawn": null,
+      "cvss": null,
+      "aliases": []
+    },
+    {
+      "path": "crates/ruma-identifiers-validation/RUSTSEC-2026-0588.md",
+      "title": "Validating Matrix Content URIs may panic",
+      "patched": [
+        ">= 0.13.0"
+      ],
+      "unaffected": [
+        "< 0.2.3"
+      ],
+      "informational": null,
+      "withdrawn": null,
+      "cvss": null,
+      "aliases": []
+    }
+  ]
+}

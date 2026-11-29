@@ -1,0 +1,990 @@
+[
+  {
+    "repo": "rrSacer/Serein",
+    "ref": "31953b4b073e45432353e96c224b4b5ee4264751",
+    "path": "crates/discord-voice/src/p2p_fec.rs",
+    "line_count": 490,
+    "selected_lines": [
+      [
+        1,
+        "//! Safe-Rust systematic Cauchy Reed-Solomon FEC over GF(2^8) for low-latency P2P video datagrams."
+      ],
+      [
+        2,
+        "//! Allows 0-RTT packet recovery for up to `m` lost UDP datagrams per video frame without waiting"
+      ],
+      [
+        3,
+        "//! for QUIC retransmission or stalling on Head-of-Line blocking."
+      ],
+      [
+        4,
+        "#![forbid(unsafe_code)]"
+      ],
+      [
+        5,
+        ""
+      ],
+      [
+        85,
+        "pub struct FecEncodedBlock {"
+      ],
+      [
+        94,
+        "pub fn encode_frame("
+      ],
+      [
+        283,
+        "pub struct FecAssembler {"
+      ],
+      [
+        405,
+        "fn fec_recovers_single_shard_frame_using_parity() {"
+      ],
+      [
+        429,
+        "fn fec_recovers_multiple_data_and_mixed_losses() {"
+      ],
+      [
+        465,
+        "fn fec_returns_none_when_losses_exceed_parity_budget() {"
+      ]
+    ]
+  },
+  {
+    "repo": "BRUHItsABunny/Serein",
+    "ref": "928e6e87999ad30efce1891b39eb74c54aafbb66",
+    "path": "crates/extension-host/src/network.rs",
+    "line_count": 812,
+    "selected_lines": [
+      [
+        1,
+        "//! HTTPS requests behind a plugin's `serein.https_request` import."
+      ],
+      [
+        2,
+        "//!"
+      ],
+      [
+        3,
+        "//! A plugin granted `network` may reach only the exact origins its manifest declares and the"
+      ],
+      [
+        4,
+        "//! user approved at install. For every hop the host resolves the name itself, refuses the"
+      ],
+      [
+        5,
+        "//! request when any address is private, loopback or otherwise non-public, and pins the"
+      ],
+      [
+        67,
+        "struct Request {"
+      ],
+      [
+        139,
+        "pub fn request(&mut self, request: &[u8]) -> Reply {"
+      ],
+      [
+        146,
+        "fn try_request(&mut self, request: &[u8]) -> Result<Vec<u8>, String> {"
+      ],
+      [
+        181,
+        "fn prepare(&self, request: &[u8]) -> Result<Prepared, String> {"
+      ],
+      [
+        329,
+        "fn spec_origins(&self, spec: &SecretSpec) -> Vec<Origin> {"
+      ],
+      [
+        347,
+        "fn declared(&self, url: &url::Url) -> Option<Origin> {"
+      ],
+      [
+        359,
+        "async fn resolve(&self, origin: &Origin) -> Result<Vec<SocketAddr>, String> {"
+      ],
+      [
+        514,
+        "fn session(origins: &[&str]) -> PluginNetwork {"
+      ],
+      [
+        524,
+        "fn failure(network: &mut PluginNetwork, request: serde_json::Value) -> String {"
+      ],
+      [
+        532,
+        "fn requests_are_checked_before_any_network_access() {"
+      ],
+      [
+        716,
+        "fn secrets_fill_only_declared_set_and_allowed_placeholders() {"
+      ],
+      [
+        761,
+        "fn filled_secrets_reach_their_origin_and_never_come_back() {"
+      ]
+    ]
+  },
+  {
+    "repo": "BRUHItsABunny/Serein",
+    "ref": "928e6e87999ad30efce1891b39eb74c54aafbb66",
+    "path": "crates/extension-host/src/hooks.rs",
+    "line_count": 733,
+    "selected_lines": [
+      [
+        1,
+        "//! Message hooks the user switched on per channel, the notes plugins add under messages, and"
+      ],
+      [
+        2,
+        "//! which messages of the open channel are due for a plugin's `annotate` action."
+      ],
+      [
+        3,
+        "use client_core::State;"
+      ],
+      [
+        4,
+        "use extensions::{"
+      ],
+      [
+        5,
+        "AnnotateBatch, AnnotateMessage, MAX_EVENT_CONTENT_BYTES,"
+      ],
+      [
+        72,
+        "pub fn validate(&self) -> Result<(), &'static str> {"
+      ],
+      [
+        397,
+        "fn update(&mut self, plugin: &str, name: &str, message: Id, change: impl FnOnce(&mut Note)) {"
+      ],
+      [
+        530,
+        "fn latest_messages_are_due_once_per_text_and_edits_come_back() {"
+      ]
+    ]
+  },
+  {
+    "repo": "HaraldErik/Serein-Fork",
+    "ref": "7dae4648d6edd6fd1c508a2519e946d2b0b890a4",
+    "path": "crates/extensions/src/decorations.rs",
+    "line_count": 271,
+    "selected_lines": [
+      [
+        1,
+        "//! Bounded plugin decorations for messages, users and servers (plugin API v2 core)."
+      ],
+      [
+        2,
+        "//!"
+      ],
+      [
+        3,
+        "//! The UI only reads `DecorationCache`; plugins are never called from rendering."
+      ],
+      [
+        4,
+        "use crate::Error;"
+      ],
+      [
+        5,
+        "use serde::{Deserialize, Serialize};"
+      ],
+      [
+        37,
+        "pub struct Decoration {"
+      ],
+      [
+        53,
+        "pub fn validate(&self) -> Result<(), Error> {"
+      ],
+      [
+        92,
+        "pub struct MessageDecoration {"
+      ],
+      [
+        100,
+        "pub struct DecorationCache {"
+      ],
+      [
+        108,
+        "fn cost(decoration: &Decoration, plugin: &str) -> usize {"
+      ],
+      [
+        147,
+        "pub fn get(&self, target: u64) -> impl Iterator<Item = (&str, &Decoration)> {"
+      ],
+      [
+        205,
+        "fn badge(text: &str) -> Decoration {"
+      ],
+      [
+        216,
+        "fn malformed_decorations_are_rejected() {"
+      ]
+    ]
+  },
+  {
+    "repo": "neckttiie090520/Serein-AI-Translate-Extension",
+    "ref": "971708a574e888dfbba30ec3bdebf462f2f79db1",
+    "path": "crates/ui/src/local_translate.rs",
+    "line_count": 1689,
+    "selected_lines": [
+      [
+        1,
+        "//! In-app local translation through a self-hosted, LibreTranslate-compatible"
+      ],
+      [
+        2,
+        "//! service (default `http://127.0.0.1:5050`, e.g. LTEngine). Requests run on"
+      ],
+      [
+        3,
+        "//! background threads over raw HTTP/1.1 POSTs so the UI crate gains no new"
+      ],
+      [
+        4,
+        "//! dependencies."
+      ],
+      [
+        5,
+        "//!"
+      ],
+      [
+        288,
+        "fn preferences_from(settings: &Settings) -> model::TranslatePreferences {"
+      ],
+      [
+        302,
+        "pub fn preferences(ctx: &egui::Context) -> model::TranslatePreferences {"
+      ],
+      [
+        310,
+        "pub fn apply_preferences("
+      ],
+      [
+        577,
+        "pub fn should_translate_send(ctx: &egui::Context) -> bool {"
+      ],
+      [
+        721,
+        "pub enum InlineState {"
+      ],
+      [
+        961,
+        "fn auto_requested() -> &'static Mutex<HashMap<u64, ()>> {"
+      ],
+      [
+        1080,
+        "pub fn queue_send(ctx: &egui::Context, text: &str, context: Option<Vec<String>>) -> SendOutcome {"
+      ],
+      [
+        1134,
+        "fn request_body(text: &str, target: &str) -> String {"
+      ],
+      [
+        1142,
+        "fn request_body_context(text: &str, target: &str, context: &[String]) -> String {"
+      ],
+      [
+        1166,
+        "fn translate_at(authority: &str, path: &str, body: &str) -> Result<Translation, String> {"
+      ],
+      [
+        1265,
+        "fn translate_http(authority: &str, path: &str, body: &str) -> Result<Translation, String> {"
+      ],
+      [
+        1454,
+        "fn apply_preferences_validates_stored_targets_and_depth() {"
+      ],
+      [
+        1476,
+        "fn apply_preferences_round_trips_saved_settings() {"
+      ],
+      [
+        1605,
+        "fn extension_requests_skip_non_translatable_text() {"
+      ]
+    ]
+  },
+  {
+    "repo": "neckttiie090520/Serein-AI-Translate-Extension",
+    "ref": "971708a574e888dfbba30ec3bdebf462f2f79db1",
+    "path": "extensions/plugins/local-translate/src/lib.rs",
+    "line_count": 460,
+    "selected_lines": [
+      [
+        1,
+        "//! Local Translate: translates a selected message or the composer draft"
+      ],
+      [
+        2,
+        "//! through a self-hosted LibreTranslate-compatible service (for example"
+      ],
+      [
+        3,
+        "//! LTEngine on 127.0.0.1:5050). The plugin never opens a socket itself: it"
+      ],
+      [
+        4,
+        "//! proposes the host-mediated `RequestTranslation` action, Serein performs the"
+      ],
+      [
+        5,
+        "//! local call after Apply, and the finished translation is delivered back into"
+      ],
+      [
+        329,
+        "fn request_button_proposes_host_translation_effect() {"
+      ],
+      [
+        347,
+        "fn delivered_translation_renders_result_and_copy() {"
+      ],
+      [
+        380,
+        "fn delivered_error_renders_guidance() {"
+      ],
+      [
+        403,
+        "fn stored_preference_is_used_and_invalid_falls_back() {"
+      ]
+    ]
+  },
+  {
+    "repo": "soufianj/Serein",
+    "ref": "28102de86b86468a5a508a48e276f805c6050a1b",
+    "path": "crates/discord-voice/src/screen/audio_windows.rs",
+    "line_count": 489,
+    "selected_lines": [
+      [
+        1,
+        "use crate::screen::{AudioChunk, MAX_AUDIO_SAMPLES};"
+      ],
+      [
+        2,
+        "use std::sync::{"
+      ],
+      [
+        3,
+        "Arc,"
+      ],
+      [
+        4,
+        "atomic::{AtomicBool, AtomicU64, Ordering},"
+      ],
+      [
+        5,
+        "};"
+      ],
+      [
+        132,
+        "pub(super) fn run(input: &Samples, started: SyncSender<()>) -> Result<()> {"
+      ],
+      [
+        168,
+        "fn capture(input: &Samples, started: &mut Option<SyncSender<()>>) -> Result<()> {"
+      ],
+      [
+        439,
+        "fn loopback_restarts_are_bounded_unless_capture_recovers() {"
+      ]
+    ]
+  },
+  {
+    "repo": "OJ101003/Serein",
+    "ref": "e7f7001acb2b0d6dc96995ba5d0092e6c9291810",
+    "path": "crates/platform/src/idle.rs",
+    "line_count": 367,
+    "selected_lines": [
+      [
+        1,
+        "use std::time::Duration;"
+      ],
+      [
+        2,
+        ""
+      ],
+      [
+        3,
+        "/// Time since the last keyboard/mouse input anywhere on the system, `Duration::MAX` while the"
+      ],
+      [
+        4,
+        "/// session is locked, or `None` when this desktop exposes no idle source. Blocking; call off"
+      ],
+      [
+        5,
+        "/// the UI thread and async runtime."
+      ],
+      [
+        6,
+        "pub fn system_idle() -> Option<Duration> {"
+      ],
+      [
+        114,
+        "fn input_idle() -> Option<Duration> {"
+      ],
+      [
+        139,
+        "fn input_idle() -> Option<Duration> {"
+      ],
+      [
+        151,
+        "fn input_idle() -> Option<Duration> {"
+      ],
+      [
+        197,
+        "struct State {"
+      ],
+      [
+        203,
+        "pub(super) fn idle() -> Option<Duration> {"
+      ],
+      [
+        311,
+        "fn session_bus_idle("
+      ],
+      [
+        332,
+        "fn x11_idle() -> Option<Duration> {"
+      ],
+      [
+        364,
+        "fn input_idle() -> Option<Duration> {"
+      ]
+    ]
+  },
+  {
+    "repo": "B3ni15/Serein",
+    "ref": "19d34dd52a5baecf2a04a30959ae75af3213e2a5",
+    "path": "crates/client-core/src/profile.rs",
+    "line_count": 1693,
+    "selected_lines": [
+      [
+        1,
+        "//! A single explicitly requested profile; no directory or persistent profile cache."
+      ],
+      [
+        2,
+        "use crate::{"
+      ],
+      [
+        3,
+        "Command, State,"
+      ],
+      [
+        4,
+        "auth::{AuthState, Failure},"
+      ],
+      [
+        5,
+        "preload,"
+      ],
+      [
+        78,
+        "pub(crate) fn update(&mut self, user: Id, change: impl Fn(&mut UserProfile)) {"
+      ],
+      [
+        212,
+        "pub(crate) fn apply_badge_settings("
+      ],
+      [
+        270,
+        "pub fn load_own_profile(&mut self) -> Option<Command> {"
+      ],
+      [
+        358,
+        "fn own_profile_pending(&self, user: Id, request: u64) -> bool {"
+      ],
+      [
+        365,
+        "pub(crate) fn reject_own_profile(&mut self, user: Id, request: u64) {"
+      ],
+      [
+        372,
+        "pub(crate) fn apply_own_profile("
+      ],
+      [
+        423,
+        "fn refresh_own_user(&mut self, user: &model::User) -> bool {"
+      ],
+      [
+        516,
+        "pub fn request_profile(&mut self, user: Id, guild: Option<Id>) -> Option<Command> {"
+      ],
+      [
+        519,
+        "pub fn request_profile_at("
+      ],
+      [
+        563,
+        "pub(crate) fn profile_command(&self, user: Id, guild: Option<Id>, request: u64) -> Command {"
+      ],
+      [
+        596,
+        "pub(crate) fn refresh_open_profile(&mut self, user: Id) {"
+      ],
+      [
+        618,
+        "pub(crate) fn apply_profile("
+      ],
+      [
+        737,
+        "fn expired_and_interrupted_profile_preloads_cannot_be_adopted() {"
+      ],
+      [
+        775,
+        "fn a_closed_adopted_profile_cannot_restore_invalidated_cosmetics() {"
+      ],
+      [
+        816,
+        "fn a_friendship_change_discards_an_adopted_profile_preload() {"
+      ],
+      [
+        867,
+        "fn resting_on_a_person_preloads_their_card_once_and_a_click_uses_it() {"
+      ],
+      [
+        1089,
+        "fn own_profile_requires_loaded_account_and_confirms_only_current_bounded_responses() {"
+      ],
+      [
+        1285,
+        "fn own_profile_does_not_request_mutuals() {"
+      ]
+    ]
+  },
+  {
+    "repo": "cyroz1/Serein",
+    "ref": "696c1529b65aa2f682934016ba2e137a668ddc22",
+    "path": "apps/desktop/src/game_activity.rs",
+    "line_count": 1710,
+    "selected_lines": [
+      [
+        1,
+        "//! Local Rich Presence: Discord-compatible IPC and WebSocket transports plus opt-in"
+      ],
+      [
+        2,
+        "//! detection of running games. Everything here is off until activity sharing is enabled."
+      ],
+      [
+        3,
+        "use discord_api::{"
+      ],
+      [
+        4,
+        "detectable::{Game, Index},"
+      ],
+      [
+        5,
+        "external_assets::external_image_url,"
+      ],
+      [
+        715,
+        "fn upgrade_application(request: &Handshake) -> Option<Id> {"
+      ],
+      [
+        1067,
+        "async fn ipc_handshake_rich_update_clear_ping_and_disconnect() {"
+      ],
+      [
+        1119,
+        "async fn artwork_urls_are_proxied_once_and_late_uploads_still_resolve() {"
+      ],
+      [
+        1210,
+        "async fn websocket_requires_a_discord_origin_and_publishes_activity() {"
+      ],
+      [
+        1289,
+        "async fn disconnect_during_metadata_lookup_never_queues_activity() {"
+      ],
+      [
+        1552,
+        "async fn disable_and_sender_close_cancel_the_session_and_clear_latest() {"
+      ],
+      [
+        1625,
+        "fn choice_survives_late_load_and_failed_load_never_enables_sharing() {"
+      ]
+    ]
+  },
+  {
+    "repo": "vietlubu/Serein",
+    "ref": "12f9bb046a9c44f8953f36425cd6ecc3008992ee",
+    "path": "crates/client-core/src/thread_pane.rs",
+    "line_count": 411,
+    "selected_lines": [
+      [
+        1,
+        "//! Discord-style thread peek: the newest messages of one thread shown beside its parent."
+      ],
+      [
+        2,
+        "use crate::{Command, State, auth::AuthState, auth::Failure};"
+      ],
+      [
+        3,
+        "use model::{Id, Message};"
+      ],
+      [
+        4,
+        ""
+      ],
+      [
+        5,
+        "pub const MAX_MESSAGES: usize = 50;"
+      ],
+      [
+        28,
+        "pub fn thread_pane(&self) -> Option<View<'_>> {"
+      ],
+      [
+        39,
+        "pub fn open_thread_pane(&mut self, thread: Id) -> Option<Command> {"
+      ],
+      [
+        62,
+        "pub fn close_thread_pane(&mut self) {"
+      ],
+      [
+        69,
+        "pub(crate) fn apply_thread_pane("
+      ],
+      [
+        104,
+        "pub(crate) fn observe_thread_pane_message(&mut self, message: &Message) {"
+      ],
+      [
+        114,
+        "pub(crate) fn forget_thread_pane_messages(&mut self, channel: Id, ids: &[Id]) {"
+      ],
+      [
+        159,
+        "pub(crate) fn patch_thread_pane("
+      ],
+      [
+        182,
+        "pub(crate) fn patch_loaded(&mut self, patch: model::MessagePatch) -> Result<(), &'static str> {"
+      ],
+      [
+        231,
+        "fn requested(command: Option<Command>) -> u64 {"
+      ],
+      [
+        313,
+        "fn peek_reactions_use_the_thread_and_settle_after_close() {"
+      ],
+      [
+        366,
+        "fn peek_edits_and_patches_apply_to_the_copy_without_touching_the_parent() {"
+      ]
+    ]
+  },
+  {
+    "repo": "dsahduashdui/Serein",
+    "ref": "f4523ce1801ae407665dab724c48813c0fe5ff04",
+    "path": "apps/desktop/src/watch.rs",
+    "line_count": 703,
+    "selected_lines": [
+      [
+        1,
+        "//! Desktop ownership for watching one other participant's screen share. The choice is an"
+      ],
+      [
+        2,
+        "//! explicit click; frames are decoded off the render thread and never written to disk."
+      ],
+      [
+        3,
+        "use client_core::{Command, Event, State, screen, voice};"
+      ],
+      [
+        4,
+        "use discord_voice::{Identity, Status};"
+      ],
+      [
+        5,
+        "use eframe::egui;"
+      ],
+      [
+        513,
+        "fn watch_survives_call_recovery_until_its_selection_ends() {"
+      ],
+      [
+        598,
+        "fn watch_reuses_the_frame_buffer_and_flags_only_updates() {"
+      ],
+      [
+        618,
+        "fn watch_invalid_frames_preserve_the_last_valid_picture() {"
+      ],
+      [
+        664,
+        "fn decoded_stream_pictures_wait_for_presentation_and_pressure_skips_only_decoded_frames() {"
+      ]
+    ]
+  },
+  {
+    "repo": "yPerfectBR/Serein",
+    "ref": "1a8e77b2515f1660e8151dc627b79e4c65b82193",
+    "path": "crates/net-route/src/lib.rs",
+    "line_count": 725,
+    "selected_lines": [
+      [
+        1,
+        "//! One configurable network route for every Discord transport."
+      ],
+      [
+        2,
+        "//!"
+      ],
+      [
+        3,
+        "//! `SEREIN_PROXY` (or `~/.config/serein/proxy`; an `http://` or `socks5://` URL) sends the gateway, voice signalling, REST and"
+      ],
+      [
+        4,
+        "//! CDN traffic through a proxy; unset or `direct` keeps the normal connection. The route is read"
+      ],
+      [
+        5,
+        "//! once at startup and never falls back to a direct connection: an invalid setting makes every"
+      ],
+      [
+        220,
+        "pub enum State {"
+      ],
+      [
+        450,
+        "pub fn apply(builder: reqwest::ClientBuilder) -> reqwest::ClientBuilder {"
+      ],
+      [
+        540,
+        "pub async fn probe_gateway(route: &State) -> Result<std::time::Duration, String> {"
+      ]
+    ]
+  },
+  {
+    "repo": "brambora69123/Serein",
+    "ref": "a047ce637ca06fff6a3b8135f232c5edc8bd4cf0",
+    "path": "crates/client-core/src/authorized_apps.rs",
+    "line_count": 806,
+    "selected_lines": [
+      [
+        1,
+        "//! Explicitly opened, session-only OAuth2 authorization list, detail and deauthorization."
+      ],
+      [
+        2,
+        "//! No access or refresh token is retained, and no state is shared with Connections or Spotify."
+      ],
+      [
+        3,
+        "use crate::{"
+      ],
+      [
+        4,
+        "Command, State,"
+      ],
+      [
+        5,
+        "auth::{AuthState, Failure},"
+      ],
+      [
+        66,
+        "pub fn detail_loading(&self, id: &str) -> bool {"
+      ],
+      [
+        113,
+        "pub fn request_authorized_apps(&mut self) -> Option<Command> {"
+      ],
+      [
+        142,
+        "pub(crate) fn apply_authorized_apps("
+      ],
+      [
+        201,
+        "pub fn request_authorized_app_detail(&mut self, id: &str) -> Option<Command> {"
+      ],
+      [
+        242,
+        "pub(crate) fn apply_authorized_app_detail("
+      ],
+      [
+        359,
+        "pub(crate) fn apply_authorized_app_deauthorized("
+      ],
+      [
+        577,
+        "fn empty_error_and_demo_states_keep_loading_and_explicit_failures_distinct() {"
+      ],
+      [
+        604,
+        "fn detail_updates_the_row_and_stale_results_are_ignored() {"
+      ],
+      [
+        772,
+        "fn session_interruption_invalidates_pending_list_detail_and_write() {"
+      ]
+    ]
+  },
+  {
+    "repo": "Capricornus007/Serein",
+    "ref": "21111a22c36b3d45b84289b651a0bdd854a95cb7",
+    "path": "apps/desktop/src/sign_in.rs",
+    "line_count": 1192,
+    "selected_lines": [
+      [
+        1,
+        "//! Sign-in UI and account-session lifecycle for the desktop client."
+      ],
+      [
+        2,
+        "use super::*;"
+      ],
+      [
+        3,
+        ""
+      ],
+      [
+        4,
+        "/// Sign-in header strip doubles as the window drag region, clearing the traffic lights."
+      ],
+      [
+        5,
+        "pub(super) const SIGN_IN_HEADER_HEIGHT: f32 = if cfg!(target_os = \"windows\") {"
+      ],
+      [
+        198,
+        "pub(super) fn request_session_end(&mut self, ctx: &egui::Context, intent: SessionEnd) {"
+      ],
+      [
+        478,
+        "pub(super) fn sign_in_screen(&mut self, ui: &mut egui::Ui) {"
+      ],
+      [
+        626,
+        "fn sign_in_card(&mut self, ui: &mut egui::Ui) {"
+      ],
+      [
+        710,
+        "fn sign_in_header(&self, ui: &mut egui::Ui, returning: bool) {"
+      ],
+      [
+        752,
+        "fn sign_in_accounts(&mut self, ui: &mut egui::Ui, enabled: bool) {"
+      ],
+      [
+        844,
+        "fn sign_in_consent(&mut self, ui: &mut egui::Ui) {"
+      ],
+      [
+        877,
+        "fn sign_in_status(&mut self, ui: &mut egui::Ui) {"
+      ],
+      [
+        981,
+        "fn sign_in_failure_details(&mut self, ui: &mut egui::Ui, muted: egui::Color32) {"
+      ],
+      [
+        1020,
+        "fn sign_in_preview(&mut self, ui: &mut egui::Ui) {"
+      ],
+      [
+        1086,
+        "fn sign_in_disclosures(&mut self, ui: &mut egui::Ui, ctx: &egui::Context) {"
+      ]
+    ]
+  },
+  {
+    "repo": "Its-Ora/Serein",
+    "ref": "14861b9d11d5c6d192b3dd2890224d0410e277e7",
+    "path": "crates/client-core/src/read_state.rs",
+    "line_count": 1847,
+    "selected_lines": [
+      [
+        1,
+        "use crate::{"
+      ],
+      [
+        2,
+        "State,"
+      ],
+      [
+        3,
+        "auth::{AuthState, Failure},"
+      ],
+      [
+        4,
+        "};"
+      ],
+      [
+        5,
+        "use model::{Freshness, Id, Patch};"
+      ],
+      [
+        115,
+        "pub struct ReadState {"
+      ],
+      [
+        306,
+        "pub fn live_edge_latest(&self) -> Option<Id> {"
+      ],
+      [
+        332,
+        "pub fn can_load_newer(&self) -> bool {"
+      ],
+      [
+        469,
+        "fn private_loaded_unread_count(&self, channel: Id, after: Id) -> Option<u32> {"
+      ],
+      [
+        474,
+        "fn loaded_private_unreads(&self, channel: Id, after: Option<Id>) -> u32 {"
+      ],
+      [
+        487,
+        "fn loaded_guild_mentions(&self, channel: Id, after: Id) -> Option<u32> {"
+      ],
+      [
+        680,
+        "fn apply_direct_mentions(&mut self, list: &[(Id, Id, Id)]) {"
+      ],
+      [
+        724,
+        "pub fn pending_all_ack(&self, request: u64) -> bool {"
+      ],
+      [
+        730,
+        "pub fn pending_guild_ack(&self, guild: Id, request: u64) -> bool {"
+      ],
+      [
+        781,
+        "pub fn apply_read_state(&mut self, event: Event) -> Result<(), &'static str> {"
+      ],
+      [
+        1226,
+        "fn newest_live_cursor_skips_deleted_tail_payloads_and_placeholders() {"
+      ],
+      [
+        1280,
+        "fn marking_a_dm_or_group_unread_restores_the_badge_count() {"
+      ],
+      [
+        1495,
+        "fn apply(state: &mut State, event: CoreEvent) {"
+      ],
+      [
+        1780,
+        "fn deleted_pages_and_unknown_latest_keep_a_forward_cursor_without_resurrecting_messages() {"
+      ]
+    ]
+  }
+]

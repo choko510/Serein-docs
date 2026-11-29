@@ -1,0 +1,176 @@
+{
+  "kind": "synthetic_design_test",
+  "execution": "JavaScript V8 in-memory, no client code, no benchmark timings",
+  "tests": 22,
+  "passed": 22,
+  "results": [
+    {
+      "id": "stable",
+      "input": {
+        "lo": 1,
+        "hi": 4
+      },
+      "expected": "pass",
+      "actual": "pass"
+    },
+    {
+      "id": "boundary_equal",
+      "input": {
+        "lo": 2,
+        "hi": 10
+      },
+      "expected": "pass",
+      "actual": "pass"
+    },
+    {
+      "id": "regression",
+      "input": {
+        "lo": 11,
+        "hi": 15
+      },
+      "expected": "fail",
+      "actual": "fail"
+    },
+    {
+      "id": "overlap",
+      "input": {
+        "lo": 8,
+        "hi": 12
+      },
+      "expected": "inconclusive",
+      "actual": "inconclusive"
+    },
+    {
+      "id": "noisy",
+      "input": {
+        "noise": 11
+      },
+      "expected": "inconclusive",
+      "actual": "inconclusive"
+    },
+    {
+      "id": "missing",
+      "input": {
+        "required": false
+      },
+      "expected": "inconclusive",
+      "actual": "inconclusive"
+    },
+    {
+      "id": "few_pairs",
+      "input": {
+        "pairs": 5
+      },
+      "expected": "inconclusive",
+      "actual": "inconclusive"
+    },
+    {
+      "id": "downgraded",
+      "input": {
+        "quality": false,
+        "lo": -30,
+        "hi": -20
+      },
+      "expected": "fail",
+      "actual": "fail"
+    },
+    {
+      "id": "crash_even_missing",
+      "input": {
+        "crash": true,
+        "required": false
+      },
+      "expected": "fail",
+      "actual": "fail"
+    },
+    {
+      "id": "bad_provenance",
+      "input": {
+        "trust": false
+      },
+      "expected": "fail",
+      "actual": "fail"
+    },
+    {
+      "id": "waived",
+      "input": {
+        "lo": 11,
+        "hi": 15,
+        "exception": true
+      },
+      "expected": "waived_regression",
+      "actual": "waived_regression"
+    },
+    {
+      "id": "quality_not_waivable",
+      "input": {
+        "quality": false,
+        "exception": true
+      },
+      "expected": "fail",
+      "actual": "fail"
+    },
+    {
+      "id": "near_zero_absolute",
+      "input": {
+        "base": 0,
+        "abs": 0.2,
+        "noise": 0.01,
+        "lo": 0.21,
+        "hi": 0.3
+      },
+      "expected": "fail",
+      "actual": "fail"
+    },
+    {
+      "id": "tree_peak",
+      "expected": 120,
+      "actual": 120
+    },
+    {
+      "id": "separate_peaks_invalid",
+      "expected": 180,
+      "actual": 180
+    },
+    {
+      "id": "aggregate_cpu_loss",
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "id": "known_survivor_cpu",
+      "expected": 3,
+      "actual": 3
+    },
+    {
+      "id": "cpu_denominator",
+      "expected": 0.36,
+      "actual": 0.36
+    },
+    {
+      "id": "1080p_six_buffers",
+      "expected": 34214400,
+      "actual": 34214400
+    },
+    {
+      "id": "4k_six_buffers",
+      "expected": 136857600,
+      "actual": 136857600
+    },
+    {
+      "id": "historical_before_median",
+      "expected": 120.4789,
+      "actual": 120.4789
+    },
+    {
+      "id": "historical_after_median",
+      "expected": 121.5871,
+      "actual": 121.5871
+    }
+  ],
+  "limitations": [
+    "gate example consumes precomputed CI, not bootstrap implementation",
+    "not formal JSON Schema validation",
+    "not production evaluator or OS measurements"
+  ]
+}

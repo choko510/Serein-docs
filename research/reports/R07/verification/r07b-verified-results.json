@@ -1,0 +1,3104 @@
+{
+  "scope": "structured gate records extracted from actual successful Actions job logs; raw commands.log and results.json in digest-verified artifacts; expected failure gates PASS only when diagnostic and exit match",
+  "jobs": [
+    {
+      "run_id": 46168829104,
+      "job_id": 141052365733,
+      "artifact_id": 15272911026,
+      "artifact_sha256": "edaf0ea2be8459339c434afa637b95a295e9c0daa94c7d97f2d332b88ebf1ed2",
+      "artifact_digest_verified_after_download": true,
+      "job": "ubuntu-latest",
+      "workflow_sha": "4d5c848ce24b9f40cd1bc3be9930480ca3408ae0",
+      "conclusion": "success",
+      "records": [
+        {
+          "gate": "clone",
+          "status": "PASS",
+          "head": "6d1fa13f776545492a0250ca3973c54890d8a286",
+          "shallow": "false",
+          "git": "git version 2.56.1"
+        },
+        {
+          "gate": "historical-harness",
+          "status": "PASS",
+          "source_sha": "882a2531caed49b66347f5961451860009eedbc2",
+          "source_sha256": "9a68a3da538a49e408b149ddd3a1a6b24ab288ad363d0245073cbad0ea49ec0c"
+        },
+        {
+          "gate": "replay",
+          "base": "16b235feb309d6cf6071d19dfd939ea9af18b73f",
+          "target": "e5fe9f0b58a53237a338aca36351d6325420199e",
+          "patch": "A",
+          "source": "bdde52c77f6573745d20d12d940cd92afe4c9ca8",
+          "applied": "98ac0d0137808ed44afb2c70b5e3327d29e7bdd4",
+          "status": "PASS",
+          "elapsed_s": 0.1141,
+          "conflicts": 0,
+          "repair_minutes": 0
+        },
+        {
+          "gate": "replay",
+          "base": "16b235feb309d6cf6071d19dfd939ea9af18b73f",
+          "target": "e5fe9f0b58a53237a338aca36351d6325420199e",
+          "patch": "B",
+          "source": "ef0b516ac07a8e723f2b8e102e38f7d514a6755d",
+          "applied": "29807cf19fb714e134dec82b387b6edf573719ee",
+          "status": "PASS",
+          "elapsed_s": 0.114,
+          "conflicts": 0,
+          "repair_minutes": 0
+        },
+        {
+          "gate": "replay",
+          "base": "16b235feb309d6cf6071d19dfd939ea9af18b73f",
+          "target": "e5fe9f0b58a53237a338aca36351d6325420199e",
+          "patch": "C",
+          "source": "80cbc9eb7d79969325931aa601b2746c32a24088",
+          "applied": "19c900bcb25927650f083b4634ff5e481984eba1",
+          "status": "PASS",
+          "elapsed_s": 0.114,
+          "conflicts": 0,
+          "repair_minutes": 0
+        },
+        {
+          "gate": "candidate",
+          "status": "PASS",
+          "base": "e5fe9f0b58a53237a338aca36351d6325420199e",
+          "head": "19c900bcb25927650f083b4634ff5e481984eba1",
+          "tree": "14112a10b59d614f6c28ed9558f5bab03c6415d1",
+          "files": [
+            "crates/diagnostics/Cargo.toml",
+            "crates/diagnostics/src/lib.rs",
+            "crates/session-cache/Cargo.toml",
+            "crates/session-cache/src/lib.rs",
+            "r07-probes/author.rs"
+          ]
+        },
+        {
+          "gate": "replay",
+          "base": "e5fe9f0b58a53237a338aca36351d6325420199e",
+          "target": "6d1fa13f776545492a0250ca3973c54890d8a286",
+          "patch": "A",
+          "source": "98ac0d0137808ed44afb2c70b5e3327d29e7bdd4",
+          "applied": "03c08bcd775d0265a8511234032eb4fe5b5cd8aa",
+          "status": "PASS",
+          "elapsed_s": 0.1165,
+          "conflicts": 0,
+          "repair_minutes": 0
+        },
+        {
+          "gate": "replay",
+          "base": "e5fe9f0b58a53237a338aca36351d6325420199e",
+          "target": "6d1fa13f776545492a0250ca3973c54890d8a286",
+          "patch": "B",
+          "source": "29807cf19fb714e134dec82b387b6edf573719ee",
+          "applied": "1c1a858a07d97300434529e903c01636a1e87233",
+          "status": "PASS",
+          "elapsed_s": 0.0157,
+          "conflicts": 0,
+          "repair_minutes": 0
+        },
+        {
+          "gate": "replay",
+          "base": "e5fe9f0b58a53237a338aca36351d6325420199e",
+          "target": "6d1fa13f776545492a0250ca3973c54890d8a286",
+          "patch": "C",
+          "source": "19c900bcb25927650f083b4634ff5e481984eba1",
+          "applied": "b51b3d5352de35deb5f95e115397e9100e4dcfd5",
+          "status": "PASS",
+          "elapsed_s": 0.0157,
+          "conflicts": 0,
+          "repair_minutes": 0
+        },
+        {
+          "gate": "candidate",
+          "status": "PASS",
+          "base": "6d1fa13f776545492a0250ca3973c54890d8a286",
+          "head": "b51b3d5352de35deb5f95e115397e9100e4dcfd5",
+          "tree": "c078c04877a28910d77b25712066f34e8e5be38c",
+          "files": [
+            "crates/diagnostics/Cargo.toml",
+            "crates/diagnostics/src/lib.rs",
+            "crates/session-cache/Cargo.toml",
+            "crates/session-cache/src/lib.rs",
+            "r07-probes/author.rs"
+          ]
+        },
+        {
+          "gate": "historical-backtrace-A",
+          "status": "PASS",
+          "command": [
+            "cargo",
+            "test",
+            "--locked",
+            "-p",
+            "session-cache",
+            "--features",
+            "r07-low-cache",
+            "tests::deleted_rows_keep_payloads_reject_late_content_and_hide_from_get",
+            "--",
+            "--exact"
+          ],
+          "expected_exit": 101,
+          "actual_exit": 101,
+          "markers": [
+            "test tests::deleted_rows_keep_payloads_reject_late_content_and_hide_from_get ... FAILED",
+            "left: 449",
+            "right: 498",
+            "stack backtrace:",
+            "tests::deleted_rows_keep_payloads_reject_late_content_and_hide_from_get"
+          ],
+          "commit": "19c900bcb25927650f083b4634ff5e481984eba1",
+          "elapsed_s": 42.279
+        },
+        {
+          "gate": "historical-backtrace-H",
+          "status": "PASS",
+          "command": [
+            "cargo",
+            "test",
+            "--locked",
+            "-p",
+            "session-cache",
+            "--features",
+            "r07-low-cache",
+            "tests::deleted_rows_keep_payloads_reject_late_content_and_hide_from_get",
+            "--",
+            "--exact"
+          ],
+          "expected_exit": 101,
+          "actual_exit": 101,
+          "markers": [
+            "test tests::deleted_rows_keep_payloads_reject_late_content_and_hide_from_get ... FAILED",
+            "left: 449",
+            "right: 498",
+            "stack backtrace:",
+            "tests::deleted_rows_keep_payloads_reject_late_content_and_hide_from_get"
+          ],
+          "commit": "b51b3d5352de35deb5f95e115397e9100e4dcfd5",
+          "elapsed_s": 3.293
+        },
+        {
+          "gate": "replay",
+          "base": "16b235feb309d6cf6071d19dfd939ea9af18b73f",
+          "target": "e5fe9f0b58a53237a338aca36351d6325420199e",
+          "patch": "A",
+          "source": "d5360cba52159e927aa0d5940527b776c8a217e5",
+          "applied": "8f22113b28238eba3eb15b783fc7769a91a88b37",
+          "status": "PASS",
+          "elapsed_s": 0.114,
+          "conflicts": 0,
+          "repair_minutes": 0
+        },
+        {
+          "gate": "replay",
+          "base": "16b235feb309d6cf6071d19dfd939ea9af18b73f",
+          "target": "e5fe9f0b58a53237a338aca36351d6325420199e",
+          "patch": "B",
+          "source": "b686a4a86b104ce8fdbd1d3f545edafc130f1d70",
+          "applied": "ff06ce5bc5e6d1411f3e0470d66c2e321b81ae2b",
+          "status": "PASS",
+          "elapsed_s": 0.1139,
+          "conflicts": 0,
+          "repair_minutes": 0
+        },
+        {
+          "gate": "replay",
+          "base": "16b235feb309d6cf6071d19dfd939ea9af18b73f",
+          "target": "e5fe9f0b58a53237a338aca36351d6325420199e",
+          "patch": "C",
+          "source": "a6b80c4f4b856083bbfe9a8578635a610b4aceed",
+          "applied": "46209a5cb6495e869f5a251ba7974aa64b3b1cc9",
+          "status": "PASS",
+          "elapsed_s": 0.1139,
+          "conflicts": 0,
+          "repair_minutes": 0
+        },
+        {
+          "gate": "candidate",
+          "status": "PASS",
+          "base": "e5fe9f0b58a53237a338aca36351d6325420199e",
+          "head": "46209a5cb6495e869f5a251ba7974aa64b3b1cc9",
+          "tree": "e2f4189bfde6615d0701840746ef0e6db2f656bb",
+          "files": [
+            "crates/diagnostics/Cargo.toml",
+            "crates/diagnostics/src/lib.rs",
+            "crates/session-cache/Cargo.toml",
+            "crates/session-cache/src/lib.rs",
+            "r07-probes/author.rs",
+            "tools/replay-bench/src/main.rs",
+            "tools/replay-bench/src/soak.rs"
+          ]
+        },
+        {
+          "gate": "replay",
+          "base": "e5fe9f0b58a53237a338aca36351d6325420199e",
+          "target": "6d1fa13f776545492a0250ca3973c54890d8a286",
+          "patch": "A",
+          "source": "8f22113b28238eba3eb15b783fc7769a91a88b37",
+          "applied": "b8e40e7b743b7decc2b4e5be688623802aa74943",
+          "status": "PASS",
+          "elapsed_s": 0.114,
+          "conflicts": 0,
+          "repair_minutes": 0
+        },
+        {
+          "gate": "replay",
+          "base": "e5fe9f0b58a53237a338aca36351d6325420199e",
+          "target": "6d1fa13f776545492a0250ca3973c54890d8a286",
+          "patch": "B",
+          "source": "ff06ce5bc5e6d1411f3e0470d66c2e321b81ae2b",
+          "applied": "c4e477bd474d054877df648584392958a69e8af5",
+          "status": "PASS",
+          "elapsed_s": 0.114,
+          "conflicts": 0,
+          "repair_minutes": 0
+        },
+        {
+          "gate": "replay",
+          "base": "e5fe9f0b58a53237a338aca36351d6325420199e",
+          "target": "6d1fa13f776545492a0250ca3973c54890d8a286",
+          "patch": "C",
+          "source": "46209a5cb6495e869f5a251ba7974aa64b3b1cc9",
+          "applied": "1779a1ba91afd0fe9ec68760aa710721a6cf90a9",
+          "status": "PASS",
+          "elapsed_s": 0.0157,
+          "conflicts": 0,
+          "repair_minutes": 0
+        },
+        {
+          "gate": "candidate",
+          "status": "PASS",
+          "base": "6d1fa13f776545492a0250ca3973c54890d8a286",
+          "head": "1779a1ba91afd0fe9ec68760aa710721a6cf90a9",
+          "tree": "6c4fdf1c414d91b87b3227ac98188bafa5836455",
+          "files": [
+            "crates/diagnostics/Cargo.toml",
+            "crates/diagnostics/src/lib.rs",
+            "crates/session-cache/Cargo.toml",
+            "crates/session-cache/src/lib.rs",
+            "r07-probes/author.rs",
+            "tools/replay-bench/src/main.rs",
+            "tools/replay-bench/src/soak.rs"
+          ]
+        },
+        {
+          "gate": "focused-baseline-A",
+          "status": "PASS",
+          "command": [
+            "cargo",
+            "test",
+            "--locked",
+            "-p",
+            "session-cache"
+          ],
+          "expected_exit": 0,
+          "actual_exit": 0,
+          "markers": [
+            "test result: ok"
+          ],
+          "commit": "e5fe9f0b58a53237a338aca36351d6325420199e",
+          "elapsed_s": 3.44
+        },
+        {
+          "gate": "focused-off-A",
+          "status": "PASS",
+          "command": [
+            "cargo",
+            "test",
+            "--locked",
+            "-p",
+            "session-cache"
+          ],
+          "expected_exit": 0,
+          "actual_exit": 0,
+          "markers": [
+            "test tests::deleted_rows_keep_payloads_reject_late_content_and_hide_from_get ... ok",
+            "test result: ok"
+          ],
+          "commit": "46209a5cb6495e869f5a251ba7974aa64b3b1cc9",
+          "elapsed_s": 0.894
+        },
+        {
+          "gate": "focused-on-A",
+          "status": "PASS",
+          "command": [
+            "cargo",
+            "test",
+            "--locked",
+            "-p",
+            "session-cache",
+            "--features",
+            "r07-low-cache"
+          ],
+          "expected_exit": 0,
+          "actual_exit": 0,
+          "markers": [
+            "test tests::deleted_rows_keep_payloads_reject_late_content_and_hide_from_get ... ok",
+            "test r07_cache_limit_contract ... ok",
+            "test result: ok"
+          ],
+          "commit": "46209a5cb6495e869f5a251ba7974aa64b3b1cc9",
+          "elapsed_s": 0.873
+        },
+        {
+          "gate": "focused-baseline-H",
+          "status": "PASS",
+          "command": [
+            "cargo",
+            "test",
+            "--locked",
+            "-p",
+            "session-cache"
+          ],
+          "expected_exit": 0,
+          "actual_exit": 0,
+          "markers": [
+            "test result: ok"
+          ],
+          "commit": "6d1fa13f776545492a0250ca3973c54890d8a286",
+          "elapsed_s": 3.508
+        },
+        {
+          "gate": "focused-off-H",
+          "status": "PASS",
+          "command": [
+            "cargo",
+            "test",
+            "--locked",
+            "-p",
+            "session-cache"
+          ],
+          "expected_exit": 0,
+          "actual_exit": 0,
+          "markers": [
+            "test tests::deleted_rows_keep_payloads_reject_late_content_and_hide_from_get ... ok",
+            "test result: ok"
+          ],
+          "commit": "1779a1ba91afd0fe9ec68760aa710721a6cf90a9",
+          "elapsed_s": 0.928
+        },
+        {
+          "gate": "focused-on-H",
+          "status": "PASS",
+          "command": [
+            "cargo",
+            "test",
+            "--locked",
+            "-p",
+            "session-cache",
+            "--features",
+            "r07-low-cache"
+          ],
+          "expected_exit": 0,
+          "actual_exit": 0,
+          "markers": [
+            "test tests::deleted_rows_keep_payloads_reject_late_content_and_hide_from_get ... ok",
+            "test r07_cache_limit_contract ... ok",
+            "test result: ok"
+          ],
+          "commit": "1779a1ba91afd0fe9ec68760aa710721a6cf90a9",
+          "elapsed_s": 0.894
+        },
+        {
+          "gate": "negative-deletion-visibility",
+          "status": "PASS",
+          "command": [
+            "cargo",
+            "test",
+            "--locked",
+            "-p",
+            "session-cache",
+            "--features",
+            "r07-low-cache",
+            "tests::deleted_rows_keep_payloads_reject_late_content_and_hide_from_get",
+            "--",
+            "--exact"
+          ],
+          "expected_exit": 101,
+          "actual_exit": 101,
+          "markers": [
+            "test tests::deleted_rows_keep_payloads_reject_late_content_and_hide_from_get ... FAILED",
+            "assertion failed: timeline.get(Id(10)).is_none()",
+            "stack backtrace:"
+          ],
+          "commit": "969c5a6596d3c6e48c91256bd735113cc7902d0d",
+          "elapsed_s": 0.824
+        },
+        {
+          "gate": "negative-deletion-provenance",
+          "mutation": "969c5a6596d3c6e48c91256bd735113cc7902d0d",
+          "restored": "1779a1ba91afd0fe9ec68760aa710721a6cf90a9",
+          "status": "PASS"
+        },
+        {
+          "gate": "real-api-positive-lock",
+          "status": "PASS",
+          "command": [
+            "cargo",
+            "generate-lockfile",
+            "--offline"
+          ],
+          "expected_exit": 0,
+          "actual_exit": 0,
+          "markers": [],
+          "commit": "8f6fac5eed193a7fe5a82ce0bff6231ec76e37c0",
+          "elapsed_s": 0.06
+        },
+        {
+          "gate": "real-api-positive-test",
+          "status": "PASS",
+          "command": [
+            "cargo",
+            "test",
+            "--offline",
+            "--locked"
+          ],
+          "expected_exit": 0,
+          "actual_exit": 0,
+          "markers": [
+            "test contract ... ok"
+          ],
+          "commit": "8f6fac5eed193a7fe5a82ce0bff6231ec76e37c0",
+          "elapsed_s": 0.172
+        },
+        {
+          "gate": "real-api-negative-lock",
+          "status": "PASS",
+          "command": [
+            "cargo",
+            "generate-lockfile",
+            "--offline"
+          ],
+          "expected_exit": 0,
+          "actual_exit": 0,
+          "markers": [],
+          "commit": "ae03b072bbf34d5ee63b9f90bd78a12daabb9ca9",
+          "elapsed_s": 0.041
+        },
+        {
+          "gate": "real-api-semantic-negative",
+          "status": "PASS",
+          "command": [
+            "cargo",
+            "test",
+            "--offline",
+            "--locked"
+          ],
+          "expected_exit": 101,
+          "actual_exit": 101,
+          "markers": [
+            "error[E0308]",
+            "mismatched types",
+            "expected `u64`"
+          ],
+          "commit": "ae03b072bbf34d5ee63b9f90bd78a12daabb9ca9",
+          "elapsed_s": 0.105
+        },
+        {
+          "gate": "real-api-semantic-provenance",
+          "status": "PASS",
+          "base": "46951745d177cda633e9938dc1ae2588b8a33f42",
+          "patch": "8f6fac5eed193a7fe5a82ce0bff6231ec76e37c0",
+          "upstream_mutation": "b1ebfb4319324d94ce8e050ca9ba833d0177ab54",
+          "replayed": "ae03b072bbf34d5ee63b9f90bd78a12daabb9ca9",
+          "conflicts": 0,
+          "lock_before_sha256": "bc622114712a9f51f16f6274e697d1148f2c9d4927b553f7bfe2bcd669cf4696",
+          "lock_after_sha256": "bc622114712a9f51f16f6274e697d1148f2c9d4927b553f7bfe2bcd669cf4696"
+        },
+        {
+          "gate": "real-dependency-positive-lock",
+          "status": "PASS",
+          "command": [
+            "cargo",
+            "generate-lockfile",
+            "--offline"
+          ],
+          "expected_exit": 0,
+          "actual_exit": 0,
+          "markers": [],
+          "commit": "5eb387a8e11d077b1b75b83391cb33927ce4e892",
+          "elapsed_s": 0.062
+        },
+        {
+          "gate": "real-dependency-positive-test",
+          "status": "PASS",
+          "command": [
+            "cargo",
+            "test",
+            "--offline",
+            "--locked"
+          ],
+          "expected_exit": 0,
+          "actual_exit": 0,
+          "markers": [
+            "test contract ... ok"
+          ],
+          "commit": "5eb387a8e11d077b1b75b83391cb33927ce4e892",
+          "elapsed_s": 0.177
+        },
+        {
+          "gate": "real-dependency-negative-lock",
+          "status": "PASS",
+          "command": [
+            "cargo",
+            "generate-lockfile",
+            "--offline"
+          ],
+          "expected_exit": 0,
+          "actual_exit": 0,
+          "markers": [],
+          "commit": "e3fb33eacdd3f50826a76f7bb77128942750126f",
+          "elapsed_s": 0.042
+        },
+        {
+          "gate": "real-dependency-semantic-negative",
+          "status": "PASS",
+          "command": [
+            "cargo",
+            "test",
+            "--offline",
+            "--locked"
+          ],
+          "expected_exit": 101,
+          "actual_exit": 101,
+          "markers": [
+            "test contract ... FAILED",
+            "left: 8",
+            "right: 7",
+            "stack backtrace:"
+          ],
+          "commit": "e3fb33eacdd3f50826a76f7bb77128942750126f",
+          "elapsed_s": 0.145
+        },
+        {
+          "gate": "real-dependency-semantic-provenance",
+          "status": "PASS",
+          "base": "3026431fc1c219a30680334526cc6c3beebdb096",
+          "patch": "5eb387a8e11d077b1b75b83391cb33927ce4e892",
+          "upstream_mutation": "495a7d0faece5a42a532c478c2f61dbde975ce6a",
+          "replayed": "e3fb33eacdd3f50826a76f7bb77128942750126f",
+          "conflicts": 0,
+          "lock_before_sha256": "bc622114712a9f51f16f6274e697d1148f2c9d4927b553f7bfe2bcd669cf4696",
+          "lock_after_sha256": "5254e33a98dd9e513db52c1b23108af54f57b2f8424785ce38c14d2cb1bbb2ff"
+        },
+        {
+          "gate": "focused-execution",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "run_id": 46168829104,
+      "job_id": 141052365949,
+      "artifact_id": 15272543543,
+      "artifact_sha256": "2a8c98e1e365fc25e475ae60d031822443bd5a91482ae8b8d78682d93cf367b1",
+      "artifact_digest_verified_after_download": true,
+      "job": "macos-latest",
+      "workflow_sha": "4d5c848ce24b9f40cd1bc3be9930480ca3408ae0",
+      "conclusion": "success",
+      "records": [
+        {
+          "gate": "clone",
+          "status": "PASS",
+          "head": "6d1fa13f776545492a0250ca3973c54890d8a286",
+          "shallow": "false",
+          "git": "git version 2.56.1"
+        },
+        {
+          "gate": "historical-harness",
+          "status": "PASS",
+          "source_sha": "882a2531caed49b66347f5961451860009eedbc2",
+          "source_sha256": "9a68a3da538a49e408b149ddd3a1a6b24ab288ad363d0245073cbad0ea49ec0c"
+        },
+        {
+          "gate": "replay",
+          "base": "16b235feb309d6cf6071d19dfd939ea9af18b73f",
+          "target": "e5fe9f0b58a53237a338aca36351d6325420199e",
+          "patch": "A",
+          "source": "ae21ea07b4bee95dff2c61e2a3213e2ae04080b6",
+          "applied": "b153062af6f31e609d82d3a47c9994fdf411446a",
+          "status": "PASS",
+          "elapsed_s": 0.0737,
+          "conflicts": 0,
+          "repair_minutes": 0
+        },
+        {
+          "gate": "replay",
+          "base": "16b235feb309d6cf6071d19dfd939ea9af18b73f",
+          "target": "e5fe9f0b58a53237a338aca36351d6325420199e",
+          "patch": "B",
+          "source": "3dad7adb8f29c27d52cdc2e675f0e359b1248c3c",
+          "applied": "17f24c013beaec6e0bfef1d938a93f00b05c08c1",
+          "status": "PASS",
+          "elapsed_s": 0.0733,
+          "conflicts": 0,
+          "repair_minutes": 0
+        },
+        {
+          "gate": "replay",
+          "base": "16b235feb309d6cf6071d19dfd939ea9af18b73f",
+          "target": "e5fe9f0b58a53237a338aca36351d6325420199e",
+          "patch": "C",
+          "source": "4f1f49325d80e10c06db31873a1dcc2458e708a0",
+          "applied": "5f9b4d84054242dea72ae0e567b150c118d3071a",
+          "status": "PASS",
+          "elapsed_s": 0.0787,
+          "conflicts": 0,
+          "repair_minutes": 0
+        },
+        {
+          "gate": "candidate",
+          "status": "PASS",
+          "base": "e5fe9f0b58a53237a338aca36351d6325420199e",
+          "head": "5f9b4d84054242dea72ae0e567b150c118d3071a",
+          "tree": "14112a10b59d614f6c28ed9558f5bab03c6415d1",
+          "files": [
+            "crates/diagnostics/Cargo.toml",
+            "crates/diagnostics/src/lib.rs",
+            "crates/session-cache/Cargo.toml",
+            "crates/session-cache/src/lib.rs",
+            "r07-probes/author.rs"
+          ]
+        },
+        {
+          "gate": "replay",
+          "base": "e5fe9f0b58a53237a338aca36351d6325420199e",
+          "target": "6d1fa13f776545492a0250ca3973c54890d8a286",
+          "patch": "A",
+          "source": "b153062af6f31e609d82d3a47c9994fdf411446a",
+          "applied": "aaeb5c041c688a4040dc62a1861d2d3a111477c7",
+          "status": "PASS",
+          "elapsed_s": 0.1079,
+          "conflicts": 0,
+          "repair_minutes": 0
+        },
+        {
+          "gate": "replay",
+          "base": "e5fe9f0b58a53237a338aca36351d6325420199e",
+          "target": "6d1fa13f776545492a0250ca3973c54890d8a286",
+          "patch": "B",
+          "source": "17f24c013beaec6e0bfef1d938a93f00b05c08c1",
+          "applied": "ac8cd8891fb4e4bd8d50a53b1edf32d17bde4be8",
+          "status": "PASS",
+          "elapsed_s": 0.0292,
+          "conflicts": 0,
+          "repair_minutes": 0
+        },
+        {
+          "gate": "replay",
+          "base": "e5fe9f0b58a53237a338aca36351d6325420199e",
+          "target": "6d1fa13f776545492a0250ca3973c54890d8a286",
+          "patch": "C",
+          "source": "5f9b4d84054242dea72ae0e567b150c118d3071a",
+          "applied": "e39cbb5760e6b61a42c3fb393d217f4b4fc81fb7",
+          "status": "PASS",
+          "elapsed_s": 0.0262,
+          "conflicts": 0,
+          "repair_minutes": 0
+        },
+        {
+          "gate": "candidate",
+          "status": "PASS",
+          "base": "6d1fa13f776545492a0250ca3973c54890d8a286",
+          "head": "e39cbb5760e6b61a42c3fb393d217f4b4fc81fb7",
+          "tree": "c078c04877a28910d77b25712066f34e8e5be38c",
+          "files": [
+            "crates/diagnostics/Cargo.toml",
+            "crates/diagnostics/src/lib.rs",
+            "crates/session-cache/Cargo.toml",
+            "crates/session-cache/src/lib.rs",
+            "r07-probes/author.rs"
+          ]
+        },
+        {
+          "gate": "historical-backtrace-A",
+          "status": "PASS",
+          "command": [
+            "cargo",
+            "test",
+            "--locked",
+            "-p",
+            "session-cache",
+            "--features",
+            "r07-low-cache",
+            "tests::deleted_rows_keep_payloads_reject_late_content_and_hide_from_get",
+            "--",
+            "--exact"
+          ],
+          "expected_exit": 101,
+          "actual_exit": 101,
+          "markers": [
+            "test tests::deleted_rows_keep_payloads_reject_late_content_and_hide_from_get ... FAILED",
+            "left: 449",
+            "right: 498",
+            "stack backtrace:",
+            "tests::deleted_rows_keep_payloads_reject_late_content_and_hide_from_get"
+          ],
+          "commit": "5f9b4d84054242dea72ae0e567b150c118d3071a",
+          "elapsed_s": 69.076
+        },
+        {
+          "gate": "historical-backtrace-H",
+          "status": "PASS",
+          "command": [
+            "cargo",
+            "test",
+            "--locked",
+            "-p",
+            "session-cache",
+            "--features",
+            "r07-low-cache",
+            "tests::deleted_rows_keep_payloads_reject_late_content_and_hide_from_get",
+            "--",
+            "--exact"
+          ],
+          "expected_exit": 101,
+          "actual_exit": 101,
+          "markers": [
+            "test tests::deleted_rows_keep_payloads_reject_late_content_and_hide_from_get ... FAILED",
+            "left: 449",
+            "right: 498",
+            "stack backtrace:",
+            "tests::deleted_rows_keep_payloads_reject_late_content_and_hide_from_get"
+          ],
+          "commit": "e39cbb5760e6b61a42c3fb393d217f4b4fc81fb7",
+          "elapsed_s": 4.537
+        },
+        {
+          "gate": "replay",
+          "base": "16b235feb309d6cf6071d19dfd939ea9af18b73f",
+          "target": "e5fe9f0b58a53237a338aca36351d6325420199e",
+          "patch": "A",
+          "source": "ba2a4afae9c2b67998d028f3ee146d697704f342",
+          "applied": "3e3562d996711d89349a5476d2baeda86a062c8a",
+          "status": "PASS",
+          "elapsed_s": 0.0873,
+          "conflicts": 0,
+          "repair_minutes": 0
+        },
+        {
+          "gate": "replay",
+          "base": "16b235feb309d6cf6071d19dfd939ea9af18b73f",
+          "target": "e5fe9f0b58a53237a338aca36351d6325420199e",
+          "patch": "B",
+          "source": "0fa582a0a03006471da7458eefe2d565e3faf730",
+          "applied": "e23197d26b1646364ec40cd6bd494f8834c50828",
+          "status": "PASS",
+          "elapsed_s": 0.0867,
+          "conflicts": 0,
+          "repair_minutes": 0
+        },
+        {
+          "gate": "replay",
+          "base": "16b235feb309d6cf6071d19dfd939ea9af18b73f",
+          "target": "e5fe9f0b58a53237a338aca36351d6325420199e",
+          "patch": "C",
+          "source": "c1337e3def3ca5e80b530d745c65cb384ee8dadc",
+          "applied": "634490ed1d063e9c2d96af3c75594bca2b8400b3",
+          "status": "PASS",
+          "elapsed_s": 0.0216,
+          "conflicts": 0,
+          "repair_minutes": 0
+        },
+        {
+          "gate": "candidate",
+          "status": "PASS",
+          "base": "e5fe9f0b58a53237a338aca36351d6325420199e",
+          "head": "634490ed1d063e9c2d96af3c75594bca2b8400b3",
+          "tree": "e2f4189bfde6615d0701840746ef0e6db2f656bb",
+          "files": [
+            "crates/diagnostics/Cargo.toml",
+            "crates/diagnostics/src/lib.rs",
+            "crates/session-cache/Cargo.toml",
+            "crates/session-cache/src/lib.rs",
+            "r07-probes/author.rs",
+            "tools/replay-bench/src/main.rs",
+            "tools/replay-bench/src/soak.rs"
+          ]
+        },
+        {
+          "gate": "replay",
+          "base": "e5fe9f0b58a53237a338aca36351d6325420199e",
+          "target": "6d1fa13f776545492a0250ca3973c54890d8a286",
+          "patch": "A",
+          "source": "3e3562d996711d89349a5476d2baeda86a062c8a",
+          "applied": "b1da2576b7b933d36910c18463844e51472285b7",
+          "status": "PASS",
+          "elapsed_s": 0.0954,
+          "conflicts": 0,
+          "repair_minutes": 0
+        },
+        {
+          "gate": "replay",
+          "base": "e5fe9f0b58a53237a338aca36351d6325420199e",
+          "target": "6d1fa13f776545492a0250ca3973c54890d8a286",
+          "patch": "B",
+          "source": "e23197d26b1646364ec40cd6bd494f8834c50828",
+          "applied": "3e0f13fa50ebee718a1f9abaebd960098604b100",
+          "status": "PASS",
+          "elapsed_s": 0.104,
+          "conflicts": 0,
+          "repair_minutes": 0
+        },
+        {
+          "gate": "replay",
+          "base": "e5fe9f0b58a53237a338aca36351d6325420199e",
+          "target": "6d1fa13f776545492a0250ca3973c54890d8a286",
+          "patch": "C",
+          "source": "634490ed1d063e9c2d96af3c75594bca2b8400b3",
+          "applied": "08eb686dc0f7aae0cba5e26e146385ca07db8458",
+          "status": "PASS",
+          "elapsed_s": 0.0871,
+          "conflicts": 0,
+          "repair_minutes": 0
+        },
+        {
+          "gate": "candidate",
+          "status": "PASS",
+          "base": "6d1fa13f776545492a0250ca3973c54890d8a286",
+          "head": "08eb686dc0f7aae0cba5e26e146385ca07db8458",
+          "tree": "6c4fdf1c414d91b87b3227ac98188bafa5836455",
+          "files": [
+            "crates/diagnostics/Cargo.toml",
+            "crates/diagnostics/src/lib.rs",
+            "crates/session-cache/Cargo.toml",
+            "crates/session-cache/src/lib.rs",
+            "r07-probes/author.rs",
+            "tools/replay-bench/src/main.rs",
+            "tools/replay-bench/src/soak.rs"
+          ]
+        },
+        {
+          "gate": "focused-baseline-A",
+          "status": "PASS",
+          "command": [
+            "cargo",
+            "test",
+            "--locked",
+            "-p",
+            "session-cache"
+          ],
+          "expected_exit": 0,
+          "actual_exit": 0,
+          "markers": [
+            "test result: ok"
+          ],
+          "commit": "e5fe9f0b58a53237a338aca36351d6325420199e",
+          "elapsed_s": 4.877
+        },
+        {
+          "gate": "focused-off-A",
+          "status": "PASS",
+          "command": [
+            "cargo",
+            "test",
+            "--locked",
+            "-p",
+            "session-cache"
+          ],
+          "expected_exit": 0,
+          "actual_exit": 0,
+          "markers": [
+            "test tests::deleted_rows_keep_payloads_reject_late_content_and_hide_from_get ... ok",
+            "test result: ok"
+          ],
+          "commit": "634490ed1d063e9c2d96af3c75594bca2b8400b3",
+          "elapsed_s": 1.297
+        },
+        {
+          "gate": "focused-on-A",
+          "status": "PASS",
+          "command": [
+            "cargo",
+            "test",
+            "--locked",
+            "-p",
+            "session-cache",
+            "--features",
+            "r07-low-cache"
+          ],
+          "expected_exit": 0,
+          "actual_exit": 0,
+          "markers": [
+            "test tests::deleted_rows_keep_payloads_reject_late_content_and_hide_from_get ... ok",
+            "test r07_cache_limit_contract ... ok",
+            "test result: ok"
+          ],
+          "commit": "634490ed1d063e9c2d96af3c75594bca2b8400b3",
+          "elapsed_s": 1.454
+        },
+        {
+          "gate": "focused-baseline-H",
+          "status": "PASS",
+          "command": [
+            "cargo",
+            "test",
+            "--locked",
+            "-p",
+            "session-cache"
+          ],
+          "expected_exit": 0,
+          "actual_exit": 0,
+          "markers": [
+            "test result: ok"
+          ],
+          "commit": "6d1fa13f776545492a0250ca3973c54890d8a286",
+          "elapsed_s": 5.076
+        },
+        {
+          "gate": "focused-off-H",
+          "status": "PASS",
+          "command": [
+            "cargo",
+            "test",
+            "--locked",
+            "-p",
+            "session-cache"
+          ],
+          "expected_exit": 0,
+          "actual_exit": 0,
+          "markers": [
+            "test tests::deleted_rows_keep_payloads_reject_late_content_and_hide_from_get ... ok",
+            "test result: ok"
+          ],
+          "commit": "08eb686dc0f7aae0cba5e26e146385ca07db8458",
+          "elapsed_s": 1.166
+        },
+        {
+          "gate": "focused-on-H",
+          "status": "PASS",
+          "command": [
+            "cargo",
+            "test",
+            "--locked",
+            "-p",
+            "session-cache",
+            "--features",
+            "r07-low-cache"
+          ],
+          "expected_exit": 0,
+          "actual_exit": 0,
+          "markers": [
+            "test tests::deleted_rows_keep_payloads_reject_late_content_and_hide_from_get ... ok",
+            "test r07_cache_limit_contract ... ok",
+            "test result: ok"
+          ],
+          "commit": "08eb686dc0f7aae0cba5e26e146385ca07db8458",
+          "elapsed_s": 1.006
+        },
+        {
+          "gate": "negative-deletion-visibility",
+          "status": "PASS",
+          "command": [
+            "cargo",
+            "test",
+            "--locked",
+            "-p",
+            "session-cache",
+            "--features",
+            "r07-low-cache",
+            "tests::deleted_rows_keep_payloads_reject_late_content_and_hide_from_get",
+            "--",
+            "--exact"
+          ],
+          "expected_exit": 101,
+          "actual_exit": 101,
+          "markers": [
+            "test tests::deleted_rows_keep_payloads_reject_late_content_and_hide_from_get ... FAILED",
+            "assertion failed: timeline.get(Id(10)).is_none()",
+            "stack backtrace:"
+          ],
+          "commit": "7bda8b1adcd6f13d69ec29ff0b175b29742bd4ed",
+          "elapsed_s": 0.947
+        },
+        {
+          "gate": "negative-deletion-provenance",
+          "mutation": "7bda8b1adcd6f13d69ec29ff0b175b29742bd4ed",
+          "restored": "08eb686dc0f7aae0cba5e26e146385ca07db8458",
+          "status": "PASS"
+        },
+        {
+          "gate": "real-api-positive-lock",
+          "status": "PASS",
+          "command": [
+            "cargo",
+            "generate-lockfile",
+            "--offline"
+          ],
+          "expected_exit": 0,
+          "actual_exit": 0,
+          "markers": [],
+          "commit": "81597254f40527bc8b28a9187c484b376072de54",
+          "elapsed_s": 0.141
+        },
+        {
+          "gate": "real-api-positive-test",
+          "status": "PASS",
+          "command": [
+            "cargo",
+            "test",
+            "--offline",
+            "--locked"
+          ],
+          "expected_exit": 0,
+          "actual_exit": 0,
+          "markers": [
+            "test contract ... ok"
+          ],
+          "commit": "81597254f40527bc8b28a9187c484b376072de54",
+          "elapsed_s": 0.44
+        },
+        {
+          "gate": "real-api-negative-lock",
+          "status": "PASS",
+          "command": [
+            "cargo",
+            "generate-lockfile",
+            "--offline"
+          ],
+          "expected_exit": 0,
+          "actual_exit": 0,
+          "markers": [],
+          "commit": "6072ba7bc7082df2242a03d8f75912f814a5b5c9",
+          "elapsed_s": 0.051
+        },
+        {
+          "gate": "real-api-semantic-negative",
+          "status": "PASS",
+          "command": [
+            "cargo",
+            "test",
+            "--offline",
+            "--locked"
+          ],
+          "expected_exit": 101,
+          "actual_exit": 101,
+          "markers": [
+            "error[E0308]",
+            "mismatched types",
+            "expected `u64`"
+          ],
+          "commit": "6072ba7bc7082df2242a03d8f75912f814a5b5c9",
+          "elapsed_s": 0.284
+        },
+        {
+          "gate": "real-api-semantic-provenance",
+          "status": "PASS",
+          "base": "894d29d1c0a621509c6b213bbff0515b086687a4",
+          "patch": "81597254f40527bc8b28a9187c484b376072de54",
+          "upstream_mutation": "cfd39e784a0e87edae780c0dd762d218bccd81be",
+          "replayed": "6072ba7bc7082df2242a03d8f75912f814a5b5c9",
+          "conflicts": 0,
+          "lock_before_sha256": "bc622114712a9f51f16f6274e697d1148f2c9d4927b553f7bfe2bcd669cf4696",
+          "lock_after_sha256": "bc622114712a9f51f16f6274e697d1148f2c9d4927b553f7bfe2bcd669cf4696"
+        },
+        {
+          "gate": "real-dependency-positive-lock",
+          "status": "PASS",
+          "command": [
+            "cargo",
+            "generate-lockfile",
+            "--offline"
+          ],
+          "expected_exit": 0,
+          "actual_exit": 0,
+          "markers": [],
+          "commit": "e65f01c3a4b5cd3042fe2a882166d580b41176c5",
+          "elapsed_s": 0.173
+        },
+        {
+          "gate": "real-dependency-positive-test",
+          "status": "PASS",
+          "command": [
+            "cargo",
+            "test",
+            "--offline",
+            "--locked"
+          ],
+          "expected_exit": 0,
+          "actual_exit": 0,
+          "markers": [
+            "test contract ... ok"
+          ],
+          "commit": "e65f01c3a4b5cd3042fe2a882166d580b41176c5",
+          "elapsed_s": 0.497
+        },
+        {
+          "gate": "real-dependency-negative-lock",
+          "status": "PASS",
+          "command": [
+            "cargo",
+            "generate-lockfile",
+            "--offline"
+          ],
+          "expected_exit": 0,
+          "actual_exit": 0,
+          "markers": [],
+          "commit": "f14407f1fa4f8918470bab42b4895331cfcf9c3d",
+          "elapsed_s": 0.06
+        },
+        {
+          "gate": "real-dependency-semantic-negative",
+          "status": "PASS",
+          "command": [
+            "cargo",
+            "test",
+            "--offline",
+            "--locked"
+          ],
+          "expected_exit": 101,
+          "actual_exit": 101,
+          "markers": [
+            "test contract ... FAILED",
+            "left: 8",
+            "right: 7",
+            "stack backtrace:"
+          ],
+          "commit": "f14407f1fa4f8918470bab42b4895331cfcf9c3d",
+          "elapsed_s": 0.299
+        },
+        {
+          "gate": "real-dependency-semantic-provenance",
+          "status": "PASS",
+          "base": "2510969921eb584c0d37dec6f358356c356758aa",
+          "patch": "e65f01c3a4b5cd3042fe2a882166d580b41176c5",
+          "upstream_mutation": "a6e9968e787206e1a5e517c782ea3cebcf730d20",
+          "replayed": "f14407f1fa4f8918470bab42b4895331cfcf9c3d",
+          "conflicts": 0,
+          "lock_before_sha256": "bc622114712a9f51f16f6274e697d1148f2c9d4927b553f7bfe2bcd669cf4696",
+          "lock_after_sha256": "5254e33a98dd9e513db52c1b23108af54f57b2f8424785ce38c14d2cb1bbb2ff"
+        },
+        {
+          "gate": "focused-execution",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "run_id": 46168829104,
+      "job_id": 141052366093,
+      "artifact_id": 15272722698,
+      "artifact_sha256": "7d9eaff6e0c5427c73ecbc1f8744a04388036b9d8ae08e22951ac07c8e833135",
+      "artifact_digest_verified_after_download": true,
+      "job": "windows-latest",
+      "workflow_sha": "4d5c848ce24b9f40cd1bc3be9930480ca3408ae0",
+      "conclusion": "success",
+      "records": [
+        {
+          "gate": "clone",
+          "status": "PASS",
+          "head": "6d1fa13f776545492a0250ca3973c54890d8a286",
+          "shallow": "false",
+          "git": "git version 2.56.1.windows.1"
+        },
+        {
+          "gate": "historical-harness",
+          "status": "PASS",
+          "source_sha": "882a2531caed49b66347f5961451860009eedbc2",
+          "source_sha256": "9a68a3da538a49e408b149ddd3a1a6b24ab288ad363d0245073cbad0ea49ec0c"
+        },
+        {
+          "gate": "replay",
+          "base": "16b235feb309d6cf6071d19dfd939ea9af18b73f",
+          "target": "e5fe9f0b58a53237a338aca36351d6325420199e",
+          "patch": "A",
+          "source": "cc0ccda5289f70ffcf5433ad2484989daee8a703",
+          "applied": "14cccc1a3ba5d50bf9cb3146400ad177d26476bb",
+          "status": "PASS",
+          "elapsed_s": 0.109,
+          "conflicts": 0,
+          "repair_minutes": 0
+        },
+        {
+          "gate": "replay",
+          "base": "16b235feb309d6cf6071d19dfd939ea9af18b73f",
+          "target": "e5fe9f0b58a53237a338aca36351d6325420199e",
+          "patch": "B",
+          "source": "00d1b3d2655875dfb83944fdec57f41ad2c2206f",
+          "applied": "a2050bee2f9ca37d1db871db3c77d6c833c6f6cc",
+          "status": "PASS",
+          "elapsed_s": 0.109,
+          "conflicts": 0,
+          "repair_minutes": 0
+        },
+        {
+          "gate": "replay",
+          "base": "16b235feb309d6cf6071d19dfd939ea9af18b73f",
+          "target": "e5fe9f0b58a53237a338aca36351d6325420199e",
+          "patch": "C",
+          "source": "88dc3ff4e9e61f1458af98add1b89f0b4b5d5730",
+          "applied": "9d3029afc9664e185ba97dd9ff5bf386c131c6ab",
+          "status": "PASS",
+          "elapsed_s": 0.125,
+          "conflicts": 0,
+          "repair_minutes": 0
+        },
+        {
+          "gate": "candidate",
+          "status": "PASS",
+          "base": "e5fe9f0b58a53237a338aca36351d6325420199e",
+          "head": "9d3029afc9664e185ba97dd9ff5bf386c131c6ab",
+          "tree": "14112a10b59d614f6c28ed9558f5bab03c6415d1",
+          "files": [
+            "crates/diagnostics/Cargo.toml",
+            "crates/diagnostics/src/lib.rs",
+            "crates/session-cache/Cargo.toml",
+            "crates/session-cache/src/lib.rs",
+            "r07-probes/author.rs"
+          ]
+        },
+        {
+          "gate": "replay",
+          "base": "e5fe9f0b58a53237a338aca36351d6325420199e",
+          "target": "6d1fa13f776545492a0250ca3973c54890d8a286",
+          "patch": "A",
+          "source": "14cccc1a3ba5d50bf9cb3146400ad177d26476bb",
+          "applied": "01ceab677da4d73eba005589610760c30a5877a2",
+          "status": "PASS",
+          "elapsed_s": 0.125,
+          "conflicts": 0,
+          "repair_minutes": 0
+        },
+        {
+          "gate": "replay",
+          "base": "e5fe9f0b58a53237a338aca36351d6325420199e",
+          "target": "6d1fa13f776545492a0250ca3973c54890d8a286",
+          "patch": "B",
+          "source": "a2050bee2f9ca37d1db871db3c77d6c833c6f6cc",
+          "applied": "a0d7d5474ad9b125495761504a02326b58ae4930",
+          "status": "PASS",
+          "elapsed_s": 0.125,
+          "conflicts": 0,
+          "repair_minutes": 0
+        },
+        {
+          "gate": "replay",
+          "base": "e5fe9f0b58a53237a338aca36351d6325420199e",
+          "target": "6d1fa13f776545492a0250ca3973c54890d8a286",
+          "patch": "C",
+          "source": "9d3029afc9664e185ba97dd9ff5bf386c131c6ab",
+          "applied": "014fe77a7c7268e8c4d3b8e1489e6c893f9e4ff5",
+          "status": "PASS",
+          "elapsed_s": 0.125,
+          "conflicts": 0,
+          "repair_minutes": 0
+        },
+        {
+          "gate": "candidate",
+          "status": "PASS",
+          "base": "6d1fa13f776545492a0250ca3973c54890d8a286",
+          "head": "014fe77a7c7268e8c4d3b8e1489e6c893f9e4ff5",
+          "tree": "c078c04877a28910d77b25712066f34e8e5be38c",
+          "files": [
+            "crates/diagnostics/Cargo.toml",
+            "crates/diagnostics/src/lib.rs",
+            "crates/session-cache/Cargo.toml",
+            "crates/session-cache/src/lib.rs",
+            "r07-probes/author.rs"
+          ]
+        },
+        {
+          "gate": "historical-backtrace-A",
+          "status": "PASS",
+          "command": [
+            "cargo",
+            "test",
+            "--locked",
+            "-p",
+            "session-cache",
+            "--features",
+            "r07-low-cache",
+            "tests::deleted_rows_keep_payloads_reject_late_content_and_hide_from_get",
+            "--",
+            "--exact"
+          ],
+          "expected_exit": 101,
+          "actual_exit": 101,
+          "markers": [
+            "test tests::deleted_rows_keep_payloads_reject_late_content_and_hide_from_get ... FAILED",
+            "left: 449",
+            "right: 498",
+            "stack backtrace:",
+            "tests::deleted_rows_keep_payloads_reject_late_content_and_hide_from_get"
+          ],
+          "commit": "9d3029afc9664e185ba97dd9ff5bf386c131c6ab",
+          "elapsed_s": 77.672
+        },
+        {
+          "gate": "historical-backtrace-H",
+          "status": "PASS",
+          "command": [
+            "cargo",
+            "test",
+            "--locked",
+            "-p",
+            "session-cache",
+            "--features",
+            "r07-low-cache",
+            "tests::deleted_rows_keep_payloads_reject_late_content_and_hide_from_get",
+            "--",
+            "--exact"
+          ],
+          "expected_exit": 101,
+          "actual_exit": 101,
+          "markers": [
+            "test tests::deleted_rows_keep_payloads_reject_late_content_and_hide_from_get ... FAILED",
+            "left: 449",
+            "right: 498",
+            "stack backtrace:",
+            "tests::deleted_rows_keep_payloads_reject_late_content_and_hide_from_get"
+          ],
+          "commit": "014fe77a7c7268e8c4d3b8e1489e6c893f9e4ff5",
+          "elapsed_s": 4.282
+        },
+        {
+          "gate": "replay",
+          "base": "16b235feb309d6cf6071d19dfd939ea9af18b73f",
+          "target": "e5fe9f0b58a53237a338aca36351d6325420199e",
+          "patch": "A",
+          "source": "7b5cd7d489b13663b4dd2b451e18d7118246f6b4",
+          "applied": "922b51c546795dc0be98183a46bb7bf3da9573bb",
+          "status": "PASS",
+          "elapsed_s": 0.125,
+          "conflicts": 0,
+          "repair_minutes": 0
+        },
+        {
+          "gate": "replay",
+          "base": "16b235feb309d6cf6071d19dfd939ea9af18b73f",
+          "target": "e5fe9f0b58a53237a338aca36351d6325420199e",
+          "patch": "B",
+          "source": "bb4c21f51ec3a847631dd70b86124c4db558718a",
+          "applied": "591dc26c78fdbdc0af39315aecfa269b4fe2b9a0",
+          "status": "PASS",
+          "elapsed_s": 0.11,
+          "conflicts": 0,
+          "repair_minutes": 0
+        },
+        {
+          "gate": "replay",
+          "base": "16b235feb309d6cf6071d19dfd939ea9af18b73f",
+          "target": "e5fe9f0b58a53237a338aca36351d6325420199e",
+          "patch": "C",
+          "source": "33f5c222da0639cf979893d8a0f5996ed9b77b71",
+          "applied": "f8434c9e97c9db9c6217fb5e4356f060a3916805",
+          "status": "PASS",
+          "elapsed_s": 0.11,
+          "conflicts": 0,
+          "repair_minutes": 0
+        },
+        {
+          "gate": "candidate",
+          "status": "PASS",
+          "base": "e5fe9f0b58a53237a338aca36351d6325420199e",
+          "head": "f8434c9e97c9db9c6217fb5e4356f060a3916805",
+          "tree": "e2f4189bfde6615d0701840746ef0e6db2f656bb",
+          "files": [
+            "crates/diagnostics/Cargo.toml",
+            "crates/diagnostics/src/lib.rs",
+            "crates/session-cache/Cargo.toml",
+            "crates/session-cache/src/lib.rs",
+            "r07-probes/author.rs",
+            "tools/replay-bench/src/main.rs",
+            "tools/replay-bench/src/soak.rs"
+          ]
+        },
+        {
+          "gate": "replay",
+          "base": "e5fe9f0b58a53237a338aca36351d6325420199e",
+          "target": "6d1fa13f776545492a0250ca3973c54890d8a286",
+          "patch": "A",
+          "source": "922b51c546795dc0be98183a46bb7bf3da9573bb",
+          "applied": "b7e8f875484c3247eccf21f9a09b1c6fbe380a1b",
+          "status": "PASS",
+          "elapsed_s": 0.157,
+          "conflicts": 0,
+          "repair_minutes": 0
+        },
+        {
+          "gate": "replay",
+          "base": "e5fe9f0b58a53237a338aca36351d6325420199e",
+          "target": "6d1fa13f776545492a0250ca3973c54890d8a286",
+          "patch": "B",
+          "source": "591dc26c78fdbdc0af39315aecfa269b4fe2b9a0",
+          "applied": "74aacaf4d2968024842deca60471a6f4e50840ff",
+          "status": "PASS",
+          "elapsed_s": 0.031,
+          "conflicts": 0,
+          "repair_minutes": 0
+        },
+        {
+          "gate": "replay",
+          "base": "e5fe9f0b58a53237a338aca36351d6325420199e",
+          "target": "6d1fa13f776545492a0250ca3973c54890d8a286",
+          "patch": "C",
+          "source": "f8434c9e97c9db9c6217fb5e4356f060a3916805",
+          "applied": "5deb0953d9af85985df1e9965fb158cd9e39759f",
+          "status": "PASS",
+          "elapsed_s": 0.047,
+          "conflicts": 0,
+          "repair_minutes": 0
+        },
+        {
+          "gate": "candidate",
+          "status": "PASS",
+          "base": "6d1fa13f776545492a0250ca3973c54890d8a286",
+          "head": "5deb0953d9af85985df1e9965fb158cd9e39759f",
+          "tree": "6c4fdf1c414d91b87b3227ac98188bafa5836455",
+          "files": [
+            "crates/diagnostics/Cargo.toml",
+            "crates/diagnostics/src/lib.rs",
+            "crates/session-cache/Cargo.toml",
+            "crates/session-cache/src/lib.rs",
+            "r07-probes/author.rs",
+            "tools/replay-bench/src/main.rs",
+            "tools/replay-bench/src/soak.rs"
+          ]
+        },
+        {
+          "gate": "focused-baseline-A",
+          "status": "PASS",
+          "command": [
+            "cargo",
+            "test",
+            "--locked",
+            "-p",
+            "session-cache"
+          ],
+          "expected_exit": 0,
+          "actual_exit": 0,
+          "markers": [
+            "test result: ok"
+          ],
+          "commit": "e5fe9f0b58a53237a338aca36351d6325420199e",
+          "elapsed_s": 4.625
+        },
+        {
+          "gate": "focused-off-A",
+          "status": "PASS",
+          "command": [
+            "cargo",
+            "test",
+            "--locked",
+            "-p",
+            "session-cache"
+          ],
+          "expected_exit": 0,
+          "actual_exit": 0,
+          "markers": [
+            "test tests::deleted_rows_keep_payloads_reject_late_content_and_hide_from_get ... ok",
+            "test result: ok"
+          ],
+          "commit": "f8434c9e97c9db9c6217fb5e4356f060a3916805",
+          "elapsed_s": 1.39
+        },
+        {
+          "gate": "focused-on-A",
+          "status": "PASS",
+          "command": [
+            "cargo",
+            "test",
+            "--locked",
+            "-p",
+            "session-cache",
+            "--features",
+            "r07-low-cache"
+          ],
+          "expected_exit": 0,
+          "actual_exit": 0,
+          "markers": [
+            "test tests::deleted_rows_keep_payloads_reject_late_content_and_hide_from_get ... ok",
+            "test r07_cache_limit_contract ... ok",
+            "test result: ok"
+          ],
+          "commit": "f8434c9e97c9db9c6217fb5e4356f060a3916805",
+          "elapsed_s": 1.563
+        },
+        {
+          "gate": "focused-baseline-H",
+          "status": "PASS",
+          "command": [
+            "cargo",
+            "test",
+            "--locked",
+            "-p",
+            "session-cache"
+          ],
+          "expected_exit": 0,
+          "actual_exit": 0,
+          "markers": [
+            "test result: ok"
+          ],
+          "commit": "6d1fa13f776545492a0250ca3973c54890d8a286",
+          "elapsed_s": 4.656
+        },
+        {
+          "gate": "focused-off-H",
+          "status": "PASS",
+          "command": [
+            "cargo",
+            "test",
+            "--locked",
+            "-p",
+            "session-cache"
+          ],
+          "expected_exit": 0,
+          "actual_exit": 0,
+          "markers": [
+            "test tests::deleted_rows_keep_payloads_reject_late_content_and_hide_from_get ... ok",
+            "test result: ok"
+          ],
+          "commit": "5deb0953d9af85985df1e9965fb158cd9e39759f",
+          "elapsed_s": 1.469
+        },
+        {
+          "gate": "focused-on-H",
+          "status": "PASS",
+          "command": [
+            "cargo",
+            "test",
+            "--locked",
+            "-p",
+            "session-cache",
+            "--features",
+            "r07-low-cache"
+          ],
+          "expected_exit": 0,
+          "actual_exit": 0,
+          "markers": [
+            "test tests::deleted_rows_keep_payloads_reject_late_content_and_hide_from_get ... ok",
+            "test r07_cache_limit_contract ... ok",
+            "test result: ok"
+          ],
+          "commit": "5deb0953d9af85985df1e9965fb158cd9e39759f",
+          "elapsed_s": 1.375
+        },
+        {
+          "gate": "negative-deletion-visibility",
+          "status": "PASS",
+          "command": [
+            "cargo",
+            "test",
+            "--locked",
+            "-p",
+            "session-cache",
+            "--features",
+            "r07-low-cache",
+            "tests::deleted_rows_keep_payloads_reject_late_content_and_hide_from_get",
+            "--",
+            "--exact"
+          ],
+          "expected_exit": 101,
+          "actual_exit": 101,
+          "markers": [
+            "test tests::deleted_rows_keep_payloads_reject_late_content_and_hide_from_get ... FAILED",
+            "assertion failed: timeline.get(Id(10)).is_none()",
+            "stack backtrace:"
+          ],
+          "commit": "28e4030408ed126ecaccad392dffefb34dc245d5",
+          "elapsed_s": 1.188
+        },
+        {
+          "gate": "negative-deletion-provenance",
+          "mutation": "28e4030408ed126ecaccad392dffefb34dc245d5",
+          "restored": "5deb0953d9af85985df1e9965fb158cd9e39759f",
+          "status": "PASS"
+        },
+        {
+          "gate": "real-api-positive-lock",
+          "status": "PASS",
+          "command": [
+            "cargo",
+            "generate-lockfile",
+            "--offline"
+          ],
+          "expected_exit": 0,
+          "actual_exit": 0,
+          "markers": [],
+          "commit": "ef762fb7026a53f1c1e99ccd6691b562378f8fdc",
+          "elapsed_s": 0.125
+        },
+        {
+          "gate": "real-api-positive-test",
+          "status": "PASS",
+          "command": [
+            "cargo",
+            "test",
+            "--offline",
+            "--locked"
+          ],
+          "expected_exit": 0,
+          "actual_exit": 0,
+          "markers": [
+            "test contract ... ok"
+          ],
+          "commit": "ef762fb7026a53f1c1e99ccd6691b562378f8fdc",
+          "elapsed_s": 0.422
+        },
+        {
+          "gate": "real-api-negative-lock",
+          "status": "PASS",
+          "command": [
+            "cargo",
+            "generate-lockfile",
+            "--offline"
+          ],
+          "expected_exit": 0,
+          "actual_exit": 0,
+          "markers": [],
+          "commit": "7c033e2f9af3f13555c4b4e1d65b2d85cbe0059c",
+          "elapsed_s": 0.093
+        },
+        {
+          "gate": "real-api-semantic-negative",
+          "status": "PASS",
+          "command": [
+            "cargo",
+            "test",
+            "--offline",
+            "--locked"
+          ],
+          "expected_exit": 101,
+          "actual_exit": 101,
+          "markers": [
+            "error[E0308]",
+            "mismatched types",
+            "expected `u64`"
+          ],
+          "commit": "7c033e2f9af3f13555c4b4e1d65b2d85cbe0059c",
+          "elapsed_s": 0.219
+        },
+        {
+          "gate": "real-api-semantic-provenance",
+          "status": "PASS",
+          "base": "cae51ae9c90500422c084daef0fb4c0f8fa6f51d",
+          "patch": "ef762fb7026a53f1c1e99ccd6691b562378f8fdc",
+          "upstream_mutation": "a555bf218503cd05cd2ba5b41ac5c51a51aadab8",
+          "replayed": "7c033e2f9af3f13555c4b4e1d65b2d85cbe0059c",
+          "conflicts": 0,
+          "lock_before_sha256": "bc622114712a9f51f16f6274e697d1148f2c9d4927b553f7bfe2bcd669cf4696",
+          "lock_after_sha256": "bc622114712a9f51f16f6274e697d1148f2c9d4927b553f7bfe2bcd669cf4696"
+        },
+        {
+          "gate": "real-dependency-positive-lock",
+          "status": "PASS",
+          "command": [
+            "cargo",
+            "generate-lockfile",
+            "--offline"
+          ],
+          "expected_exit": 0,
+          "actual_exit": 0,
+          "markers": [],
+          "commit": "f66dc4f61bb910624d758ccf29105c9f657d9947",
+          "elapsed_s": 0.125
+        },
+        {
+          "gate": "real-dependency-positive-test",
+          "status": "PASS",
+          "command": [
+            "cargo",
+            "test",
+            "--offline",
+            "--locked"
+          ],
+          "expected_exit": 0,
+          "actual_exit": 0,
+          "markers": [
+            "test contract ... ok"
+          ],
+          "commit": "f66dc4f61bb910624d758ccf29105c9f657d9947",
+          "elapsed_s": 0.407
+        },
+        {
+          "gate": "real-dependency-negative-lock",
+          "status": "PASS",
+          "command": [
+            "cargo",
+            "generate-lockfile",
+            "--offline"
+          ],
+          "expected_exit": 0,
+          "actual_exit": 0,
+          "markers": [],
+          "commit": "c6ab2e079a0d1e489d6840e80c75ba6bd2a5182a",
+          "elapsed_s": 0.078
+        },
+        {
+          "gate": "real-dependency-semantic-negative",
+          "status": "PASS",
+          "command": [
+            "cargo",
+            "test",
+            "--offline",
+            "--locked"
+          ],
+          "expected_exit": 101,
+          "actual_exit": 101,
+          "markers": [
+            "test contract ... FAILED",
+            "left: 8",
+            "right: 7",
+            "stack backtrace:"
+          ],
+          "commit": "c6ab2e079a0d1e489d6840e80c75ba6bd2a5182a",
+          "elapsed_s": 0.328
+        },
+        {
+          "gate": "real-dependency-semantic-provenance",
+          "status": "PASS",
+          "base": "31ffd1ff5443ead3824f919a77d973abd0852f98",
+          "patch": "f66dc4f61bb910624d758ccf29105c9f657d9947",
+          "upstream_mutation": "14b33771e463db64bb87ae99eb4dfbcb1b2a0bbb",
+          "replayed": "c6ab2e079a0d1e489d6840e80c75ba6bd2a5182a",
+          "conflicts": 0,
+          "lock_before_sha256": "bc622114712a9f51f16f6274e697d1148f2c9d4927b553f7bfe2bcd669cf4696",
+          "lock_after_sha256": "5254e33a98dd9e513db52c1b23108af54f57b2f8424785ce38c14d2cb1bbb2ff"
+        },
+        {
+          "gate": "focused-execution",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "run_id": 46168829104,
+      "job_id": 141052366153,
+      "artifact_id": 15272409700,
+      "artifact_sha256": "a8fe7ec75f7a50d859d4e21b46c4b849bd220568247a79dfe2329b57afae261c",
+      "artifact_digest_verified_after_download": true,
+      "job": "windows-11-arm",
+      "workflow_sha": "4d5c848ce24b9f40cd1bc3be9930480ca3408ae0",
+      "conclusion": "success",
+      "records": [
+        {
+          "gate": "clone",
+          "status": "PASS",
+          "head": "6d1fa13f776545492a0250ca3973c54890d8a286",
+          "shallow": "false",
+          "git": "git version 2.56.1.windows.1"
+        },
+        {
+          "gate": "historical-harness",
+          "status": "PASS",
+          "source_sha": "882a2531caed49b66347f5961451860009eedbc2",
+          "source_sha256": "9a68a3da538a49e408b149ddd3a1a6b24ab288ad363d0245073cbad0ea49ec0c"
+        },
+        {
+          "gate": "replay",
+          "base": "16b235feb309d6cf6071d19dfd939ea9af18b73f",
+          "target": "e5fe9f0b58a53237a338aca36351d6325420199e",
+          "patch": "A",
+          "source": "6a511ae6d8f8cf040aefac1f065ff8a5ebd00d33",
+          "applied": "96a2812cbf8e0b51b146006a7c259f9a249754a8",
+          "status": "PASS",
+          "elapsed_s": 0.1702,
+          "conflicts": 0,
+          "repair_minutes": 0
+        },
+        {
+          "gate": "replay",
+          "base": "16b235feb309d6cf6071d19dfd939ea9af18b73f",
+          "target": "e5fe9f0b58a53237a338aca36351d6325420199e",
+          "patch": "B",
+          "source": "3441ca1fb0fbc473fa90ea0d659e927ed125e776",
+          "applied": "957fd7311653ee70d8f832b1d450e9370191914a",
+          "status": "PASS",
+          "elapsed_s": 0.1754,
+          "conflicts": 0,
+          "repair_minutes": 0
+        },
+        {
+          "gate": "replay",
+          "base": "16b235feb309d6cf6071d19dfd939ea9af18b73f",
+          "target": "e5fe9f0b58a53237a338aca36351d6325420199e",
+          "patch": "C",
+          "source": "1d16b6001d501534e920bd4d1ee5253c66478a8b",
+          "applied": "e5b0c19d2aa8e88b86c5f0685d4eaefa3d907b0e",
+          "status": "PASS",
+          "elapsed_s": 0.207,
+          "conflicts": 0,
+          "repair_minutes": 0
+        },
+        {
+          "gate": "candidate",
+          "status": "PASS",
+          "base": "e5fe9f0b58a53237a338aca36351d6325420199e",
+          "head": "e5b0c19d2aa8e88b86c5f0685d4eaefa3d907b0e",
+          "tree": "14112a10b59d614f6c28ed9558f5bab03c6415d1",
+          "files": [
+            "crates/diagnostics/Cargo.toml",
+            "crates/diagnostics/src/lib.rs",
+            "crates/session-cache/Cargo.toml",
+            "crates/session-cache/src/lib.rs",
+            "r07-probes/author.rs"
+          ]
+        },
+        {
+          "gate": "replay",
+          "base": "e5fe9f0b58a53237a338aca36351d6325420199e",
+          "target": "6d1fa13f776545492a0250ca3973c54890d8a286",
+          "patch": "A",
+          "source": "96a2812cbf8e0b51b146006a7c259f9a249754a8",
+          "applied": "c81d616cce709324a6cfa72ff14db7366dfb6e7a",
+          "status": "PASS",
+          "elapsed_s": 0.2605,
+          "conflicts": 0,
+          "repair_minutes": 0
+        },
+        {
+          "gate": "replay",
+          "base": "e5fe9f0b58a53237a338aca36351d6325420199e",
+          "target": "6d1fa13f776545492a0250ca3973c54890d8a286",
+          "patch": "B",
+          "source": "957fd7311653ee70d8f832b1d450e9370191914a",
+          "applied": "b1882bd4d62516cdb88a6f104d4eb3e1fd5a0f0a",
+          "status": "PASS",
+          "elapsed_s": 0.196,
+          "conflicts": 0,
+          "repair_minutes": 0
+        },
+        {
+          "gate": "replay",
+          "base": "e5fe9f0b58a53237a338aca36351d6325420199e",
+          "target": "6d1fa13f776545492a0250ca3973c54890d8a286",
+          "patch": "C",
+          "source": "e5b0c19d2aa8e88b86c5f0685d4eaefa3d907b0e",
+          "applied": "085e06a4c6bb02919a81bad514463f078d2abfd5",
+          "status": "PASS",
+          "elapsed_s": 0.1061,
+          "conflicts": 0,
+          "repair_minutes": 0
+        },
+        {
+          "gate": "candidate",
+          "status": "PASS",
+          "base": "6d1fa13f776545492a0250ca3973c54890d8a286",
+          "head": "085e06a4c6bb02919a81bad514463f078d2abfd5",
+          "tree": "c078c04877a28910d77b25712066f34e8e5be38c",
+          "files": [
+            "crates/diagnostics/Cargo.toml",
+            "crates/diagnostics/src/lib.rs",
+            "crates/session-cache/Cargo.toml",
+            "crates/session-cache/src/lib.rs",
+            "r07-probes/author.rs"
+          ]
+        },
+        {
+          "gate": "historical-backtrace-A",
+          "status": "PASS",
+          "command": [
+            "cargo",
+            "test",
+            "--locked",
+            "-p",
+            "session-cache",
+            "--features",
+            "r07-low-cache",
+            "tests::deleted_rows_keep_payloads_reject_late_content_and_hide_from_get",
+            "--",
+            "--exact"
+          ],
+          "expected_exit": 101,
+          "actual_exit": 101,
+          "markers": [
+            "test tests::deleted_rows_keep_payloads_reject_late_content_and_hide_from_get ... FAILED",
+            "left: 449",
+            "right: 498",
+            "stack backtrace:",
+            "tests::deleted_rows_keep_payloads_reject_late_content_and_hide_from_get"
+          ],
+          "commit": "e5b0c19d2aa8e88b86c5f0685d4eaefa3d907b0e",
+          "elapsed_s": 70.006
+        },
+        {
+          "gate": "historical-backtrace-H",
+          "status": "PASS",
+          "command": [
+            "cargo",
+            "test",
+            "--locked",
+            "-p",
+            "session-cache",
+            "--features",
+            "r07-low-cache",
+            "tests::deleted_rows_keep_payloads_reject_late_content_and_hide_from_get",
+            "--",
+            "--exact"
+          ],
+          "expected_exit": 101,
+          "actual_exit": 101,
+          "markers": [
+            "test tests::deleted_rows_keep_payloads_reject_late_content_and_hide_from_get ... FAILED",
+            "left: 449",
+            "right: 498",
+            "stack backtrace:",
+            "tests::deleted_rows_keep_payloads_reject_late_content_and_hide_from_get"
+          ],
+          "commit": "085e06a4c6bb02919a81bad514463f078d2abfd5",
+          "elapsed_s": 6.8
+        },
+        {
+          "gate": "replay",
+          "base": "16b235feb309d6cf6071d19dfd939ea9af18b73f",
+          "target": "e5fe9f0b58a53237a338aca36351d6325420199e",
+          "patch": "A",
+          "source": "1bb42edb85912d4168a3529b1a66da9d2e4ed492",
+          "applied": "eb8ebc314d9d7f2070c1c45a5430d31a31049bd3",
+          "status": "PASS",
+          "elapsed_s": 0.1628,
+          "conflicts": 0,
+          "repair_minutes": 0
+        },
+        {
+          "gate": "replay",
+          "base": "16b235feb309d6cf6071d19dfd939ea9af18b73f",
+          "target": "e5fe9f0b58a53237a338aca36351d6325420199e",
+          "patch": "B",
+          "source": "037c818230d6d78ef67b90cc114f6807afcea5b8",
+          "applied": "18ca0b6f28fc7576a286bfed3c83a84f1df6f6ab",
+          "status": "PASS",
+          "elapsed_s": 0.2509,
+          "conflicts": 0,
+          "repair_minutes": 0
+        },
+        {
+          "gate": "replay",
+          "base": "16b235feb309d6cf6071d19dfd939ea9af18b73f",
+          "target": "e5fe9f0b58a53237a338aca36351d6325420199e",
+          "patch": "C",
+          "source": "223a4fec6c6a2cc1ec4b2cf3b14717dfd1a0e1f4",
+          "applied": "df7a0fd91eccb9e341912034de650adc00c4aa10",
+          "status": "PASS",
+          "elapsed_s": 0.1905,
+          "conflicts": 0,
+          "repair_minutes": 0
+        },
+        {
+          "gate": "candidate",
+          "status": "PASS",
+          "base": "e5fe9f0b58a53237a338aca36351d6325420199e",
+          "head": "df7a0fd91eccb9e341912034de650adc00c4aa10",
+          "tree": "e2f4189bfde6615d0701840746ef0e6db2f656bb",
+          "files": [
+            "crates/diagnostics/Cargo.toml",
+            "crates/diagnostics/src/lib.rs",
+            "crates/session-cache/Cargo.toml",
+            "crates/session-cache/src/lib.rs",
+            "r07-probes/author.rs",
+            "tools/replay-bench/src/main.rs",
+            "tools/replay-bench/src/soak.rs"
+          ]
+        },
+        {
+          "gate": "replay",
+          "base": "e5fe9f0b58a53237a338aca36351d6325420199e",
+          "target": "6d1fa13f776545492a0250ca3973c54890d8a286",
+          "patch": "A",
+          "source": "eb8ebc314d9d7f2070c1c45a5430d31a31049bd3",
+          "applied": "4923bc269e5e3db8e1c6319fa716979b1d276f0e",
+          "status": "PASS",
+          "elapsed_s": 0.184,
+          "conflicts": 0,
+          "repair_minutes": 0
+        },
+        {
+          "gate": "replay",
+          "base": "e5fe9f0b58a53237a338aca36351d6325420199e",
+          "target": "6d1fa13f776545492a0250ca3973c54890d8a286",
+          "patch": "B",
+          "source": "18ca0b6f28fc7576a286bfed3c83a84f1df6f6ab",
+          "applied": "0ef30b97005693e2e77cbfa45ef70273fb75aa31",
+          "status": "PASS",
+          "elapsed_s": 0.0973,
+          "conflicts": 0,
+          "repair_minutes": 0
+        },
+        {
+          "gate": "replay",
+          "base": "e5fe9f0b58a53237a338aca36351d6325420199e",
+          "target": "6d1fa13f776545492a0250ca3973c54890d8a286",
+          "patch": "C",
+          "source": "df7a0fd91eccb9e341912034de650adc00c4aa10",
+          "applied": "04ba0c47629732fdb400cc334ca554427c6d2209",
+          "status": "PASS",
+          "elapsed_s": 0.1147,
+          "conflicts": 0,
+          "repair_minutes": 0
+        },
+        {
+          "gate": "candidate",
+          "status": "PASS",
+          "base": "6d1fa13f776545492a0250ca3973c54890d8a286",
+          "head": "04ba0c47629732fdb400cc334ca554427c6d2209",
+          "tree": "6c4fdf1c414d91b87b3227ac98188bafa5836455",
+          "files": [
+            "crates/diagnostics/Cargo.toml",
+            "crates/diagnostics/src/lib.rs",
+            "crates/session-cache/Cargo.toml",
+            "crates/session-cache/src/lib.rs",
+            "r07-probes/author.rs",
+            "tools/replay-bench/src/main.rs",
+            "tools/replay-bench/src/soak.rs"
+          ]
+        },
+        {
+          "gate": "focused-baseline-A",
+          "status": "PASS",
+          "command": [
+            "cargo",
+            "test",
+            "--locked",
+            "-p",
+            "session-cache"
+          ],
+          "expected_exit": 0,
+          "actual_exit": 0,
+          "markers": [
+            "test result: ok"
+          ],
+          "commit": "e5fe9f0b58a53237a338aca36351d6325420199e",
+          "elapsed_s": 6.374
+        },
+        {
+          "gate": "focused-off-A",
+          "status": "PASS",
+          "command": [
+            "cargo",
+            "test",
+            "--locked",
+            "-p",
+            "session-cache"
+          ],
+          "expected_exit": 0,
+          "actual_exit": 0,
+          "markers": [
+            "test tests::deleted_rows_keep_payloads_reject_late_content_and_hide_from_get ... ok",
+            "test result: ok"
+          ],
+          "commit": "df7a0fd91eccb9e341912034de650adc00c4aa10",
+          "elapsed_s": 1.754
+        },
+        {
+          "gate": "focused-on-A",
+          "status": "PASS",
+          "command": [
+            "cargo",
+            "test",
+            "--locked",
+            "-p",
+            "session-cache",
+            "--features",
+            "r07-low-cache"
+          ],
+          "expected_exit": 0,
+          "actual_exit": 0,
+          "markers": [
+            "test tests::deleted_rows_keep_payloads_reject_late_content_and_hide_from_get ... ok",
+            "test r07_cache_limit_contract ... ok",
+            "test result: ok"
+          ],
+          "commit": "df7a0fd91eccb9e341912034de650adc00c4aa10",
+          "elapsed_s": 1.781
+        },
+        {
+          "gate": "focused-baseline-H",
+          "status": "PASS",
+          "command": [
+            "cargo",
+            "test",
+            "--locked",
+            "-p",
+            "session-cache"
+          ],
+          "expected_exit": 0,
+          "actual_exit": 0,
+          "markers": [
+            "test result: ok"
+          ],
+          "commit": "6d1fa13f776545492a0250ca3973c54890d8a286",
+          "elapsed_s": 6.513
+        },
+        {
+          "gate": "focused-off-H",
+          "status": "PASS",
+          "command": [
+            "cargo",
+            "test",
+            "--locked",
+            "-p",
+            "session-cache"
+          ],
+          "expected_exit": 0,
+          "actual_exit": 0,
+          "markers": [
+            "test tests::deleted_rows_keep_payloads_reject_late_content_and_hide_from_get ... ok",
+            "test result: ok"
+          ],
+          "commit": "04ba0c47629732fdb400cc334ca554427c6d2209",
+          "elapsed_s": 1.778
+        },
+        {
+          "gate": "focused-on-H",
+          "status": "PASS",
+          "command": [
+            "cargo",
+            "test",
+            "--locked",
+            "-p",
+            "session-cache",
+            "--features",
+            "r07-low-cache"
+          ],
+          "expected_exit": 0,
+          "actual_exit": 0,
+          "markers": [
+            "test tests::deleted_rows_keep_payloads_reject_late_content_and_hide_from_get ... ok",
+            "test r07_cache_limit_contract ... ok",
+            "test result: ok"
+          ],
+          "commit": "04ba0c47629732fdb400cc334ca554427c6d2209",
+          "elapsed_s": 1.763
+        },
+        {
+          "gate": "negative-deletion-visibility",
+          "status": "PASS",
+          "command": [
+            "cargo",
+            "test",
+            "--locked",
+            "-p",
+            "session-cache",
+            "--features",
+            "r07-low-cache",
+            "tests::deleted_rows_keep_payloads_reject_late_content_and_hide_from_get",
+            "--",
+            "--exact"
+          ],
+          "expected_exit": 101,
+          "actual_exit": 101,
+          "markers": [
+            "test tests::deleted_rows_keep_payloads_reject_late_content_and_hide_from_get ... FAILED",
+            "assertion failed: timeline.get(Id(10)).is_none()",
+            "stack backtrace:"
+          ],
+          "commit": "ab2bb0507461da53faa8a55fcf8457d601ea84bd",
+          "elapsed_s": 1.631
+        },
+        {
+          "gate": "negative-deletion-provenance",
+          "mutation": "ab2bb0507461da53faa8a55fcf8457d601ea84bd",
+          "restored": "04ba0c47629732fdb400cc334ca554427c6d2209",
+          "status": "PASS"
+        },
+        {
+          "gate": "real-api-positive-lock",
+          "status": "PASS",
+          "command": [
+            "cargo",
+            "generate-lockfile",
+            "--offline"
+          ],
+          "expected_exit": 0,
+          "actual_exit": 0,
+          "markers": [],
+          "commit": "8b3b1977acab965d5190a520f72698b35cd24ef6",
+          "elapsed_s": 0.216
+        },
+        {
+          "gate": "real-api-positive-test",
+          "status": "PASS",
+          "command": [
+            "cargo",
+            "test",
+            "--offline",
+            "--locked"
+          ],
+          "expected_exit": 0,
+          "actual_exit": 0,
+          "markers": [
+            "test contract ... ok"
+          ],
+          "commit": "8b3b1977acab965d5190a520f72698b35cd24ef6",
+          "elapsed_s": 0.732
+        },
+        {
+          "gate": "real-api-negative-lock",
+          "status": "PASS",
+          "command": [
+            "cargo",
+            "generate-lockfile",
+            "--offline"
+          ],
+          "expected_exit": 0,
+          "actual_exit": 0,
+          "markers": [],
+          "commit": "f35391fffd7161308b399ca545518a058437156d",
+          "elapsed_s": 0.138
+        },
+        {
+          "gate": "real-api-semantic-negative",
+          "status": "PASS",
+          "command": [
+            "cargo",
+            "test",
+            "--offline",
+            "--locked"
+          ],
+          "expected_exit": 101,
+          "actual_exit": 101,
+          "markers": [
+            "error[E0308]",
+            "mismatched types",
+            "expected `u64`"
+          ],
+          "commit": "f35391fffd7161308b399ca545518a058437156d",
+          "elapsed_s": 0.317
+        },
+        {
+          "gate": "real-api-semantic-provenance",
+          "status": "PASS",
+          "base": "2807ce96f10aaf883283c0e31137fe357470745d",
+          "patch": "8b3b1977acab965d5190a520f72698b35cd24ef6",
+          "upstream_mutation": "88c3e80f5445cc66529c95c6b49f0ed67ce92811",
+          "replayed": "f35391fffd7161308b399ca545518a058437156d",
+          "conflicts": 0,
+          "lock_before_sha256": "bc622114712a9f51f16f6274e697d1148f2c9d4927b553f7bfe2bcd669cf4696",
+          "lock_after_sha256": "bc622114712a9f51f16f6274e697d1148f2c9d4927b553f7bfe2bcd669cf4696"
+        },
+        {
+          "gate": "real-dependency-positive-lock",
+          "status": "PASS",
+          "command": [
+            "cargo",
+            "generate-lockfile",
+            "--offline"
+          ],
+          "expected_exit": 0,
+          "actual_exit": 0,
+          "markers": [],
+          "commit": "12034a1d2feeaa8abd81d3302d29033061aa5466",
+          "elapsed_s": 0.227
+        },
+        {
+          "gate": "real-dependency-positive-test",
+          "status": "PASS",
+          "command": [
+            "cargo",
+            "test",
+            "--offline",
+            "--locked"
+          ],
+          "expected_exit": 0,
+          "actual_exit": 0,
+          "markers": [
+            "test contract ... ok"
+          ],
+          "commit": "12034a1d2feeaa8abd81d3302d29033061aa5466",
+          "elapsed_s": 0.656
+        },
+        {
+          "gate": "real-dependency-negative-lock",
+          "status": "PASS",
+          "command": [
+            "cargo",
+            "generate-lockfile",
+            "--offline"
+          ],
+          "expected_exit": 0,
+          "actual_exit": 0,
+          "markers": [],
+          "commit": "78d0489a388ed58d387f52391bfea6049f543250",
+          "elapsed_s": 0.136
+        },
+        {
+          "gate": "real-dependency-semantic-negative",
+          "status": "PASS",
+          "command": [
+            "cargo",
+            "test",
+            "--offline",
+            "--locked"
+          ],
+          "expected_exit": 101,
+          "actual_exit": 101,
+          "markers": [
+            "test contract ... FAILED",
+            "left: 8",
+            "right: 7",
+            "stack backtrace:"
+          ],
+          "commit": "78d0489a388ed58d387f52391bfea6049f543250",
+          "elapsed_s": 1.102
+        },
+        {
+          "gate": "real-dependency-semantic-provenance",
+          "status": "PASS",
+          "base": "9bd155a46ee5c5b4ed7d2bda41fdf86b87f21528",
+          "patch": "12034a1d2feeaa8abd81d3302d29033061aa5466",
+          "upstream_mutation": "9c2fe0f965c2a03b5f146a09c37c10a0cfb08f5a",
+          "replayed": "78d0489a388ed58d387f52391bfea6049f543250",
+          "conflicts": 0,
+          "lock_before_sha256": "bc622114712a9f51f16f6274e697d1148f2c9d4927b553f7bfe2bcd669cf4696",
+          "lock_after_sha256": "5254e33a98dd9e513db52c1b23108af54f57b2f8424785ce38c14d2cb1bbb2ff"
+        },
+        {
+          "gate": "focused-execution",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "run_id": 46168492038,
+      "job_id": 141051317479,
+      "artifact_id": 15272404744,
+      "artifact_sha256": "4c283d1eb7a89828a04c9cef79c5356e328b16b1e1d6d54ef3b95f19da5d868c",
+      "artifact_digest_verified_after_download": true,
+      "job": "audit",
+      "workflow_sha": "d72c774156bf838af31f20ca9e53f1a5983f57b2",
+      "conclusion": "success",
+      "records": [
+        {
+          "gate": "clone",
+          "status": "PASS",
+          "head": "6d1fa13f776545492a0250ca3973c54890d8a286",
+          "shallow": "false",
+          "git": "git version 2.56.1"
+        },
+        {
+          "gate": "replay",
+          "base": "16b235feb309d6cf6071d19dfd939ea9af18b73f",
+          "target": "e5fe9f0b58a53237a338aca36351d6325420199e",
+          "patch": "A",
+          "source": "e38fee1bcdfdadabb39bdf2c8524072c459f0ac2",
+          "applied": "2a6d290209062176ab5b8e2ef18c691c981ce9d6",
+          "status": "PASS",
+          "elapsed_s": 0.0636,
+          "conflicts": 0,
+          "repair_minutes": 0
+        },
+        {
+          "gate": "replay",
+          "base": "16b235feb309d6cf6071d19dfd939ea9af18b73f",
+          "target": "e5fe9f0b58a53237a338aca36351d6325420199e",
+          "patch": "B",
+          "source": "8bf9f4d96c99e4d7528b0c1fb130a072120cb60a",
+          "applied": "71ab954c6aaab30f783ad0ea40001759a3fbd759",
+          "status": "PASS",
+          "elapsed_s": 0.0636,
+          "conflicts": 0,
+          "repair_minutes": 0
+        },
+        {
+          "gate": "replay",
+          "base": "16b235feb309d6cf6071d19dfd939ea9af18b73f",
+          "target": "e5fe9f0b58a53237a338aca36351d6325420199e",
+          "patch": "C",
+          "source": "983a39595c4b6025baa1712e94ce2f868ee57167",
+          "applied": "3b9aee7e129ecf7da6ef2968540784f7de9656b7",
+          "status": "PASS",
+          "elapsed_s": 0.0636,
+          "conflicts": 0,
+          "repair_minutes": 0
+        },
+        {
+          "gate": "candidate",
+          "status": "PASS",
+          "base": "e5fe9f0b58a53237a338aca36351d6325420199e",
+          "head": "3b9aee7e129ecf7da6ef2968540784f7de9656b7",
+          "tree": "e2f4189bfde6615d0701840746ef0e6db2f656bb",
+          "files": [
+            "crates/diagnostics/Cargo.toml",
+            "crates/diagnostics/src/lib.rs",
+            "crates/session-cache/Cargo.toml",
+            "crates/session-cache/src/lib.rs",
+            "r07-probes/author.rs",
+            "tools/replay-bench/src/main.rs",
+            "tools/replay-bench/src/soak.rs"
+          ]
+        },
+        {
+          "gate": "replay",
+          "base": "e5fe9f0b58a53237a338aca36351d6325420199e",
+          "target": "6d1fa13f776545492a0250ca3973c54890d8a286",
+          "patch": "A",
+          "source": "2a6d290209062176ab5b8e2ef18c691c981ce9d6",
+          "applied": "557019ce5dedeb8f3e81e4ceea0cb2a9070012ab",
+          "status": "PASS",
+          "elapsed_s": 0.0637,
+          "conflicts": 0,
+          "repair_minutes": 0
+        },
+        {
+          "gate": "replay",
+          "base": "e5fe9f0b58a53237a338aca36351d6325420199e",
+          "target": "6d1fa13f776545492a0250ca3973c54890d8a286",
+          "patch": "B",
+          "source": "71ab954c6aaab30f783ad0ea40001759a3fbd759",
+          "applied": "9d55359995851585d8ed21afe9fd89de945827bb",
+          "status": "PASS",
+          "elapsed_s": 0.0636,
+          "conflicts": 0,
+          "repair_minutes": 0
+        },
+        {
+          "gate": "replay",
+          "base": "e5fe9f0b58a53237a338aca36351d6325420199e",
+          "target": "6d1fa13f776545492a0250ca3973c54890d8a286",
+          "patch": "C",
+          "source": "3b9aee7e129ecf7da6ef2968540784f7de9656b7",
+          "applied": "598763bd070bc802f6c66435f68bfaede7c76ccc",
+          "status": "PASS",
+          "elapsed_s": 0.0636,
+          "conflicts": 0,
+          "repair_minutes": 0
+        },
+        {
+          "gate": "candidate",
+          "status": "PASS",
+          "base": "6d1fa13f776545492a0250ca3973c54890d8a286",
+          "head": "598763bd070bc802f6c66435f68bfaede7c76ccc",
+          "tree": "6c4fdf1c414d91b87b3227ac98188bafa5836455",
+          "files": [
+            "crates/diagnostics/Cargo.toml",
+            "crates/diagnostics/src/lib.rs",
+            "crates/session-cache/Cargo.toml",
+            "crates/session-cache/src/lib.rs",
+            "r07-probes/author.rs",
+            "tools/replay-bench/src/main.rs",
+            "tools/replay-bench/src/soak.rs"
+          ]
+        },
+        {
+          "gate": "install-audit",
+          "status": "PASS",
+          "exit": 0,
+          "commit": "598763bd070bc802f6c66435f68bfaede7c76ccc"
+        },
+        {
+          "gate": "install-deny",
+          "status": "PASS",
+          "exit": 0,
+          "commit": "598763bd070bc802f6c66435f68bfaede7c76ccc"
+        },
+        {
+          "gate": "install-bun",
+          "status": "PASS",
+          "exit": 0,
+          "commit": "598763bd070bc802f6c66435f68bfaede7c76ccc"
+        },
+        {
+          "gate": "fetch-root",
+          "status": "PASS",
+          "exit": 0,
+          "commit": "598763bd070bc802f6c66435f68bfaede7c76ccc"
+        },
+        {
+          "gate": "fetch-fuzz",
+          "status": "PASS",
+          "exit": 0,
+          "commit": "598763bd070bc802f6c66435f68bfaede7c76ccc"
+        },
+        {
+          "gate": "cargo-audit",
+          "status": "PASS",
+          "exit": 0,
+          "commit": "598763bd070bc802f6c66435f68bfaede7c76ccc"
+        },
+        {
+          "gate": "cargo-licenses",
+          "status": "PASS",
+          "exit": 0,
+          "commit": "598763bd070bc802f6c66435f68bfaede7c76ccc"
+        },
+        {
+          "gate": "license-policy",
+          "status": "PASS",
+          "exit": 0,
+          "commit": "598763bd070bc802f6c66435f68bfaede7c76ccc"
+        },
+        {
+          "gate": "lock-digest",
+          "path": "Cargo.lock",
+          "sha256": "9163536991d2b72d726599e67c8dda204c8b0fa19b9fbf58f9f2c7003c3ce127"
+        },
+        {
+          "gate": "lock-digest",
+          "path": "extensions/Cargo.lock",
+          "sha256": "07be1d1f9570693a2b0be09503307aa70c99be52e332f7216bc6d8e717686faf"
+        },
+        {
+          "gate": "lock-digest",
+          "path": "examples/extensions/Cargo.lock",
+          "sha256": "e731a53499b127a2a85644ab35c596987aa96a13842e065a27ca77b92e02782e"
+        },
+        {
+          "gate": "lock-digest",
+          "path": "fuzz/Cargo.lock",
+          "sha256": "d1d5d1f8e6d5d6da6be30d328c1699c390a3b998be6728edfe614a93d65517c5"
+        },
+        {
+          "gate": "advisory-db",
+          "sha": "3eebb903ba6c43f60c57dc0e15fa61eef06231d1"
+        },
+        {
+          "gate": "supplement-execution",
+          "mode": "audit",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "run_id": 46168492038,
+      "job_id": 141051317806,
+      "artifact_id": 15272498334,
+      "artifact_sha256": "c0ea2373d2795c83b48d573e0d5ce2bf305693833064849a9ec75f5e4fd61584",
+      "artifact_digest_verified_after_download": true,
+      "job": "perf",
+      "workflow_sha": "d72c774156bf838af31f20ca9e53f1a5983f57b2",
+      "conclusion": "success",
+      "records": [
+        {
+          "gate": "clone",
+          "status": "PASS",
+          "head": "6d1fa13f776545492a0250ca3973c54890d8a286",
+          "shallow": "false",
+          "git": "git version 2.56.1"
+        },
+        {
+          "gate": "replay",
+          "base": "16b235feb309d6cf6071d19dfd939ea9af18b73f",
+          "target": "e5fe9f0b58a53237a338aca36351d6325420199e",
+          "patch": "A",
+          "source": "6ccab5f468a396663d616340cbd603cee18bc25a",
+          "applied": "1937734ee6a920c1a8ec63ee3150e3df30fdb91a",
+          "status": "PASS",
+          "elapsed_s": 0.0638,
+          "conflicts": 0,
+          "repair_minutes": 0
+        },
+        {
+          "gate": "replay",
+          "base": "16b235feb309d6cf6071d19dfd939ea9af18b73f",
+          "target": "e5fe9f0b58a53237a338aca36351d6325420199e",
+          "patch": "B",
+          "source": "9c9c5f62faf5f7e01b007e4e837c7c619753df88",
+          "applied": "680a21e226cd9abfea817fdfe9d0baacdc8e9e5a",
+          "status": "PASS",
+          "elapsed_s": 0.0636,
+          "conflicts": 0,
+          "repair_minutes": 0
+        },
+        {
+          "gate": "replay",
+          "base": "16b235feb309d6cf6071d19dfd939ea9af18b73f",
+          "target": "e5fe9f0b58a53237a338aca36351d6325420199e",
+          "patch": "C",
+          "source": "85adc7deebcd0b8a3a236a97e295a53f83af12b1",
+          "applied": "f4f9b939a6abbcf663774b79af507e9f7dcb5934",
+          "status": "PASS",
+          "elapsed_s": 0.0637,
+          "conflicts": 0,
+          "repair_minutes": 0
+        },
+        {
+          "gate": "candidate",
+          "status": "PASS",
+          "base": "e5fe9f0b58a53237a338aca36351d6325420199e",
+          "head": "f4f9b939a6abbcf663774b79af507e9f7dcb5934",
+          "tree": "e2f4189bfde6615d0701840746ef0e6db2f656bb",
+          "files": [
+            "crates/diagnostics/Cargo.toml",
+            "crates/diagnostics/src/lib.rs",
+            "crates/session-cache/Cargo.toml",
+            "crates/session-cache/src/lib.rs",
+            "r07-probes/author.rs",
+            "tools/replay-bench/src/main.rs",
+            "tools/replay-bench/src/soak.rs"
+          ]
+        },
+        {
+          "gate": "replay",
+          "base": "e5fe9f0b58a53237a338aca36351d6325420199e",
+          "target": "6d1fa13f776545492a0250ca3973c54890d8a286",
+          "patch": "A",
+          "source": "1937734ee6a920c1a8ec63ee3150e3df30fdb91a",
+          "applied": "60c2c01dcffe87556e75210e902d7ce2477b2f0e",
+          "status": "PASS",
+          "elapsed_s": 0.0637,
+          "conflicts": 0,
+          "repair_minutes": 0
+        },
+        {
+          "gate": "replay",
+          "base": "e5fe9f0b58a53237a338aca36351d6325420199e",
+          "target": "6d1fa13f776545492a0250ca3973c54890d8a286",
+          "patch": "B",
+          "source": "680a21e226cd9abfea817fdfe9d0baacdc8e9e5a",
+          "applied": "5bde620cee2b76c763c1aed06f7071fe601df008",
+          "status": "PASS",
+          "elapsed_s": 0.0637,
+          "conflicts": 0,
+          "repair_minutes": 0
+        },
+        {
+          "gate": "replay",
+          "base": "e5fe9f0b58a53237a338aca36351d6325420199e",
+          "target": "6d1fa13f776545492a0250ca3973c54890d8a286",
+          "patch": "C",
+          "source": "f4f9b939a6abbcf663774b79af507e9f7dcb5934",
+          "applied": "4c7ed978f0a27cdc20ec5d73671012d4a7d622aa",
+          "status": "PASS",
+          "elapsed_s": 0.0637,
+          "conflicts": 0,
+          "repair_minutes": 0
+        },
+        {
+          "gate": "candidate",
+          "status": "PASS",
+          "base": "6d1fa13f776545492a0250ca3973c54890d8a286",
+          "head": "4c7ed978f0a27cdc20ec5d73671012d4a7d622aa",
+          "tree": "6c4fdf1c414d91b87b3227ac98188bafa5836455",
+          "files": [
+            "crates/diagnostics/Cargo.toml",
+            "crates/diagnostics/src/lib.rs",
+            "crates/session-cache/Cargo.toml",
+            "crates/session-cache/src/lib.rs",
+            "r07-probes/author.rs",
+            "tools/replay-bench/src/main.rs",
+            "tools/replay-bench/src/soak.rs"
+          ]
+        },
+        {
+          "gate": "compile-reducer-baseline",
+          "status": "PASS",
+          "exit": 0,
+          "commit": "6d1fa13f776545492a0250ca3973c54890d8a286"
+        },
+        {
+          "gate": "binary-digest",
+          "variant": "baseline",
+          "sha256": "bec36723d130e2739dc8347becae604b02a86dde403ae4e1fe1a7e07c32b6f9a",
+          "commit": "6d1fa13f776545492a0250ca3973c54890d8a286"
+        },
+        {
+          "gate": "compile-reducer-off",
+          "status": "PASS",
+          "exit": 0,
+          "commit": "4c7ed978f0a27cdc20ec5d73671012d4a7d622aa"
+        },
+        {
+          "gate": "binary-digest",
+          "variant": "off",
+          "sha256": "b053607eb9b8a8e205ebcafd1567a465b3ab0092952b7ce047a028a74dcb6304",
+          "commit": "4c7ed978f0a27cdc20ec5d73671012d4a7d622aa"
+        },
+        {
+          "gate": "compile-reducer-on",
+          "status": "PASS",
+          "exit": 0,
+          "commit": "4c7ed978f0a27cdc20ec5d73671012d4a7d622aa"
+        },
+        {
+          "gate": "binary-digest",
+          "variant": "on",
+          "sha256": "31d2955ac02af5188afb99e0260964346f18fcb509c9cbd31d6b5ac0825f019c",
+          "commit": "4c7ed978f0a27cdc20ec5d73671012d4a7d622aa"
+        },
+        {
+          "gate": "perf-sample",
+          "variant": "baseline",
+          "round": 0,
+          "status": "PASS",
+          "elapsed_ms": 58.246602,
+          "retained_min": 431992,
+          "retained_max": 432477,
+          "records": 500,
+          "rss_kib": 4124
+        },
+        {
+          "gate": "perf-sample",
+          "variant": "off",
+          "round": 0,
+          "status": "PASS",
+          "elapsed_ms": 60.146573,
+          "retained_min": 431992,
+          "retained_max": 432477,
+          "records": 500,
+          "rss_kib": 4224
+        },
+        {
+          "gate": "perf-sample",
+          "variant": "on",
+          "round": 0,
+          "status": "PASS",
+          "elapsed_ms": 60.340305,
+          "retained_min": 388950,
+          "retained_max": 388950,
+          "records": 450,
+          "rss_kib": 4096
+        },
+        {
+          "gate": "perf-sample",
+          "variant": "off",
+          "round": 1,
+          "status": "PASS",
+          "elapsed_ms": 60.997278,
+          "retained_min": 431992,
+          "retained_max": 432477,
+          "records": 500,
+          "rss_kib": 4280
+        },
+        {
+          "gate": "perf-sample",
+          "variant": "on",
+          "round": 1,
+          "status": "PASS",
+          "elapsed_ms": 59.892589,
+          "retained_min": 388950,
+          "retained_max": 388950,
+          "records": 450,
+          "rss_kib": 4096
+        },
+        {
+          "gate": "perf-sample",
+          "variant": "baseline",
+          "round": 1,
+          "status": "PASS",
+          "elapsed_ms": 60.815253,
+          "retained_min": 431992,
+          "retained_max": 432477,
+          "records": 500,
+          "rss_kib": 4220
+        },
+        {
+          "gate": "perf-sample",
+          "variant": "on",
+          "round": 2,
+          "status": "PASS",
+          "elapsed_ms": 59.887461,
+          "retained_min": 388950,
+          "retained_max": 388950,
+          "records": 450,
+          "rss_kib": 4032
+        },
+        {
+          "gate": "perf-sample",
+          "variant": "baseline",
+          "round": 2,
+          "status": "PASS",
+          "elapsed_ms": 60.269869,
+          "retained_min": 431992,
+          "retained_max": 432477,
+          "records": 500,
+          "rss_kib": 4352
+        },
+        {
+          "gate": "perf-sample",
+          "variant": "off",
+          "round": 2,
+          "status": "PASS",
+          "elapsed_ms": 60.157108,
+          "retained_min": 431992,
+          "retained_max": 432477,
+          "records": 500,
+          "rss_kib": 4160
+        },
+        {
+          "gate": "perf-sample",
+          "variant": "baseline",
+          "round": 3,
+          "status": "PASS",
+          "elapsed_ms": 58.453716,
+          "retained_min": 431992,
+          "retained_max": 432477,
+          "records": 500,
+          "rss_kib": 4144
+        },
+        {
+          "gate": "perf-sample",
+          "variant": "off",
+          "round": 3,
+          "status": "PASS",
+          "elapsed_ms": 59.127864,
+          "retained_min": 431992,
+          "retained_max": 432477,
+          "records": 500,
+          "rss_kib": 4288
+        },
+        {
+          "gate": "perf-sample",
+          "variant": "on",
+          "round": 3,
+          "status": "PASS",
+          "elapsed_ms": 57.597693,
+          "retained_min": 388950,
+          "retained_max": 388950,
+          "records": 450,
+          "rss_kib": 4160
+        },
+        {
+          "gate": "perf-sample",
+          "variant": "off",
+          "round": 4,
+          "status": "PASS",
+          "elapsed_ms": 58.204459,
+          "retained_min": 431992,
+          "retained_max": 432477,
+          "records": 500,
+          "rss_kib": 4216
+        },
+        {
+          "gate": "perf-sample",
+          "variant": "on",
+          "round": 4,
+          "status": "PASS",
+          "elapsed_ms": 57.429568,
+          "retained_min": 388950,
+          "retained_max": 388950,
+          "records": 450,
+          "rss_kib": 4096
+        },
+        {
+          "gate": "perf-sample",
+          "variant": "baseline",
+          "round": 4,
+          "status": "PASS",
+          "elapsed_ms": 59.404041,
+          "retained_min": 431992,
+          "retained_max": 432477,
+          "records": 500,
+          "rss_kib": 4096
+        },
+        {
+          "gate": "reducer-perf",
+          "status": "PASS",
+          "medians": {
+            "baseline": {
+              "elapsed_ms": 59.404041,
+              "retained_min": 431992,
+              "retained_max": 432477,
+              "records": 500,
+              "rss_kib": 4144
+            },
+            "off": {
+              "elapsed_ms": 60.146573,
+              "retained_min": 431992,
+              "retained_max": 432477,
+              "records": 500,
+              "rss_kib": 4224
+            },
+            "on": {
+              "elapsed_ms": 59.887461,
+              "retained_min": 388950,
+              "retained_max": 388950,
+              "records": 450,
+              "rss_kib": 4096
+            }
+          },
+          "off_ratios": {
+            "elapsed_ms": 1.0124996883629516,
+            "rss_kib": 1.0193050193050193
+          },
+          "off_retained_parity": true,
+          "on_bounded": true,
+          "scope": "hosted runner, reducer process only; provisional 5% threshold"
+        },
+        {
+          "gate": "supplement-execution",
+          "mode": "perf",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "run_id": 46168492038,
+      "job_id": 141051317904,
+      "artifact_id": 15273505050,
+      "artifact_sha256": "09e21522543f33eab2af2cdc8524ce04d1b450a1dab65a48abc7106c189a3998",
+      "artifact_digest_verified_after_download": true,
+      "job": "sdk",
+      "workflow_sha": "d72c774156bf838af31f20ca9e53f1a5983f57b2",
+      "conclusion": "success",
+      "records": [
+        {
+          "gate": "clone",
+          "status": "PASS",
+          "head": "6d1fa13f776545492a0250ca3973c54890d8a286",
+          "shallow": "false",
+          "git": "git version 2.56.1"
+        },
+        {
+          "gate": "replay",
+          "base": "16b235feb309d6cf6071d19dfd939ea9af18b73f",
+          "target": "e5fe9f0b58a53237a338aca36351d6325420199e",
+          "patch": "A",
+          "source": "c93ee9b8e3ed52c44e93ab3195b1230e0310358a",
+          "applied": "eda865dd368224ffd8f1123e349f1fea3c2e69d9",
+          "status": "PASS",
+          "elapsed_s": 0.064,
+          "conflicts": 0,
+          "repair_minutes": 0
+        },
+        {
+          "gate": "replay",
+          "base": "16b235feb309d6cf6071d19dfd939ea9af18b73f",
+          "target": "e5fe9f0b58a53237a338aca36351d6325420199e",
+          "patch": "B",
+          "source": "cfab7fa655fa4764e8441531cd82bd52a2d8146d",
+          "applied": "2e9254e791b101f8766daf2d4f5129de8d944356",
+          "status": "PASS",
+          "elapsed_s": 0.0639,
+          "conflicts": 0,
+          "repair_minutes": 0
+        },
+        {
+          "gate": "replay",
+          "base": "16b235feb309d6cf6071d19dfd939ea9af18b73f",
+          "target": "e5fe9f0b58a53237a338aca36351d6325420199e",
+          "patch": "C",
+          "source": "2059a0cbc9847a0e5ca631a8071d7ebf967b0d94",
+          "applied": "80d428364bcd72ac54ba25aefbe2dd47e0afaa4d",
+          "status": "PASS",
+          "elapsed_s": 0.0638,
+          "conflicts": 0,
+          "repair_minutes": 0
+        },
+        {
+          "gate": "candidate",
+          "status": "PASS",
+          "base": "e5fe9f0b58a53237a338aca36351d6325420199e",
+          "head": "80d428364bcd72ac54ba25aefbe2dd47e0afaa4d",
+          "tree": "e2f4189bfde6615d0701840746ef0e6db2f656bb",
+          "files": [
+            "crates/diagnostics/Cargo.toml",
+            "crates/diagnostics/src/lib.rs",
+            "crates/session-cache/Cargo.toml",
+            "crates/session-cache/src/lib.rs",
+            "r07-probes/author.rs",
+            "tools/replay-bench/src/main.rs",
+            "tools/replay-bench/src/soak.rs"
+          ]
+        },
+        {
+          "gate": "replay",
+          "base": "e5fe9f0b58a53237a338aca36351d6325420199e",
+          "target": "6d1fa13f776545492a0250ca3973c54890d8a286",
+          "patch": "A",
+          "source": "eda865dd368224ffd8f1123e349f1fea3c2e69d9",
+          "applied": "851b3913a77e0350b06c1f76ab66dca2f5b3daa8",
+          "status": "PASS",
+          "elapsed_s": 0.0639,
+          "conflicts": 0,
+          "repair_minutes": 0
+        },
+        {
+          "gate": "replay",
+          "base": "e5fe9f0b58a53237a338aca36351d6325420199e",
+          "target": "6d1fa13f776545492a0250ca3973c54890d8a286",
+          "patch": "B",
+          "source": "2e9254e791b101f8766daf2d4f5129de8d944356",
+          "applied": "a00f8ed9a34850b17968a1be7cb14538c8105e99",
+          "status": "PASS",
+          "elapsed_s": 0.3144,
+          "conflicts": 0,
+          "repair_minutes": 0
+        },
+        {
+          "gate": "replay",
+          "base": "e5fe9f0b58a53237a338aca36351d6325420199e",
+          "target": "6d1fa13f776545492a0250ca3973c54890d8a286",
+          "patch": "C",
+          "source": "80d428364bcd72ac54ba25aefbe2dd47e0afaa4d",
+          "applied": "14c9fb78d48bb0214986fec21e83f4b97a3dbd7e",
+          "status": "PASS",
+          "elapsed_s": 0.0158,
+          "conflicts": 0,
+          "repair_minutes": 0
+        },
+        {
+          "gate": "candidate",
+          "status": "PASS",
+          "base": "6d1fa13f776545492a0250ca3973c54890d8a286",
+          "head": "14c9fb78d48bb0214986fec21e83f4b97a3dbd7e",
+          "tree": "6c4fdf1c414d91b87b3227ac98188bafa5836455",
+          "files": [
+            "crates/diagnostics/Cargo.toml",
+            "crates/diagnostics/src/lib.rs",
+            "crates/session-cache/Cargo.toml",
+            "crates/session-cache/src/lib.rs",
+            "r07-probes/author.rs",
+            "tools/replay-bench/src/main.rs",
+            "tools/replay-bench/src/soak.rs"
+          ]
+        },
+        {
+          "gate": "wasm-target",
+          "status": "PASS",
+          "exit": 0,
+          "commit": "14c9fb78d48bb0214986fec21e83f4b97a3dbd7e"
+        },
+        {
+          "gate": "catalog-test",
+          "status": "PASS",
+          "exit": 0,
+          "commit": "14c9fb78d48bb0214986fec21e83f4b97a3dbd7e"
+        },
+        {
+          "gate": "catalog-validate",
+          "status": "PASS",
+          "exit": 0,
+          "commit": "14c9fb78d48bb0214986fec21e83f4b97a3dbd7e"
+        },
+        {
+          "gate": "host-contract",
+          "status": "PASS",
+          "exit": 0,
+          "commit": "14c9fb78d48bb0214986fec21e83f4b97a3dbd7e"
+        },
+        {
+          "gate": "sdk-examples-test",
+          "status": "PASS",
+          "exit": 0,
+          "commit": "14c9fb78d48bb0214986fec21e83f4b97a3dbd7e"
+        },
+        {
+          "gate": "sdk-catalog-test",
+          "status": "PASS",
+          "exit": 0,
+          "commit": "14c9fb78d48bb0214986fec21e83f4b97a3dbd7e"
+        },
+        {
+          "gate": "sdk-examples-wasm",
+          "status": "PASS",
+          "exit": 0,
+          "commit": "14c9fb78d48bb0214986fec21e83f4b97a3dbd7e"
+        },
+        {
+          "gate": "sdk-catalog-wasm",
+          "status": "PASS",
+          "exit": 0,
+          "commit": "14c9fb78d48bb0214986fec21e83f4b97a3dbd7e"
+        },
+        {
+          "gate": "sdk-host-run",
+          "status": "PASS",
+          "exit": 0,
+          "commit": "14c9fb78d48bb0214986fec21e83f4b97a3dbd7e"
+        },
+        {
+          "gate": "sdk-legacy-run",
+          "status": "PASS",
+          "exit": 0,
+          "commit": "14c9fb78d48bb0214986fec21e83f4b97a3dbd7e"
+        },
+        {
+          "gate": "supplement-execution",
+          "mode": "sdk",
+          "status": "PASS"
+        }
+      ]
+    }
+  ]
+}

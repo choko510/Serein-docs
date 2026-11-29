@@ -1,0 +1,271 @@
+{
+  "database": "3eebb903ba6c43f60c57dc0e15fa61eef06231d1",
+  "start": 90,
+  "end": 107,
+  "records": [
+    {
+      "path": "crates/tract-nnef/RUSTSEC-2026-0217.md",
+      "title": "Integer overflow in tract-nnef NNEF tensor parser leads to out-of-bounds read on model load",
+      "patched": [
+        ">= 0.21.16, < 0.22.0",
+        ">= 0.22.2, < 0.23.0",
+        ">= 0.23.1"
+      ],
+      "unaffected": null,
+      "informational": null,
+      "withdrawn": null,
+      "cvss": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:L/I:N/A:H",
+      "aliases": [
+        "CVE-2026-55093",
+        "GHSA-x5mv-8wgw-29hg"
+      ]
+    },
+    {
+      "path": "crates/ttf-parser/RUSTSEC-2026-0192.md",
+      "title": "`ttf-parser` is unmaintained",
+      "patched": [],
+      "unaffected": null,
+      "informational": "unmaintained",
+      "withdrawn": null,
+      "cvss": null,
+      "aliases": []
+    },
+    {
+      "path": "crates/url/RUSTSEC-2026-0592.md",
+      "title": "Stack overflow in `Url::origin()` on nested `blob:` URLs",
+      "patched": [
+        ">= 2.5.9"
+      ],
+      "unaffected": null,
+      "informational": null,
+      "withdrawn": null,
+      "cvss": null,
+      "aliases": [
+        "GHSA-hrj5-67jp-wqp9"
+      ]
+    },
+    {
+      "path": "crates/vodozemac/RUSTSEC-2026-0445.md",
+      "title": "Degraded secret zeroization capabilities",
+      "patched": [
+        ">= 0.11.2"
+      ],
+      "unaffected": [
+        "< 0.11.0"
+      ],
+      "informational": null,
+      "withdrawn": null,
+      "cvss": null,
+      "aliases": [
+        "GHSA-mxcm-mrw6-c446"
+      ]
+    },
+    {
+      "path": "crates/vodozemac/RUSTSEC-2026-0451.md",
+      "title": "Degraded secret zeroization capabilities",
+      "patched": [
+        ">= 0.11.2"
+      ],
+      "unaffected": null,
+      "informational": null,
+      "withdrawn": null,
+      "cvss": null,
+      "aliases": [
+        "GHSA-v27v-f96q-qhjq"
+      ]
+    },
+    {
+      "path": "crates/vodozemac/RUSTSEC-2026-0510.md",
+      "title": "Panic when decoding malformed Ed25519 keys from Base64",
+      "patched": [
+        ">= 0.11.2"
+      ],
+      "unaffected": null,
+      "informational": null,
+      "withdrawn": null,
+      "cvss": null,
+      "aliases": [
+        "GHSA-pqp6-f7wc-6498"
+      ]
+    },
+    {
+      "path": "crates/webbrowser/RUSTSEC-2026-0257.md",
+      "title": "Unix `BROWSER` handling allows browser argument injection",
+      "patched": [
+        ">= 1.2.2"
+      ],
+      "unaffected": null,
+      "informational": null,
+      "withdrawn": null,
+      "cvss": null,
+      "aliases": [
+        "GHSA-2ph8-5cr8-hr33"
+      ]
+    },
+    {
+      "path": "crates/webpki-root-certs/RUSTSEC-2026-0383.md",
+      "title": "Bundled root certificates allow trust in distrusted emSign intermediates",
+      "patched": [
+        ">= 1.0.10"
+      ],
+      "unaffected": [
+        "= 0.26.11"
+      ],
+      "informational": null,
+      "withdrawn": null,
+      "cvss": null,
+      "aliases": [
+        "CVE-2026-111943"
+      ]
+    },
+    {
+      "path": "crates/webpki-roots/RUSTSEC-2026-0381.md",
+      "title": "Bundled root certificates allow trust in distrusted emSign intermediates",
+      "patched": [
+        ">= 1.0.10"
+      ],
+      "unaffected": [
+        "= 0.26.11"
+      ],
+      "informational": null,
+      "withdrawn": null,
+      "cvss": null,
+      "aliases": [
+        "CVE-2026-111943"
+      ]
+    },
+    {
+      "path": "crates/zbus_names/RUSTSEC-2026-0371.md",
+      "title": "`zbus_names` is unmaintained",
+      "patched": [],
+      "unaffected": null,
+      "informational": "unmaintained",
+      "withdrawn": null,
+      "cvss": null,
+      "aliases": []
+    },
+    {
+      "path": "crates/zip/RUSTSEC-2026-0367.md",
+      "title": " Insecure Preservation of SUID/SGID Bits during ZIP Extraction Leading to Potential Privilege Escalation",
+      "patched": [
+        ">= 9.0.0"
+      ],
+      "unaffected": null,
+      "informational": null,
+      "withdrawn": null,
+      "cvss": "CVSS:3.1/AV:L/AC:L/PR:L/UI:R/S:U/C:H/I:H/A:H",
+      "aliases": [
+        "GHSA-vv5m-jxxh-4627"
+      ]
+    },
+    {
+      "path": "crates/zip/RUSTSEC-2026-0368.md",
+      "title": "zip: `ZipArchive::extract` creates symbolic links whose attacker-controlled targets are outside the destination directory ",
+      "patched": [
+        ">= 9.0.0"
+      ],
+      "unaffected": null,
+      "informational": null,
+      "withdrawn": null,
+      "cvss": null,
+      "aliases": [
+        "GHSA-4v9h-p7m9-rh26"
+      ]
+    },
+    {
+      "path": "crates/zip/RUSTSEC-2026-0369.md",
+      "title": "ZipStreamReader::extract() and ZipArchive::extract() apply Unix permissions through symlinks without confining the target ",
+      "patched": [
+        ">= 9.0.0"
+      ],
+      "unaffected": null,
+      "informational": null,
+      "withdrawn": null,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:H",
+      "aliases": [
+        "GHSA-4684-h2q9-2vcp"
+      ]
+    },
+    {
+      "path": "crates/zip/RUSTSEC-2026-0429.md",
+      "title": "zip: `ZipArchive::extract` aborts the process on a symlink entry with a large declared size",
+      "patched": [
+        ">= 9.0.0"
+      ],
+      "unaffected": null,
+      "informational": null,
+      "withdrawn": null,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "aliases": [
+        "CVE-2026-115909",
+        "GHSA-q7v9-x93c-xqv3"
+      ]
+    },
+    {
+      "path": "crates/zip/RUSTSEC-2026-0545.md",
+      "title": "AES entries returned without checking their authentication code when the data ends early or is empty",
+      "patched": [
+        ">= 9.0.0"
+      ],
+      "unaffected": [
+        "< 0.6.0"
+      ],
+      "informational": null,
+      "withdrawn": null,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:H/A:N",
+      "aliases": [
+        "CVE-2026-115906",
+        "GHSA-8hxf-qr8p-62x4"
+      ]
+    },
+    {
+      "path": "crates/zip/RUSTSEC-2026-0546.md",
+      "title": "`ZipArchive::extract` can write outside the destination through absolute or chained symlink targets",
+      "patched": [
+        ">= 9.0.0"
+      ],
+      "unaffected": [
+        "< 7.2.0"
+      ],
+      "informational": null,
+      "withdrawn": null,
+      "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:H/A:H",
+      "aliases": [
+        "CVE-2026-115908",
+        "GHSA-hjqx-j4rw-g7xv"
+      ]
+    },
+    {
+      "path": "crates/zip/RUSTSEC-2026-0547.md",
+      "title": "Legacy Shrink, Reduce and Implode decoders preallocate the declared uncompressed size",
+      "patched": [
+        ">= 9.0.0"
+      ],
+      "unaffected": [
+        "< 5.1.0"
+      ],
+      "informational": null,
+      "withdrawn": null,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "aliases": [
+        "CVE-2026-115907",
+        "GHSA-9hj8-73fh-9963"
+      ]
+    },
+    {
+      "path": "crates/zip/RUSTSEC-2026-0548.md",
+      "title": "`ZipStreamReader` extracts entries under local-header names that can differ from the central directory",
+      "patched": [
+        ">= 9.0.5"
+      ],
+      "unaffected": null,
+      "informational": null,
+      "withdrawn": null,
+      "cvss": null,
+      "aliases": [
+        "CVE-2026-115905",
+        "GHSA-m665-v7pm-7grj"
+      ]
+    }
+  ]
+}

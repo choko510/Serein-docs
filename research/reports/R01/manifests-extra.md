@@ -1,0 +1,1505 @@
+# R01 / Additional workspaces and vendor manifests
+
+Pinned 6d1fa13f776545492a0250ca3973c54890d8a286. Literal TOML index (not Cargo metadata). Vendor packages are upstream's dependencies and patch surface, not proposed fork locations.
+
+## tools/xtask/Cargo.toml
+Blob fce143869d0903a46ac479d0948961e6169c0ce9; [manifest](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/tools/xtask/Cargo.toml)
+- [L2](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/tools/xtask/Cargo.toml#L2) [package] `name = "xtask"`
+- [L3](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/tools/xtask/Cargo.toml#L3) [package] `version.workspace = true`
+- [L4](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/tools/xtask/Cargo.toml#L4) [package] `edition.workspace = true`
+- [L5](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/tools/xtask/Cargo.toml#L5) [package] `license.workspace = true`
+- [L8](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/tools/xtask/Cargo.toml#L8) [dependencies] `client-core.workspace = true`
+- [L9](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/tools/xtask/Cargo.toml#L9) [dependencies] `model.workspace = true`
+- [L10](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/tools/xtask/Cargo.toml#L10) [dependencies] `test-support.workspace = true`
+- [L16](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/tools/xtask/Cargo.toml#L16) [dependencies.serde_json] `workspace = true`
+
+## extensions/Cargo.toml
+Blob 10747141f2b1aea1b432e5dd593a2da2dafe3c34; [manifest](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/extensions/Cargo.toml)
+- [L4](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/extensions/Cargo.toml#L4) [workspace] `members = [`
+- [L5](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/extensions/Cargo.toml#L5) [workspace] `"sdk",`
+- [L6](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/extensions/Cargo.toml#L6) [workspace] `"plugins/message-delete-protector",`
+- [L7](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/extensions/Cargo.toml#L7) [workspace] `"plugins/custom-rpc",`
+- [L8](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/extensions/Cargo.toml#L8) [workspace] `"plugins/api-proxy",`
+- [L9](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/extensions/Cargo.toml#L9) [workspace] `"plugins/offline-composer-tools",`
+- [L10](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/extensions/Cargo.toml#L10) [workspace] `"plugins/text-commands",`
+- [L11](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/extensions/Cargo.toml#L11) [workspace] `"plugins/view-raw-message",`
+- [L12](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/extensions/Cargo.toml#L12) [workspace] `"plugins/external-search-tools",`
+- [L13](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/extensions/Cargo.toml#L13) [workspace] `]`
+- [L14](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/extensions/Cargo.toml#L14) [workspace] `resolver = "3"`
+- [L17](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/extensions/Cargo.toml#L17) [workspace.dependencies] `url = "2"`
+- [L18](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/extensions/Cargo.toml#L18) [workspace.dependencies] `serde = { version = "1", features = ["derive"] }`
+- [L19](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/extensions/Cargo.toml#L19) [workspace.dependencies] `serde_json = "1"`
+- [L20](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/extensions/Cargo.toml#L20) [workspace.dependencies] `serein-extension-sdk = { path = "sdk" }`
+- [L23](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/extensions/Cargo.toml#L23) [profile.release] `opt-level = "s"`
+- [L24](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/extensions/Cargo.toml#L24) [profile.release] `lto = true`
+- [L25](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/extensions/Cargo.toml#L25) [profile.release] `codegen-units = 1`
+- [L26](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/extensions/Cargo.toml#L26) [profile.release] `strip = true`
+- [L27](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/extensions/Cargo.toml#L27) [profile.release] `panic = "abort"`
+
+## extensions/sdk/Cargo.toml
+Blob e0247192f767c4e257ae2a65ee7e9ad6ffe636cb; [manifest](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/extensions/sdk/Cargo.toml)
+- [L2](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/extensions/sdk/Cargo.toml#L2) [package] `name = "serein-extension-sdk"`
+- [L3](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/extensions/sdk/Cargo.toml#L3) [package] `version = "0.1.0"`
+- [L4](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/extensions/sdk/Cargo.toml#L4) [package] `edition = "2024"`
+- [L5](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/extensions/sdk/Cargo.toml#L5) [package] `license = "MIT OR Apache-2.0"`
+- [L8](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/extensions/sdk/Cargo.toml#L8) [dependencies] `serde.workspace = true`
+- [L9](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/extensions/sdk/Cargo.toml#L9) [dependencies] `serde_json.workspace = true`
+- [L10](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/extensions/sdk/Cargo.toml#L10) [dependencies] `url.workspace = true`
+
+## examples/extensions/Cargo.toml
+Blob e191c43a477de422e215b958cb4269a600518178; [manifest](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/examples/extensions/Cargo.toml)
+- [L2](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/examples/extensions/Cargo.toml#L2) [workspace] `members = ["message-counter", "app-toolbox", "guild-inspector", "conversation-inspector", "app-actions", "rgb-cycle"]`
+- [L3](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/examples/extensions/Cargo.toml#L3) [workspace] `resolver = "3"`
+- [L6](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/examples/extensions/Cargo.toml#L6) [workspace.dependencies] `url = "2"`
+- [L7](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/examples/extensions/Cargo.toml#L7) [workspace.dependencies] `serde = { version = "1", features = ["derive"] }`
+- [L8](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/examples/extensions/Cargo.toml#L8) [workspace.dependencies] `serde_json = "1"`
+- [L9](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/examples/extensions/Cargo.toml#L9) [workspace.dependencies] `serein-extension-sdk = { path = "../../extensions/sdk" }`
+- [L12](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/examples/extensions/Cargo.toml#L12) [profile.release] `opt-level = "s"`
+- [L13](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/examples/extensions/Cargo.toml#L13) [profile.release] `lto = true`
+- [L14](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/examples/extensions/Cargo.toml#L14) [profile.release] `codegen-units = 1`
+- [L15](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/examples/extensions/Cargo.toml#L15) [profile.release] `strip = true`
+- [L16](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/examples/extensions/Cargo.toml#L16) [profile.release] `panic = "abort"`
+
+## fuzz/Cargo.toml
+Blob 3a45c070cc56ab93f06afc65b0d43a37e146d2ee; [manifest](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/fuzz/Cargo.toml)
+- [L2](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/fuzz/Cargo.toml#L2) [package] `name = "serein-fuzz"`
+- [L3](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/fuzz/Cargo.toml#L3) [package] `version = "0.0.0"`
+- [L4](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/fuzz/Cargo.toml#L4) [package] `publish = false`
+- [L5](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/fuzz/Cargo.toml#L5) [package] `edition = "2024"`
+- [L6](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/fuzz/Cargo.toml#L6) [package] `rust-version = "1.99"`
+- [L7](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/fuzz/Cargo.toml#L7) [package] `license = "MIT OR Apache-2.0"`
+- [L10](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/fuzz/Cargo.toml#L10) [package.metadata] `cargo-fuzz = true`
+- [L14](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/fuzz/Cargo.toml#L14) [workspace] `members = ["."]`
+- [L17](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/fuzz/Cargo.toml#L17) [dependencies] `libfuzzer-sys = "=0.4.13"`
+- [L18](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/fuzz/Cargo.toml#L18) [dependencies] `discord-protocol = { path = "../crates/discord-protocol" }`
+- [L19](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/fuzz/Cargo.toml#L19) [dependencies] `client-core = { path = "../crates/client-core", default-features = false }`
+- [L20](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/fuzz/Cargo.toml#L20) [dependencies] `model = { path = "../crates/model" }`
+- [L21](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/fuzz/Cargo.toml#L21) [dependencies] `session-cache = { path = "../crates/session-cache" }`
+- [L38](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/fuzz/Cargo.toml#L38) [profile.release] `debug = 1`
+
+## vendor/egui/eframe/Cargo.toml
+Blob 34cda3fa8d7686d0c41a20560d5a184493116146; [manifest](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml)
+- [L13](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L13) [package] `edition = "2024"`
+- [L14](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L14) [package] `rust-version = "1.95"`
+- [L15](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L15) [package] `name = "eframe"`
+- [L16](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L16) [package] `version = "0.37.0"`
+- [L17](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L17) [package] `authors = ["Emil Ernerfeldt <emil.ernerfeldt@gmail.com>"]`
+- [L18](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L18) [package] `build = false`
+- [L19](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L19) [package] `include = [`
+- [L20](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L20) [package] `"../../LICENSE-APACHE",`
+- [L21](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L21) [package] `"../../LICENSE-MIT",`
+- [L22](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L22) [package] `"**/*.rs",`
+- [L23](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L23) [package] `"Cargo.toml",`
+- [L24](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L24) [package] `"data/icon.png",`
+- [L25](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L25) [package] `]`
+- [L26](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L26) [package] `autolib = false`
+- [L27](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L27) [package] `autobins = false`
+- [L28](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L28) [package] `autoexamples = false`
+- [L29](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L29) [package] `autotests = false`
+- [L30](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L30) [package] `autobenches = false`
+- [L31](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L31) [package] `description = "egui framework - write GUI apps that compiles to web and/or natively"`
+- [L32](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L32) [package] `homepage = "https://github.com/emilk/egui/tree/main/crates/eframe"`
+- [L33](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L33) [package] `readme = "README.md"`
+- [L34](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L34) [package] `keywords = [`
+- [L35](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L35) [package] `"egui",`
+- [L36](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L36) [package] `"gui",`
+- [L37](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L37) [package] `"gamedev",`
+- [L38](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L38) [package] `]`
+- [L39](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L39) [package] `categories = [`
+- [L40](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L40) [package] `"gui",`
+- [L41](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L41) [package] `"game-development",`
+- [L42](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L42) [package] `]`
+- [L43](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L43) [package] `license = "MIT OR Apache-2.0"`
+- [L44](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L44) [package] `repository = "https://github.com/emilk/egui/tree/main/crates/eframe"`
+- [L45](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L45) [package] `resolver = "2"`
+- [L48](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L48) [package.metadata.docs.rs] `all-features = true`
+- [L49](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L49) [package.metadata.docs.rs] `targets = [`
+- [L50](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L50) [package.metadata.docs.rs] `"x86_64-unknown-linux-gnu",`
+- [L51](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L51) [package.metadata.docs.rs] `"wasm32-unknown-unknown",`
+- [L52](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L52) [package.metadata.docs.rs] `]`
+- [L53](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L53) [package.metadata.docs.rs] `rustdoc-args = ["--generate-link-to-definition"]`
+- [L56](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L56) [features] `__screenshot = []`
+- [L57](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L57) [features] `accesskit = ["egui-winit/accesskit"]`
+- [L58](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L58) [features] `android-game-activity = ["egui-winit/android-game-activity"]`
+- [L59](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L59) [features] `android-native-activity = ["egui-winit/android-native-activity"]`
+- [L60](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L60) [features] `clipboard = ["egui-winit/clipboard"]`
+- [L61](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L61) [features] `default = [`
+- [L62](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L62) [features] `"accesskit",`
+- [L63](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L63) [features] `"clipboard",`
+- [L64](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L64) [features] `"default_fonts",`
+- [L65](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L65) [features] `"links",`
+- [L66](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L66) [features] `"system_fonts",`
+- [L67](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L67) [features] `"wayland",`
+- [L68](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L68) [features] `"web_screen_reader",`
+- [L69](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L69) [features] `"wgpu",`
+- [L70](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L70) [features] `"winit/default",`
+- [L71](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L71) [features] `"x11",`
+- [L72](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L72) [features] `]`
+- [L73](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L73) [features] `default_fonts = ["egui/default_fonts"]`
+- [L74](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L74) [features] `experimental = ["egui/experimental"]`
+- [L75](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L75) [features] `glow = [`
+- [L76](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L76) [features] `"dep:egui_glow",`
+- [L77](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L77) [features] `"dep:glow",`
+- [L78](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L78) [features] `"dep:glutin-winit",`
+- [L79](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L79) [features] `"dep:glutin",`
+- [L80](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L80) [features] `]`
+- [L81](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L81) [features] `inspection = [`
+- [L82](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L82) [features] `"dep:egui_inspection",`
+- [L83](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L83) [features] `"accesskit",`
+- [L84](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L84) [features] `]`
+- [L85](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L85) [features] `links = ["egui-winit/links"]`
+- [L86](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L86) [features] `persistence = [`
+- [L87](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L87) [features] `"egui-winit/serde",`
+- [L88](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L88) [features] `"egui/persistence",`
+- [L89](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L89) [features] `"ron",`
+- [L90](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L90) [features] `"serde",`
+- [L91](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L91) [features] `]`
+- [L92](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L92) [features] `system_fonts = ["dep:egui_system_font_provider"]`
+- [L93](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L93) [features] `wayland = [`
+- [L94](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L94) [features] `"egui-winit/wayland",`
+- [L95](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L95) [features] `"egui-wgpu?/wayland",`
+- [L96](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L96) [features] `"egui_glow?/wayland",`
+- [L97](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L97) [features] `"glutin?/wayland",`
+- [L98](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L98) [features] `"glutin-winit?/wayland",`
+- [L99](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L99) [features] `]`
+- [L100](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L100) [features] `web_screen_reader = [`
+- [L101](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L101) [features] `"web-sys/SpeechSynthesis",`
+- [L102](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L102) [features] `"web-sys/SpeechSynthesisUtterance",`
+- [L103](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L103) [features] `]`
+- [L104](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L104) [features] `wgpu = [`
+- [L105](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L105) [features] `"wgpu_no_default_features",`
+- [L106](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L106) [features] `"egui-wgpu/default",`
+- [L107](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L107) [features] `]`
+- [L108](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L108) [features] `wgpu_no_default_features = [`
+- [L109](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L109) [features] `"dep:wgpu",`
+- [L110](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L110) [features] `"dep:egui-wgpu",`
+- [L111](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L111) [features] `"dep:pollster",`
+- [L112](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L112) [features] `]`
+- [L113](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L113) [features] `x11 = [`
+- [L114](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L114) [features] `"egui-winit/x11",`
+- [L115](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L115) [features] `"egui-wgpu?/x11",`
+- [L116](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L116) [features] `"egui_glow?/x11",`
+- [L117](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L117) [features] `"glutin?/x11",`
+- [L118](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L118) [features] `"glutin?/glx",`
+- [L119](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L119) [features] `"glutin-winit?/x11",`
+- [L120](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L120) [features] `"glutin-winit?/glx",`
+- [L121](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L121) [features] `]`
+- [L128](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L128) [dependencies.ahash] `version = "0.8.12"`
+- [L129](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L129) [dependencies.ahash] `features = [`
+- [L130](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L130) [dependencies.ahash] `"no-rng",`
+- [L131](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L131) [dependencies.ahash] `"std",`
+- [L132](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L132) [dependencies.ahash] `]`
+- [L133](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L133) [dependencies.ahash] `default-features = false`
+- [L136](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L136) [dependencies.document-features] `version = "0.2.12"`
+- [L139](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L139) [dependencies.egui] `git = "https://github.com/emilk/egui"`
+- [L140](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L140) [dependencies.egui] `rev = "c61b45f6570465f6445d6fc4251d1395db440223"`
+- [L141](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L141) [dependencies.egui] `version = "0.37.0"`
+- [L142](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L142) [dependencies.egui] `features = ["bytemuck"]`
+- [L143](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L143) [dependencies.egui] `default-features = false`
+- [L146](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L146) [dependencies.egui_glow] `git = "https://github.com/emilk/egui"`
+- [L147](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L147) [dependencies.egui_glow] `rev = "c61b45f6570465f6445d6fc4251d1395db440223"`
+- [L148](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L148) [dependencies.egui_glow] `version = "0.37.0"`
+- [L149](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L149) [dependencies.egui_glow] `optional = true`
+- [L150](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L150) [dependencies.egui_glow] `default-features = false`
+- [L153](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L153) [dependencies.egui_inspection] `git = "https://github.com/emilk/egui"`
+- [L154](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L154) [dependencies.egui_inspection] `rev = "c61b45f6570465f6445d6fc4251d1395db440223"`
+- [L155](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L155) [dependencies.egui_inspection] `version = "0.37.0"`
+- [L156](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L156) [dependencies.egui_inspection] `features = ["plugin"]`
+- [L157](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L157) [dependencies.egui_inspection] `optional = true`
+- [L158](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L158) [dependencies.egui_inspection] `default-features = false`
+- [L161](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L161) [dependencies.glow] `version = "0.17.0"`
+- [L162](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L162) [dependencies.glow] `optional = true`
+- [L165](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L165) [dependencies.log] `version = "0.4.35"`
+- [L166](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L166) [dependencies.log] `features = ["std"]`
+- [L169](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L169) [dependencies.parking_lot] `version = "0.12.5"`
+- [L172](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L172) [dependencies.profiling] `version = "1.0"`
+- [L173](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L173) [dependencies.profiling] `default-features = false`
+- [L176](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L176) [dependencies.raw-window-handle] `version = "0.6.2"`
+- [L179](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L179) [dependencies.ron] `version = "0.12.3"`
+- [L180](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L180) [dependencies.ron] `features = ["integer128"]`
+- [L181](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L181) [dependencies.ron] `optional = true`
+- [L184](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L184) [dependencies.serde] `version = "1.0"`
+- [L185](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L185) [dependencies.serde] `features = ["derive"]`
+- [L186](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L186) [dependencies.serde] `optional = true`
+- [L189](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L189) [dependencies.static_assertions] `version = "1.1"`
+- [L192](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L192) [dependencies.web-time] `version = "1.1"`
+- [L195](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L195) [target.'cfg(any(target_os = "macos"))'.dependencies.objc2] `version = "0.6.5"`
+- [L198](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L198) [target.'cfg(any(target_os = "macos"))'.dependencies.objc2-app-kit] `version = "0.3.2"`
+- [L199](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L199) [target.'cfg(any(target_os = "macos"))'.dependencies.objc2-app-kit] `features = [`
+- [L200](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L200) [target.'cfg(any(target_os = "macos"))'.dependencies.objc2-app-kit] `"std",`
+- [L201](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L201) [target.'cfg(any(target_os = "macos"))'.dependencies.objc2-app-kit] `"NSApplication",`
+- [L202](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L202) [target.'cfg(any(target_os = "macos"))'.dependencies.objc2-app-kit] `"NSBitmapImageRep",`
+- [L203](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L203) [target.'cfg(any(target_os = "macos"))'.dependencies.objc2-app-kit] `"NSButton",`
+- [L204](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L204) [target.'cfg(any(target_os = "macos"))'.dependencies.objc2-app-kit] `"NSControl",`
+- [L205](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L205) [target.'cfg(any(target_os = "macos"))'.dependencies.objc2-app-kit] `"NSGraphics",`
+- [L206](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L206) [target.'cfg(any(target_os = "macos"))'.dependencies.objc2-app-kit] `"NSImage",`
+- [L207](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L207) [target.'cfg(any(target_os = "macos"))'.dependencies.objc2-app-kit] `"NSImageRep",`
+- [L208](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L208) [target.'cfg(any(target_os = "macos"))'.dependencies.objc2-app-kit] `"NSMenu",`
+- [L209](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L209) [target.'cfg(any(target_os = "macos"))'.dependencies.objc2-app-kit] `"NSMenuItem",`
+- [L210](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L210) [target.'cfg(any(target_os = "macos"))'.dependencies.objc2-app-kit] `"NSResponder",`
+- [L211](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L211) [target.'cfg(any(target_os = "macos"))'.dependencies.objc2-app-kit] `"NSView",`
+- [L212](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L212) [target.'cfg(any(target_os = "macos"))'.dependencies.objc2-app-kit] `"NSWindow",`
+- [L213](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L213) [target.'cfg(any(target_os = "macos"))'.dependencies.objc2-app-kit] `]`
+- [L214](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L214) [target.'cfg(any(target_os = "macos"))'.dependencies.objc2-app-kit] `default-features = false`
+- [L217](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L217) [target.'cfg(any(target_os = "macos"))'.dependencies.objc2-foundation] `version = "0.3.2"`
+- [L218](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L218) [target.'cfg(any(target_os = "macos"))'.dependencies.objc2-foundation] `features = [`
+- [L219](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L219) [target.'cfg(any(target_os = "macos"))'.dependencies.objc2-foundation] `"std",`
+- [L220](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L220) [target.'cfg(any(target_os = "macos"))'.dependencies.objc2-foundation] `"block2",`
+- [L221](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L221) [target.'cfg(any(target_os = "macos"))'.dependencies.objc2-foundation] `"NSData",`
+- [L222](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L222) [target.'cfg(any(target_os = "macos"))'.dependencies.objc2-foundation] `"NSString",`
+- [L223](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L223) [target.'cfg(any(target_os = "macos"))'.dependencies.objc2-foundation] `]`
+- [L224](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L224) [target.'cfg(any(target_os = "macos"))'.dependencies.objc2-foundation] `default-features = false`
+- [L227](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L227) [target.'cfg(any(target_os = "windows"))'.dependencies.windows-sys] `version = "0.61.2"`
+- [L228](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L228) [target.'cfg(any(target_os = "windows"))'.dependencies.windows-sys] `features = [`
+- [L229](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L229) [target.'cfg(any(target_os = "windows"))'.dependencies.windows-sys] `"Win32_Foundation",`
+- [L230](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L230) [target.'cfg(any(target_os = "windows"))'.dependencies.windows-sys] `"Win32_System_Com",`
+- [L231](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L231) [target.'cfg(any(target_os = "windows"))'.dependencies.windows-sys] `"Win32_UI_Input_KeyboardAndMouse",`
+- [L232](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L232) [target.'cfg(any(target_os = "windows"))'.dependencies.windows-sys] `"Win32_UI_Shell",`
+- [L233](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L233) [target.'cfg(any(target_os = "windows"))'.dependencies.windows-sys] `"Win32_UI_WindowsAndMessaging",`
+- [L234](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L234) [target.'cfg(any(target_os = "windows"))'.dependencies.windows-sys] `]`
+- [L237](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L237) [target.'cfg(not(target_arch = "wasm32"))'.dependencies.egui-wgpu] `git = "https://github.com/emilk/egui"`
+- [L238](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L238) [target.'cfg(not(target_arch = "wasm32"))'.dependencies.egui-wgpu] `rev = "c61b45f6570465f6445d6fc4251d1395db440223"`
+- [L239](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L239) [target.'cfg(not(target_arch = "wasm32"))'.dependencies.egui-wgpu] `version = "0.37.0"`
+- [L240](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L240) [target.'cfg(not(target_arch = "wasm32"))'.dependencies.egui-wgpu] `features = [`
+- [L241](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L241) [target.'cfg(not(target_arch = "wasm32"))'.dependencies.egui-wgpu] `"winit",`
+- [L242](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L242) [target.'cfg(not(target_arch = "wasm32"))'.dependencies.egui-wgpu] `"capture",`
+- [L243](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L243) [target.'cfg(not(target_arch = "wasm32"))'.dependencies.egui-wgpu] `]`
+- [L244](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L244) [target.'cfg(not(target_arch = "wasm32"))'.dependencies.egui-wgpu] `optional = true`
+- [L245](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L245) [target.'cfg(not(target_arch = "wasm32"))'.dependencies.egui-wgpu] `default-features = false`
+- [L248](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L248) [target.'cfg(not(target_arch = "wasm32"))'.dependencies.egui-winit] `git = "https://github.com/emilk/egui"`
+- [L249](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L249) [target.'cfg(not(target_arch = "wasm32"))'.dependencies.egui-winit] `rev = "c61b45f6570465f6445d6fc4251d1395db440223"`
+- [L250](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L250) [target.'cfg(not(target_arch = "wasm32"))'.dependencies.egui-winit] `version = "0.37.0"`
+- [L251](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L251) [target.'cfg(not(target_arch = "wasm32"))'.dependencies.egui-winit] `default-features = false`
+- [L254](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L254) [target.'cfg(not(target_arch = "wasm32"))'.dependencies.egui_system_font_provider] `git = "https://github.com/emilk/egui"`
+- [L255](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L255) [target.'cfg(not(target_arch = "wasm32"))'.dependencies.egui_system_font_provider] `rev = "c61b45f6570465f6445d6fc4251d1395db440223"`
+- [L256](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L256) [target.'cfg(not(target_arch = "wasm32"))'.dependencies.egui_system_font_provider] `version = "0.37.0"`
+- [L257](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L257) [target.'cfg(not(target_arch = "wasm32"))'.dependencies.egui_system_font_provider] `optional = true`
+- [L258](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L258) [target.'cfg(not(target_arch = "wasm32"))'.dependencies.egui_system_font_provider] `default-features = false`
+- [L261](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L261) [target.'cfg(not(target_arch = "wasm32"))'.dependencies.glutin] `version = "0.32.3"`
+- [L262](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L262) [target.'cfg(not(target_arch = "wasm32"))'.dependencies.glutin] `features = [`
+- [L263](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L263) [target.'cfg(not(target_arch = "wasm32"))'.dependencies.glutin] `"egl",`
+- [L264](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L264) [target.'cfg(not(target_arch = "wasm32"))'.dependencies.glutin] `"wgl",`
+- [L265](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L265) [target.'cfg(not(target_arch = "wasm32"))'.dependencies.glutin] `]`
+- [L266](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L266) [target.'cfg(not(target_arch = "wasm32"))'.dependencies.glutin] `optional = true`
+- [L267](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L267) [target.'cfg(not(target_arch = "wasm32"))'.dependencies.glutin] `default-features = false`
+- [L270](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L270) [target.'cfg(not(target_arch = "wasm32"))'.dependencies.glutin-winit] `version = "0.5.0"`
+- [L271](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L271) [target.'cfg(not(target_arch = "wasm32"))'.dependencies.glutin-winit] `features = [`
+- [L272](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L272) [target.'cfg(not(target_arch = "wasm32"))'.dependencies.glutin-winit] `"egl",`
+- [L273](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L273) [target.'cfg(not(target_arch = "wasm32"))'.dependencies.glutin-winit] `"wgl",`
+- [L274](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L274) [target.'cfg(not(target_arch = "wasm32"))'.dependencies.glutin-winit] `]`
+- [L275](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L275) [target.'cfg(not(target_arch = "wasm32"))'.dependencies.glutin-winit] `optional = true`
+- [L276](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L276) [target.'cfg(not(target_arch = "wasm32"))'.dependencies.glutin-winit] `default-features = false`
+- [L279](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L279) [target.'cfg(not(target_arch = "wasm32"))'.dependencies.image] `version = "0.25.10"`
+- [L280](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L280) [target.'cfg(not(target_arch = "wasm32"))'.dependencies.image] `features = ["png"]`
+- [L281](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L281) [target.'cfg(not(target_arch = "wasm32"))'.dependencies.image] `default-features = false`
+- [L284](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L284) [target.'cfg(not(target_arch = "wasm32"))'.dependencies.pollster] `version = "1.0"`
+- [L285](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L285) [target.'cfg(not(target_arch = "wasm32"))'.dependencies.pollster] `optional = true`
+- [L288](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L288) [target.'cfg(not(target_arch = "wasm32"))'.dependencies.winit] `version = "0.30.13"`
+- [L289](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L289) [target.'cfg(not(target_arch = "wasm32"))'.dependencies.winit] `features = ["rwh_06"]`
+- [L290](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L290) [target.'cfg(not(target_arch = "wasm32"))'.dependencies.winit] `default-features = false`
+- [L293](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L293) [target.'cfg(not(target_arch = "wasm32"))'.dev-dependencies.directories] `version = "6.0"`
+- [L296](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L296) [target.'cfg(target_arch = "wasm32")'.dependencies.bytemuck] `version = "1.25"`
+- [L299](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L299) [target.'cfg(target_arch = "wasm32")'.dependencies.egui] `git = "https://github.com/emilk/egui"`
+- [L300](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L300) [target.'cfg(target_arch = "wasm32")'.dependencies.egui] `rev = "c61b45f6570465f6445d6fc4251d1395db440223"`
+- [L301](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L301) [target.'cfg(target_arch = "wasm32")'.dependencies.egui] `version = "0.37.0"`
+- [L302](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L302) [target.'cfg(target_arch = "wasm32")'.dependencies.egui] `features = ["web_file"]`
+- [L303](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L303) [target.'cfg(target_arch = "wasm32")'.dependencies.egui] `default-features = false`
+- [L306](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L306) [target.'cfg(target_arch = "wasm32")'.dependencies.egui-wgpu] `git = "https://github.com/emilk/egui"`
+- [L307](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L307) [target.'cfg(target_arch = "wasm32")'.dependencies.egui-wgpu] `rev = "c61b45f6570465f6445d6fc4251d1395db440223"`
+- [L308](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L308) [target.'cfg(target_arch = "wasm32")'.dependencies.egui-wgpu] `version = "0.37.0"`
+- [L309](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L309) [target.'cfg(target_arch = "wasm32")'.dependencies.egui-wgpu] `features = ["capture"]`
+- [L310](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L310) [target.'cfg(target_arch = "wasm32")'.dependencies.egui-wgpu] `optional = true`
+- [L311](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L311) [target.'cfg(target_arch = "wasm32")'.dependencies.egui-wgpu] `default-features = false`
+- [L314](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L314) [target.'cfg(target_arch = "wasm32")'.dependencies.image] `version = "0.25.10"`
+- [L315](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L315) [target.'cfg(target_arch = "wasm32")'.dependencies.image] `features = ["png"]`
+- [L316](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L316) [target.'cfg(target_arch = "wasm32")'.dependencies.image] `default-features = false`
+- [L319](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L319) [target.'cfg(target_arch = "wasm32")'.dependencies.js-sys] `version = "0.3.103"`
+- [L322](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L322) [target.'cfg(target_arch = "wasm32")'.dependencies.percent-encoding] `version = "2.3"`
+- [L325](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L325) [target.'cfg(target_arch = "wasm32")'.dependencies.send_wrapper] `version = "0.6.0"`
+- [L328](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L328) [target.'cfg(target_arch = "wasm32")'.dependencies.wasm-bindgen] `version = "0.2.126"`
+- [L331](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L331) [target.'cfg(target_arch = "wasm32")'.dependencies.web-sys] `version = "0.3.103"`
+- [L332](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L332) [target.'cfg(target_arch = "wasm32")'.dependencies.web-sys] `features = [`
+- [L333](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L333) [target.'cfg(target_arch = "wasm32")'.dependencies.web-sys] `"AddEventListenerOptions",`
+- [L334](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L334) [target.'cfg(target_arch = "wasm32")'.dependencies.web-sys] `"BinaryType",`
+- [L335](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L335) [target.'cfg(target_arch = "wasm32")'.dependencies.web-sys] `"Blob",`
+- [L336](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L336) [target.'cfg(target_arch = "wasm32")'.dependencies.web-sys] `"BlobPropertyBag",`
+- [L337](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L337) [target.'cfg(target_arch = "wasm32")'.dependencies.web-sys] `"Clipboard",`
+- [L338](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L338) [target.'cfg(target_arch = "wasm32")'.dependencies.web-sys] `"ClipboardEvent",`
+- [L339](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L339) [target.'cfg(target_arch = "wasm32")'.dependencies.web-sys] `"ClipboardItem",`
+- [L340](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L340) [target.'cfg(target_arch = "wasm32")'.dependencies.web-sys] `"CanvasRenderingContext2d",`
+- [L341](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L341) [target.'cfg(target_arch = "wasm32")'.dependencies.web-sys] `"CompositionEvent",`
+- [L342](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L342) [target.'cfg(target_arch = "wasm32")'.dependencies.web-sys] `"console",`
+- [L343](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L343) [target.'cfg(target_arch = "wasm32")'.dependencies.web-sys] `"CssStyleDeclaration",`
+- [L344](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L344) [target.'cfg(target_arch = "wasm32")'.dependencies.web-sys] `"DataTransfer",`
+- [L345](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L345) [target.'cfg(target_arch = "wasm32")'.dependencies.web-sys] `"DataTransferItem",`
+- [L346](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L346) [target.'cfg(target_arch = "wasm32")'.dependencies.web-sys] `"DataTransferItemList",`
+- [L347](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L347) [target.'cfg(target_arch = "wasm32")'.dependencies.web-sys] `"Document",`
+- [L348](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L348) [target.'cfg(target_arch = "wasm32")'.dependencies.web-sys] `"DomRect",`
+- [L349](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L349) [target.'cfg(target_arch = "wasm32")'.dependencies.web-sys] `"DragEvent",`
+- [L350](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L350) [target.'cfg(target_arch = "wasm32")'.dependencies.web-sys] `"Element",`
+- [L351](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L351) [target.'cfg(target_arch = "wasm32")'.dependencies.web-sys] `"Event",`
+- [L352](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L352) [target.'cfg(target_arch = "wasm32")'.dependencies.web-sys] `"EventListener",`
+- [L353](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L353) [target.'cfg(target_arch = "wasm32")'.dependencies.web-sys] `"EventTarget",`
+- [L354](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L354) [target.'cfg(target_arch = "wasm32")'.dependencies.web-sys] `"ExtSRgb",`
+- [L355](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L355) [target.'cfg(target_arch = "wasm32")'.dependencies.web-sys] `"File",`
+- [L356](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L356) [target.'cfg(target_arch = "wasm32")'.dependencies.web-sys] `"FileList",`
+- [L357](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L357) [target.'cfg(target_arch = "wasm32")'.dependencies.web-sys] `"FocusEvent",`
+- [L358](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L358) [target.'cfg(target_arch = "wasm32")'.dependencies.web-sys] `"FocusOptions",`
+- [L359](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L359) [target.'cfg(target_arch = "wasm32")'.dependencies.web-sys] `"HtmlCanvasElement",`
+- [L360](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L360) [target.'cfg(target_arch = "wasm32")'.dependencies.web-sys] `"HtmlElement",`
+- [L361](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L361) [target.'cfg(target_arch = "wasm32")'.dependencies.web-sys] `"HtmlInputElement",`
+- [L362](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L362) [target.'cfg(target_arch = "wasm32")'.dependencies.web-sys] `"InputEvent",`
+- [L363](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L363) [target.'cfg(target_arch = "wasm32")'.dependencies.web-sys] `"ImageData",`
+- [L364](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L364) [target.'cfg(target_arch = "wasm32")'.dependencies.web-sys] `"KeyboardEvent",`
+- [L365](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L365) [target.'cfg(target_arch = "wasm32")'.dependencies.web-sys] `"Location",`
+- [L366](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L366) [target.'cfg(target_arch = "wasm32")'.dependencies.web-sys] `"MediaQueryList",`
+- [L367](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L367) [target.'cfg(target_arch = "wasm32")'.dependencies.web-sys] `"MediaQueryListEvent",`
+- [L368](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L368) [target.'cfg(target_arch = "wasm32")'.dependencies.web-sys] `"MouseEvent",`
+- [L369](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L369) [target.'cfg(target_arch = "wasm32")'.dependencies.web-sys] `"Navigator",`
+- [L370](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L370) [target.'cfg(target_arch = "wasm32")'.dependencies.web-sys] `"Node",`
+- [L371](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L371) [target.'cfg(target_arch = "wasm32")'.dependencies.web-sys] `"NodeList",`
+- [L372](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L372) [target.'cfg(target_arch = "wasm32")'.dependencies.web-sys] `"Performance",`
+- [L373](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L373) [target.'cfg(target_arch = "wasm32")'.dependencies.web-sys] `"ResizeObserver",`
+- [L374](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L374) [target.'cfg(target_arch = "wasm32")'.dependencies.web-sys] `"ResizeObserverBoxOptions",`
+- [L375](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L375) [target.'cfg(target_arch = "wasm32")'.dependencies.web-sys] `"ResizeObserverEntry",`
+- [L376](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L376) [target.'cfg(target_arch = "wasm32")'.dependencies.web-sys] `"ResizeObserverOptions",`
+- [L377](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L377) [target.'cfg(target_arch = "wasm32")'.dependencies.web-sys] `"ResizeObserverSize",`
+- [L378](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L378) [target.'cfg(target_arch = "wasm32")'.dependencies.web-sys] `"ShadowRoot",`
+- [L379](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L379) [target.'cfg(target_arch = "wasm32")'.dependencies.web-sys] `"Storage",`
+- [L380](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L380) [target.'cfg(target_arch = "wasm32")'.dependencies.web-sys] `"TextMetrics",`
+- [L381](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L381) [target.'cfg(target_arch = "wasm32")'.dependencies.web-sys] `"Touch",`
+- [L382](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L382) [target.'cfg(target_arch = "wasm32")'.dependencies.web-sys] `"TouchEvent",`
+- [L383](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L383) [target.'cfg(target_arch = "wasm32")'.dependencies.web-sys] `"PointerEvent",`
+- [L384](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L384) [target.'cfg(target_arch = "wasm32")'.dependencies.web-sys] `"TouchList",`
+- [L385](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L385) [target.'cfg(target_arch = "wasm32")'.dependencies.web-sys] `"WebGl2RenderingContext",`
+- [L386](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L386) [target.'cfg(target_arch = "wasm32")'.dependencies.web-sys] `"WebglDebugRendererInfo",`
+- [L387](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L387) [target.'cfg(target_arch = "wasm32")'.dependencies.web-sys] `"WebGlRenderingContext",`
+- [L388](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L388) [target.'cfg(target_arch = "wasm32")'.dependencies.web-sys] `"WheelEvent",`
+- [L389](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L389) [target.'cfg(target_arch = "wasm32")'.dependencies.web-sys] `"Window",`
+- [L390](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L390) [target.'cfg(target_arch = "wasm32")'.dependencies.web-sys] `]`
+- [L393](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L393) [target.'cfg(target_arch = "wasm32")'.dependencies.wgpu] `version = "30.0"`
+- [L394](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L394) [target.'cfg(target_arch = "wasm32")'.dependencies.wgpu] `features = ["std"]`
+- [L395](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L395) [target.'cfg(target_arch = "wasm32")'.dependencies.wgpu] `optional = true`
+- [L396](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L396) [target.'cfg(target_arch = "wasm32")'.dependencies.wgpu] `default-features = false`
+- [L399](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L399) [target.'cfg(target_arch = "wasm32")'.dev-dependencies.wasm-bindgen-test] `version = "=0.3.76"`
+- [L402](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L402) [target.'cfg(target_arch = "wasm32")'.dev-dependencies.web-sys] `version = "0.3.103"`
+- [L403](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/eframe/Cargo.toml#L403) [target.'cfg(target_arch = "wasm32")'.dev-dependencies.web-sys] `features = ["KeyboardEventInit"]`
+
+## vendor/egui/egui/Cargo.toml
+Blob 04172feb45c31e844dae2edc45cedf2a8526a159; [manifest](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui/Cargo.toml)
+- [L13](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui/Cargo.toml#L13) [package] `edition = "2024"`
+- [L14](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui/Cargo.toml#L14) [package] `rust-version = "1.95"`
+- [L15](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui/Cargo.toml#L15) [package] `name = "egui"`
+- [L16](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui/Cargo.toml#L16) [package] `version = "0.37.0"`
+- [L17](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui/Cargo.toml#L17) [package] `authors = ["Emil Ernerfeldt <emil.ernerfeldt@gmail.com>"]`
+- [L18](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui/Cargo.toml#L18) [package] `build = false`
+- [L19](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui/Cargo.toml#L19) [package] `include = [`
+- [L20](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui/Cargo.toml#L20) [package] `"../../LICENSE-APACHE",`
+- [L21](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui/Cargo.toml#L21) [package] `"../../LICENSE-MIT",`
+- [L22](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui/Cargo.toml#L22) [package] `"**/*.rs",`
+- [L23](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui/Cargo.toml#L23) [package] `"Cargo.toml",`
+- [L24](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui/Cargo.toml#L24) [package] `]`
+- [L25](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui/Cargo.toml#L25) [package] `autolib = false`
+- [L26](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui/Cargo.toml#L26) [package] `autobins = false`
+- [L27](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui/Cargo.toml#L27) [package] `autoexamples = false`
+- [L28](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui/Cargo.toml#L28) [package] `autotests = false`
+- [L29](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui/Cargo.toml#L29) [package] `autobenches = false`
+- [L30](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui/Cargo.toml#L30) [package] `description = "An easy-to-use immediate mode GUI that runs on both web and native"`
+- [L31](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui/Cargo.toml#L31) [package] `homepage = "https://github.com/emilk/egui"`
+- [L32](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui/Cargo.toml#L32) [package] `readme = "README.md"`
+- [L33](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui/Cargo.toml#L33) [package] `keywords = [`
+- [L34](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui/Cargo.toml#L34) [package] `"gui",`
+- [L35](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui/Cargo.toml#L35) [package] `"imgui",`
+- [L36](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui/Cargo.toml#L36) [package] `"immediate",`
+- [L37](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui/Cargo.toml#L37) [package] `"portable",`
+- [L38](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui/Cargo.toml#L38) [package] `"gamedev",`
+- [L39](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui/Cargo.toml#L39) [package] `]`
+- [L40](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui/Cargo.toml#L40) [package] `categories = [`
+- [L41](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui/Cargo.toml#L41) [package] `"gui",`
+- [L42](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui/Cargo.toml#L42) [package] `"game-development",`
+- [L43](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui/Cargo.toml#L43) [package] `]`
+- [L44](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui/Cargo.toml#L44) [package] `license = "MIT OR Apache-2.0"`
+- [L45](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui/Cargo.toml#L45) [package] `repository = "https://github.com/emilk/egui"`
+- [L46](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui/Cargo.toml#L46) [package] `resolver = "2"`
+- [L49](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui/Cargo.toml#L49) [package.metadata.docs.rs] `all-features = true`
+- [L50](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui/Cargo.toml#L50) [package.metadata.docs.rs] `rustdoc-args = ["--generate-link-to-definition"]`
+- [L51](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui/Cargo.toml#L51) [package.metadata.docs.rs] `targets = [`
+- [L52](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui/Cargo.toml#L52) [package.metadata.docs.rs] `"x86_64-unknown-linux-gnu",`
+- [L53](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui/Cargo.toml#L53) [package.metadata.docs.rs] `"wasm32-unknown-unknown",`
+- [L54](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui/Cargo.toml#L54) [package.metadata.docs.rs] `]`
+- [L57](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui/Cargo.toml#L57) [features] `_override_unity = ["epaint/_override_unity"]`
+- [L58](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui/Cargo.toml#L58) [features] `bytemuck = ["epaint/bytemuck"]`
+- [L59](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui/Cargo.toml#L59) [features] `callstack = ["dep:backtrace"]`
+- [L60](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui/Cargo.toml#L60) [features] `cint = ["epaint/cint"]`
+- [L61](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui/Cargo.toml#L61) [features] `color-hex = ["epaint/color-hex"]`
+- [L62](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui/Cargo.toml#L62) [features] `default = []`
+- [L63](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui/Cargo.toml#L63) [features] `default_fonts = ["epaint/default_fonts"]`
+- [L64](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui/Cargo.toml#L64) [features] `experimental = []`
+- [L65](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui/Cargo.toml#L65) [features] `mint = ["epaint/mint"]`
+- [L66](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui/Cargo.toml#L66) [features] `monochrome_emoji_fonts = [`
+- [L67](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui/Cargo.toml#L67) [features] `"default_fonts",`
+- [L68](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui/Cargo.toml#L68) [features] `"epaint/monochrome_emoji_fonts",`
+- [L69](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui/Cargo.toml#L69) [features] `]`
+- [L70](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui/Cargo.toml#L70) [features] `persistence = [`
+- [L71](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui/Cargo.toml#L71) [features] `"serde",`
+- [L72](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui/Cargo.toml#L72) [features] `"epaint/serde",`
+- [L73](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui/Cargo.toml#L73) [features] `"ron",`
+- [L74](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui/Cargo.toml#L74) [features] `]`
+- [L75](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui/Cargo.toml#L75) [features] `rayon = ["epaint/rayon"]`
+- [L76](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui/Cargo.toml#L76) [features] `serde = [`
+- [L77](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui/Cargo.toml#L77) [features] `"dep:serde",`
+- [L78](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui/Cargo.toml#L78) [features] `"epaint/serde",`
+- [L79](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui/Cargo.toml#L79) [features] `"accesskit/serde",`
+- [L80](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui/Cargo.toml#L80) [features] `]`
+- [L81](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui/Cargo.toml#L81) [features] `unity = ["epaint/unity"]`
+- [L82](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui/Cargo.toml#L82) [features] `web_file = ["dep:web-sys"]`
+- [L105](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui/Cargo.toml#L105) [dependencies.accesskit] `version = "0.25.2"`
+- [L108](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui/Cargo.toml#L108) [dependencies.ahash] `version = "0.8.12"`
+- [L109](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui/Cargo.toml#L109) [dependencies.ahash] `features = [`
+- [L110](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui/Cargo.toml#L110) [dependencies.ahash] `"no-rng",`
+- [L111](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui/Cargo.toml#L111) [dependencies.ahash] `"std",`
+- [L112](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui/Cargo.toml#L112) [dependencies.ahash] `]`
+- [L113](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui/Cargo.toml#L113) [dependencies.ahash] `default-features = false`
+- [L116](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui/Cargo.toml#L116) [dependencies.backtrace] `version = "0.3.76"`
+- [L117](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui/Cargo.toml#L117) [dependencies.backtrace] `optional = true`
+- [L120](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui/Cargo.toml#L120) [dependencies.bitflags] `version = "2.13"`
+- [L123](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui/Cargo.toml#L123) [dependencies.document-features] `version = "0.2.12"`
+- [L124](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui/Cargo.toml#L124) [dependencies.document-features] `optional = true`
+- [L127](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui/Cargo.toml#L127) [dependencies.emath] `git = "https://github.com/emilk/egui"`
+- [L128](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui/Cargo.toml#L128) [dependencies.emath] `rev = "c61b45f6570465f6445d6fc4251d1395db440223"`
+- [L129](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui/Cargo.toml#L129) [dependencies.emath] `version = "0.37.0"`
+- [L130](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui/Cargo.toml#L130) [dependencies.emath] `default-features = false`
+- [L133](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui/Cargo.toml#L133) [dependencies.epaint] `git = "https://github.com/emilk/egui"`
+- [L134](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui/Cargo.toml#L134) [dependencies.epaint] `rev = "c61b45f6570465f6445d6fc4251d1395db440223"`
+- [L135](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui/Cargo.toml#L135) [dependencies.epaint] `version = "0.37.0"`
+- [L136](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui/Cargo.toml#L136) [dependencies.epaint] `default-features = false`
+- [L139](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui/Cargo.toml#L139) [dependencies.itertools] `version = "0.15.0"`
+- [L142](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui/Cargo.toml#L142) [dependencies.log] `version = "0.4.35"`
+- [L143](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui/Cargo.toml#L143) [dependencies.log] `features = ["std"]`
+- [L146](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui/Cargo.toml#L146) [dependencies.nohash-hasher] `version = "0.2.0"`
+- [L149](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui/Cargo.toml#L149) [dependencies.profiling] `version = "1.0"`
+- [L150](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui/Cargo.toml#L150) [dependencies.profiling] `default-features = false`
+- [L153](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui/Cargo.toml#L153) [dependencies.ron] `version = "0.12.3"`
+- [L154](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui/Cargo.toml#L154) [dependencies.ron] `optional = true`
+- [L157](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui/Cargo.toml#L157) [dependencies.serde] `version = "1.0"`
+- [L158](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui/Cargo.toml#L158) [dependencies.serde] `features = [`
+- [L159](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui/Cargo.toml#L159) [dependencies.serde] `"derive",`
+- [L160](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui/Cargo.toml#L160) [dependencies.serde] `"derive",`
+- [L161](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui/Cargo.toml#L161) [dependencies.serde] `"rc",`
+- [L162](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui/Cargo.toml#L162) [dependencies.serde] `]`
+- [L163](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui/Cargo.toml#L163) [dependencies.serde] `optional = true`
+- [L166](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui/Cargo.toml#L166) [dependencies.smallvec] `version = "1.16"`
+- [L169](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui/Cargo.toml#L169) [dependencies.unicode-segmentation] `version = "1.13"`
+- [L172](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui/Cargo.toml#L172) [target.'cfg(target_arch = "wasm32")'.dependencies.web-sys] `version = "0.3.103"`
+- [L173](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui/Cargo.toml#L173) [target.'cfg(target_arch = "wasm32")'.dependencies.web-sys] `features = ["File"]`
+- [L174](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui/Cargo.toml#L174) [target.'cfg(target_arch = "wasm32")'.dependencies.web-sys] `optional = true`
+
+## vendor/egui/egui-wgpu/Cargo.toml
+Blob 44bb25a0b8de3e4a21dd1e4121fbc75574cbf3c5; [manifest](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-wgpu/Cargo.toml)
+- [L13](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-wgpu/Cargo.toml#L13) [package] `edition = "2024"`
+- [L14](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-wgpu/Cargo.toml#L14) [package] `rust-version = "1.95"`
+- [L15](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-wgpu/Cargo.toml#L15) [package] `name = "egui-wgpu"`
+- [L16](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-wgpu/Cargo.toml#L16) [package] `version = "0.37.0"`
+- [L17](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-wgpu/Cargo.toml#L17) [package] `authors = [`
+- [L18](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-wgpu/Cargo.toml#L18) [package] `"Nils Hasenbanck <nils@hasenbanck.de>",`
+- [L19](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-wgpu/Cargo.toml#L19) [package] `"embotech <opensource@embotech.com>",`
+- [L20](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-wgpu/Cargo.toml#L20) [package] `"Emil Ernerfeldt <emil.ernerfeldt@gmail.com>",`
+- [L21](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-wgpu/Cargo.toml#L21) [package] `]`
+- [L22](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-wgpu/Cargo.toml#L22) [package] `build = false`
+- [L23](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-wgpu/Cargo.toml#L23) [package] `include = [`
+- [L24](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-wgpu/Cargo.toml#L24) [package] `"../../LICENSE-APACHE",`
+- [L25](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-wgpu/Cargo.toml#L25) [package] `"../../LICENSE-MIT",`
+- [L26](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-wgpu/Cargo.toml#L26) [package] `"**/*.rs",`
+- [L27](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-wgpu/Cargo.toml#L27) [package] `"**/*.wgsl",`
+- [L28](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-wgpu/Cargo.toml#L28) [package] `"Cargo.toml",`
+- [L29](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-wgpu/Cargo.toml#L29) [package] `]`
+- [L30](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-wgpu/Cargo.toml#L30) [package] `autolib = false`
+- [L31](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-wgpu/Cargo.toml#L31) [package] `autobins = false`
+- [L32](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-wgpu/Cargo.toml#L32) [package] `autoexamples = false`
+- [L33](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-wgpu/Cargo.toml#L33) [package] `autotests = false`
+- [L34](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-wgpu/Cargo.toml#L34) [package] `autobenches = false`
+- [L35](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-wgpu/Cargo.toml#L35) [package] `description = "Bindings for using egui natively using the wgpu library"`
+- [L36](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-wgpu/Cargo.toml#L36) [package] `homepage = "https://github.com/emilk/egui/tree/main/crates/egui-wgpu"`
+- [L37](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-wgpu/Cargo.toml#L37) [package] `readme = "README.md"`
+- [L38](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-wgpu/Cargo.toml#L38) [package] `keywords = [`
+- [L39](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-wgpu/Cargo.toml#L39) [package] `"wgpu",`
+- [L40](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-wgpu/Cargo.toml#L40) [package] `"egui",`
+- [L41](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-wgpu/Cargo.toml#L41) [package] `"gui",`
+- [L42](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-wgpu/Cargo.toml#L42) [package] `"gamedev",`
+- [L43](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-wgpu/Cargo.toml#L43) [package] `]`
+- [L44](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-wgpu/Cargo.toml#L44) [package] `categories = [`
+- [L45](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-wgpu/Cargo.toml#L45) [package] `"gui",`
+- [L46](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-wgpu/Cargo.toml#L46) [package] `"game-development",`
+- [L47](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-wgpu/Cargo.toml#L47) [package] `]`
+- [L48](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-wgpu/Cargo.toml#L48) [package] `license = "MIT OR Apache-2.0"`
+- [L49](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-wgpu/Cargo.toml#L49) [package] `repository = "https://github.com/emilk/egui/tree/main/crates/egui-wgpu"`
+- [L50](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-wgpu/Cargo.toml#L50) [package] `resolver = "2"`
+- [L53](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-wgpu/Cargo.toml#L53) [package.metadata.docs.rs] `all-features = true`
+- [L54](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-wgpu/Cargo.toml#L54) [package.metadata.docs.rs] `rustdoc-args = ["--generate-link-to-definition"]`
+- [L57](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-wgpu/Cargo.toml#L57) [features] `capture = ["dep:egui"]`
+- [L58](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-wgpu/Cargo.toml#L58) [features] `default = [`
+- [L59](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-wgpu/Cargo.toml#L59) [features] `"fragile-send-sync-non-atomic-wasm",`
+- [L60](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-wgpu/Cargo.toml#L60) [features] `"macos-window-resize-jitter-fix",`
+- [L61](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-wgpu/Cargo.toml#L61) [features] `"wgpu/default",`
+- [L62](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-wgpu/Cargo.toml#L62) [features] `"wgpu/webgl",`
+- [L63](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-wgpu/Cargo.toml#L63) [features] `]`
+- [L64](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-wgpu/Cargo.toml#L64) [features] `fragile-send-sync-non-atomic-wasm = ["wgpu/fragile-send-sync-non-atomic-wasm"]`
+- [L65](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-wgpu/Cargo.toml#L65) [features] `macos-window-resize-jitter-fix = ["wgpu/metal"]`
+- [L66](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-wgpu/Cargo.toml#L66) [features] `wayland = ["winit?/wayland"]`
+- [L67](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-wgpu/Cargo.toml#L67) [features] `winit = [`
+- [L68](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-wgpu/Cargo.toml#L68) [features] `"dep:winit",`
+- [L69](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-wgpu/Cargo.toml#L69) [features] `"winit/rwh_06",`
+- [L70](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-wgpu/Cargo.toml#L70) [features] `"dep:egui",`
+- [L71](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-wgpu/Cargo.toml#L71) [features] `"capture",`
+- [L72](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-wgpu/Cargo.toml#L72) [features] `]`
+- [L73](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-wgpu/Cargo.toml#L73) [features] `x11 = ["winit?/x11"]`
+- [L80](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-wgpu/Cargo.toml#L80) [dependencies.ahash] `version = "0.8.12"`
+- [L81](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-wgpu/Cargo.toml#L81) [dependencies.ahash] `features = [`
+- [L82](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-wgpu/Cargo.toml#L82) [dependencies.ahash] `"no-rng",`
+- [L83](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-wgpu/Cargo.toml#L83) [dependencies.ahash] `"std",`
+- [L84](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-wgpu/Cargo.toml#L84) [dependencies.ahash] `]`
+- [L85](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-wgpu/Cargo.toml#L85) [dependencies.ahash] `default-features = false`
+- [L88](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-wgpu/Cargo.toml#L88) [dependencies.bytemuck] `version = "1.25"`
+- [L91](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-wgpu/Cargo.toml#L91) [dependencies.document-features] `version = "0.2.12"`
+- [L94](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-wgpu/Cargo.toml#L94) [dependencies.egui] `git = "https://github.com/emilk/egui"`
+- [L95](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-wgpu/Cargo.toml#L95) [dependencies.egui] `rev = "c61b45f6570465f6445d6fc4251d1395db440223"`
+- [L96](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-wgpu/Cargo.toml#L96) [dependencies.egui] `version = "0.37.0"`
+- [L97](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-wgpu/Cargo.toml#L97) [dependencies.egui] `optional = true`
+- [L98](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-wgpu/Cargo.toml#L98) [dependencies.egui] `default-features = false`
+- [L101](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-wgpu/Cargo.toml#L101) [dependencies.epaint] `git = "https://github.com/emilk/egui"`
+- [L102](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-wgpu/Cargo.toml#L102) [dependencies.epaint] `rev = "c61b45f6570465f6445d6fc4251d1395db440223"`
+- [L103](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-wgpu/Cargo.toml#L103) [dependencies.epaint] `version = "0.37.0"`
+- [L104](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-wgpu/Cargo.toml#L104) [dependencies.epaint] `features = ["bytemuck"]`
+- [L105](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-wgpu/Cargo.toml#L105) [dependencies.epaint] `default-features = false`
+- [L108](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-wgpu/Cargo.toml#L108) [dependencies.log] `version = "0.4.35"`
+- [L109](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-wgpu/Cargo.toml#L109) [dependencies.log] `features = ["std"]`
+- [L112](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-wgpu/Cargo.toml#L112) [dependencies.profiling] `version = "1.0"`
+- [L113](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-wgpu/Cargo.toml#L113) [dependencies.profiling] `default-features = false`
+- [L116](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-wgpu/Cargo.toml#L116) [dependencies.thiserror] `version = "2.0"`
+- [L119](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-wgpu/Cargo.toml#L119) [dependencies.type-map] `version = "0.5.1"`
+- [L122](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-wgpu/Cargo.toml#L122) [dependencies.web-time] `version = "1.1"`
+- [L125](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-wgpu/Cargo.toml#L125) [dependencies.wgpu] `version = "30.0"`
+- [L126](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-wgpu/Cargo.toml#L126) [dependencies.wgpu] `features = [`
+- [L127](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-wgpu/Cargo.toml#L127) [dependencies.wgpu] `"std",`
+- [L128](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-wgpu/Cargo.toml#L128) [dependencies.wgpu] `"wgsl",`
+- [L129](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-wgpu/Cargo.toml#L129) [dependencies.wgpu] `]`
+- [L130](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-wgpu/Cargo.toml#L130) [dependencies.wgpu] `default-features = false`
+- [L133](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-wgpu/Cargo.toml#L133) [dependencies.winit] `version = "0.30.13"`
+- [L134](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-wgpu/Cargo.toml#L134) [dependencies.winit] `optional = true`
+- [L135](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-wgpu/Cargo.toml#L135) [dependencies.winit] `default-features = false`
+
+## vendor/egui/egui-winit/Cargo.toml
+Blob bef17fe94cb4f908858884258e7a8d221d3cfaf5; [manifest](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-winit/Cargo.toml)
+- [L13](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-winit/Cargo.toml#L13) [package] `edition = "2024"`
+- [L14](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-winit/Cargo.toml#L14) [package] `rust-version = "1.95"`
+- [L15](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-winit/Cargo.toml#L15) [package] `name = "egui-winit"`
+- [L16](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-winit/Cargo.toml#L16) [package] `version = "0.37.0"`
+- [L17](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-winit/Cargo.toml#L17) [package] `authors = ["Emil Ernerfeldt <emil.ernerfeldt@gmail.com>"]`
+- [L18](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-winit/Cargo.toml#L18) [package] `build = false`
+- [L19](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-winit/Cargo.toml#L19) [package] `include = [`
+- [L20](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-winit/Cargo.toml#L20) [package] `"../../LICENSE-APACHE",`
+- [L21](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-winit/Cargo.toml#L21) [package] `"../../LICENSE-MIT",`
+- [L22](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-winit/Cargo.toml#L22) [package] `"**/*.rs",`
+- [L23](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-winit/Cargo.toml#L23) [package] `"Cargo.toml",`
+- [L24](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-winit/Cargo.toml#L24) [package] `]`
+- [L25](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-winit/Cargo.toml#L25) [package] `autolib = false`
+- [L26](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-winit/Cargo.toml#L26) [package] `autobins = false`
+- [L27](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-winit/Cargo.toml#L27) [package] `autoexamples = false`
+- [L28](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-winit/Cargo.toml#L28) [package] `autotests = false`
+- [L29](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-winit/Cargo.toml#L29) [package] `autobenches = false`
+- [L30](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-winit/Cargo.toml#L30) [package] `description = "Bindings for using egui with winit"`
+- [L31](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-winit/Cargo.toml#L31) [package] `homepage = "https://github.com/emilk/egui/tree/main/crates/egui-winit"`
+- [L32](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-winit/Cargo.toml#L32) [package] `readme = "README.md"`
+- [L33](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-winit/Cargo.toml#L33) [package] `keywords = [`
+- [L34](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-winit/Cargo.toml#L34) [package] `"winit",`
+- [L35](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-winit/Cargo.toml#L35) [package] `"egui",`
+- [L36](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-winit/Cargo.toml#L36) [package] `"gui",`
+- [L37](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-winit/Cargo.toml#L37) [package] `"gamedev",`
+- [L38](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-winit/Cargo.toml#L38) [package] `]`
+- [L39](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-winit/Cargo.toml#L39) [package] `categories = [`
+- [L40](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-winit/Cargo.toml#L40) [package] `"gui",`
+- [L41](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-winit/Cargo.toml#L41) [package] `"game-development",`
+- [L42](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-winit/Cargo.toml#L42) [package] `]`
+- [L43](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-winit/Cargo.toml#L43) [package] `license = "MIT OR Apache-2.0"`
+- [L44](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-winit/Cargo.toml#L44) [package] `repository = "https://github.com/emilk/egui/tree/main/crates/egui-winit"`
+- [L45](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-winit/Cargo.toml#L45) [package] `resolver = "2"`
+- [L48](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-winit/Cargo.toml#L48) [package.metadata.docs.rs] `all-features = true`
+- [L49](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-winit/Cargo.toml#L49) [package.metadata.docs.rs] `rustdoc-args = ["--generate-link-to-definition"]`
+- [L52](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-winit/Cargo.toml#L52) [package.metadata.cargo-shear] `ignored = ["wayland-cursor"]`
+- [L55](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-winit/Cargo.toml#L55) [features] `accesskit = ["dep:accesskit_winit"]`
+- [L56](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-winit/Cargo.toml#L56) [features] `android-game-activity = ["winit/android-game-activity"]`
+- [L57](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-winit/Cargo.toml#L57) [features] `android-native-activity = ["winit/android-native-activity"]`
+- [L58](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-winit/Cargo.toml#L58) [features] `bytemuck = [`
+- [L59](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-winit/Cargo.toml#L59) [features] `"egui/bytemuck",`
+- [L60](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-winit/Cargo.toml#L60) [features] `"dep:bytemuck",`
+- [L61](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-winit/Cargo.toml#L61) [features] `]`
+- [L62](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-winit/Cargo.toml#L62) [features] `clipboard = [`
+- [L63](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-winit/Cargo.toml#L63) [features] `"arboard",`
+- [L64](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-winit/Cargo.toml#L64) [features] `"bytemuck",`
+- [L65](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-winit/Cargo.toml#L65) [features] `"smithay-clipboard",`
+- [L66](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-winit/Cargo.toml#L66) [features] `"image",`
+- [L67](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-winit/Cargo.toml#L67) [features] `]`
+- [L68](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-winit/Cargo.toml#L68) [features] `default = [`
+- [L69](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-winit/Cargo.toml#L69) [features] `"clipboard",`
+- [L70](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-winit/Cargo.toml#L70) [features] `"links",`
+- [L71](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-winit/Cargo.toml#L71) [features] `"wayland",`
+- [L72](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-winit/Cargo.toml#L72) [features] `"winit/default",`
+- [L73](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-winit/Cargo.toml#L73) [features] `"x11",`
+- [L74](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-winit/Cargo.toml#L74) [features] `]`
+- [L75](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-winit/Cargo.toml#L75) [features] `links = ["webbrowser"]`
+- [L76](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-winit/Cargo.toml#L76) [features] `serde = [`
+- [L77](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-winit/Cargo.toml#L77) [features] `"egui/serde",`
+- [L78](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-winit/Cargo.toml#L78) [features] `"dep:serde",`
+- [L79](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-winit/Cargo.toml#L79) [features] `]`
+- [L80](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-winit/Cargo.toml#L80) [features] `wayland = [`
+- [L81](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-winit/Cargo.toml#L81) [features] `"winit/wayland",`
+- [L82](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-winit/Cargo.toml#L82) [features] `"bytemuck",`
+- [L83](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-winit/Cargo.toml#L83) [features] `"arboard?/wayland-data-control",`
+- [L84](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-winit/Cargo.toml#L84) [features] `]`
+- [L85](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-winit/Cargo.toml#L85) [features] `x11 = [`
+- [L86](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-winit/Cargo.toml#L86) [features] `"winit/x11",`
+- [L87](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-winit/Cargo.toml#L87) [features] `"winit/rwh_06",`
+- [L88](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-winit/Cargo.toml#L88) [features] `"bytemuck",`
+- [L89](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-winit/Cargo.toml#L89) [features] `]`
+- [L96](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-winit/Cargo.toml#L96) [dependencies.accesskit_winit] `version = "0.34.2"`
+- [L97](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-winit/Cargo.toml#L97) [dependencies.accesskit_winit] `optional = true`
+- [L100](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-winit/Cargo.toml#L100) [dependencies.bytemuck] `version = "1.25"`
+- [L101](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-winit/Cargo.toml#L101) [dependencies.bytemuck] `optional = true`
+- [L104](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-winit/Cargo.toml#L104) [dependencies.document-features] `version = "0.2.12"`
+- [L105](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-winit/Cargo.toml#L105) [dependencies.document-features] `optional = true`
+- [L108](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-winit/Cargo.toml#L108) [dependencies.egui] `git = "https://github.com/emilk/egui"`
+- [L109](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-winit/Cargo.toml#L109) [dependencies.egui] `rev = "c61b45f6570465f6445d6fc4251d1395db440223"`
+- [L110](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-winit/Cargo.toml#L110) [dependencies.egui] `version = "0.37.0"`
+- [L111](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-winit/Cargo.toml#L111) [dependencies.egui] `default-features = false`
+- [L114](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-winit/Cargo.toml#L114) [dependencies.log] `version = "0.4.35"`
+- [L115](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-winit/Cargo.toml#L115) [dependencies.log] `features = ["std"]`
+- [L118](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-winit/Cargo.toml#L118) [dependencies.profiling] `version = "1.0"`
+- [L119](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-winit/Cargo.toml#L119) [dependencies.profiling] `default-features = false`
+- [L122](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-winit/Cargo.toml#L122) [dependencies.raw-window-handle] `version = "0.6.2"`
+- [L125](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-winit/Cargo.toml#L125) [dependencies.serde] `version = "1.0"`
+- [L126](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-winit/Cargo.toml#L126) [dependencies.serde] `features = ["derive"]`
+- [L127](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-winit/Cargo.toml#L127) [dependencies.serde] `optional = true`
+- [L130](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-winit/Cargo.toml#L130) [dependencies.web-time] `version = "1.1"`
+- [L133](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-winit/Cargo.toml#L133) [dependencies.webbrowser] `version = "1.2.4"`
+- [L134](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-winit/Cargo.toml#L134) [dependencies.webbrowser] `optional = true`
+- [L137](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-winit/Cargo.toml#L137) [dependencies.winit] `version = "0.30.13"`
+- [L138](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-winit/Cargo.toml#L138) [dependencies.winit] `default-features = false`
+- [L141](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-winit/Cargo.toml#L141) [target.'cfg(any(target_os="linux", target_os="dragonfly", target_os="freebsd", target_os="netbsd", target_os="openbsd"))'.dependencies.image] `version = "0.25"`
+- [L142](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-winit/Cargo.toml#L142) [target.'cfg(any(target_os="linux", target_os="dragonfly", target_os="freebsd", target_os="netbsd", target_os="openbsd"))'.dependencies.image] `features = ["png"]`
+- [L143](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-winit/Cargo.toml#L143) [target.'cfg(any(target_os="linux", target_os="dragonfly", target_os="freebsd", target_os="netbsd", target_os="openbsd"))'.dependencies.image] `optional = true`
+- [L144](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-winit/Cargo.toml#L144) [target.'cfg(any(target_os="linux", target_os="dragonfly", target_os="freebsd", target_os="netbsd", target_os="openbsd"))'.dependencies.image] `default-features = false`
+- [L147](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-winit/Cargo.toml#L147) [target.'cfg(any(target_os="linux", target_os="dragonfly", target_os="freebsd", target_os="netbsd", target_os="openbsd"))'.dependencies.smithay-clipboard] `version = "0.7.2"`
+- [L148](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-winit/Cargo.toml#L148) [target.'cfg(any(target_os="linux", target_os="dragonfly", target_os="freebsd", target_os="netbsd", target_os="openbsd"))'.dependencies.smithay-clipboard] `optional = true`
+- [L151](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-winit/Cargo.toml#L151) [target.'cfg(any(target_os="linux", target_os="dragonfly", target_os="freebsd", target_os="netbsd", target_os="openbsd"))'.dependencies.wayland-cursor] `version = "0.31.14"`
+- [L152](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-winit/Cargo.toml#L152) [target.'cfg(any(target_os="linux", target_os="dragonfly", target_os="freebsd", target_os="netbsd", target_os="openbsd"))'.dependencies.wayland-cursor] `optional = true`
+- [L153](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-winit/Cargo.toml#L153) [target.'cfg(any(target_os="linux", target_os="dragonfly", target_os="freebsd", target_os="netbsd", target_os="openbsd"))'.dependencies.wayland-cursor] `default-features = false`
+- [L156](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-winit/Cargo.toml#L156) [target.'cfg(not(target_os = "android"))'.dependencies.arboard] `version = "3.7"`
+- [L157](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-winit/Cargo.toml#L157) [target.'cfg(not(target_os = "android"))'.dependencies.arboard] `features = ["image-data"]`
+- [L158](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-winit/Cargo.toml#L158) [target.'cfg(not(target_os = "android"))'.dependencies.arboard] `optional = true`
+- [L159](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-winit/Cargo.toml#L159) [target.'cfg(not(target_os = "android"))'.dependencies.arboard] `default-features = false`
+- [L162](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-winit/Cargo.toml#L162) [target.'cfg(target_os = "ios")'.dependencies.objc2] `version = "0.6.5"`
+- [L165](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-winit/Cargo.toml#L165) [target.'cfg(target_os = "ios")'.dependencies.objc2-foundation] `version = "0.3.2"`
+- [L166](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-winit/Cargo.toml#L166) [target.'cfg(target_os = "ios")'.dependencies.objc2-foundation] `features = [`
+- [L167](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-winit/Cargo.toml#L167) [target.'cfg(target_os = "ios")'.dependencies.objc2-foundation] `"std",`
+- [L168](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-winit/Cargo.toml#L168) [target.'cfg(target_os = "ios")'.dependencies.objc2-foundation] `"NSThread",`
+- [L169](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-winit/Cargo.toml#L169) [target.'cfg(target_os = "ios")'.dependencies.objc2-foundation] `]`
+- [L170](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-winit/Cargo.toml#L170) [target.'cfg(target_os = "ios")'.dependencies.objc2-foundation] `default-features = false`
+- [L173](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-winit/Cargo.toml#L173) [target.'cfg(target_os = "ios")'.dependencies.objc2-ui-kit] `version = "0.3.2"`
+- [L174](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-winit/Cargo.toml#L174) [target.'cfg(target_os = "ios")'.dependencies.objc2-ui-kit] `features = [`
+- [L175](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-winit/Cargo.toml#L175) [target.'cfg(target_os = "ios")'.dependencies.objc2-ui-kit] `"std",`
+- [L176](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-winit/Cargo.toml#L176) [target.'cfg(target_os = "ios")'.dependencies.objc2-ui-kit] `"objc2-core-foundation",`
+- [L177](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-winit/Cargo.toml#L177) [target.'cfg(target_os = "ios")'.dependencies.objc2-ui-kit] `"UIApplication",`
+- [L178](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-winit/Cargo.toml#L178) [target.'cfg(target_os = "ios")'.dependencies.objc2-ui-kit] `"UIGeometry",`
+- [L179](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-winit/Cargo.toml#L179) [target.'cfg(target_os = "ios")'.dependencies.objc2-ui-kit] `"UIResponder",`
+- [L180](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-winit/Cargo.toml#L180) [target.'cfg(target_os = "ios")'.dependencies.objc2-ui-kit] `"UIScene",`
+- [L181](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-winit/Cargo.toml#L181) [target.'cfg(target_os = "ios")'.dependencies.objc2-ui-kit] `"UISceneDefinitions",`
+- [L182](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-winit/Cargo.toml#L182) [target.'cfg(target_os = "ios")'.dependencies.objc2-ui-kit] `"UIView",`
+- [L183](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-winit/Cargo.toml#L183) [target.'cfg(target_os = "ios")'.dependencies.objc2-ui-kit] `"UIWindow",`
+- [L184](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-winit/Cargo.toml#L184) [target.'cfg(target_os = "ios")'.dependencies.objc2-ui-kit] `"UIWindowScene",`
+- [L185](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-winit/Cargo.toml#L185) [target.'cfg(target_os = "ios")'.dependencies.objc2-ui-kit] `]`
+- [L186](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-winit/Cargo.toml#L186) [target.'cfg(target_os = "ios")'.dependencies.objc2-ui-kit] `default-features = false`
+- [L189](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-winit/Cargo.toml#L189) [target.'cfg(target_os = "macos")'.dependencies.block2] `version = "0.6.2"`
+- [L192](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-winit/Cargo.toml#L192) [target.'cfg(target_os = "macos")'.dependencies.objc2] `version = "0.6.5"`
+- [L195](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-winit/Cargo.toml#L195) [target.'cfg(target_os = "macos")'.dependencies.objc2-app-kit] `version = "0.3.2"`
+- [L196](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-winit/Cargo.toml#L196) [target.'cfg(target_os = "macos")'.dependencies.objc2-app-kit] `features = [`
+- [L197](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-winit/Cargo.toml#L197) [target.'cfg(target_os = "macos")'.dependencies.objc2-app-kit] `"std",`
+- [L198](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-winit/Cargo.toml#L198) [target.'cfg(target_os = "macos")'.dependencies.objc2-app-kit] `"block2",`
+- [L199](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-winit/Cargo.toml#L199) [target.'cfg(target_os = "macos")'.dependencies.objc2-app-kit] `"NSEvent",`
+- [L200](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-winit/Cargo.toml#L200) [target.'cfg(target_os = "macos")'.dependencies.objc2-app-kit] `"NSResponder",`
+- [L201](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-winit/Cargo.toml#L201) [target.'cfg(target_os = "macos")'.dependencies.objc2-app-kit] `]`
+- [L202](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-winit/Cargo.toml#L202) [target.'cfg(target_os = "macos")'.dependencies.objc2-app-kit] `default-features = false`
+- [L205](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-winit/Cargo.toml#L205) [target.'cfg(target_os = "windows")'.dependencies.windows-sys] `version = "0.61.2"`
+- [L206](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-winit/Cargo.toml#L206) [target.'cfg(target_os = "windows")'.dependencies.windows-sys] `features = [`
+- [L207](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-winit/Cargo.toml#L207) [target.'cfg(target_os = "windows")'.dependencies.windows-sys] `"Win32_Foundation",`
+- [L208](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-winit/Cargo.toml#L208) [target.'cfg(target_os = "windows")'.dependencies.windows-sys] `"Win32_Graphics_Dwm",`
+- [L209](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-winit/Cargo.toml#L209) [target.'cfg(target_os = "windows")'.dependencies.windows-sys] `"Win32_UI_WindowsAndMessaging",`
+- [L210](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui-winit/Cargo.toml#L210) [target.'cfg(target_os = "windows")'.dependencies.windows-sys] `]`
+
+## vendor/egui/egui_system_font_provider/Cargo.toml
+Blob b9e4b50523e6ac95bea5661eba02df58883294a3; [manifest](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui_system_font_provider/Cargo.toml)
+- [L13](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui_system_font_provider/Cargo.toml#L13) [package] `edition = "2024"`
+- [L14](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui_system_font_provider/Cargo.toml#L14) [package] `rust-version = "1.95"`
+- [L15](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui_system_font_provider/Cargo.toml#L15) [package] `name = "egui_system_font_provider"`
+- [L16](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui_system_font_provider/Cargo.toml#L16) [package] `version = "0.37.0"`
+- [L17](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui_system_font_provider/Cargo.toml#L17) [package] `authors = ["Emil Ernerfeldt <emil.ernerfeldt@gmail.com>"]`
+- [L18](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui_system_font_provider/Cargo.toml#L18) [package] `build = false`
+- [L19](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui_system_font_provider/Cargo.toml#L19) [package] `include = [`
+- [L20](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui_system_font_provider/Cargo.toml#L20) [package] `"../../LICENSE-APACHE",`
+- [L21](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui_system_font_provider/Cargo.toml#L21) [package] `"../../LICENSE-MIT",`
+- [L22](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui_system_font_provider/Cargo.toml#L22) [package] `"**/*.rs",`
+- [L23](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui_system_font_provider/Cargo.toml#L23) [package] `"Cargo.toml",`
+- [L24](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui_system_font_provider/Cargo.toml#L24) [package] `]`
+- [L25](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui_system_font_provider/Cargo.toml#L25) [package] `autolib = false`
+- [L26](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui_system_font_provider/Cargo.toml#L26) [package] `autobins = false`
+- [L27](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui_system_font_provider/Cargo.toml#L27) [package] `autoexamples = false`
+- [L28](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui_system_font_provider/Cargo.toml#L28) [package] `autotests = false`
+- [L29](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui_system_font_provider/Cargo.toml#L29) [package] `autobenches = false`
+- [L30](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui_system_font_provider/Cargo.toml#L30) [package] `description = "Load system fonts on demand for characters the egui fonts lack"`
+- [L31](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui_system_font_provider/Cargo.toml#L31) [package] `homepage = "https://github.com/emilk/egui/tree/main/crates/egui_system_font_provider"`
+- [L32](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui_system_font_provider/Cargo.toml#L32) [package] `readme = "README.md"`
+- [L33](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui_system_font_provider/Cargo.toml#L33) [package] `keywords = [`
+- [L34](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui_system_font_provider/Cargo.toml#L34) [package] `"egui",`
+- [L35](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui_system_font_provider/Cargo.toml#L35) [package] `"gui",`
+- [L36](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui_system_font_provider/Cargo.toml#L36) [package] `"fonts",`
+- [L37](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui_system_font_provider/Cargo.toml#L37) [package] `"text",`
+- [L38](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui_system_font_provider/Cargo.toml#L38) [package] `]`
+- [L39](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui_system_font_provider/Cargo.toml#L39) [package] `categories = ["gui"]`
+- [L40](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui_system_font_provider/Cargo.toml#L40) [package] `license = "MIT OR Apache-2.0"`
+- [L41](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui_system_font_provider/Cargo.toml#L41) [package] `repository = "https://github.com/emilk/egui/tree/main/crates/egui_system_font_provider"`
+- [L42](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui_system_font_provider/Cargo.toml#L42) [package] `resolver = "2"`
+- [L45](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui_system_font_provider/Cargo.toml#L45) [package.metadata.docs.rs] `all-features = true`
+- [L46](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui_system_font_provider/Cargo.toml#L46) [package.metadata.docs.rs] `rustdoc-args = ["--generate-link-to-definition"]`
+- [L53](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui_system_font_provider/Cargo.toml#L53) [dependencies.epaint] `git = "https://github.com/emilk/egui"`
+- [L54](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui_system_font_provider/Cargo.toml#L54) [dependencies.epaint] `rev = "c61b45f6570465f6445d6fc4251d1395db440223"`
+- [L55](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui_system_font_provider/Cargo.toml#L55) [dependencies.epaint] `version = "0.37.0"`
+- [L56](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui_system_font_provider/Cargo.toml#L56) [dependencies.epaint] `features = ["color_fonts"]`
+- [L57](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui_system_font_provider/Cargo.toml#L57) [dependencies.epaint] `default-features = false`
+- [L60](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui_system_font_provider/Cargo.toml#L60) [dependencies.fontique] `version = "0.13.0"`
+- [L61](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui_system_font_provider/Cargo.toml#L61) [dependencies.fontique] `features = [`
+- [L62](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui_system_font_provider/Cargo.toml#L62) [dependencies.fontique] `"system",`
+- [L63](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui_system_font_provider/Cargo.toml#L63) [dependencies.fontique] `"fontconfig-dlopen",`
+- [L64](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui_system_font_provider/Cargo.toml#L64) [dependencies.fontique] `]`
+- [L65](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui_system_font_provider/Cargo.toml#L65) [dependencies.fontique] `default-features = false`
+- [L68](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui_system_font_provider/Cargo.toml#L68) [dependencies.log] `version = "0.4.35"`
+- [L69](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui_system_font_provider/Cargo.toml#L69) [dependencies.log] `features = ["std"]`
+- [L72](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui_system_font_provider/Cargo.toml#L72) [dependencies.poll-promise] `version = "0.3.0"`
+- [L73](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui_system_font_provider/Cargo.toml#L73) [dependencies.poll-promise] `default-features = false`
+- [L76](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui_system_font_provider/Cargo.toml#L76) [dependencies.skrifa] `version = "0.49.0"`
+- [L77](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui_system_font_provider/Cargo.toml#L77) [dependencies.skrifa] `features = [`
+- [L78](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui_system_font_provider/Cargo.toml#L78) [dependencies.skrifa] `"std",`
+- [L79](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui_system_font_provider/Cargo.toml#L79) [dependencies.skrifa] `"autohint_shaping",`
+- [L80](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui_system_font_provider/Cargo.toml#L80) [dependencies.skrifa] `]`
+- [L81](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui_system_font_provider/Cargo.toml#L81) [dependencies.skrifa] `default-features = false`
+- [L84](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui_system_font_provider/Cargo.toml#L84) [dependencies.sys-locale] `version = "0.3.2"`
+- [L87](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui_system_font_provider/Cargo.toml#L87) [dependencies.unicode-script] `version = "0.5.9"`
+- [L90](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui_system_font_provider/Cargo.toml#L90) [dev-dependencies.egui] `git = "https://github.com/emilk/egui"`
+- [L91](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui_system_font_provider/Cargo.toml#L91) [dev-dependencies.egui] `rev = "c61b45f6570465f6445d6fc4251d1395db440223"`
+- [L92](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui_system_font_provider/Cargo.toml#L92) [dev-dependencies.egui] `version = "0.37.0"`
+- [L93](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/egui_system_font_provider/Cargo.toml#L93) [dev-dependencies.egui] `default-features = false`
+
+## vendor/egui/epaint/Cargo.toml
+Blob d375dc5031d4740132e59d699875b276a2d9fba0; [manifest](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/epaint/Cargo.toml)
+- [L13](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/epaint/Cargo.toml#L13) [package] `edition = "2024"`
+- [L14](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/epaint/Cargo.toml#L14) [package] `rust-version = "1.95"`
+- [L15](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/epaint/Cargo.toml#L15) [package] `name = "epaint"`
+- [L16](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/epaint/Cargo.toml#L16) [package] `version = "0.37.0"`
+- [L17](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/epaint/Cargo.toml#L17) [package] `authors = ["Emil Ernerfeldt <emil.ernerfeldt@gmail.com>"]`
+- [L18](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/epaint/Cargo.toml#L18) [package] `build = false`
+- [L19](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/epaint/Cargo.toml#L19) [package] `include = [`
+- [L20](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/epaint/Cargo.toml#L20) [package] `"../../LICENSE-APACHE",`
+- [L21](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/epaint/Cargo.toml#L21) [package] `"../../LICENSE-MIT",`
+- [L22](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/epaint/Cargo.toml#L22) [package] `"**/*.rs",`
+- [L23](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/epaint/Cargo.toml#L23) [package] `"Cargo.toml",`
+- [L24](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/epaint/Cargo.toml#L24) [package] `]`
+- [L25](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/epaint/Cargo.toml#L25) [package] `autolib = false`
+- [L26](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/epaint/Cargo.toml#L26) [package] `autobins = false`
+- [L27](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/epaint/Cargo.toml#L27) [package] `autoexamples = false`
+- [L28](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/epaint/Cargo.toml#L28) [package] `autotests = false`
+- [L29](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/epaint/Cargo.toml#L29) [package] `autobenches = false`
+- [L30](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/epaint/Cargo.toml#L30) [package] `description = "Minimal 2D graphics library for GUI work"`
+- [L31](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/epaint/Cargo.toml#L31) [package] `homepage = "https://github.com/emilk/egui/tree/main/crates/epaint"`
+- [L32](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/epaint/Cargo.toml#L32) [package] `readme = "README.md"`
+- [L33](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/epaint/Cargo.toml#L33) [package] `keywords = [`
+- [L34](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/epaint/Cargo.toml#L34) [package] `"graphics",`
+- [L35](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/epaint/Cargo.toml#L35) [package] `"gui",`
+- [L36](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/epaint/Cargo.toml#L36) [package] `"egui",`
+- [L37](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/epaint/Cargo.toml#L37) [package] `]`
+- [L38](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/epaint/Cargo.toml#L38) [package] `categories = [`
+- [L39](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/epaint/Cargo.toml#L39) [package] `"graphics",`
+- [L40](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/epaint/Cargo.toml#L40) [package] `"gui",`
+- [L41](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/epaint/Cargo.toml#L41) [package] `]`
+- [L42](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/epaint/Cargo.toml#L42) [package] `license = "MIT OR Apache-2.0"`
+- [L43](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/epaint/Cargo.toml#L43) [package] `repository = "https://github.com/emilk/egui/tree/main/crates/epaint"`
+- [L44](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/epaint/Cargo.toml#L44) [package] `resolver = "2"`
+- [L47](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/epaint/Cargo.toml#L47) [package.metadata.docs.rs] `all-features = true`
+- [L48](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/epaint/Cargo.toml#L48) [package.metadata.docs.rs] `rustdoc-args = ["--generate-link-to-definition"]`
+- [L51](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/epaint/Cargo.toml#L51) [features] `_override_unity = []`
+- [L52](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/epaint/Cargo.toml#L52) [features] `bytemuck = [`
+- [L53](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/epaint/Cargo.toml#L53) [features] `"dep:bytemuck",`
+- [L54](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/epaint/Cargo.toml#L54) [features] `"emath/bytemuck",`
+- [L55](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/epaint/Cargo.toml#L55) [features] `"ecolor/bytemuck",`
+- [L56](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/epaint/Cargo.toml#L56) [features] `]`
+- [L57](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/epaint/Cargo.toml#L57) [features] `cint = ["ecolor/cint"]`
+- [L58](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/epaint/Cargo.toml#L58) [features] `color-hex = ["ecolor/color-hex"]`
+- [L59](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/epaint/Cargo.toml#L59) [features] `color_fonts = [`
+- [L60](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/epaint/Cargo.toml#L60) [features] `"vello_cpu/png",`
+- [L61](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/epaint/Cargo.toml#L61) [features] `"vello_cpu/text",`
+- [L62](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/epaint/Cargo.toml#L62) [features] `]`
+- [L63](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/epaint/Cargo.toml#L63) [features] `default = []`
+- [L64](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/epaint/Cargo.toml#L64) [features] `default_fonts = ["epaint_default_fonts"]`
+- [L65](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/epaint/Cargo.toml#L65) [features] `mint = ["emath/mint"]`
+- [L66](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/epaint/Cargo.toml#L66) [features] `monochrome_emoji_fonts = [`
+- [L67](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/epaint/Cargo.toml#L67) [features] `"default_fonts",`
+- [L68](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/epaint/Cargo.toml#L68) [features] `"epaint_default_fonts/monochrome_emoji_fonts",`
+- [L69](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/epaint/Cargo.toml#L69) [features] `]`
+- [L70](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/epaint/Cargo.toml#L70) [features] `rayon = ["dep:rayon"]`
+- [L71](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/epaint/Cargo.toml#L71) [features] `serde = [`
+- [L72](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/epaint/Cargo.toml#L72) [features] `"dep:serde",`
+- [L73](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/epaint/Cargo.toml#L73) [features] `"ahash/serde",`
+- [L74](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/epaint/Cargo.toml#L74) [features] `"ecolor/serde",`
+- [L75](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/epaint/Cargo.toml#L75) [features] `"emath/serde",`
+- [L76](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/epaint/Cargo.toml#L76) [features] `"font-types/serde",`
+- [L77](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/epaint/Cargo.toml#L77) [features] `"smallvec/serde",`
+- [L78](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/epaint/Cargo.toml#L78) [features] `]`
+- [L79](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/epaint/Cargo.toml#L79) [features] `unity = []`
+- [L91](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/epaint/Cargo.toml#L91) [dependencies.ahash] `version = "0.8.12"`
+- [L92](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/epaint/Cargo.toml#L92) [dependencies.ahash] `features = [`
+- [L93](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/epaint/Cargo.toml#L93) [dependencies.ahash] `"no-rng",`
+- [L94](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/epaint/Cargo.toml#L94) [dependencies.ahash] `"std",`
+- [L95](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/epaint/Cargo.toml#L95) [dependencies.ahash] `]`
+- [L96](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/epaint/Cargo.toml#L96) [dependencies.ahash] `default-features = false`
+- [L99](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/epaint/Cargo.toml#L99) [dependencies.bytemuck] `version = "1.25"`
+- [L100](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/epaint/Cargo.toml#L100) [dependencies.bytemuck] `features = ["derive"]`
+- [L101](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/epaint/Cargo.toml#L101) [dependencies.bytemuck] `optional = true`
+- [L104](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/epaint/Cargo.toml#L104) [dependencies.document-features] `version = "0.2.12"`
+- [L105](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/epaint/Cargo.toml#L105) [dependencies.document-features] `optional = true`
+- [L108](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/epaint/Cargo.toml#L108) [dependencies.ecolor] `git = "https://github.com/emilk/egui"`
+- [L109](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/epaint/Cargo.toml#L109) [dependencies.ecolor] `rev = "c61b45f6570465f6445d6fc4251d1395db440223"`
+- [L110](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/epaint/Cargo.toml#L110) [dependencies.ecolor] `version = "0.37.0"`
+- [L111](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/epaint/Cargo.toml#L111) [dependencies.ecolor] `default-features = false`
+- [L114](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/epaint/Cargo.toml#L114) [dependencies.emath] `git = "https://github.com/emilk/egui"`
+- [L115](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/epaint/Cargo.toml#L115) [dependencies.emath] `rev = "c61b45f6570465f6445d6fc4251d1395db440223"`
+- [L116](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/epaint/Cargo.toml#L116) [dependencies.emath] `version = "0.37.0"`
+- [L117](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/epaint/Cargo.toml#L117) [dependencies.emath] `default-features = false`
+- [L120](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/epaint/Cargo.toml#L120) [dependencies.epaint_default_fonts] `git = "https://github.com/emilk/egui"`
+- [L121](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/epaint/Cargo.toml#L121) [dependencies.epaint_default_fonts] `rev = "c61b45f6570465f6445d6fc4251d1395db440223"`
+- [L122](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/epaint/Cargo.toml#L122) [dependencies.epaint_default_fonts] `version = "0.37.0"`
+- [L123](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/epaint/Cargo.toml#L123) [dependencies.epaint_default_fonts] `optional = true`
+- [L126](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/epaint/Cargo.toml#L126) [dependencies.font-types] `version = "0.12.7"`
+- [L127](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/epaint/Cargo.toml#L127) [dependencies.font-types] `features = ["std"]`
+- [L128](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/epaint/Cargo.toml#L128) [dependencies.font-types] `default-features = false`
+- [L131](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/epaint/Cargo.toml#L131) [dependencies.harfrust] `version = "0.15.0"`
+- [L134](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/epaint/Cargo.toml#L134) [dependencies.log] `version = "0.4.35"`
+- [L135](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/epaint/Cargo.toml#L135) [dependencies.log] `features = ["std"]`
+- [L138](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/epaint/Cargo.toml#L138) [dependencies.nohash-hasher] `version = "0.2.0"`
+- [L141](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/epaint/Cargo.toml#L141) [dependencies.parking_lot] `version = "0.12.5"`
+- [L144](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/epaint/Cargo.toml#L144) [dependencies.profiling] `version = "1.0"`
+- [L145](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/epaint/Cargo.toml#L145) [dependencies.profiling] `default-features = false`
+- [L148](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/epaint/Cargo.toml#L148) [dependencies.rayon] `version = "1.12"`
+- [L149](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/epaint/Cargo.toml#L149) [dependencies.rayon] `optional = true`
+- [L152](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/epaint/Cargo.toml#L152) [dependencies.self_cell] `version = "1.3"`
+- [L155](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/epaint/Cargo.toml#L155) [dependencies.serde] `version = "1.0"`
+- [L156](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/epaint/Cargo.toml#L156) [dependencies.serde] `features = [`
+- [L157](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/epaint/Cargo.toml#L157) [dependencies.serde] `"derive",`
+- [L158](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/epaint/Cargo.toml#L158) [dependencies.serde] `"derive",`
+- [L159](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/epaint/Cargo.toml#L159) [dependencies.serde] `"rc",`
+- [L160](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/epaint/Cargo.toml#L160) [dependencies.serde] `]`
+- [L161](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/epaint/Cargo.toml#L161) [dependencies.serde] `optional = true`
+- [L164](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/epaint/Cargo.toml#L164) [dependencies.skrifa] `version = "0.49.0"`
+- [L165](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/epaint/Cargo.toml#L165) [dependencies.skrifa] `features = [`
+- [L166](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/epaint/Cargo.toml#L166) [dependencies.skrifa] `"std",`
+- [L167](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/epaint/Cargo.toml#L167) [dependencies.skrifa] `"autohint_shaping",`
+- [L168](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/epaint/Cargo.toml#L168) [dependencies.skrifa] `]`
+- [L169](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/epaint/Cargo.toml#L169) [dependencies.skrifa] `default-features = false`
+- [L172](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/epaint/Cargo.toml#L172) [dependencies.smallvec] `version = "1.16"`
+- [L175](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/epaint/Cargo.toml#L175) [dependencies.unicode-general-category] `version = "1.1"`
+- [L178](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/epaint/Cargo.toml#L178) [dependencies.unicode-properties] `version = "0.1.5"`
+- [L179](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/epaint/Cargo.toml#L179) [dependencies.unicode-properties] `features = ["emoji"]`
+- [L180](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/epaint/Cargo.toml#L180) [dependencies.unicode-properties] `default-features = false`
+- [L183](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/epaint/Cargo.toml#L183) [dependencies.unicode-segmentation] `version = "1.13"`
+- [L186](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/epaint/Cargo.toml#L186) [dependencies.vello_cpu] `version = "0.4.0"`
+- [L187](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/epaint/Cargo.toml#L187) [dependencies.vello_cpu] `features = [`
+- [L188](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/epaint/Cargo.toml#L188) [dependencies.vello_cpu] `"std",`
+- [L189](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/epaint/Cargo.toml#L189) [dependencies.vello_cpu] `"u8_pipeline",`
+- [L190](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/epaint/Cargo.toml#L190) [dependencies.vello_cpu] `"f32_pipeline",`
+- [L191](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/epaint/Cargo.toml#L191) [dependencies.vello_cpu] `]`
+- [L192](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/epaint/Cargo.toml#L192) [dependencies.vello_cpu] `default-features = false`
+- [L195](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/epaint/Cargo.toml#L195) [dev-dependencies.criterion] `version = "0.8.2"`
+- [L196](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/epaint/Cargo.toml#L196) [dev-dependencies.criterion] `default-features = false`
+- [L199](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/epaint/Cargo.toml#L199) [dev-dependencies.mimalloc] `version = "0.1.52"`
+- [L202](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/egui/epaint/Cargo.toml#L202) [dev-dependencies.similar-asserts] `version = "2.0"`
+
+## vendor/davey/Cargo.toml
+Blob 8dc2df4063f2d8748875448c51829c19482a18c4; [manifest](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/davey/Cargo.toml)
+- [L13](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/davey/Cargo.toml#L13) [package] `edition = "2024"`
+- [L14](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/davey/Cargo.toml#L14) [package] `name = "davey"`
+- [L15](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/davey/Cargo.toml#L15) [package] `version = "0.1.4"`
+- [L16](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/davey/Cargo.toml#L16) [package] `authors = ["Snazzah <me@snazzah.com>"]`
+- [L17](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/davey/Cargo.toml#L17) [package] `build = false`
+- [L18](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/davey/Cargo.toml#L18) [package] `autolib = false`
+- [L19](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/davey/Cargo.toml#L19) [package] `autobins = false`
+- [L20](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/davey/Cargo.toml#L20) [package] `autoexamples = false`
+- [L21](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/davey/Cargo.toml#L21) [package] `autotests = false`
+- [L22](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/davey/Cargo.toml#L22) [package] `autobenches = false`
+- [L23](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/davey/Cargo.toml#L23) [package] `description = "A Rust implementation of Discord Audio & Video End-to-End Encryption (DAVE) Protocol"`
+- [L24](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/davey/Cargo.toml#L24) [package] `homepage = "https://github.com/Snazzah/davey"`
+- [L25](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/davey/Cargo.toml#L25) [package] `readme = "README.md"`
+- [L26](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/davey/Cargo.toml#L26) [package] `keywords = [`
+- [L27](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/davey/Cargo.toml#L27) [package] `"MLS",`
+- [L28](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/davey/Cargo.toml#L28) [package] `"Encryption",`
+- [L29](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/davey/Cargo.toml#L29) [package] `"E2EE",`
+- [L30](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/davey/Cargo.toml#L30) [package] `"Discord",`
+- [L31](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/davey/Cargo.toml#L31) [package] `"DAVE",`
+- [L32](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/davey/Cargo.toml#L32) [package] `]`
+- [L33](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/davey/Cargo.toml#L33) [package] `license = "MIT"`
+- [L34](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/davey/Cargo.toml#L34) [package] `repository = "https://github.com/Snazzah/davey"`
+- [L35](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/davey/Cargo.toml#L35) [package] `resolver = "2"`
+- [L38](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/davey/Cargo.toml#L38) [features] `default = []`
+- [L39](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/davey/Cargo.toml#L39) [features] `napi = [`
+- [L40](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/davey/Cargo.toml#L40) [features] `"dep:napi",`
+- [L41](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/davey/Cargo.toml#L41) [features] `"dep:napi-derive",`
+- [L42](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/davey/Cargo.toml#L42) [features] `]`
+- [L43](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/davey/Cargo.toml#L43) [features] `pyo3 = ["dep:pyo3"]`
+- [L50](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/davey/Cargo.toml#L50) [dependencies.aead] `version = "0.5"`
+- [L51](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/davey/Cargo.toml#L51) [dependencies.aead] `default-features = false`
+- [L54](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/davey/Cargo.toml#L54) [dependencies.aes] `version = "0.8"`
+- [L57](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/davey/Cargo.toml#L57) [dependencies.cipher] `version = "0.4"`
+- [L60](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/davey/Cargo.toml#L60) [dependencies.ctr] `version = "0.9"`
+- [L63](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/davey/Cargo.toml#L63) [dependencies.ghash] `version = "0.5"`
+- [L64](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/davey/Cargo.toml#L64) [dependencies.ghash] `default-features = false`
+- [L67](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/davey/Cargo.toml#L67) [dependencies.hex-literal] `version = "0.3"`
+- [L70](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/davey/Cargo.toml#L70) [dependencies.hmac] `version = "0.12"`
+- [L73](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/davey/Cargo.toml#L73) [dependencies.napi] `version = "3"`
+- [L74](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/davey/Cargo.toml#L74) [dependencies.napi] `optional = true`
+- [L77](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/davey/Cargo.toml#L77) [dependencies.napi-derive] `version = "3"`
+- [L78](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/davey/Cargo.toml#L78) [dependencies.napi-derive] `optional = true`
+- [L81](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/davey/Cargo.toml#L81) [dependencies.num-derive] `version = "0.4.2"`
+- [L84](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/davey/Cargo.toml#L84) [dependencies.num-traits] `version = "0.2.19"`
+- [L87](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/davey/Cargo.toml#L87) [dependencies.openmls] `version = "0.8.1"`
+- [L90](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/davey/Cargo.toml#L90) [dependencies.openmls_basic_credential] `version = "0.5.0"`
+- [L93](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/davey/Cargo.toml#L93) [dependencies.openmls_rust_crypto] `version = "0.5.1"`
+- [L96](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/davey/Cargo.toml#L96) [dependencies.p256] `version = "0.13"`
+- [L99](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/davey/Cargo.toml#L99) [dependencies.pyo3] `version = "0.25.0"`
+- [L100](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/davey/Cargo.toml#L100) [dependencies.pyo3] `optional = true`
+- [L103](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/davey/Cargo.toml#L103) [dependencies.rand] `version = "0.8"`
+- [L106](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/davey/Cargo.toml#L106) [dependencies.scrypt] `version = "0.11.0"`
+- [L107](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/davey/Cargo.toml#L107) [dependencies.scrypt] `default-features = false`
+- [L110](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/davey/Cargo.toml#L110) [dependencies.sha2] `version = "0.10"`
+- [L113](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/davey/Cargo.toml#L113) [dependencies.subtle] `version = "2"`
+- [L114](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/davey/Cargo.toml#L114) [dependencies.subtle] `default-features = false`
+- [L117](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/davey/Cargo.toml#L117) [dependencies.thiserror] `version = "2.0.12"`
+- [L120](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/davey/Cargo.toml#L120) [dependencies.tracing] `version = "0.1.41"`
+
+## vendor/hpke-rs/Cargo.toml
+Blob bc05a31ea7a2dca073cb74566a9602585bfe5ab1; [manifest](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/hpke-rs/Cargo.toml)
+- [L13](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/hpke-rs/Cargo.toml#L13) [package] `edition = "2021"`
+- [L14](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/hpke-rs/Cargo.toml#L14) [package] `name = "hpke-rs"`
+- [L15](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/hpke-rs/Cargo.toml#L15) [package] `version = "0.6.1"`
+- [L16](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/hpke-rs/Cargo.toml#L16) [package] `authors = ["Franziskus Kiefer <franziskuskiefer@gmail.com>"]`
+- [L17](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/hpke-rs/Cargo.toml#L17) [package] `build = false`
+- [L18](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/hpke-rs/Cargo.toml#L18) [package] `exclude = ["/tests"]`
+- [L19](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/hpke-rs/Cargo.toml#L19) [package] `autolib = false`
+- [L20](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/hpke-rs/Cargo.toml#L20) [package] `autobins = false`
+- [L21](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/hpke-rs/Cargo.toml#L21) [package] `autoexamples = false`
+- [L22](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/hpke-rs/Cargo.toml#L22) [package] `autotests = false`
+- [L23](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/hpke-rs/Cargo.toml#L23) [package] `autobenches = false`
+- [L24](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/hpke-rs/Cargo.toml#L24) [package] `description = "HPKE Implementation"`
+- [L25](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/hpke-rs/Cargo.toml#L25) [package] `documentation = "https://docs.rs/hpke-rs"`
+- [L26](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/hpke-rs/Cargo.toml#L26) [package] `readme = "Readme.md"`
+- [L27](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/hpke-rs/Cargo.toml#L27) [package] `license = "MPL-2.0"`
+- [L28](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/hpke-rs/Cargo.toml#L28) [package] `repository = "https://github.com/cryspen/hpke-rs"`
+- [L31](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/hpke-rs/Cargo.toml#L31) [features] `default = []`
+- [L32](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/hpke-rs/Cargo.toml#L32) [features] `experimental = ["hpke-rs-rust-crypto?/experimental"]`
+- [L33](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/hpke-rs/Cargo.toml#L33) [features] `hazmat = []`
+- [L34](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/hpke-rs/Cargo.toml#L34) [features] `hpke-test = ["std"]`
+- [L35](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/hpke-rs/Cargo.toml#L35) [features] `hpke-test-prng = [`
+- [L36](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/hpke-rs/Cargo.toml#L36) [features] `"hpke-rs-rust-crypto?/deterministic-prng",`
+- [L37](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/hpke-rs/Cargo.toml#L37) [features] `]`
+- [L38](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/hpke-rs/Cargo.toml#L38) [features] `rustcrypto = ["dep:hpke-rs-rust-crypto"]`
+- [L39](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/hpke-rs/Cargo.toml#L39) [features] `serialization = [`
+- [L40](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/hpke-rs/Cargo.toml#L40) [features] `"serde",`
+- [L41](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/hpke-rs/Cargo.toml#L41) [features] `"tls_codec",`
+- [L42](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/hpke-rs/Cargo.toml#L42) [features] `"tls_codec/serde",`
+- [L43](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/hpke-rs/Cargo.toml#L43) [features] `"std",`
+- [L44](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/hpke-rs/Cargo.toml#L44) [features] `]`
+- [L45](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/hpke-rs/Cargo.toml#L45) [features] `std = [`
+- [L46](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/hpke-rs/Cargo.toml#L46) [features] `"rand_core/std",`
+- [L47](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/hpke-rs/Cargo.toml#L47) [features] `"hpke-rs-crypto/std",`
+- [L48](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/hpke-rs/Cargo.toml#L48) [features] `"hpke-rs-rust-crypto?/std",`
+- [L49](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/hpke-rs/Cargo.toml#L49) [features] `]`
+- [L66](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/hpke-rs/Cargo.toml#L66) [dependencies.hpke-rs-crypto] `version = "0.6.1"`
+- [L67](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/hpke-rs/Cargo.toml#L67) [dependencies.hpke-rs-crypto] `default-features = false`
+- [L70](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/hpke-rs/Cargo.toml#L70) [dependencies.hpke-rs-rust-crypto] `version = "0.6.1"`
+- [L71](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/hpke-rs/Cargo.toml#L71) [dependencies.hpke-rs-rust-crypto] `optional = true`
+- [L72](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/hpke-rs/Cargo.toml#L72) [dependencies.hpke-rs-rust-crypto] `default-features = false`
+- [L75](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/hpke-rs/Cargo.toml#L75) [dependencies.sha3] `version = "=0.10.9"`
+- [L76](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/hpke-rs/Cargo.toml#L76) [dependencies.sha3] `default-features = false`
+- [L79](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/hpke-rs/Cargo.toml#L79) [dependencies.log] `version = "0.4"`
+- [L82](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/hpke-rs/Cargo.toml#L82) [dependencies.rand_core] `version = "0.9"`
+- [L83](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/hpke-rs/Cargo.toml#L83) [dependencies.rand_core] `default-features = false`
+- [L86](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/hpke-rs/Cargo.toml#L86) [dependencies.serde] `version = "1.0"`
+- [L87](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/hpke-rs/Cargo.toml#L87) [dependencies.serde] `features = ["derive"]`
+- [L88](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/hpke-rs/Cargo.toml#L88) [dependencies.serde] `optional = true`
+- [L91](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/hpke-rs/Cargo.toml#L91) [dependencies.subtle] `version = "2.6"`
+- [L92](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/hpke-rs/Cargo.toml#L92) [dependencies.subtle] `default-features = false`
+- [L95](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/hpke-rs/Cargo.toml#L95) [dependencies.tls_codec] `version = "0.4.2"`
+- [L96](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/hpke-rs/Cargo.toml#L96) [dependencies.tls_codec] `features = ["derive"]`
+- [L97](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/hpke-rs/Cargo.toml#L97) [dependencies.tls_codec] `optional = true`
+- [L100](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/hpke-rs/Cargo.toml#L100) [dependencies.zeroize] `version = "1.5"`
+- [L101](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/hpke-rs/Cargo.toml#L101) [dependencies.zeroize] `features = ["zeroize_derive"]`
+- [L104](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/hpke-rs/Cargo.toml#L104) [dev-dependencies.criterion] `version = "0.8"`
+- [L105](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/hpke-rs/Cargo.toml#L105) [dev-dependencies.criterion] `features = ["html_reports"]`
+- [L108](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/hpke-rs/Cargo.toml#L108) [dev-dependencies.hpke-rs-crypto] `version = "0.6.1"`
+- [L109](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/hpke-rs/Cargo.toml#L109) [dev-dependencies.hpke-rs-crypto] `features = ["std"]`
+- [L112](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/hpke-rs/Cargo.toml#L112) [dev-dependencies.hpke-rs-rust-crypto] `version = "0.6.1"`
+- [L115](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/hpke-rs/Cargo.toml#L115) [dev-dependencies.lazy_static] `version = "1.4"`
+- [L118](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/hpke-rs/Cargo.toml#L118) [dev-dependencies.pretty_env_logger] `version = "0.5"`
+- [L121](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/hpke-rs/Cargo.toml#L121) [dev-dependencies.rand] `version = "0.10"`
+- [L124](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/hpke-rs/Cargo.toml#L124) [dev-dependencies.rayon] `version = "1.5"`
+- [L127](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/hpke-rs/Cargo.toml#L127) [dev-dependencies.serde] `version = "1.0"`
+- [L128](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/hpke-rs/Cargo.toml#L128) [dev-dependencies.serde] `features = ["derive"]`
+- [L131](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/hpke-rs/Cargo.toml#L131) [dev-dependencies.serde_json] `version = "1.0"`
+
+## vendor/gpu-allocator/Cargo.toml
+Blob cfb6a4bb33e1fc641580a988738490e1a9dce21c; [manifest](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/gpu-allocator/Cargo.toml)
+- [L13](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/gpu-allocator/Cargo.toml#L13) [package] `edition = "2021"`
+- [L14](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/gpu-allocator/Cargo.toml#L14) [package] `rust-version = "1.71"`
+- [L15](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/gpu-allocator/Cargo.toml#L15) [package] `name = "gpu-allocator"`
+- [L16](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/gpu-allocator/Cargo.toml#L16) [package] `version = "0.28.0"`
+- [L17](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/gpu-allocator/Cargo.toml#L17) [package] `authors = ["Traverse Research <opensource@traverseresearch.nl>"]`
+- [L18](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/gpu-allocator/Cargo.toml#L18) [package] `build = false`
+- [L19](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/gpu-allocator/Cargo.toml#L19) [package] `include = [`
+- [L20](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/gpu-allocator/Cargo.toml#L20) [package] `"/README.md",`
+- [L21](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/gpu-allocator/Cargo.toml#L21) [package] `"/LICENSE-*",`
+- [L22](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/gpu-allocator/Cargo.toml#L22) [package] `"/src",`
+- [L23](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/gpu-allocator/Cargo.toml#L23) [package] `"/examples",`
+- [L24](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/gpu-allocator/Cargo.toml#L24) [package] `]`
+- [L25](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/gpu-allocator/Cargo.toml#L25) [package] `autolib = false`
+- [L26](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/gpu-allocator/Cargo.toml#L26) [package] `autobins = false`
+- [L27](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/gpu-allocator/Cargo.toml#L27) [package] `autoexamples = false`
+- [L28](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/gpu-allocator/Cargo.toml#L28) [package] `autotests = false`
+- [L29](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/gpu-allocator/Cargo.toml#L29) [package] `autobenches = false`
+- [L30](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/gpu-allocator/Cargo.toml#L30) [package] `description = "Memory allocator for GPU memory in Vulkan and DirectX 12"`
+- [L31](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/gpu-allocator/Cargo.toml#L31) [package] `homepage = "https://github.com/Traverse-Research/gpu-allocator"`
+- [L32](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/gpu-allocator/Cargo.toml#L32) [package] `documentation = "https://docs.rs/gpu-allocator/"`
+- [L33](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/gpu-allocator/Cargo.toml#L33) [package] `readme = "README.md"`
+- [L34](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/gpu-allocator/Cargo.toml#L34) [package] `keywords = [`
+- [L35](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/gpu-allocator/Cargo.toml#L35) [package] `"vulkan",`
+- [L36](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/gpu-allocator/Cargo.toml#L36) [package] `"memory",`
+- [L37](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/gpu-allocator/Cargo.toml#L37) [package] `"allocator",`
+- [L38](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/gpu-allocator/Cargo.toml#L38) [package] `]`
+- [L39](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/gpu-allocator/Cargo.toml#L39) [package] `categories = [`
+- [L40](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/gpu-allocator/Cargo.toml#L40) [package] `"rendering",`
+- [L41](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/gpu-allocator/Cargo.toml#L41) [package] `"rendering::graphics-api",`
+- [L42](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/gpu-allocator/Cargo.toml#L42) [package] `]`
+- [L43](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/gpu-allocator/Cargo.toml#L43) [package] `license = "MIT OR Apache-2.0"`
+- [L44](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/gpu-allocator/Cargo.toml#L44) [package] `repository = "https://github.com/Traverse-Research/gpu-allocator"`
+- [L47](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/gpu-allocator/Cargo.toml#L47) [package.metadata.docs.rs] `all-features = true`
+- [L50](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/gpu-allocator/Cargo.toml#L50) [features] `d3d12 = ["dep:windows"]`
+- [L51](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/gpu-allocator/Cargo.toml#L51) [features] `default = [`
+- [L52](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/gpu-allocator/Cargo.toml#L52) [features] `"std",`
+- [L53](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/gpu-allocator/Cargo.toml#L53) [features] `"d3d12",`
+- [L54](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/gpu-allocator/Cargo.toml#L54) [features] `"vulkan",`
+- [L55](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/gpu-allocator/Cargo.toml#L55) [features] `"metal",`
+- [L56](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/gpu-allocator/Cargo.toml#L56) [features] `]`
+- [L57](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/gpu-allocator/Cargo.toml#L57) [features] `hashbrown = ["dep:hashbrown"]`
+- [L58](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/gpu-allocator/Cargo.toml#L58) [features] `metal = [`
+- [L59](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/gpu-allocator/Cargo.toml#L59) [features] `"dep:objc2",`
+- [L60](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/gpu-allocator/Cargo.toml#L60) [features] `"dep:objc2-metal",`
+- [L61](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/gpu-allocator/Cargo.toml#L61) [features] `"dep:objc2-foundation",`
+- [L62](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/gpu-allocator/Cargo.toml#L62) [features] `]`
+- [L63](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/gpu-allocator/Cargo.toml#L63) [features] `std = ["presser/std"]`
+- [L64](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/gpu-allocator/Cargo.toml#L64) [features] `visualizer = [`
+- [L65](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/gpu-allocator/Cargo.toml#L65) [features] `"dep:egui",`
+- [L66](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/gpu-allocator/Cargo.toml#L66) [features] `"dep:egui_extras",`
+- [L67](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/gpu-allocator/Cargo.toml#L67) [features] `]`
+- [L68](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/gpu-allocator/Cargo.toml#L68) [features] `vulkan = ["dep:ash"]`
+- [L93](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/gpu-allocator/Cargo.toml#L93) [dependencies.ash] `version = "0.38"`
+- [L94](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/gpu-allocator/Cargo.toml#L94) [dependencies.ash] `features = ["debug"]`
+- [L95](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/gpu-allocator/Cargo.toml#L95) [dependencies.ash] `optional = true`
+- [L96](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/gpu-allocator/Cargo.toml#L96) [dependencies.ash] `default-features = false`
+- [L99](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/gpu-allocator/Cargo.toml#L99) [dependencies.egui] `version = ">=0.24, <=0.27"`
+- [L100](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/gpu-allocator/Cargo.toml#L100) [dependencies.egui] `optional = true`
+- [L101](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/gpu-allocator/Cargo.toml#L101) [dependencies.egui] `default-features = false`
+- [L104](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/gpu-allocator/Cargo.toml#L104) [dependencies.egui_extras] `version = ">=0.24, <=0.27"`
+- [L105](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/gpu-allocator/Cargo.toml#L105) [dependencies.egui_extras] `optional = true`
+- [L106](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/gpu-allocator/Cargo.toml#L106) [dependencies.egui_extras] `default-features = false`
+- [L109](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/gpu-allocator/Cargo.toml#L109) [dependencies.hashbrown] `version = "0.16.0"`
+- [L110](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/gpu-allocator/Cargo.toml#L110) [dependencies.hashbrown] `optional = true`
+- [L113](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/gpu-allocator/Cargo.toml#L113) [dependencies.log] `version = "0.4"`
+- [L114](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/gpu-allocator/Cargo.toml#L114) [dependencies.log] `default-features = false`
+- [L117](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/gpu-allocator/Cargo.toml#L117) [dependencies.presser] `version = "0.3"`
+- [L118](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/gpu-allocator/Cargo.toml#L118) [dependencies.presser] `default-features = false`
+- [L121](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/gpu-allocator/Cargo.toml#L121) [dependencies.thiserror] `version = "2.0"`
+- [L122](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/gpu-allocator/Cargo.toml#L122) [dependencies.thiserror] `default-features = false`
+- [L125](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/gpu-allocator/Cargo.toml#L125) [dev-dependencies.ash] `version = "0.38"`
+- [L126](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/gpu-allocator/Cargo.toml#L126) [dev-dependencies.ash] `features = [`
+- [L127](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/gpu-allocator/Cargo.toml#L127) [dev-dependencies.ash] `"debug",`
+- [L128](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/gpu-allocator/Cargo.toml#L128) [dev-dependencies.ash] `"loaded",`
+- [L129](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/gpu-allocator/Cargo.toml#L129) [dev-dependencies.ash] `]`
+- [L130](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/gpu-allocator/Cargo.toml#L130) [dev-dependencies.ash] `default-features = false`
+- [L133](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/gpu-allocator/Cargo.toml#L133) [dev-dependencies.env_logger] `version = "0.11"`
+- [L136](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/gpu-allocator/Cargo.toml#L136) [target.'cfg(target_vendor = "apple")'.dependencies.objc2] `version = "0.6"`
+- [L137](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/gpu-allocator/Cargo.toml#L137) [target.'cfg(target_vendor = "apple")'.dependencies.objc2] `optional = true`
+- [L138](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/gpu-allocator/Cargo.toml#L138) [target.'cfg(target_vendor = "apple")'.dependencies.objc2] `default-features = false`
+- [L141](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/gpu-allocator/Cargo.toml#L141) [target.'cfg(target_vendor = "apple")'.dependencies.objc2-foundation] `version = "0.3"`
+- [L142](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/gpu-allocator/Cargo.toml#L142) [target.'cfg(target_vendor = "apple")'.dependencies.objc2-foundation] `optional = true`
+- [L143](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/gpu-allocator/Cargo.toml#L143) [target.'cfg(target_vendor = "apple")'.dependencies.objc2-foundation] `default-features = false`
+- [L146](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/gpu-allocator/Cargo.toml#L146) [target.'cfg(target_vendor = "apple")'.dependencies.objc2-metal] `version = "0.3"`
+- [L147](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/gpu-allocator/Cargo.toml#L147) [target.'cfg(target_vendor = "apple")'.dependencies.objc2-metal] `features = [`
+- [L148](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/gpu-allocator/Cargo.toml#L148) [target.'cfg(target_vendor = "apple")'.dependencies.objc2-metal] `"MTLAccelerationStructure",`
+- [L149](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/gpu-allocator/Cargo.toml#L149) [target.'cfg(target_vendor = "apple")'.dependencies.objc2-metal] `"MTLAllocation",`
+- [L150](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/gpu-allocator/Cargo.toml#L150) [target.'cfg(target_vendor = "apple")'.dependencies.objc2-metal] `"MTLBuffer",`
+- [L151](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/gpu-allocator/Cargo.toml#L151) [target.'cfg(target_vendor = "apple")'.dependencies.objc2-metal] `"MTLDevice",`
+- [L152](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/gpu-allocator/Cargo.toml#L152) [target.'cfg(target_vendor = "apple")'.dependencies.objc2-metal] `"MTLHeap",`
+- [L153](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/gpu-allocator/Cargo.toml#L153) [target.'cfg(target_vendor = "apple")'.dependencies.objc2-metal] `"MTLResidencySet",`
+- [L154](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/gpu-allocator/Cargo.toml#L154) [target.'cfg(target_vendor = "apple")'.dependencies.objc2-metal] `"MTLResource",`
+- [L155](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/gpu-allocator/Cargo.toml#L155) [target.'cfg(target_vendor = "apple")'.dependencies.objc2-metal] `"MTLTexture",`
+- [L156](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/gpu-allocator/Cargo.toml#L156) [target.'cfg(target_vendor = "apple")'.dependencies.objc2-metal] `"std",`
+- [L157](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/gpu-allocator/Cargo.toml#L157) [target.'cfg(target_vendor = "apple")'.dependencies.objc2-metal] `]`
+- [L158](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/gpu-allocator/Cargo.toml#L158) [target.'cfg(target_vendor = "apple")'.dependencies.objc2-metal] `optional = true`
+- [L159](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/gpu-allocator/Cargo.toml#L159) [target.'cfg(target_vendor = "apple")'.dependencies.objc2-metal] `default-features = false`
+- [L162](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/gpu-allocator/Cargo.toml#L162) [target.'cfg(target_vendor = "apple")'.dev-dependencies.objc2-metal] `version = "0.3"`
+- [L163](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/gpu-allocator/Cargo.toml#L163) [target.'cfg(target_vendor = "apple")'.dev-dependencies.objc2-metal] `features = ["MTLPixelFormat"]`
+- [L164](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/gpu-allocator/Cargo.toml#L164) [target.'cfg(target_vendor = "apple")'.dev-dependencies.objc2-metal] `default-features = false`
+- [L167](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/gpu-allocator/Cargo.toml#L167) [target."cfg(windows)".dependencies.windows] `version = ">=0.62, <0.63"`
+- [L168](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/gpu-allocator/Cargo.toml#L168) [target."cfg(windows)".dependencies.windows] `features = [`
+- [L169](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/gpu-allocator/Cargo.toml#L169) [target."cfg(windows)".dependencies.windows] `"Win32_Graphics_Direct3D12",`
+- [L170](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/gpu-allocator/Cargo.toml#L170) [target."cfg(windows)".dependencies.windows] `"Win32_Graphics_Dxgi_Common",`
+- [L171](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/gpu-allocator/Cargo.toml#L171) [target."cfg(windows)".dependencies.windows] `]`
+- [L172](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/gpu-allocator/Cargo.toml#L172) [target."cfg(windows)".dependencies.windows] `optional = true`
+- [L175](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/gpu-allocator/Cargo.toml#L175) [target."cfg(windows)".dev-dependencies.windows] `version = ">=0.62, <0.63"`
+- [L176](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/gpu-allocator/Cargo.toml#L176) [target."cfg(windows)".dev-dependencies.windows] `features = [`
+- [L177](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/gpu-allocator/Cargo.toml#L177) [target."cfg(windows)".dev-dependencies.windows] `"Win32_Graphics_Direct3D",`
+- [L178](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/gpu-allocator/Cargo.toml#L178) [target."cfg(windows)".dev-dependencies.windows] `"Win32_Graphics_Direct3D12",`
+- [L179](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/gpu-allocator/Cargo.toml#L179) [target."cfg(windows)".dev-dependencies.windows] `"Win32_Graphics_Dxgi_Common",`
+- [L180](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/gpu-allocator/Cargo.toml#L180) [target."cfg(windows)".dev-dependencies.windows] `]`
+
+## vendor/wry/Cargo.toml
+Blob ba722a166956b3c93c024320a649b1057ede6ca2; [manifest](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml)
+- [L13](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L13) [package] `edition = "2021"`
+- [L14](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L14) [package] `rust-version = "1.85"`
+- [L15](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L15) [package] `name = "wry"`
+- [L16](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L16) [package] `version = "0.57.0"`
+- [L17](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L17) [package] `authors = ["Tauri Programme within The Commons Conservancy"]`
+- [L18](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L18) [package] `build = "build.rs"`
+- [L19](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L19) [package] `exclude = [`
+- [L20](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L20) [package] `"/.changes",`
+- [L21](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L21) [package] `"/.github",`
+- [L22](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L22) [package] `"/audits",`
+- [L23](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L23) [package] `"/wry-logo.svg",`
+- [L24](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L24) [package] `]`
+- [L25](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L25) [package] `autolib = false`
+- [L26](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L26) [package] `autobins = false`
+- [L27](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L27) [package] `autoexamples = false`
+- [L28](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L28) [package] `autotests = false`
+- [L29](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L29) [package] `autobenches = false`
+- [L30](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L30) [package] `description = "Cross-platform WebView rendering library"`
+- [L31](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L31) [package] `documentation = "https://docs.rs/wry"`
+- [L32](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L32) [package] `readme = "README.md"`
+- [L33](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L33) [package] `categories = ["gui"]`
+- [L34](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L34) [package] `license = "Apache-2.0 OR MIT"`
+- [L35](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L35) [package] `repository = "https://github.com/tauri-apps/wry"`
+- [L38](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L38) [package.metadata.docs.rs] `no-default-features = true`
+- [L39](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L39) [package.metadata.docs.rs] `features = ["os-webview"]`
+- [L40](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L40) [package.metadata.docs.rs] `targets = [`
+- [L41](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L41) [package.metadata.docs.rs] `"x86_64-pc-windows-msvc",`
+- [L42](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L42) [package.metadata.docs.rs] `"x86_64-apple-darwin",`
+- [L43](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L43) [package.metadata.docs.rs] `]`
+- [L46](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L46) [features] `default = [`
+- [L47](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L47) [features] `"os-webview",`
+- [L48](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L48) [features] `"x11",`
+- [L49](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L49) [features] `]`
+- [L50](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L50) [features] `devtools = []`
+- [L51](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L51) [features] `linux-body = ["os-webview"]`
+- [L52](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L52) [features] `mac-proxy = []`
+- [L53](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L53) [features] `os-webview = []`
+- [L54](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L54) [features] `serde = ["dpi/serde"]`
+- [L55](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L55) [features] `tracing = ["dep:tracing"]`
+- [L56](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L56) [features] `x11 = []`
+- [L63](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L63) [dependencies.cookie] `version = "0.18"`
+- [L66](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L66) [dependencies.dpi] `version = "0.1"`
+- [L69](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L69) [dependencies.http] `version = "1.1"`
+- [L72](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L72) [dependencies.once_cell] `version = "1"`
+- [L75](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L75) [dependencies.raw-window-handle] `version = "0.6"`
+- [L76](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L76) [dependencies.raw-window-handle] `features = ["std"]`
+- [L79](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L79) [dependencies.thiserror] `version = "2.0"`
+- [L82](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L82) [dependencies.tracing] `version = "0.1"`
+- [L83](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L83) [dependencies.tracing] `optional = true`
+- [L86](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L86) [target.'cfg(target_os = "android")'.dependencies.base64] `version = "0.22"`
+- [L89](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L89) [target.'cfg(target_os = "android")'.dependencies.crossbeam-channel] `version = "0.5"`
+- [L92](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L92) [target.'cfg(target_os = "android")'.dependencies.dom_query] `version = "0.28.0"`
+- [L93](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L93) [target.'cfg(target_os = "android")'.dependencies.dom_query] `default-features = false`
+- [L96](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L96) [target.'cfg(target_os = "android")'.dependencies.jni] `version = "0.21"`
+- [L99](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L99) [target.'cfg(target_os = "android")'.dependencies.libc] `version = "0.2"`
+- [L102](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L102) [target.'cfg(target_os = "android")'.dependencies.ndk] `version = "0.9"`
+- [L105](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L105) [target.'cfg(target_os = "android")'.dependencies.sha2] `version = "0.10"`
+- [L108](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L108) [target.'cfg(target_os = "android")'.dependencies.tao-macros] `version = "0.1.4"`
+- [L111](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L111) [target.'cfg(target_os = "ios")'.dependencies.objc2-ui-kit] `version = "0.3.2"`
+- [L112](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L112) [target.'cfg(target_os = "ios")'.dependencies.objc2-ui-kit] `features = [`
+- [L113](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L113) [target.'cfg(target_os = "ios")'.dependencies.objc2-ui-kit] `"std",`
+- [L114](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L114) [target.'cfg(target_os = "ios")'.dependencies.objc2-ui-kit] `"objc2-core-foundation",`
+- [L115](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L115) [target.'cfg(target_os = "ios")'.dependencies.objc2-ui-kit] `"UIResponder",`
+- [L116](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L116) [target.'cfg(target_os = "ios")'.dependencies.objc2-ui-kit] `"UIScrollView",`
+- [L117](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L117) [target.'cfg(target_os = "ios")'.dependencies.objc2-ui-kit] `"UIView",`
+- [L118](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L118) [target.'cfg(target_os = "ios")'.dependencies.objc2-ui-kit] `"UIWindow",`
+- [L119](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L119) [target.'cfg(target_os = "ios")'.dependencies.objc2-ui-kit] `"UIApplication",`
+- [L120](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L120) [target.'cfg(target_os = "ios")'.dependencies.objc2-ui-kit] `"UIEvent",`
+- [L121](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L121) [target.'cfg(target_os = "ios")'.dependencies.objc2-ui-kit] `"UIColor",`
+- [L122](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L122) [target.'cfg(target_os = "ios")'.dependencies.objc2-ui-kit] `"UIInterface",`
+- [L123](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L123) [target.'cfg(target_os = "ios")'.dependencies.objc2-ui-kit] `]`
+- [L124](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L124) [target.'cfg(target_os = "ios")'.dependencies.objc2-ui-kit] `default-features = false`
+- [L127](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L127) [target.'cfg(target_os = "macos")'.dependencies.objc2-app-kit] `version = "0.3.2"`
+- [L128](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L128) [target.'cfg(target_os = "macos")'.dependencies.objc2-app-kit] `features = [`
+- [L129](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L129) [target.'cfg(target_os = "macos")'.dependencies.objc2-app-kit] `"std",`
+- [L130](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L130) [target.'cfg(target_os = "macos")'.dependencies.objc2-app-kit] `"objc2-core-foundation",`
+- [L131](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L131) [target.'cfg(target_os = "macos")'.dependencies.objc2-app-kit] `"NSApplication",`
+- [L132](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L132) [target.'cfg(target_os = "macos")'.dependencies.objc2-app-kit] `"NSButton",`
+- [L133](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L133) [target.'cfg(target_os = "macos")'.dependencies.objc2-app-kit] `"NSControl",`
+- [L134](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L134) [target.'cfg(target_os = "macos")'.dependencies.objc2-app-kit] `"NSEvent",`
+- [L135](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L135) [target.'cfg(target_os = "macos")'.dependencies.objc2-app-kit] `"NSWindow",`
+- [L136](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L136) [target.'cfg(target_os = "macos")'.dependencies.objc2-app-kit] `"NSView",`
+- [L137](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L137) [target.'cfg(target_os = "macos")'.dependencies.objc2-app-kit] `"NSPasteboard",`
+- [L138](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L138) [target.'cfg(target_os = "macos")'.dependencies.objc2-app-kit] `"NSPanel",`
+- [L139](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L139) [target.'cfg(target_os = "macos")'.dependencies.objc2-app-kit] `"NSResponder",`
+- [L140](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L140) [target.'cfg(target_os = "macos")'.dependencies.objc2-app-kit] `"NSOpenPanel",`
+- [L141](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L141) [target.'cfg(target_os = "macos")'.dependencies.objc2-app-kit] `"NSSavePanel",`
+- [L142](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L142) [target.'cfg(target_os = "macos")'.dependencies.objc2-app-kit] `"NSMenu",`
+- [L143](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L143) [target.'cfg(target_os = "macos")'.dependencies.objc2-app-kit] `"NSGraphics",`
+- [L144](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L144) [target.'cfg(target_os = "macos")'.dependencies.objc2-app-kit] `"NSScreen",`
+- [L145](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L145) [target.'cfg(target_os = "macos")'.dependencies.objc2-app-kit] `]`
+- [L146](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L146) [target.'cfg(target_os = "macos")'.dependencies.objc2-app-kit] `default-features = false`
+- [L149](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L149) [target.'cfg(target_os = "windows")'.dependencies.dunce] `version = "1"`
+- [L152](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L152) [target.'cfg(target_os = "windows")'.dependencies.webview2-com] `version = "0.39"`
+- [L155](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L155) [target.'cfg(target_os = "windows")'.dependencies.windows] `version = "0.62"`
+- [L156](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L156) [target.'cfg(target_os = "windows")'.dependencies.windows] `features = [`
+- [L157](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L157) [target.'cfg(target_os = "windows")'.dependencies.windows] `"Win32_Foundation",`
+- [L158](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L158) [target.'cfg(target_os = "windows")'.dependencies.windows] `"Win32_Graphics_Gdi",`
+- [L159](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L159) [target.'cfg(target_os = "windows")'.dependencies.windows] `"Win32_System_Com",`
+- [L160](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L160) [target.'cfg(target_os = "windows")'.dependencies.windows] `"Win32_System_Com_StructuredStorage",`
+- [L161](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L161) [target.'cfg(target_os = "windows")'.dependencies.windows] `"Win32_System_LibraryLoader",`
+- [L162](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L162) [target.'cfg(target_os = "windows")'.dependencies.windows] `"Win32_System_Ole",`
+- [L163](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L163) [target.'cfg(target_os = "windows")'.dependencies.windows] `"Win32_System_SystemInformation",`
+- [L164](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L164) [target.'cfg(target_os = "windows")'.dependencies.windows] `"Win32_System_SystemServices",`
+- [L165](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L165) [target.'cfg(target_os = "windows")'.dependencies.windows] `"Win32_UI_Shell",`
+- [L166](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L166) [target.'cfg(target_os = "windows")'.dependencies.windows] `"Win32_UI_WindowsAndMessaging",`
+- [L167](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L167) [target.'cfg(target_os = "windows")'.dependencies.windows] `"Win32_Globalization",`
+- [L168](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L168) [target.'cfg(target_os = "windows")'.dependencies.windows] `"Win32_UI_HiDpi",`
+- [L169](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L169) [target.'cfg(target_os = "windows")'.dependencies.windows] `"Win32_UI_Input",`
+- [L170](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L170) [target.'cfg(target_os = "windows")'.dependencies.windows] `"Win32_UI_Input_KeyboardAndMouse",`
+- [L171](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L171) [target.'cfg(target_os = "windows")'.dependencies.windows] `]`
+- [L174](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L174) [target.'cfg(target_os = "windows")'.dependencies.windows-core] `version = "0.62"`
+- [L177](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L177) [target.'cfg(target_os = "windows")'.dependencies.windows-version] `version = "0.1"`
+- [L180](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L180) [target.'cfg(target_vendor = "apple")'.dependencies.block2] `version = "0.6"`
+- [L183](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L183) [target.'cfg(target_vendor = "apple")'.dependencies.dirs] `version = "7"`
+- [L186](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L186) [target.'cfg(target_vendor = "apple")'.dependencies.objc2] `version = "0.6.4"`
+- [L187](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L187) [target.'cfg(target_vendor = "apple")'.dependencies.objc2] `features = [`
+- [L188](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L188) [target.'cfg(target_vendor = "apple")'.dependencies.objc2] `"exception",`
+- [L189](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L189) [target.'cfg(target_vendor = "apple")'.dependencies.objc2] `"disable-encoding-assertions",`
+- [L190](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L190) [target.'cfg(target_vendor = "apple")'.dependencies.objc2] `]`
+- [L193](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L193) [target.'cfg(target_vendor = "apple")'.dependencies.objc2-core-foundation] `version = "0.3.2"`
+- [L194](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L194) [target.'cfg(target_vendor = "apple")'.dependencies.objc2-core-foundation] `features = [`
+- [L195](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L195) [target.'cfg(target_vendor = "apple")'.dependencies.objc2-core-foundation] `"std",`
+- [L196](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L196) [target.'cfg(target_vendor = "apple")'.dependencies.objc2-core-foundation] `"CFCGTypes",`
+- [L197](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L197) [target.'cfg(target_vendor = "apple")'.dependencies.objc2-core-foundation] `]`
+- [L198](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L198) [target.'cfg(target_vendor = "apple")'.dependencies.objc2-core-foundation] `default-features = false`
+- [L201](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L201) [target.'cfg(target_vendor = "apple")'.dependencies.objc2-foundation] `version = "0.3.2"`
+- [L202](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L202) [target.'cfg(target_vendor = "apple")'.dependencies.objc2-foundation] `features = [`
+- [L203](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L203) [target.'cfg(target_vendor = "apple")'.dependencies.objc2-foundation] `"std",`
+- [L204](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L204) [target.'cfg(target_vendor = "apple")'.dependencies.objc2-foundation] `"block2",`
+- [L205](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L205) [target.'cfg(target_vendor = "apple")'.dependencies.objc2-foundation] `"objc2-core-foundation",`
+- [L206](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L206) [target.'cfg(target_vendor = "apple")'.dependencies.objc2-foundation] `"NSURLRequest",`
+- [L207](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L207) [target.'cfg(target_vendor = "apple")'.dependencies.objc2-foundation] `"NSURL",`
+- [L208](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L208) [target.'cfg(target_vendor = "apple")'.dependencies.objc2-foundation] `"NSString",`
+- [L209](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L209) [target.'cfg(target_vendor = "apple")'.dependencies.objc2-foundation] `"NSKeyValueCoding",`
+- [L210](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L210) [target.'cfg(target_vendor = "apple")'.dependencies.objc2-foundation] `"NSStream",`
+- [L211](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L211) [target.'cfg(target_vendor = "apple")'.dependencies.objc2-foundation] `"NSDictionary",`
+- [L212](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L212) [target.'cfg(target_vendor = "apple")'.dependencies.objc2-foundation] `"NSObject",`
+- [L213](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L213) [target.'cfg(target_vendor = "apple")'.dependencies.objc2-foundation] `"NSData",`
+- [L214](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L214) [target.'cfg(target_vendor = "apple")'.dependencies.objc2-foundation] `"NSEnumerator",`
+- [L215](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L215) [target.'cfg(target_vendor = "apple")'.dependencies.objc2-foundation] `"NSKeyValueObserving",`
+- [L216](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L216) [target.'cfg(target_vendor = "apple")'.dependencies.objc2-foundation] `"NSThread",`
+- [L217](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L217) [target.'cfg(target_vendor = "apple")'.dependencies.objc2-foundation] `"NSJSONSerialization",`
+- [L218](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L218) [target.'cfg(target_vendor = "apple")'.dependencies.objc2-foundation] `"NSDate",`
+- [L219](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L219) [target.'cfg(target_vendor = "apple")'.dependencies.objc2-foundation] `"NSBundle",`
+- [L220](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L220) [target.'cfg(target_vendor = "apple")'.dependencies.objc2-foundation] `"NSProcessInfo",`
+- [L221](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L221) [target.'cfg(target_vendor = "apple")'.dependencies.objc2-foundation] `"NSValue",`
+- [L222](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L222) [target.'cfg(target_vendor = "apple")'.dependencies.objc2-foundation] `"NSRange",`
+- [L223](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L223) [target.'cfg(target_vendor = "apple")'.dependencies.objc2-foundation] `"NSRunLoop",`
+- [L224](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L224) [target.'cfg(target_vendor = "apple")'.dependencies.objc2-foundation] `]`
+- [L225](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L225) [target.'cfg(target_vendor = "apple")'.dependencies.objc2-foundation] `default-features = false`
+- [L228](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L228) [target.'cfg(target_vendor = "apple")'.dependencies.objc2-web-kit] `version = "0.3.2"`
+- [L229](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L229) [target.'cfg(target_vendor = "apple")'.dependencies.objc2-web-kit] `features = [`
+- [L230](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L230) [target.'cfg(target_vendor = "apple")'.dependencies.objc2-web-kit] `"std",`
+- [L231](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L231) [target.'cfg(target_vendor = "apple")'.dependencies.objc2-web-kit] `"objc2-core-foundation",`
+- [L232](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L232) [target.'cfg(target_vendor = "apple")'.dependencies.objc2-web-kit] `"objc2-app-kit",`
+- [L233](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L233) [target.'cfg(target_vendor = "apple")'.dependencies.objc2-web-kit] `"block2",`
+- [L234](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L234) [target.'cfg(target_vendor = "apple")'.dependencies.objc2-web-kit] `"WKWebView",`
+- [L235](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L235) [target.'cfg(target_vendor = "apple")'.dependencies.objc2-web-kit] `"WKWebViewConfiguration",`
+- [L236](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L236) [target.'cfg(target_vendor = "apple")'.dependencies.objc2-web-kit] `"WKWebsiteDataStore",`
+- [L237](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L237) [target.'cfg(target_vendor = "apple")'.dependencies.objc2-web-kit] `"WKDownload",`
+- [L238](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L238) [target.'cfg(target_vendor = "apple")'.dependencies.objc2-web-kit] `"WKDownloadDelegate",`
+- [L239](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L239) [target.'cfg(target_vendor = "apple")'.dependencies.objc2-web-kit] `"WKNavigation",`
+- [L240](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L240) [target.'cfg(target_vendor = "apple")'.dependencies.objc2-web-kit] `"WKNavigationDelegate",`
+- [L241](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L241) [target.'cfg(target_vendor = "apple")'.dependencies.objc2-web-kit] `"WKUserContentController",`
+- [L242](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L242) [target.'cfg(target_vendor = "apple")'.dependencies.objc2-web-kit] `"WKURLSchemeHandler",`
+- [L243](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L243) [target.'cfg(target_vendor = "apple")'.dependencies.objc2-web-kit] `"WKPreferences",`
+- [L244](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L244) [target.'cfg(target_vendor = "apple")'.dependencies.objc2-web-kit] `"WKURLSchemeTask",`
+- [L245](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L245) [target.'cfg(target_vendor = "apple")'.dependencies.objc2-web-kit] `"WKScriptMessageHandler",`
+- [L246](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L246) [target.'cfg(target_vendor = "apple")'.dependencies.objc2-web-kit] `"WKUIDelegate",`
+- [L247](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L247) [target.'cfg(target_vendor = "apple")'.dependencies.objc2-web-kit] `"WKOpenPanelParameters",`
+- [L248](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L248) [target.'cfg(target_vendor = "apple")'.dependencies.objc2-web-kit] `"WKFrameInfo",`
+- [L249](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L249) [target.'cfg(target_vendor = "apple")'.dependencies.objc2-web-kit] `"WKSecurityOrigin",`
+- [L250](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L250) [target.'cfg(target_vendor = "apple")'.dependencies.objc2-web-kit] `"WKScriptMessage",`
+- [L251](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L251) [target.'cfg(target_vendor = "apple")'.dependencies.objc2-web-kit] `"WKNavigationAction",`
+- [L252](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L252) [target.'cfg(target_vendor = "apple")'.dependencies.objc2-web-kit] `"WKWebpagePreferences",`
+- [L253](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L253) [target.'cfg(target_vendor = "apple")'.dependencies.objc2-web-kit] `"WKNavigationResponse",`
+- [L254](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L254) [target.'cfg(target_vendor = "apple")'.dependencies.objc2-web-kit] `"WKUserScript",`
+- [L255](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L255) [target.'cfg(target_vendor = "apple")'.dependencies.objc2-web-kit] `"WKHTTPCookieStore",`
+- [L256](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L256) [target.'cfg(target_vendor = "apple")'.dependencies.objc2-web-kit] `"WKWindowFeatures",`
+- [L257](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L257) [target.'cfg(target_vendor = "apple")'.dependencies.objc2-web-kit] `]`
+- [L258](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L258) [target.'cfg(target_vendor = "apple")'.dependencies.objc2-web-kit] `default-features = false`
+- [L261](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L261) [target.'cfg(target_vendor = "apple")'.dependencies.url] `version = "2.5"`
+- [L264](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L264) [target.'cfg(target_vendor = "apple")'.build-dependencies.objc2-foundation] `version = "0.3.2"`
+- [L265](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L265) [target.'cfg(target_vendor = "apple")'.build-dependencies.objc2-foundation] `features = [`
+- [L266](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L266) [target.'cfg(target_vendor = "apple")'.build-dependencies.objc2-foundation] `"std",`
+- [L267](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L267) [target.'cfg(target_vendor = "apple")'.build-dependencies.objc2-foundation] `"NSProcessInfo",`
+- [L268](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L268) [target.'cfg(target_vendor = "apple")'.build-dependencies.objc2-foundation] `]`
+- [L269](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/wry/Cargo.toml#L269) [target.'cfg(target_vendor = "apple")'.build-dependencies.objc2-foundation] `default-features = false`
+
+## vendor/smithay-clipboard/Cargo.toml
+Blob 71525a59b899f8a1d6f85c1fb72f71712938cade; [manifest](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/smithay-clipboard/Cargo.toml)
+- [L13](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/smithay-clipboard/Cargo.toml#L13) [package] `edition = "2024"`
+- [L14](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/smithay-clipboard/Cargo.toml#L14) [package] `rust-version = "1.85.0"`
+- [L15](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/smithay-clipboard/Cargo.toml#L15) [package] `name = "smithay-clipboard"`
+- [L16](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/smithay-clipboard/Cargo.toml#L16) [package] `version = "0.7.3"`
+- [L17](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/smithay-clipboard/Cargo.toml#L17) [package] `authors = [`
+- [L18](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/smithay-clipboard/Cargo.toml#L18) [package] `"Kirill Chibisov <contact@kchibisov.com>",`
+- [L19](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/smithay-clipboard/Cargo.toml#L19) [package] `"Elinor Berger <elinor@safaradeg.net>",`
+- [L20](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/smithay-clipboard/Cargo.toml#L20) [package] `]`
+- [L21](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/smithay-clipboard/Cargo.toml#L21) [package] `build = false`
+- [L22](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/smithay-clipboard/Cargo.toml#L22) [package] `autolib = false`
+- [L23](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/smithay-clipboard/Cargo.toml#L23) [package] `autobins = false`
+- [L24](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/smithay-clipboard/Cargo.toml#L24) [package] `autoexamples = false`
+- [L25](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/smithay-clipboard/Cargo.toml#L25) [package] `autotests = false`
+- [L26](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/smithay-clipboard/Cargo.toml#L26) [package] `autobenches = false`
+- [L27](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/smithay-clipboard/Cargo.toml#L27) [package] `description = "Provides access to the wayland clipboard for client applications."`
+- [L28](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/smithay-clipboard/Cargo.toml#L28) [package] `documentation = "https://smithay.github.io/smithay-clipboard"`
+- [L29](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/smithay-clipboard/Cargo.toml#L29) [package] `readme = "README.md"`
+- [L30](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/smithay-clipboard/Cargo.toml#L30) [package] `keywords = [`
+- [L31](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/smithay-clipboard/Cargo.toml#L31) [package] `"clipboard",`
+- [L32](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/smithay-clipboard/Cargo.toml#L32) [package] `"wayland",`
+- [L33](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/smithay-clipboard/Cargo.toml#L33) [package] `]`
+- [L34](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/smithay-clipboard/Cargo.toml#L34) [package] `license = "MIT"`
+- [L35](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/smithay-clipboard/Cargo.toml#L35) [package] `repository = "https://github.com/smithay/smithay-clipboard"`
+- [L38](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/smithay-clipboard/Cargo.toml#L38) [features] `default = ["dlopen"]`
+- [L39](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/smithay-clipboard/Cargo.toml#L39) [features] `dlopen = ["wayland-backend/dlopen"]`
+- [L46](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/smithay-clipboard/Cargo.toml#L46) [dependencies.libc] `version = "0.2.149"`
+- [L49](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/smithay-clipboard/Cargo.toml#L49) [dependencies.sctk] `version = "0.20.0"`
+- [L50](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/smithay-clipboard/Cargo.toml#L50) [dependencies.sctk] `features = ["calloop"]`
+- [L51](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/smithay-clipboard/Cargo.toml#L51) [dependencies.sctk] `default-features = false`
+- [L52](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/smithay-clipboard/Cargo.toml#L52) [dependencies.sctk] `package = "smithay-client-toolkit"`
+- [L55](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/smithay-clipboard/Cargo.toml#L55) [dependencies.wayland-backend] `version = "0.3.5"`
+- [L56](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/smithay-clipboard/Cargo.toml#L56) [dependencies.wayland-backend] `features = ["client_system"]`
+- [L57](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/smithay-clipboard/Cargo.toml#L57) [dependencies.wayland-backend] `default-features = false`
+- [L60](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/smithay-clipboard/Cargo.toml#L60) [dev-dependencies.sctk] `version = "0.20.0"`
+- [L61](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/smithay-clipboard/Cargo.toml#L61) [dev-dependencies.sctk] `features = [`
+- [L62](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/smithay-clipboard/Cargo.toml#L62) [dev-dependencies.sctk] `"calloop",`
+- [L63](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/smithay-clipboard/Cargo.toml#L63) [dev-dependencies.sctk] `"xkbcommon",`
+- [L64](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/smithay-clipboard/Cargo.toml#L64) [dev-dependencies.sctk] `]`
+- [L65](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/smithay-clipboard/Cargo.toml#L65) [dev-dependencies.sctk] `default-features = false`
+- [L66](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/vendor/smithay-clipboard/Cargo.toml#L66) [dev-dependencies.sctk] `package = "smithay-client-toolkit"`
+
+## rust-toolchain.toml
+Blob 58eef2ccd48f957feeada49b17ad1e3fd667bf8c; [manifest](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/rust-toolchain.toml)
+- [L2](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/rust-toolchain.toml#L2) [toolchain] `channel = "1.99.1"`
+- [L3](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/rust-toolchain.toml#L3) [toolchain] `profile = "minimal"`
+- [L4](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/rust-toolchain.toml#L4) [toolchain] `components = ["rustfmt", "clippy"]`
+
+## deny.toml
+Blob cef99a953e28e48f81d19a1b64d70e94b7ad00ca; [manifest](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/deny.toml)
+- [L7](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/deny.toml#L7) [licenses] `confidence-threshold = 0.95`
+- [L8](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/deny.toml#L8) [licenses] `unused-allowed-license = "warn"`
+- [L9](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/deny.toml#L9) [licenses] `include-dev = true`
+- [L10](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/deny.toml#L10) [licenses] `allow = [`
+- [L11](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/deny.toml#L11) [licenses] `"Apache-2.0",`
+- [L12](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/deny.toml#L12) [licenses] `"Apache-2.0 WITH LLVM-exception",`
+- [L13](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/deny.toml#L13) [licenses] `"BSD-2-Clause",`
+- [L14](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/deny.toml#L14) [licenses] `"BSD-3-Clause",`
+- [L15](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/deny.toml#L15) [licenses] `"BSL-1.0",`
+- [L16](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/deny.toml#L16) [licenses] `"CDLA-Permissive-2.0",`
+- [L17](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/deny.toml#L17) [licenses] `"ISC",`
+- [L18](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/deny.toml#L18) [licenses] `"MIT",`
+- [L19](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/deny.toml#L19) [licenses] `"Unlicense",`
+- [L20](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/deny.toml#L20) [licenses] `"Unicode-3.0",`
+- [L21](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/deny.toml#L21) [licenses] `"Zlib",`
+- [L22](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/deny.toml#L22) [licenses] `]`
+- [L28](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/deny.toml#L28) [[licenses.exceptions]] `name = "hpke-rs"`
+- [L29](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/deny.toml#L29) [[licenses.exceptions]] `version = "=0.6.1"`
+- [L30](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/deny.toml#L30) [[licenses.exceptions]] `allow = ["MPL-2.0"]`
+- [L33](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/deny.toml#L33) [[licenses.exceptions]] `name = "hpke-rs-crypto"`
+- [L34](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/deny.toml#L34) [[licenses.exceptions]] `version = "=0.6.1"`
+- [L35](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/deny.toml#L35) [[licenses.exceptions]] `allow = ["MPL-2.0"]`
+- [L38](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/deny.toml#L38) [[licenses.exceptions]] `name = "hpke-rs-rust-crypto"`
+- [L39](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/deny.toml#L39) [[licenses.exceptions]] `version = "=0.6.1"`
+- [L40](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/deny.toml#L40) [[licenses.exceptions]] `allow = ["MPL-2.0"]`
+- [L43](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/deny.toml#L43) [[licenses.exceptions]] `name = "option-ext"`
+- [L44](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/deny.toml#L44) [[licenses.exceptions]] `version = "=0.2.0"`
+- [L45](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/deny.toml#L45) [[licenses.exceptions]] `allow = ["MPL-2.0"]`
+- [L48](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/deny.toml#L48) [[licenses.exceptions]] `name = "dtoa-short"`
+- [L49](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/deny.toml#L49) [[licenses.exceptions]] `version = "=0.3.5"`
+- [L50](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/deny.toml#L50) [[licenses.exceptions]] `allow = ["MPL-2.0"]`
+- [L54](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/deny.toml#L54) [[licenses.exceptions]] `name = "cssparser"`
+- [L55](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/deny.toml#L55) [[licenses.exceptions]] `version = "=0.37.0"`
+- [L56](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/deny.toml#L56) [[licenses.exceptions]] `allow = ["MPL-2.0"]`
+- [L59](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/deny.toml#L59) [[licenses.exceptions]] `name = "cssparser-macros"`
+- [L60](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/deny.toml#L60) [[licenses.exceptions]] `version = "=0.7.1"`
+- [L61](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/deny.toml#L61) [[licenses.exceptions]] `allow = ["MPL-2.0"]`
+- [L64](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/deny.toml#L64) [[licenses.exceptions]] `name = "selectors"`
+- [L65](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/deny.toml#L65) [[licenses.exceptions]] `version = "=0.38.0"`
+- [L66](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/deny.toml#L66) [[licenses.exceptions]] `allow = ["MPL-2.0"]`
+- [L70](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/deny.toml#L70) [[licenses.exceptions]] `name = "epaint_default_fonts"`
+- [L71](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/deny.toml#L71) [[licenses.exceptions]] `version = "=0.37.0"`
+- [L72](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/deny.toml#L72) [[licenses.exceptions]] `allow = ["MIT", "Apache-2.0", "OFL-1.1", "Ubuntu-font-1.0"]`
+- [L76](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/deny.toml#L76) [[licenses.exceptions]] `name = "libfuzzer-sys"`
+- [L77](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/deny.toml#L77) [[licenses.exceptions]] `version = "=0.4.13"`
+- [L78](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/deny.toml#L78) [[licenses.exceptions]] `allow = ["MIT", "Apache-2.0", "NCSA"]`
+- [L82](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/deny.toml#L82) [[licenses.exceptions]] `name = "symphonia"`
+- [L83](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/deny.toml#L83) [[licenses.exceptions]] `version = "=0.6.1"`
+- [L84](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/deny.toml#L84) [[licenses.exceptions]] `allow = ["MPL-2.0"]`
+- [L87](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/deny.toml#L87) [[licenses.exceptions]] `name = "symphonia-core"`
+- [L88](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/deny.toml#L88) [[licenses.exceptions]] `version = "=0.6.1"`
+- [L89](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/deny.toml#L89) [[licenses.exceptions]] `allow = ["MPL-2.0"]`
+- [L92](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/deny.toml#L92) [[licenses.exceptions]] `name = "symphonia-bundle-mp3"`
+- [L93](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/deny.toml#L93) [[licenses.exceptions]] `version = "=0.6.1"`
+- [L94](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/deny.toml#L94) [[licenses.exceptions]] `allow = ["MPL-2.0"]`
+- [L97](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/deny.toml#L97) [[licenses.exceptions]] `name = "symphonia-codec-pcm"`
+- [L98](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/deny.toml#L98) [[licenses.exceptions]] `version = "=0.6.1"`
+- [L99](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/deny.toml#L99) [[licenses.exceptions]] `allow = ["MPL-2.0"]`
+- [L103](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/deny.toml#L103) [[licenses.exceptions]] `name = "symphonia-codec-aac"`
+- [L104](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/deny.toml#L104) [[licenses.exceptions]] `version = "=0.6.1"`
+- [L105](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/deny.toml#L105) [[licenses.exceptions]] `allow = ["MPL-2.0"]`
+- [L108](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/deny.toml#L108) [[licenses.exceptions]] `name = "symphonia-format-riff"`
+- [L109](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/deny.toml#L109) [[licenses.exceptions]] `version = "=0.6.1"`
+- [L110](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/deny.toml#L110) [[licenses.exceptions]] `allow = ["MPL-2.0"]`
+- [L113](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/deny.toml#L113) [[licenses.exceptions]] `name = "symphonia-metadata"`
+- [L114](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/deny.toml#L114) [[licenses.exceptions]] `version = "=0.6.1"`
+- [L115](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/deny.toml#L115) [[licenses.exceptions]] `allow = ["MPL-2.0"]`
+- [L118](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/deny.toml#L118) [[licenses.exceptions]] `name = "symphonia-common"`
+- [L119](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/deny.toml#L119) [[licenses.exceptions]] `version = "=0.6.1"`
+- [L120](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/deny.toml#L120) [[licenses.exceptions]] `allow = ["MPL-2.0"]`
+- [L123](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/deny.toml#L123) [[licenses.exceptions]] `name = "symphonia-codec-vorbis"`
+- [L124](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/deny.toml#L124) [[licenses.exceptions]] `version = "=0.6.1"`
+- [L125](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/deny.toml#L125) [[licenses.exceptions]] `allow = ["MPL-2.0"]`
+- [L128](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/deny.toml#L128) [[licenses.exceptions]] `name = "symphonia-format-ogg"`
+- [L129](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/deny.toml#L129) [[licenses.exceptions]] `version = "=0.6.1"`
+- [L130](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/deny.toml#L130) [[licenses.exceptions]] `allow = ["MPL-2.0"]`
+- [L134](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/deny.toml#L134) [[licenses.exceptions]] `name = "symphonia-format-isomp4"`
+- [L135](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/deny.toml#L135) [[licenses.exceptions]] `version = "=0.6.1"`
+- [L136](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/deny.toml#L136) [[licenses.exceptions]] `allow = ["MPL-2.0"]`
+- [L139](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/deny.toml#L139) [[licenses.exceptions]] `name = "symphonia-codec-alac"`
+- [L140](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/deny.toml#L140) [[licenses.exceptions]] `version = "=0.6.1"`
+- [L141](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/deny.toml#L141) [[licenses.exceptions]] `allow = ["MPL-2.0"]`
+- [L144](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/deny.toml#L144) [[licenses.exceptions]] `name = "symphonia-bundle-flac"`
+- [L145](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/deny.toml#L145) [[licenses.exceptions]] `version = "=0.6.1"`
+- [L146](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/deny.toml#L146) [[licenses.exceptions]] `allow = ["MPL-2.0"]`

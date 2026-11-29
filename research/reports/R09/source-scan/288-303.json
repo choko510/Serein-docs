@@ -1,0 +1,1609 @@
+{
+  "method": "heuristic lexical indicators; not findings or whole-file semantic audit; first 12 matching line numbers and total counts; comments/test code included; no secret values captured",
+  "start": 288,
+  "end": 303,
+  "records": [
+    {
+      "repo": "YapFast",
+      "head": "cfa11e7cad4849dd4b29307ef862ac4216deb6c7",
+      "path": "crates/yapfast-core/src/runtime.rs",
+      "blob_sha": "1814c405341cd6c5ca984bbe8db876bec9604299",
+      "line_count": 117,
+      "character_count": 3164,
+      "indicators": {
+        "resource_limits": {
+          "count": 1,
+          "lines": [
+            92
+          ]
+        },
+        "worker": {
+          "count": 8,
+          "lines": [
+            8,
+            11,
+            19,
+            32,
+            43,
+            54,
+            80,
+            100
+          ]
+        },
+        "retirement": {
+          "count": 3,
+          "lines": [
+            52,
+            67,
+            90
+          ]
+        },
+        "timeouts": {
+          "count": 2,
+          "lines": [
+            105,
+            110
+          ]
+        },
+        "panic": {
+          "count": 9,
+          "lines": [
+            79,
+            84,
+            92,
+            96,
+            102,
+            107,
+            108,
+            112,
+            113
+          ]
+        },
+        "tests": {
+          "count": 3,
+          "lines": [
+            71,
+            77,
+            87
+          ]
+        }
+      }
+    },
+    {
+      "repo": "YapFast",
+      "head": "cfa11e7cad4849dd4b29307ef862ac4216deb6c7",
+      "path": "crates/yapfast-core/src/session/mod.rs",
+      "blob_sha": "089b4276bee47a60f79688cbe307ab379c4e2ac8",
+      "line_count": 305,
+      "character_count": 11217,
+      "indicators": {
+        "auth_secret": {
+          "count": 6,
+          "lines": [
+            45,
+            76,
+            79,
+            84,
+            89,
+            287
+          ]
+        },
+        "retry": {
+          "count": 2,
+          "lines": [
+            214,
+            296
+          ]
+        },
+        "resource_limits": {
+          "count": 2,
+          "lines": [
+            239,
+            265
+          ]
+        },
+        "worker": {
+          "count": 7,
+          "lines": [
+            49,
+            61,
+            118,
+            155,
+            219,
+            269,
+            278
+          ]
+        },
+        "retirement": {
+          "count": 5,
+          "lines": [
+            161,
+            237,
+            238,
+            263,
+            270
+          ]
+        },
+        "timeouts": {
+          "count": 3,
+          "lines": [
+            245,
+            260,
+            296
+          ]
+        },
+        "logs": {
+          "count": 2,
+          "lines": [
+            56,
+            121
+          ]
+        }
+      }
+    },
+    {
+      "repo": "YapFast",
+      "head": "cfa11e7cad4849dd4b29307ef862ac4216deb6c7",
+      "path": "crates/yapfast-core/src/session/store.rs",
+      "blob_sha": "02d95265e9df8c1e6b003cb9be51b45eeab333e5",
+      "line_count": 340,
+      "character_count": 12766,
+      "indicators": {
+        "auth_secret": {
+          "count": 16,
+          "lines": [
+            25,
+            27,
+            88,
+            121,
+            134,
+            137,
+            144,
+            152,
+            172,
+            198,
+            214,
+            297
+          ]
+        },
+        "permissions": {
+          "count": 6,
+          "lines": [
+            247,
+            250,
+            252,
+            316,
+            317,
+            319
+          ]
+        },
+        "retry": {
+          "count": 1,
+          "lines": [
+            88
+          ]
+        },
+        "unbounded": {
+          "count": 2,
+          "lines": [
+            310,
+            327
+          ]
+        },
+        "retirement": {
+          "count": 15,
+          "lines": [
+            57,
+            75,
+            126,
+            134,
+            152,
+            158,
+            182,
+            207,
+            281,
+            292,
+            310,
+            327
+          ]
+        },
+        "panic": {
+          "count": 28,
+          "lines": [
+            280,
+            282,
+            283,
+            285,
+            291,
+            292,
+            294,
+            309,
+            310,
+            311,
+            312,
+            313
+          ]
+        },
+        "files": {
+          "count": 19,
+          "lines": [
+            2,
+            58,
+            59,
+            63,
+            76,
+            201,
+            207,
+            217,
+            218,
+            219,
+            229,
+            248
+          ]
+        },
+        "tests": {
+          "count": 4,
+          "lines": [
+            275,
+            278,
+            288,
+            331
+          ]
+        }
+      }
+    },
+    {
+      "repo": "YapFast",
+      "head": "cfa11e7cad4849dd4b29307ef862ac4216deb6c7",
+      "path": "crates/yapfast-core/src/stream_worker.rs",
+      "blob_sha": "486dc7e571f53d9e11629b880af1659492645fb4",
+      "line_count": 2872,
+      "character_count": 107582,
+      "indicators": {
+        "permissions": {
+          "count": 2,
+          "lines": [
+            2093,
+            2098
+          ]
+        },
+        "resource_limits": {
+          "count": 51,
+          "lines": [
+            639,
+            731,
+            859,
+            899,
+            918,
+            996,
+            1037,
+            1127,
+            1128,
+            1251,
+            1252,
+            1258
+          ]
+        },
+        "unbounded": {
+          "count": 5,
+          "lines": [
+            1828,
+            2501,
+            2553,
+            2760,
+            2820
+          ]
+        },
+        "worker": {
+          "count": 62,
+          "lines": [
+            1,
+            4,
+            7,
+            9,
+            50,
+            51,
+            53,
+            355,
+            410,
+            431,
+            436,
+            474
+          ]
+        },
+        "retirement": {
+          "count": 8,
+          "lines": [
+            316,
+            1275,
+            2015,
+            2096,
+            2525,
+            2577,
+            2796,
+            2841
+          ]
+        },
+        "timeouts": {
+          "count": 16,
+          "lines": [
+            1597,
+            1604,
+            1949,
+            1954,
+            2024,
+            2025,
+            2515,
+            2520,
+            2561,
+            2567,
+            2572,
+            2767
+          ]
+        },
+        "unsafe_ffi": {
+          "count": 8,
+          "lines": [
+            251,
+            419,
+            422,
+            429,
+            1225,
+            1238,
+            2108,
+            2532
+          ]
+        },
+        "panic": {
+          "count": 146,
+          "lines": [
+            759,
+            1296,
+            1435,
+            2058,
+            2059,
+            2081,
+            2094,
+            2097,
+            2098,
+            2115,
+            2123,
+            2128
+          ]
+        },
+        "files": {
+          "count": 1,
+          "lines": [
+            2098
+          ]
+        },
+        "process": {
+          "count": 3,
+          "lines": [
+            1810,
+            2174,
+            2176
+          ]
+        },
+        "integrity": {
+          "count": 1,
+          "lines": [
+            421
+          ]
+        },
+        "logs": {
+          "count": 30,
+          "lines": [
+            431,
+            484,
+            667,
+            726,
+            738,
+            771,
+            790,
+            792,
+            810,
+            1009,
+            1069,
+            1106
+          ]
+        },
+        "tests": {
+          "count": 19,
+          "lines": [
+            2037,
+            2042,
+            2091,
+            2159,
+            2170,
+            2182,
+            2191,
+            2229,
+            2304,
+            2351,
+            2392,
+            2424
+          ]
+        }
+      }
+    },
+    {
+      "repo": "YapFast",
+      "head": "cfa11e7cad4849dd4b29307ef862ac4216deb6c7",
+      "path": "crates/yapfast-discord/src/cache.rs",
+      "blob_sha": "ed55e34910a97a930bd51030cd100168f8540e20",
+      "line_count": 1550,
+      "character_count": 56454,
+      "indicators": {
+        "proxy_route": {
+          "count": 5,
+          "lines": [
+            18,
+            872,
+            878,
+            986,
+            1333
+          ]
+        },
+        "auth_secret": {
+          "count": 18,
+          "lines": [
+            41,
+            46,
+            108,
+            110,
+            630,
+            631,
+            658,
+            662,
+            663,
+            1199,
+            1250,
+            1264
+          ]
+        },
+        "permissions": {
+          "count": 2,
+          "lines": [
+            699,
+            717
+          ]
+        },
+        "epoch": {
+          "count": 7,
+          "lines": [
+            16,
+            376,
+            592,
+            1432,
+            1434,
+            1521,
+            1545
+          ]
+        },
+        "resource_limits": {
+          "count": 9,
+          "lines": [
+            379,
+            425,
+            586,
+            612,
+            828,
+            936,
+            1070,
+            1439,
+            1544
+          ]
+        },
+        "unbounded": {
+          "count": 6,
+          "lines": [
+            237,
+            351,
+            557,
+            936,
+            937,
+            1369
+          ]
+        },
+        "worker": {
+          "count": 4,
+          "lines": [
+            182,
+            793,
+            1009,
+            1031
+          ]
+        },
+        "retirement": {
+          "count": 21,
+          "lines": [
+            385,
+            445,
+            452,
+            485,
+            806,
+            846,
+            885,
+            887,
+            1002,
+            1195,
+            1197,
+            1284
+          ]
+        },
+        "panic": {
+          "count": 74,
+          "lines": [
+            1196,
+            1198,
+            1249,
+            1252,
+            1256,
+            1262,
+            1263,
+            1264,
+            1265,
+            1282,
+            1284,
+            1285
+          ]
+        },
+        "files": {
+          "count": 28,
+          "lines": [
+            179,
+            183,
+            192,
+            219,
+            407,
+            456,
+            488,
+            501,
+            504,
+            514,
+            925,
+            947
+          ]
+        },
+        "process": {
+          "count": 6,
+          "lines": [
+            1195,
+            1416,
+            1450,
+            1478,
+            1490,
+            1524
+          ]
+        },
+        "integrity": {
+          "count": 18,
+          "lines": [
+            41,
+            61,
+            108,
+            385,
+            445,
+            452,
+            484,
+            485,
+            611,
+            613,
+            631,
+            659
+          ]
+        },
+        "logs": {
+          "count": 15,
+          "lines": [
+            251,
+            298,
+            369,
+            459,
+            520,
+            579,
+            687,
+            700,
+            708,
+            795,
+            831,
+            867
+          ]
+        },
+        "tests": {
+          "count": 7,
+          "lines": [
+            1178,
+            1192,
+            1412,
+            1445,
+            1475,
+            1487,
+            1520
+          ]
+        }
+      }
+    },
+    {
+      "repo": "YapFast",
+      "head": "cfa11e7cad4849dd4b29307ef862ac4216deb6c7",
+      "path": "crates/yapfast-discord/src/cache/sealed.rs",
+      "blob_sha": "231df33ddccea66dcad4cb6ec953f286a3b8290a",
+      "line_count": 362,
+      "character_count": 12677,
+      "indicators": {
+        "auth_secret": {
+          "count": 2,
+          "lines": [
+            9,
+            25
+          ]
+        },
+        "resource_limits": {
+          "count": 9,
+          "lines": [
+            45,
+            85,
+            152,
+            164,
+            166,
+            207,
+            236,
+            247,
+            248
+          ]
+        },
+        "unbounded": {
+          "count": 4,
+          "lines": [
+            85,
+            152,
+            207,
+            295
+          ]
+        },
+        "retirement": {
+          "count": 2,
+          "lines": [
+            290,
+            331
+          ]
+        },
+        "panic": {
+          "count": 21,
+          "lines": [
+            283,
+            284,
+            285,
+            289,
+            291,
+            307,
+            309,
+            313,
+            317,
+            318,
+            319,
+            330
+          ]
+        },
+        "files": {
+          "count": 10,
+          "lines": [
+            67,
+            79,
+            80,
+            81,
+            106,
+            123,
+            131,
+            262,
+            275,
+            284
+          ]
+        },
+        "integrity": {
+          "count": 3,
+          "lines": [
+            9,
+            30,
+            75
+          ]
+        },
+        "tests": {
+          "count": 3,
+          "lines": [
+            278,
+            299,
+            326
+          ]
+        }
+      }
+    },
+    {
+      "repo": "YapFast",
+      "head": "cfa11e7cad4849dd4b29307ef862ac4216deb6c7",
+      "path": "crates/yapfast-discord/src/dave.rs",
+      "blob_sha": "1b05a7d573f14c71f284327e54bd88102440a72d",
+      "line_count": 842,
+      "character_count": 33532,
+      "indicators": {
+        "permissions": {
+          "count": 1,
+          "lines": [
+            252
+          ]
+        },
+        "epoch": {
+          "count": 7,
+          "lines": [
+            177,
+            184,
+            187,
+            233,
+            576,
+            592,
+            697
+          ]
+        },
+        "panic": {
+          "count": 52,
+          "lines": [
+            494,
+            495,
+            501,
+            510,
+            512,
+            519,
+            524,
+            558,
+            570,
+            583,
+            588,
+            596
+          ]
+        },
+        "integrity": {
+          "count": 8,
+          "lines": [
+            8,
+            36,
+            38,
+            50,
+            51,
+            550,
+            555,
+            556
+          ]
+        },
+        "logs": {
+          "count": 17,
+          "lines": [
+            86,
+            107,
+            205,
+            226,
+            234,
+            245,
+            264,
+            281,
+            284,
+            302,
+            337,
+            346
+          ]
+        },
+        "tests": {
+          "count": 9,
+          "lines": [
+            481,
+            487,
+            507,
+            529,
+            615,
+            727,
+            788,
+            813,
+            827
+          ]
+        }
+      }
+    },
+    {
+      "repo": "YapFast",
+      "head": "cfa11e7cad4849dd4b29307ef862ac4216deb6c7",
+      "path": "crates/yapfast-discord/src/gateway.rs",
+      "blob_sha": "cc0ef0fdb1132309e9f6a6ea404cd055dbdbf7d0",
+      "line_count": 1540,
+      "character_count": 57699,
+      "indicators": {
+        "auth_secret": {
+          "count": 14,
+          "lines": [
+            74,
+            287,
+            301,
+            308,
+            313,
+            325,
+            336,
+            623,
+            725,
+            726,
+            834,
+            959
+          ]
+        },
+        "permissions": {
+          "count": 3,
+          "lines": [
+            44,
+            45,
+            337
+          ]
+        },
+        "epoch": {
+          "count": 16,
+          "lines": [
+            8,
+            95,
+            321,
+            617,
+            676,
+            716,
+            717,
+            742,
+            836,
+            1002,
+            1037,
+            1058
+          ]
+        },
+        "retry": {
+          "count": 15,
+          "lines": [
+            152,
+            153,
+            154,
+            178,
+            186,
+            215,
+            217,
+            223,
+            544,
+            545,
+            553,
+            555
+          ]
+        },
+        "resource_limits": {
+          "count": 18,
+          "lines": [
+            245,
+            247,
+            345,
+            346,
+            641,
+            642,
+            663,
+            664,
+            687,
+            889,
+            910,
+            926
+          ]
+        },
+        "unbounded": {
+          "count": 3,
+          "lines": [
+            345,
+            346,
+            1514
+          ]
+        },
+        "worker": {
+          "count": 5,
+          "lines": [
+            25,
+            248,
+            347,
+            1244,
+            1260
+          ]
+        },
+        "retirement": {
+          "count": 4,
+          "lines": [
+            254,
+            256,
+            1255,
+            1270
+          ]
+        },
+        "timeouts": {
+          "count": 14,
+          "lines": [
+            26,
+            147,
+            149,
+            274,
+            575,
+            701,
+            765,
+            773,
+            1095,
+            1120,
+            1228,
+            1254
+          ]
+        },
+        "panic": {
+          "count": 87,
+          "lines": [
+            991,
+            992,
+            998,
+            999,
+            1005,
+            1024,
+            1035,
+            1055,
+            1056,
+            1057,
+            1074,
+            1088
+          ]
+        },
+        "integrity": {
+          "count": 3,
+          "lines": [
+            15,
+            251,
+            352
+          ]
+        },
+        "logs": {
+          "count": 5,
+          "lines": [
+            556,
+            696,
+            735,
+            806,
+            821
+          ]
+        },
+        "tests": {
+          "count": 21,
+          "lines": [
+            142,
+            148,
+            305,
+            977,
+            1030,
+            1125,
+            1159,
+            1176,
+            1194,
+            1218,
+            1239,
+            1273
+          ]
+        }
+      }
+    },
+    {
+      "repo": "YapFast",
+      "head": "cfa11e7cad4849dd4b29307ef862ac4216deb6c7",
+      "path": "crates/yapfast-discord/src/oauth.rs",
+      "blob_sha": "854ee3c7df10f89162eb50b417852f0946cea992",
+      "line_count": 449,
+      "character_count": 18574,
+      "indicators": {
+        "auth_secret": {
+          "count": 7,
+          "lines": [
+            3,
+            6,
+            13,
+            61,
+            191,
+            252,
+            274
+          ]
+        },
+        "permissions": {
+          "count": 34,
+          "lines": [
+            4,
+            18,
+            33,
+            35,
+            54,
+            97,
+            120,
+            128,
+            133,
+            135,
+            253,
+            264
+          ]
+        },
+        "retirement": {
+          "count": 1,
+          "lines": [
+            153
+          ]
+        },
+        "panic": {
+          "count": 18,
+          "lines": [
+            337,
+            342,
+            347,
+            348,
+            354,
+            355,
+            385,
+            393,
+            406,
+            412,
+            416,
+            421
+          ]
+        },
+        "integrity": {
+          "count": 2,
+          "lines": [
+            284,
+            315
+          ]
+        },
+        "tests": {
+          "count": 5,
+          "lines": [
+            326,
+            332,
+            358,
+            388,
+            425
+          ]
+        }
+      }
+    },
+    {
+      "repo": "YapFast",
+      "head": "cfa11e7cad4849dd4b29307ef862ac4216deb6c7",
+      "path": "crates/yapfast-discord/src/remote_auth.rs",
+      "blob_sha": "38a07636373a8ae01149a0fbf0aeacd282fa726d",
+      "line_count": 292,
+      "character_count": 11061,
+      "indicators": {
+        "auth_secret": {
+          "count": 5,
+          "lines": [
+            240,
+            242,
+            245,
+            285,
+            288
+          ]
+        },
+        "worker": {
+          "count": 1,
+          "lines": [
+            81
+          ]
+        },
+        "retirement": {
+          "count": 3,
+          "lines": [
+            62,
+            69,
+            172
+          ]
+        },
+        "panic": {
+          "count": 6,
+          "lines": [
+            219,
+            275,
+            282,
+            286,
+            288,
+            289
+          ]
+        },
+        "integrity": {
+          "count": 5,
+          "lines": [
+            23,
+            144,
+            235,
+            253,
+            285
+          ]
+        },
+        "logs": {
+          "count": 1,
+          "lines": [
+            125
+          ]
+        },
+        "tests": {
+          "count": 3,
+          "lines": [
+            261,
+            265,
+            280
+          ]
+        }
+      }
+    },
+    {
+      "repo": "YapFast",
+      "head": "cfa11e7cad4849dd4b29307ef862ac4216deb6c7",
+      "path": "crates/yapfast-discord/src/service/session.rs",
+      "blob_sha": "97002fa38013a15eb968f6bbafb6c82d25b45aa5",
+      "line_count": 1085,
+      "character_count": 43454,
+      "indicators": {
+        "auth_secret": {
+          "count": 14,
+          "lines": [
+            30,
+            63,
+            94,
+            103,
+            104,
+            107,
+            161,
+            163,
+            165,
+            166,
+            168,
+            170
+          ]
+        },
+        "epoch": {
+          "count": 8,
+          "lines": [
+            269,
+            352,
+            385,
+            386,
+            710,
+            711,
+            988,
+            992
+          ]
+        },
+        "retry": {
+          "count": 1,
+          "lines": [
+            721
+          ]
+        },
+        "resource_limits": {
+          "count": 9,
+          "lines": [
+            64,
+            233,
+            287,
+            334,
+            349,
+            942,
+            953,
+            980,
+            1049
+          ]
+        },
+        "unbounded": {
+          "count": 2,
+          "lines": [
+            287,
+            1049
+          ]
+        },
+        "worker": {
+          "count": 9,
+          "lines": [
+            71,
+            76,
+            107,
+            167,
+            181,
+            515,
+            822,
+            889,
+            1050
+          ]
+        },
+        "retirement": {
+          "count": 1,
+          "lines": [
+            1082
+          ]
+        },
+        "timeouts": {
+          "count": 9,
+          "lines": [
+            325,
+            326,
+            839,
+            928,
+            964,
+            976,
+            1053,
+            1072,
+            1080
+          ]
+        },
+        "unsafe_ffi": {
+          "count": 2,
+          "lines": [
+            300,
+            304
+          ]
+        },
+        "panic": {
+          "count": 21,
+          "lines": [
+            976,
+            978,
+            995,
+            1001,
+            1002,
+            1011,
+            1012,
+            1014,
+            1016,
+            1020,
+            1022,
+            1023
+          ]
+        },
+        "files": {
+          "count": 1,
+          "lines": [
+            1077
+          ]
+        },
+        "logs": {
+          "count": 7,
+          "lines": [
+            119,
+            164,
+            174,
+            186,
+            518,
+            829,
+            894
+          ]
+        },
+        "tests": {
+          "count": 2,
+          "lines": [
+            957,
+            999
+          ]
+        }
+      }
+    },
+    {
+      "repo": "YapFast",
+      "head": "cfa11e7cad4849dd4b29307ef862ac4216deb6c7",
+      "path": "crates/yapfast-iced/src/settings/updates.rs",
+      "blob_sha": "c914275fd4d36ca3acca7dd5f2cd6acaaa5e9fa6",
+      "line_count": 266,
+      "character_count": 9662,
+      "indicators": {
+        "resource_limits": {
+          "count": 1,
+          "lines": [
+            138
+          ]
+        },
+        "retirement": {
+          "count": 3,
+          "lines": [
+            97,
+            100,
+            102
+          ]
+        },
+        "panic": {
+          "count": 3,
+          "lines": [
+            258,
+            259,
+            263
+          ]
+        },
+        "tests": {
+          "count": 2,
+          "lines": [
+            233,
+            239
+          ]
+        }
+      }
+    },
+    {
+      "repo": "YapFast",
+      "head": "cfa11e7cad4849dd4b29307ef862ac4216deb6c7",
+      "path": "crates/yapfast-iced/src/updates.rs",
+      "blob_sha": "a6e70019f588317ce0424f9ece5ad8662aa5bc10",
+      "line_count": 156,
+      "character_count": 5139,
+      "indicators": {
+        "retirement": {
+          "count": 2,
+          "lines": [
+            31,
+            128
+          ]
+        },
+        "logs": {
+          "count": 1,
+          "lines": [
+            73
+          ]
+        }
+      }
+    },
+    {
+      "repo": "YapFast",
+      "head": "cfa11e7cad4849dd4b29307ef862ac4216deb6c7",
+      "path": "src/update.rs",
+      "blob_sha": "3822cb00b2c69870028382041f72036f04116041",
+      "line_count": 719,
+      "character_count": 25793,
+      "indicators": {
+        "retry": {
+          "count": 1,
+          "lines": [
+            591
+          ]
+        },
+        "resource_limits": {
+          "count": 2,
+          "lines": [
+            199,
+            363
+          ]
+        },
+        "retirement": {
+          "count": 1,
+          "lines": [
+            276
+          ]
+        },
+        "timeouts": {
+          "count": 3,
+          "lines": [
+            452,
+            453,
+            464
+          ]
+        },
+        "panic": {
+          "count": 10,
+          "lines": [
+            478,
+            519,
+            520,
+            532,
+            542,
+            543,
+            562,
+            565,
+            578,
+            591
+          ]
+        },
+        "integrity": {
+          "count": 2,
+          "lines": [
+            18,
+            573
+          ]
+        },
+        "tests": {
+          "count": 12,
+          "lines": [
+            473,
+            491,
+            508,
+            523,
+            539,
+            550,
+            568,
+            594,
+            620,
+            645,
+            660,
+            675
+          ]
+        }
+      }
+    },
+    {
+      "repo": "YapFast",
+      "head": "cfa11e7cad4849dd4b29307ef862ac4216deb6c7",
+      "path": "src/update/install.rs",
+      "blob_sha": "b7669fbb31ed883a136570cab80d53fb3a87b308",
+      "line_count": 1017,
+      "character_count": 38328,
+      "indicators": {
+        "permissions": {
+          "count": 4,
+          "lines": [
+            348,
+            349,
+            965,
+            1006
+          ]
+        },
+        "resource_limits": {
+          "count": 1,
+          "lines": [
+            337
+          ]
+        },
+        "worker": {
+          "count": 4,
+          "lines": [
+            356,
+            442,
+            523,
+            758
+          ]
+        },
+        "retirement": {
+          "count": 23,
+          "lines": [
+            69,
+            150,
+            162,
+            179,
+            568,
+            569,
+            582,
+            593,
+            610,
+            611,
+            612,
+            667
+          ]
+        },
+        "panic": {
+          "count": 54,
+          "lines": [
+            550,
+            567,
+            574,
+            575,
+            580,
+            583,
+            589,
+            593,
+            594,
+            596,
+            609,
+            612
+          ]
+        },
+        "files": {
+          "count": 9,
+          "lines": [
+            318,
+            326,
+            349,
+            400,
+            446,
+            461,
+            777,
+            780,
+            1006
+          ]
+        },
+        "process": {
+          "count": 9,
+          "lines": [
+            351,
+            353,
+            354,
+            355,
+            510,
+            516,
+            520,
+            521,
+            522
+          ]
+        },
+        "integrity": {
+          "count": 54,
+          "lines": [
+            8,
+            20,
+            25,
+            35,
+            38,
+            133,
+            134,
+            199,
+            202,
+            203,
+            207,
+            210
+          ]
+        },
+        "tests": {
+          "count": 10,
+          "lines": [
+            534,
+            565,
+            607,
+            664,
+            697,
+            711,
+            810,
+            856,
+            897,
+            957
+          ]
+        }
+      }
+    },
+    {
+      "repo": "YapFast",
+      "head": "cfa11e7cad4849dd4b29307ef862ac4216deb6c7",
+      "path": "src/update/signature.rs",
+      "blob_sha": "424e31effd7fbac3bae6c46f5d3bdb0936f170c2",
+      "line_count": 152,
+      "character_count": 5661,
+      "indicators": {
+        "panic": {
+          "count": 8,
+          "lines": [
+            88,
+            109,
+            120,
+            127,
+            133,
+            134,
+            147,
+            149
+          ]
+        },
+        "integrity": {
+          "count": 23,
+          "lines": [
+            1,
+            2,
+            9,
+            13,
+            17,
+            18,
+            20,
+            23,
+            48,
+            50,
+            53,
+            56
+          ]
+        },
+        "tests": {
+          "count": 5,
+          "lines": [
+            42,
+            81,
+            98,
+            116,
+            138
+          ]
+        }
+      }
+    }
+  ]
+}

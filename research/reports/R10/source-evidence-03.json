@@ -1,0 +1,1006 @@
+[
+  {
+    "repo": "ItsPotatoTime/Serein",
+    "ref": "f6744efe33fc06781ecbae046e4ea135875d8d7f",
+    "path": "tools/replay-bench/src/main.rs",
+    "line_count": 163,
+    "selected_lines": [
+      [
+        1,
+        "use client_core::{Envelope, Event};"
+      ],
+      [
+        2,
+        "use model::Id;"
+      ],
+      [
+        3,
+        "use std::time::Instant;"
+      ],
+      [
+        4,
+        "mod soak;"
+      ],
+      [
+        5,
+        "fn main() {"
+      ]
+    ]
+  },
+  {
+    "repo": "xyrmango/Serein",
+    "ref": "435377a9312eaabad45d832fc90d0fae303fa657",
+    "path": "apps/desktop/src/gpu.rs",
+    "line_count": 389,
+    "selected_lines": [
+      [
+        1,
+        "use eframe::wgpu;"
+      ],
+      [
+        2,
+        "use model::{GpuPreference, GraphicsApi};"
+      ],
+      [
+        3,
+        ""
+      ],
+      [
+        4,
+        "pub fn setup("
+      ],
+      [
+        5,
+        "preference: GpuPreference,"
+      ],
+      [
+        41,
+        "fn backend(api: GraphicsApi) -> Option<wgpu::Backend> {"
+      ],
+      [
+        90,
+        "fn backend_policy("
+      ],
+      [
+        125,
+        "fn configure_memory(backend: wgpu::Backend, descriptor: &mut wgpu::DeviceDescriptor<'_>) {"
+      ],
+      [
+        131,
+        "fn software(info: &wgpu::AdapterInfo) -> bool {"
+      ],
+      [
+        145,
+        "fn rank(info: &wgpu::AdapterInfo, prefer_integrated: bool) -> (u8, u8, u8) {"
+      ],
+      [
+        157,
+        "fn prefer_integrated(preference: GpuPreference) -> bool {"
+      ],
+      [
+        166,
+        "pub fn describe(info: &wgpu::AdapterInfo) -> String {"
+      ],
+      [
+        224,
+        "fn saved_api_selection_honors_override_and_recovers_missing_backends() {"
+      ],
+      [
+        262,
+        "fn memory_policy_preserves_device_requirements_and_other_backends() {"
+      ],
+      [
+        297,
+        "fn info(device_type: wgpu::DeviceType, backend: wgpu::Backend) -> wgpu::AdapterInfo {"
+      ],
+      [
+        312,
+        "fn a_software_rasterizer_never_outranks_the_gpu_it_replaces() {"
+      ],
+      [
+        340,
+        "fn discrete_gpu_wins_by_default() {"
+      ]
+    ]
+  },
+  {
+    "repo": "myamusashi/Serein",
+    "ref": "b5a82bb8d68a3d40a22f01b0a4414df9cb910dde",
+    "path": "apps/desktop/src/avatars.rs",
+    "line_count": 4337,
+    "selected_lines": [
+      [
+        1,
+        "//! Credential-free, viewport-driven static avatars. No tokens enter this worker."
+      ],
+      [
+        2,
+        "use eframe::egui;"
+      ],
+      [
+        3,
+        "use image::ImageEncoder;"
+      ],
+      [
+        4,
+        "use model::Id;"
+      ],
+      [
+        5,
+        "use rasterlottie::{Animation as Lottie, RenderConfig, Renderer, Rgba8};"
+      ],
+      [
+        30,
+        "fn is_animated_key(key: &str) -> bool {"
+      ],
+      [
+        35,
+        "fn encoded_limit(key: &str) -> usize {"
+      ],
+      [
+        51,
+        "fn lottie_key(key: &str) -> bool {"
+      ],
+      [
+        54,
+        "fn media_encoded(rendition: &Rendition) -> usize {"
+      ],
+      [
+        67,
+        "fn decode_edge(key: &str) -> u32 {"
+      ],
+      [
+        85,
+        "struct Budget {"
+      ],
+      [
+        94,
+        "struct FrameBudget {"
+      ],
+      [
+        145,
+        "fn parse(key: &str) -> Option<Self> {"
+      ],
+      [
+        171,
+        "fn url(key: &str) -> Option<String> {"
+      ],
+      [
+        226,
+        "fn budget(self) -> Budget {"
+      ],
+      [
+        251,
+        "fn badge_art_budget() -> Budget {"
+      ],
+      [
+        261,
+        "fn budget(key: &str) -> Budget {"
+      ],
+      [
+        438,
+        "pub fn start("
+      ],
+      [
+        450,
+        "fn start_at("
+      ],
+      [
+        457,
+        "pub fn start_bundled("
+      ],
+      [
+        463,
+        "fn start_inner("
+      ],
+      [
+        522,
+        "pub fn set_limits(&self, limits: model::CachePreferences) {"
+      ]
+    ]
+  },
+  {
+    "repo": "myamusashi/Serein",
+    "ref": "b5a82bb8d68a3d40a22f01b0a4414df9cb910dde",
+    "path": "crates/ui/src/resample.rs",
+    "line_count": 255,
+    "selected_lines": [
+      [
+        1,
+        "//! egui-wgpu keeps a single mip level and minifies with a 2×2 sample."
+      ],
+      [
+        2,
+        "//! A texture much larger than the pixels it covers skips texels and aliases."
+      ],
+      [
+        3,
+        ""
+      ],
+      [
+        4,
+        "use egui::ColorImage;"
+      ],
+      [
+        5,
+        ""
+      ]
+    ]
+  },
+  {
+    "repo": "myamusashi/Serein",
+    "ref": "2fe6d555d144bd2701358e661c7f955facd45244",
+    "path": "crates/platform/src/video/gst.rs",
+    "line_count": 763,
+    "selected_lines": [
+      [
+        1,
+        "//! Linux attachment decoding through GStreamer. `appsrc` pulls bounded byte ranges from the"
+      ],
+      [
+        2,
+        "//! caller's anonymous stream (never a URL), `decodebin` picks the installed codecs, and two"
+      ],
+      [
+        3,
+        "//! unsynchronised `appsink`s hand back RGBA pictures and 48 kHz stereo float PCM on demand."
+      ],
+      [
+        4,
+        "//! The same distributions that ship WebKitGTK for the login page also ship these plugins."
+      ],
+      [
+        5,
+        "use super::{INVALID, Info, MAX_BYTES, MAX_SECONDS, ReadSeek, Sample, TOO_LONG, UNSUPPORTED};"
+      ],
+      [
+        34,
+        "pub struct Decoder {"
+      ],
+      [
+        563,
+        "fn frame_dimensions(sample: &gst::Sample) -> Result<(u32, u32), &'static str> {"
+      ],
+      [
+        609,
+        "fn native_mov_decodes_audio_video_and_seeks() {"
+      ],
+      [
+        717,
+        "fn report(label: &str, samples: &[u128], frames: usize) {"
+      ],
+      [
+        731,
+        "fn benchmark_video_frame_preparation() {"
+      ],
+      [
+        739,
+        "fn benchmark_linux_decoder_backends() {"
+      ]
+    ]
+  },
+  {
+    "repo": "SergioJuniorCE/Serein",
+    "ref": "273dbb7ee581cfe71d768a150be80d1089777b52",
+    "path": "crates/discord-voice/src/audio.rs",
+    "line_count": 1926,
+    "selected_lines": [
+      [
+        1,
+        "//! Device I/O starts only for an explicit call or a user-started local microphone preview."
+      ],
+      [
+        2,
+        "//! CPAL callbacks use preallocated lock-free rings; codecs and channels stay off them."
+      ],
+      [
+        3,
+        "use crate::Frame;"
+      ],
+      [
+        4,
+        "use crate::diagnostics::{Metrics, Scope, Stage};"
+      ],
+      [
+        5,
+        "mod echo;"
+      ],
+      [
+        26,
+        "pub fn devices() -> Result<DeviceList, &'static str> {"
+      ],
+      [
+        172,
+        "pub fn start("
+      ],
+      [
+        195,
+        "fn start_inner("
+      ],
+      [
+        510,
+        "pub fn devices_missing(&self) -> bool {"
+      ],
+      [
+        521,
+        "pub fn set_devices(&self, settings: Devices) {"
+      ],
+      [
+        634,
+        "fn heard_microphone(rebuild_devices: &mut bool, input_age: Duration, failed: bool) {"
+      ],
+      [
+        655,
+        "fn microphone_retry<T>("
+      ],
+      [
+        739,
+        "fn default_changed(&self, settings: &Devices) -> bool {"
+      ],
+      [
+        839,
+        "fn try_reopen_input(&mut self, input: &cpal::Device, gate: &Arc<Gate>, revision: u64) -> bool {"
+      ],
+      [
+        859,
+        "fn default_device_changed("
+      ],
+      [
+        910,
+        "fn choose(host: &cpal::Host, id: Option<&str>, input: bool) -> Result<cpal::Device, &'static str> {"
+      ],
+      [
+        928,
+        "fn input_config(device: &cpal::Device) -> Result<cpal::SupportedStreamConfig, &'static str> {"
+      ],
+      [
+        1092,
+        "fn new(rate: u32, output: rtrb::Producer<Frame>) -> Self {"
+      ],
+      [
+        1141,
+        "fn render<T: cpal::SizedSample + cpal::FromSample<f32>>("
+      ],
+      [
+        1149,
+        "fn render_at<T: cpal::SizedSample + cpal::FromSample<f32>>("
+      ],
+      [
+        1367,
+        "fn residual(dsp: &mut echo::Echo, noise: &mut impl FnMut() -> Frame) -> f32 {"
+      ],
+      [
+        1399,
+        "fn audio_without_devices() -> Audio {"
+      ]
+    ]
+  },
+  {
+    "repo": "koloved/Serein",
+    "ref": "e8b4c458449909c043d852f6bcdc410378d11aaa",
+    "path": "crates/discord-voice/src/video_encode_nvenc.rs",
+    "line_count": 933,
+    "selected_lines": [
+      [
+        1,
+        "//! Direct NVENC encoder for Windows screen sharing and camera video: H.264 by default, AV1 for a"
+      ],
+      [
+        2,
+        "//! share that opts into it."
+      ],
+      [
+        3,
+        "//!"
+      ],
+      [
+        4,
+        "//! The driver ships `nvEncodeAPI64.dll`, and `mini-nvcodec` declares the SDK 13.1 layouts and"
+      ],
+      [
+        5,
+        "//! loads that library at run time, so the build needs no NVIDIA SDK. A machine without the"
+      ],
+      [
+        406,
+        "pub(crate) fn encode("
+      ],
+      [
+        426,
+        "pub(crate) fn encode_with("
+      ],
+      [
+        630,
+        "fn keyframe_interval(profile: Profile, fps: u32) -> u32 {"
+      ],
+      [
+        730,
+        "fn keyframe_interval_follows_the_profile() {"
+      ],
+      [
+        741,
+        "fn encodes_a_keyframe_then_predicted_pictures() {"
+      ],
+      [
+        794,
+        "fn encodes_a_picture_whose_width_is_not_a_multiple_of_four() {"
+      ],
+      [
+        823,
+        "fn av1_encodes_a_keyframe_the_viewer_side_can_parse() {"
+      ],
+      [
+        875,
+        "fn measure_encode_cost() {"
+      ]
+    ]
+  },
+  {
+    "repo": "BunsDev/serein",
+    "ref": "49b9a33741fff44549ae1ecd326269fcd02d7806",
+    "path": "crates/discord-voice/src/audio/echo/deep_filter.rs",
+    "line_count": 377,
+    "selected_lines": [
+      [
+        1,
+        "//! One bounded model preparation task; inference stays on the existing audio worker."
+      ],
+      [
+        2,
+        "//! Preparation only sees synthetic PCM. No device, network, persisted probe or PCM queue."
+      ],
+      [
+        3,
+        "use df::tract::{DfParams, DfTract, FrozenDfTract, RuntimeParams};"
+      ],
+      [
+        4,
+        "use model::voice_settings::NoiseSuppression;"
+      ],
+      [
+        5,
+        "use ndarray::{ArrayView2, ArrayViewMut2};"
+      ],
+      [
+        79,
+        "struct Budget {"
+      ],
+      [
+        107,
+        "fn frame(model: &mut DfTract, input: &[f32; 480], output: &mut [f32; 480]) -> Result<(), ()> {"
+      ],
+      [
+        119,
+        "fn prepare(cancelled: &AtomicBool) -> Result<Prepared, ()> {"
+      ],
+      [
+        211,
+        "pub fn configure(&mut self, mode: NoiseSuppression, strength: u8) {"
+      ],
+      [
+        328,
+        "fn cancelled_or_failed_preparation_cannot_reenable_suppression() {"
+      ],
+      [
+        361,
+        "fn automatic_budget_tolerates_one_spike_and_bounds_sustained_load() {"
+      ]
+    ]
+  },
+  {
+    "repo": "BunsDev/serein",
+    "ref": "d626b270a698e0fb3e1b7e7bd8c306a81b9ce878",
+    "path": "crates/extensions/tests/image_compression.rs",
+    "line_count": 123,
+    "selected_lines": [
+      [
+        1,
+        "use extensions::{"
+      ],
+      [
+        2,
+        "Action, Capability, Error, ExtensionKind, ImageCompression, Invocation, Manifest, Output,"
+      ],
+      [
+        3,
+        "Surface,"
+      ],
+      [
+        4,
+        "};"
+      ],
+      [
+        5,
+        ""
+      ]
+    ]
+  },
+  {
+    "repo": "Neur0nz/Serein",
+    "ref": "5340c069fc42616ddd01836c1cf27a1028ebfdd8",
+    "path": "crates/client-core/src/optimistic.rs",
+    "line_count": 645,
+    "selected_lines": [
+      [
+        1,
+        "//! Bounded optimistic write state machines shared across client-core domains."
+      ],
+      [
+        2,
+        "//!"
+      ],
+      [
+        3,
+        "//! - [`CoalescedSlot`] provides latest-wins coalescing for idempotent state transitions"
+      ],
+      [
+        4,
+        "//!   (mutes, notification settings, reactions, notes, nicknames, message edits, folder layout,"
+      ],
+      [
+        5,
+        "//!   poll votes, messaging permissions). Never auto-retries on failure."
+      ],
+      [
+        182,
+        "pub fn set(&mut self, key: K, confirmed_baseline: V, next_value: V) -> SetOutcome {"
+      ],
+      [
+        228,
+        "pub fn observe_authoritative(&mut self, key: &K, value: V) {"
+      ],
+      [
+        241,
+        "pub fn finish(&mut self, key: &K, seq: u64, result: Result<(), Failure>) -> Finish<V> {"
+      ],
+      [
+        270,
+        "fn finish_taken(&mut self, key: &K, wire_value: V, result: Result<V, Failure>) -> Finish<V> {"
+      ],
+      [
+        305,
+        "pub fn desired(&self, key: &K) -> Option<&V> {"
+      ],
+      [
+        309,
+        "pub fn entry(&self, key: &K) -> Option<&Entry<V>> {"
+      ],
+      [
+        313,
+        "pub(crate) fn remove(&mut self, key: &K) {"
+      ],
+      [
+        342,
+        "pub fn cancel_all(&mut self) -> Vec<(K, Entry<V>)> {"
+      ],
+      [
+        353,
+        "pub fn find_key_by_seq(&self, seq: u64) -> Option<K> {"
+      ],
+      [
+        380,
+        "pub fn cancelled_by_seq(&mut self, seq: u64) -> Option<(K, Cancelled<V>)> {"
+      ],
+      [
+        439,
+        "pub fn insert(&mut self, key: K, payload: T) -> Result<u64, InsertError<T>> {"
+      ],
+      [
+        451,
+        "pub fn finish(&mut self, key: &K, seq: u64) -> Option<T> {"
+      ],
+      [
+        458,
+        "pub fn remove(&mut self, key: &K) -> Option<(u64, T)> {"
+      ],
+      [
+        462,
+        "pub fn get(&self, key: &K) -> Option<&T> {"
+      ],
+      [
+        466,
+        "pub fn seq(&self, key: &K) -> Option<u64> {"
+      ],
+      [
+        470,
+        "pub fn get_mut(&mut self, key: &K) -> Option<&mut T> {"
+      ],
+      [
+        474,
+        "pub fn contains(&self, key: &K) -> bool {"
+      ]
+    ]
+  },
+  {
+    "repo": "Neur0nz/Serein",
+    "ref": "74e437e4298dfb9f832ab6120014776d5d8a751a",
+    "path": "apps/desktop/src/gpu.rs",
+    "line_count": 356,
+    "selected_lines": [
+      [
+        1,
+        "//! GPU adapter selection and device configuration for the window surface."
+      ],
+      [
+        2,
+        "//!"
+      ],
+      [
+        3,
+        "//! wgpu's `LowPower` hint ranks the integrated GPU above the discrete one on every platform,"
+      ],
+      [
+        4,
+        "//! but the display is usually wired to the discrete card. On Wayland that combination fails"
+      ],
+      [
+        5,
+        "//! outright: the compositor cannot import buffers from a GPU that drives no output, which"
+      ],
+      [
+        53,
+        "fn backend(api: GraphicsApi) -> Option<wgpu::Backend> {"
+      ],
+      [
+        72,
+        "fn backend_policy("
+      ],
+      [
+        105,
+        "fn configure_memory(backend: wgpu::Backend, descriptor: &mut wgpu::DeviceDescriptor<'_>) {"
+      ],
+      [
+        115,
+        "fn software(info: &wgpu::AdapterInfo) -> bool {"
+      ],
+      [
+        130,
+        "fn rank(info: &wgpu::AdapterInfo, prefer_integrated: bool) -> (u8, u8, u8) {"
+      ],
+      [
+        145,
+        "fn prefer_integrated(preference: GpuPreference) -> bool {"
+      ],
+      [
+        156,
+        "pub fn describe(info: &wgpu::AdapterInfo) -> String {"
+      ],
+      [
+        217,
+        "fn saved_api_selection_honors_override_and_recovers_missing_backends() {"
+      ],
+      [
+        251,
+        "fn memory_policy_preserves_device_requirements_and_other_backends() {"
+      ],
+      [
+        286,
+        "fn info(device_type: wgpu::DeviceType, backend: wgpu::Backend) -> wgpu::AdapterInfo {"
+      ],
+      [
+        301,
+        "fn a_software_rasterizer_never_outranks_the_gpu_it_replaces() {"
+      ],
+      [
+        333,
+        "fn discrete_gpu_wins_by_default() {"
+      ]
+    ]
+  },
+  {
+    "repo": "stefan1495/Serein",
+    "ref": "494545ab8488f07203e294dcec9c5c494a9cd5b3",
+    "path": "crates/platform/src/speaker_layer.rs",
+    "line_count": 1196,
+    "selected_lines": [
+      [
+        1,
+        "//! KDE Wayland speaker rows and temporary placement surfaces. No audio or IPC listeners."
+      ],
+      [
+        2,
+        "mod geometry;"
+      ],
+      [
+        3,
+        "mod glyphs;"
+      ],
+      [
+        4,
+        "mod placement;"
+      ],
+      [
+        5,
+        "mod toast;"
+      ],
+      [
+        109,
+        "pub struct Overlay {"
+      ],
+      [
+        118,
+        "pub fn start(wake: impl Fn() + Send + 'static) -> Option<Self> {"
+      ],
+      [
+        153,
+        "pub fn update(&self, frame: Frame) {"
+      ],
+      [
+        165,
+        "pub fn submit_toast(&self, frame: Frame) -> bool {"
+      ],
+      [
+        305,
+        "fn paint(&mut self, qh: &QueueHandle<Self>, frame: &Frame) -> Result<Option<Instant>, ()> {"
+      ],
+      [
+        795,
+        "fn render_preview_handle(label: &str, width: i32) -> Result<Vec<u8>, ()> {"
+      ],
+      [
+        810,
+        "fn render("
+      ],
+      [
+        996,
+        "fn frame(&mut self, _: &Connection, _: &QueueHandle<Self>, _: &wl_surface::WlSurface, _: u32) {}"
+      ],
+      [
+        997,
+        "fn surface_enter("
+      ],
+      [
+        1124,
+        "fn render_only_accents_speaking_rows_with_or_without_avatars() {"
+      ],
+      [
+        1171,
+        "fn hidden_avatars_do_not_affect_rendered_rows() {"
+      ]
+    ]
+  },
+  {
+    "repo": "sudodc2/Serein",
+    "ref": "dbcb5ab8ad8adee348751a91781f71ea54f16b43",
+    "path": "apps/desktop/src/gpu.rs",
+    "line_count": 356,
+    "selected_lines": [
+      [
+        1,
+        "//! GPU adapter selection and device configuration for the window surface."
+      ],
+      [
+        2,
+        "//!"
+      ],
+      [
+        3,
+        "//! wgpu's `LowPower` hint ranks the integrated GPU above the discrete one on every platform,"
+      ],
+      [
+        4,
+        "//! but the display is usually wired to the discrete card. On Wayland that combination fails"
+      ],
+      [
+        5,
+        "//! outright: the compositor cannot import buffers from a GPU that drives no output, which"
+      ],
+      [
+        53,
+        "fn backend(api: GraphicsApi) -> Option<wgpu::Backend> {"
+      ],
+      [
+        72,
+        "fn backend_policy("
+      ],
+      [
+        105,
+        "fn configure_memory(backend: wgpu::Backend, descriptor: &mut wgpu::DeviceDescriptor<'_>) {"
+      ],
+      [
+        115,
+        "fn software(info: &wgpu::AdapterInfo) -> bool {"
+      ],
+      [
+        130,
+        "fn rank(info: &wgpu::AdapterInfo, prefer_integrated: bool) -> (u8, u8, u8) {"
+      ],
+      [
+        145,
+        "fn prefer_integrated(preference: GpuPreference) -> bool {"
+      ],
+      [
+        156,
+        "pub fn describe(info: &wgpu::AdapterInfo) -> String {"
+      ],
+      [
+        217,
+        "fn saved_api_selection_honors_override_and_recovers_missing_backends() {"
+      ],
+      [
+        251,
+        "fn memory_policy_preserves_device_requirements_and_other_backends() {"
+      ],
+      [
+        286,
+        "fn info(device_type: wgpu::DeviceType, backend: wgpu::Backend) -> wgpu::AdapterInfo {"
+      ],
+      [
+        301,
+        "fn a_software_rasterizer_never_outranks_the_gpu_it_replaces() {"
+      ],
+      [
+        333,
+        "fn discrete_gpu_wins_by_default() {"
+      ]
+    ]
+  },
+  {
+    "repo": "ItsPotatoTime/Serein",
+    "ref": "610e610f5e22a49f95b4712e6fd3299159a9b407",
+    "path": "crates/discord-voice/src/audio.rs",
+    "line_count": 1241,
+    "selected_lines": [
+      [
+        1,
+        "//! Device I/O is created only after an explicit call reaches encrypted readiness."
+      ],
+      [
+        2,
+        "//! CPAL callbacks use preallocated lock-free rings; codecs and channels stay off them."
+      ],
+      [
+        3,
+        "use crate::Frame;"
+      ],
+      [
+        4,
+        "use crate::diagnostics::{Metrics, Scope, Stage};"
+      ],
+      [
+        5,
+        "mod echo;"
+      ],
+      [
+        25,
+        "pub fn devices() -> Result<DeviceList, &'static str> {"
+      ],
+      [
+        131,
+        "pub fn start("
+      ],
+      [
+        360,
+        "pub fn set_devices(&self, settings: Devices) {"
+      ],
+      [
+        408,
+        "pub fn set_noise_suppression(&self, enabled: bool) {"
+      ],
+      [
+        486,
+        "fn default_changed(&self, settings: &Devices) -> bool {"
+      ],
+      [
+        498,
+        "fn open(settings: &Devices, gate: Arc<Gate>, revision: u64) -> Result<Self, &'static str> {"
+      ],
+      [
+        653,
+        "fn choose(host: &cpal::Host, id: Option<&str>, input: bool) -> Result<cpal::Device, &'static str> {"
+      ],
+      [
+        671,
+        "fn config(device: &cpal::Device, input: bool) -> Result<cpal::SupportedStreamConfig, &'static str> {"
+      ],
+      [
+        846,
+        "fn new(rate: u32, output: rtrb::Producer<Frame>) -> Self {"
+      ],
+      [
+        892,
+        "fn render<T: cpal::SizedSample + cpal::FromSample<f32>>("
+      ],
+      [
+        922,
+        "fn new(rate: u32, input: rtrb::Consumer<Frame>, reference: rtrb::Producer<Frame>) -> Self {"
+      ],
+      [
+        975,
+        "fn audio_without_devices() -> Audio {"
+      ],
+      [
+        986,
+        "fn device_readiness_rejects_stale_open_and_fast_security_transitions() {"
+      ],
+      [
+        1031,
+        "fn listen_only_keeps_playback_without_input_and_mute_does_not_reopen_devices() {"
+      ],
+      [
+        1057,
+        "fn callback_gain_defaults_clamps_and_sanitizes_without_devices() {"
+      ],
+      [
+        1167,
+        "fn resampling_buffers_and_capture_gate_are_bounded_without_devices() {"
+      ],
+      [
+        1224,
+        "fn microphone_unavailability_clears_on_recovery() {"
+      ]
+    ]
+  },
+  {
+    "repo": "BunsDev/serein",
+    "ref": "2ba2a6c42bdefd95b3fe3c919248de41648d7225",
+    "path": "crates/ui/src/lib.rs",
+    "line_count": 5474,
+    "selected_lines": [
+      [
+        1,
+        "//! Native egui views; emits commands without owning transports or session credentials."
+      ],
+      [
+        2,
+        "mod account_badge;"
+      ],
+      [
+        3,
+        "mod account_menu;"
+      ],
+      [
+        4,
+        "mod archives;"
+      ],
+      [
+        5,
+        "mod audio;"
+      ],
+      [
+        518,
+        "pub fn accept_gif_animation(&mut self, key: String, frames: GifFrames) {"
+      ],
+      [
+        3158,
+        "fn download_cancel_remains_visible_without_a_text_composer() {"
+      ],
+      [
+        3244,
+        "fn edit_frame("
+      ],
+      [
+        3266,
+        "fn edit_key(key: egui::Key) -> egui::Event {"
+      ],
+      [
+        3277,
+        "fn composer_enter_ignores_idle_linux_ime_updates() {"
+      ],
+      [
+        3343,
+        "fn composer_enter_dismissing_composition_does_not_send() {"
+      ],
+      [
+        3454,
+        "fn frame("
+      ],
+      [
+        3664,
+        "fn inline_edit_uses_mentions_ime_and_preserves_draft_with_optimistic_updates() {"
+      ],
+      [
+        3778,
+        "fn inline_edit_survives_navigation_blocks_invalid_saves_and_cancels_without_sending() {"
+      ],
+      [
+        5333,
+        "fn attachment_only_enter_sends_once_and_busy_upload_blocks_resending() {"
+      ],
+      [
+        5418,
+        "fn rendering_does_not_hide_saved_drafts_and_clears_survive_hydration() {"
+      ]
+    ]
+  }
+]

@@ -1,0 +1,1202 @@
+[
+  {
+    "repo": "EmanuelCN/Serein",
+    "count": 0,
+    "items": []
+  },
+  {
+    "repo": "dsahduashdui/Serein",
+    "count": 0,
+    "items": []
+  },
+  {
+    "repo": "themaster1970sf/Serein-fork",
+    "count": 0,
+    "items": []
+  },
+  {
+    "repo": "wenyhtt/serein-intelmac",
+    "count": 0,
+    "items": []
+  },
+  {
+    "repo": "ajaaa332/Serein-Orbolay",
+    "count": 1,
+    "items": [
+      {
+        "number": 1,
+        "title": "feat: add native Orbolay voice and notification integration",
+        "state": "open",
+        "merged_at": null,
+        "head": "4e295b3c2dabd2b96ebfd738770dd641fb151736",
+        "head_repo": "ajaaa332/Serein-Orbolay",
+        "url": "https://github.com/ajaaa332/Serein-Orbolay/pull/1"
+      }
+    ]
+  },
+  {
+    "repo": "sudodc2/Serein",
+    "count": 6,
+    "items": [
+      {
+        "number": 6,
+        "title": "feat(voice): watch multiple call screenshares simultaneously",
+        "state": "open",
+        "merged_at": null,
+        "head": "fbf71f5db39af5eb3e3bc2dcae14036a63b78c34",
+        "head_repo": "sudodc2/Serein",
+        "url": "https://github.com/sudodc2/Serein/pull/6"
+      },
+      {
+        "number": 5,
+        "title": "chore(brand): rename Serein to Aethon across app, packaging and data",
+        "state": "closed",
+        "merged_at": "2026-11-08T00:26:52Z",
+        "head": "08a77837cf60aa0b5da313231c012e9a5a8e66f9",
+        "head_repo": "sudodc2/Serein",
+        "url": "https://github.com/sudodc2/Serein/pull/5"
+      },
+      {
+        "number": 4,
+        "title": "feat(sidebar): surface synced account favorites in pinned and favorites shelves",
+        "state": "closed",
+        "merged_at": "2026-11-06T22:21:32Z",
+        "head": "e5051d9c9f7affacf2f37b3eaa86286f929753dc",
+        "head_repo": "sudodc2/Serein",
+        "url": "https://github.com/sudodc2/Serein/pull/4"
+      },
+      {
+        "number": 3,
+        "title": "chore(brand): use owner-supplied mark for packaged app icons",
+        "state": "closed",
+        "merged_at": "2026-11-06T22:21:30Z",
+        "head": "627a89229870cd10901a31364c0d61f860129f15",
+        "head_repo": "sudodc2/Serein",
+        "url": "https://github.com/sudodc2/Serein/pull/3"
+      },
+      {
+        "number": 2,
+        "title": "feat(profile): opt-in public breach checks on published identifiers",
+        "state": "closed",
+        "merged_at": "2026-11-06T22:21:27Z",
+        "head": "764671d66b29ef4ee45ea177f489cf8298bfd622",
+        "head_repo": "sudodc2/Serein",
+        "url": "https://github.com/sudodc2/Serein/pull/2"
+      },
+      {
+        "number": 1,
+        "title": "feat(voice): show participant device platforms in channel roster",
+        "state": "closed",
+        "merged_at": "2026-11-06T22:21:25Z",
+        "head": "c7c0ebf4e8bbe6619da9d15ce218377f78ac0a10",
+        "head_repo": "sudodc2/Serein",
+        "url": "https://github.com/sudodc2/Serein/pull/1"
+      }
+    ]
+  },
+  {
+    "repo": "B3ni15/Serein",
+    "count": 1,
+    "items": [
+      {
+        "number": 1,
+        "title": "fix: profile color reset placement, stale profile cache, macOS share quality",
+        "state": "closed",
+        "merged_at": "2026-11-07T16:07:39Z",
+        "head": "4d9e0bd09836adb8f08c1d52efa9e37d527fed89",
+        "head_repo": "B3ni15/Serein",
+        "url": "https://github.com/B3ni15/Serein/pull/1"
+      }
+    ]
+  },
+  {
+    "repo": "cyroz1/Serein",
+    "count": 0,
+    "items": []
+  },
+  {
+    "repo": "Its-Ora/Serein",
+    "count": 0,
+    "items": []
+  },
+  {
+    "repo": "soufianj/Serein",
+    "count": 1,
+    "items": [
+      {
+        "number": 1,
+        "title": "Fix/screen share stuck stop",
+        "state": "closed",
+        "merged_at": "2026-11-07T15:45:50Z",
+        "head": "2f2321d8749af11f3891df83b7a3e64826056b66",
+        "head_repo": "soufianj/Serein",
+        "url": "https://github.com/soufianj/Serein/pull/1"
+      }
+    ]
+  },
+  {
+    "repo": "sof006/Serein",
+    "count": 0,
+    "items": []
+  },
+  {
+    "repo": "Capricornus007/Serein",
+    "count": 0,
+    "items": []
+  },
+  {
+    "repo": "goolord/Serein",
+    "count": 0,
+    "items": []
+  },
+  {
+    "repo": "OJ101003/Serein",
+    "count": 1,
+    "items": [
+      {
+        "number": 1,
+        "title": "CI run: feat/auto-idle (mirror of ViceVerse-cz/Serein#859)",
+        "state": "closed",
+        "merged_at": "2026-10-31T04:56:26Z",
+        "head": "efcef099b004a084fd358eb9118f0ab7deefb3d1",
+        "head_repo": "OJ101003/Serein",
+        "url": "https://github.com/OJ101003/Serein/pull/1"
+      }
+    ]
+  },
+  {
+    "repo": "np4abdou1/Serein",
+    "count": 1,
+    "items": [
+      {
+        "number": 1,
+        "title": "fix(packaging): use supplied Discord app icon",
+        "state": "closed",
+        "merged_at": "2026-10-31T19:46:10Z",
+        "head": "ef7c873e807b45e113bc707cdeefca60a2c895ca",
+        "head_repo": "np4abdou1/Serein",
+        "url": "https://github.com/np4abdou1/Serein/pull/1"
+      }
+    ]
+  },
+  {
+    "repo": "HaraldErik/Serein-Fork",
+    "count": 12,
+    "items": [
+      {
+        "number": 12,
+        "title": "plugins: Always Expand Profiles, Always Expand Roles, Better Folders",
+        "state": "open",
+        "merged_at": null,
+        "head": "121a8502267f8542572baf36fb0149879329c757",
+        "head_repo": "HaraldErik/Serein-Fork",
+        "url": "https://github.com/HaraldErik/Serein-Fork/pull/12"
+      },
+      {
+        "number": 11,
+        "title": "plugins: ongoing work (fix: video/audio playback on 24-bit output devices)",
+        "state": "closed",
+        "merged_at": "2026-10-27T20:23:35Z",
+        "head": "b86441299e8b712c2600742294a250837d34c00b",
+        "head_repo": "HaraldErik/Serein-Fork",
+        "url": "https://github.com/HaraldErik/Serein-Fork/pull/11"
+      },
+      {
+        "number": 10,
+        "title": "plugins: extensions work branch (built-ins opt-in, silent bell marker)",
+        "state": "closed",
+        "merged_at": "2026-10-27T16:47:18Z",
+        "head": "aed9b07c5bbf2d7f88469c4c0a5ebdac85d48e62",
+        "head_repo": "HaraldErik/Serein-Fork",
+        "url": "https://github.com/HaraldErik/Serein-Fork/pull/10"
+      },
+      {
+        "number": 9,
+        "title": "feat(extensions): Built-in extensions with switch + Config; extensions-first rule",
+        "state": "closed",
+        "merged_at": "2026-10-27T12:49:56Z",
+        "head": "6bf35546334cf6f5ad9e744c0da1ad3d36f38b03",
+        "head_repo": "HaraldErik/Serein-Fork",
+        "url": "https://github.com/HaraldErik/Serein-Fork/pull/9"
+      },
+      {
+        "number": 8,
+        "title": "feat(composer): ClearURLs, SendTimestamps, silent-message toggle",
+        "state": "closed",
+        "merged_at": "2026-10-27T09:29:31Z",
+        "head": "7f2f872d9bcf876ef7ec7ad74046c6b91de38f8b",
+        "head_repo": "HaraldErik/Serein-Fork",
+        "url": "https://github.com/HaraldErik/Serein-Fork/pull/8"
+      },
+      {
+        "number": 7,
+        "title": "Plugins: send hooks, slash commands, history decorations, pull-only network, timers, hide/blur/collapse",
+        "state": "closed",
+        "merged_at": "2026-10-27T09:29:47Z",
+        "head": "a470a017a5d5b8d8f01b09f335866330ea75b9bc",
+        "head_repo": "HaraldErik/Serein-Fork",
+        "url": "https://github.com/HaraldErik/Serein-Fork/pull/7"
+      },
+      {
+        "number": 6,
+        "title": "feat(voice): Volume Booster — per-user and stream volume up to 400%",
+        "state": "closed",
+        "merged_at": "2026-10-27T09:30:00Z",
+        "head": "445fa05cf9089c1e42a8ea94174129eb117ccba5",
+        "head_repo": "HaraldErik/Serein-Fork",
+        "url": "https://github.com/HaraldErik/Serein-Fork/pull/6"
+      },
+      {
+        "number": 5,
+        "title": "docs: overhaul README; add plugin guide with install, build and decor…",
+        "state": "closed",
+        "merged_at": "2026-10-26T21:22:46Z",
+        "head": "ad4b1a6db7ac2718b06f9808f6b295b5455e401d",
+        "head_repo": "HaraldErik/Serein-Fork",
+        "url": "https://github.com/HaraldErik/Serein-Fork/pull/5"
+      },
+      {
+        "number": 4,
+        "title": "Claude/serene ramanujan r9w01x",
+        "state": "closed",
+        "merged_at": "2026-10-26T21:03:06Z",
+        "head": "aeb7c49498bae7caa9b836b7866abff81ff5b549",
+        "head_repo": "HaraldErik/Serein-Fork",
+        "url": "https://github.com/HaraldErik/Serein-Fork/pull/4"
+      },
+      {
+        "number": 3,
+        "title": "Claude/serene ramanujan r9w01x",
+        "state": "closed",
+        "merged_at": "2026-10-26T14:31:05Z",
+        "head": "5b2642dedeec9c8f046958e33f2fd31e6151ac4f",
+        "head_repo": "HaraldErik/Serein-Fork",
+        "url": "https://github.com/HaraldErik/Serein-Fork/pull/3"
+      },
+      {
+        "number": 2,
+        "title": "Claude/serene ramanujan r9w01x",
+        "state": "closed",
+        "merged_at": "2026-10-26T13:25:53Z",
+        "head": "b7b7bae27def647d6831f8f8038810cb7a1c743e",
+        "head_repo": "HaraldErik/Serein-Fork",
+        "url": "https://github.com/HaraldErik/Serein-Fork/pull/2"
+      },
+      {
+        "number": 1,
+        "title": "ci: build Linux packages on every code push",
+        "state": "closed",
+        "merged_at": "2026-10-26T12:24:28Z",
+        "head": "c35005ec3fac39938dfdb7256a363016a517542c",
+        "head_repo": "HaraldErik/Serein-Fork",
+        "url": "https://github.com/HaraldErik/Serein-Fork/pull/1"
+      }
+    ]
+  },
+  {
+    "repo": "vitorhubdev/Nivra",
+    "count": 100,
+    "items": [
+      {
+        "number": 138,
+        "title": "security(ci): unblock failing cargo-audit gate for RUSTSEC-2026-0387",
+        "state": "closed",
+        "merged_at": "2026-10-29T09:50:06Z",
+        "head": "f1c8cf2a80d2fe78814a3f79e1cae2e0e1e2d119",
+        "head_repo": "vitorhubdev/Nivra",
+        "url": "https://github.com/vitorhubdev/Nivra/pull/138"
+      },
+      {
+        "number": 137,
+        "title": "fix(gateway): keep retrying a saved login before the first READY",
+        "state": "closed",
+        "merged_at": null,
+        "head": "773ffbd6454947764ed55c3ca98fb849d7004717",
+        "head_repo": "vitorhubdev/Nivra",
+        "url": "https://github.com/vitorhubdev/Nivra/pull/137"
+      },
+      {
+        "number": 136,
+        "title": "feat(protect): run WireGuard in process with boringtun and smoltcp",
+        "state": "closed",
+        "merged_at": null,
+        "head": "f669e549a5bcd5c9cbf8178eb51726215394bb47",
+        "head_repo": "vitorhubdev/Nivra",
+        "url": "https://github.com/vitorhubdev/Nivra/pull/136"
+      },
+      {
+        "number": 135,
+        "title": "feat: integrar melhorias e preparar Nivra 1.0.15",
+        "state": "closed",
+        "merged_at": "2026-10-12T01:33:50Z",
+        "head": "6cf47d364fbce131d6c705fbb9ef220cd1bc9388",
+        "head_repo": "vitorhubdev/Nivra",
+        "url": "https://github.com/vitorhubdev/Nivra/pull/135"
+      },
+      {
+        "number": 134,
+        "title": "chore(release): 1.0.14",
+        "state": "closed",
+        "merged_at": "2026-10-08T22:22:00Z",
+        "head": "eb983ff5b18493ffe799bf5de78c0b6f56f53be0",
+        "head_repo": "vitorhubdev/Nivra",
+        "url": "https://github.com/vitorhubdev/Nivra/pull/134"
+      },
+      {
+        "number": 133,
+        "title": "perf(ui): remove the quadratic mention scan from the layout fingerprint",
+        "state": "closed",
+        "merged_at": "2026-10-08T22:21:55Z",
+        "head": "9dfc7ab349368487c9c133c5b02a047a1241ff0d",
+        "head_repo": "vitorhubdev/Nivra",
+        "url": "https://github.com/vitorhubdev/Nivra/pull/133"
+      },
+      {
+        "number": 132,
+        "title": "fix(audit): keep unrelated tasks running, cancel superseded previews, trim per-frame work",
+        "state": "closed",
+        "merged_at": "2026-10-08T22:21:50Z",
+        "head": "e21134818cdc2711cf72f86800328344edb6f522",
+        "head_repo": "vitorhubdev/Nivra",
+        "url": "https://github.com/vitorhubdev/Nivra/pull/132"
+      },
+      {
+        "number": 131,
+        "title": "fix(audit): store budgets, account quarantine, migration guards, scan errors",
+        "state": "closed",
+        "merged_at": "2026-10-08T22:21:38Z",
+        "head": "b092256b5b40b784e27d8940e733fb9fc525f017",
+        "head_repo": "vitorhubdev/Nivra",
+        "url": "https://github.com/vitorhubdev/Nivra/pull/131"
+      },
+      {
+        "number": 130,
+        "title": "fix(audit): bound inbound text and guild vecs, fix bytes accounting, tighten validators",
+        "state": "closed",
+        "merged_at": "2026-10-08T22:21:43Z",
+        "head": "54973d46500cc32551b9b8dc41910a14c0963345",
+        "head_repo": "vitorhubdev/Nivra",
+        "url": "https://github.com/vitorhubdev/Nivra/pull/130"
+      },
+      {
+        "number": 129,
+        "title": "fix(audit): permission materialization, draft cap, voice monotonicity, mention cache",
+        "state": "closed",
+        "merged_at": "2026-10-08T22:21:33Z",
+        "head": "3645d87c39784456d5b93f60bc0b9ffaeb1352e4",
+        "head_repo": "vitorhubdev/Nivra",
+        "url": "https://github.com/vitorhubdev/Nivra/pull/129"
+      },
+      {
+        "number": 128,
+        "title": "fix(audit): rate-limit fallback, voice send failures, capacity signal, cache worker",
+        "state": "closed",
+        "merged_at": "2026-10-08T22:21:28Z",
+        "head": "214871b250e6ab429b30e6839035059a8c24421f",
+        "head_repo": "vitorhubdev/Nivra",
+        "url": "https://github.com/vitorhubdev/Nivra/pull/128"
+      },
+      {
+        "number": 127,
+        "title": "fix(audit): stop malformed poll deltas and oversized bulk deletes from wiping the timeline",
+        "state": "closed",
+        "merged_at": "2026-10-08T22:21:24Z",
+        "head": "08e646e03313a740f785f952b2428320cf08ba27",
+        "head_repo": "vitorhubdev/Nivra",
+        "url": "https://github.com/vitorhubdev/Nivra/pull/127"
+      },
+      {
+        "number": 126,
+        "title": "fix(audit): close log-truncation panic, email redaction leak, member-range panic and range-pair test",
+        "state": "closed",
+        "merged_at": "2026-10-08T22:21:19Z",
+        "head": "277729da6f289db4dc99c7c082e8f263c5e50908",
+        "head_repo": "vitorhubdev/Nivra",
+        "url": "https://github.com/vitorhubdev/Nivra/pull/126"
+      },
+      {
+        "number": 125,
+        "title": "feat(stage): join stage channels as muted audience",
+        "state": "closed",
+        "merged_at": "2026-10-12T01:33:51Z",
+        "head": "0f60b6847f8027ff2684dcc348d674d4e9b02967",
+        "head_repo": "vitorhubdev/Nivra",
+        "url": "https://github.com/vitorhubdev/Nivra/pull/125"
+      },
+      {
+        "number": 124,
+        "title": "feat(events): browse guild scheduled events from the server menu",
+        "state": "closed",
+        "merged_at": "2026-10-12T01:33:51Z",
+        "head": "9ea4d4aabdbb00a905b790d9d82ea780b5b26124",
+        "head_repo": "vitorhubdev/Nivra",
+        "url": "https://github.com/vitorhubdev/Nivra/pull/124"
+      },
+      {
+        "number": 123,
+        "title": "feat(soundboard): browse and play guild sounds from the call bar",
+        "state": "closed",
+        "merged_at": "2026-10-12T01:33:51Z",
+        "head": "68bc885802cb2550259dfc842de8e9cf5438700e",
+        "head_repo": "vitorhubdev/Nivra",
+        "url": "https://github.com/vitorhubdev/Nivra/pull/123"
+      },
+      {
+        "number": 122,
+        "title": "feat(polls): create polls from the composer via /poll",
+        "state": "closed",
+        "merged_at": "2026-10-12T01:33:50Z",
+        "head": "7f1fb83df36461d6e2079891cc1013e076c5a241",
+        "head_repo": "vitorhubdev/Nivra",
+        "url": "https://github.com/vitorhubdev/Nivra/pull/122"
+      },
+      {
+        "number": 121,
+        "title": "feat(parity): silent sends, emoticons, GIF retry, role gradients, per-recipient ringing",
+        "state": "closed",
+        "merged_at": "2026-10-12T01:33:51Z",
+        "head": "871334f0e47ddbe7e0f34972b3b38ece8a63e6e0",
+        "head_repo": "vitorhubdev/Nivra",
+        "url": "https://github.com/vitorhubdev/Nivra/pull/121"
+      },
+      {
+        "number": 120,
+        "title": "feat(stability): reuse audio host, bound call output, recover sends on outage",
+        "state": "closed",
+        "merged_at": "2026-10-12T01:33:50Z",
+        "head": "ff47809dc55582ba34625e1e108c7a99780e8a0b",
+        "head_repo": "vitorhubdev/Nivra",
+        "url": "https://github.com/vitorhubdev/Nivra/pull/120"
+      },
+      {
+        "number": 119,
+        "title": "fix(ui): show loading state on text preview cards and guard double clicks",
+        "state": "closed",
+        "merged_at": "2026-10-12T01:33:50Z",
+        "head": "52fc6cfe89f94f257fb7a85e12305b61dc44d013",
+        "head_repo": "vitorhubdev/Nivra",
+        "url": "https://github.com/vitorhubdev/Nivra/pull/119"
+      },
+      {
+        "number": 118,
+        "title": "feat(tray): connecting badge and mic-off glyph for voice states",
+        "state": "closed",
+        "merged_at": "2026-10-12T01:33:51Z",
+        "head": "1c647fdf45881ac07a50f15c961571157dd4556d",
+        "head_repo": "vitorhubdev/Nivra",
+        "url": "https://github.com/vitorhubdev/Nivra/pull/118"
+      },
+      {
+        "number": 117,
+        "title": "fix(forum): reliable loading via permit-safe cooldown and dedicated task slots",
+        "state": "closed",
+        "merged_at": "2026-10-12T01:33:51Z",
+        "head": "03d0a26b627dba61a2b7e27604c44e15685413b4",
+        "head_repo": "vitorhubdev/Nivra",
+        "url": "https://github.com/vitorhubdev/Nivra/pull/117"
+      },
+      {
+        "number": 116,
+        "title": "feat(ui): smart multi-author selection and scoped chat export",
+        "state": "closed",
+        "merged_at": "2026-10-12T01:33:51Z",
+        "head": "ae6726e4cc102292fc1cbf2d4ecd38be5e73b26a",
+        "head_repo": "vitorhubdev/Nivra",
+        "url": "https://github.com/vitorhubdev/Nivra/pull/116"
+      },
+      {
+        "number": 115,
+        "title": "feat(ui): add copy and maximize actions to text preview dialog",
+        "state": "closed",
+        "merged_at": "2026-10-09T05:12:21Z",
+        "head": "d18eb66d4c401ff499975c1ff46db8d6b417dd81",
+        "head_repo": "vitorhubdev/Nivra",
+        "url": "https://github.com/vitorhubdev/Nivra/pull/115"
+      },
+      {
+        "number": 114,
+        "title": "feat(i18n): complete pt-BR and Spanish locale translations",
+        "state": "closed",
+        "merged_at": "2026-10-12T01:33:51Z",
+        "head": "ddbffe13881254d2c2150169efc9e67ec090ad34",
+        "head_repo": "vitorhubdev/Nivra",
+        "url": "https://github.com/vitorhubdev/Nivra/pull/114"
+      },
+      {
+        "number": 113,
+        "title": "chore(release): 1.0.13",
+        "state": "closed",
+        "merged_at": "2026-10-07T09:35:14Z",
+        "head": "45b580d6aa8031651d47ee0adb3098fd4380595d",
+        "head_repo": "vitorhubdev/Nivra",
+        "url": "https://github.com/vitorhubdev/Nivra/pull/113"
+      },
+      {
+        "number": 112,
+        "title": "docs(readme): restore the Serein reference figures for performance",
+        "state": "closed",
+        "merged_at": "2026-10-07T06:40:52Z",
+        "head": "655aa9f3270ab69428043ff3db616e0e7068d320",
+        "head_repo": "vitorhubdev/Nivra",
+        "url": "https://github.com/vitorhubdev/Nivra/pull/112"
+      },
+      {
+        "number": 111,
+        "title": "perf(ui): render CJK text with system fonts instead of a bundled face",
+        "state": "closed",
+        "merged_at": "2026-10-07T08:03:00Z",
+        "head": "fa1f51d347532e80dfec6c3ebd338bddbc4140d3",
+        "head_repo": "vitorhubdev/Nivra",
+        "url": "https://github.com/vitorhubdev/Nivra/pull/111"
+      },
+      {
+        "number": 110,
+        "title": "chore(ci): temporary installer size measurement (do not merge)",
+        "state": "closed",
+        "merged_at": null,
+        "head": "c9906a9da028e71d9e98ada8ae01acafc29ad666",
+        "head_repo": "vitorhubdev/Nivra",
+        "url": "https://github.com/vitorhubdev/Nivra/pull/110"
+      },
+      {
+        "number": 109,
+        "title": "feat(forum): cache post lists on disk so a visited forum opens instantly",
+        "state": "closed",
+        "merged_at": "2026-10-07T00:02:20Z",
+        "head": "12ed15407724df5996cee32e918818e4f2a6d1a1",
+        "head_repo": "vitorhubdev/Nivra",
+        "url": "https://github.com/vitorhubdev/Nivra/pull/109"
+      },
+      {
+        "number": 108,
+        "title": "feat(forum): log the guild-wide fallback and explain a slow list",
+        "state": "closed",
+        "merged_at": "2026-10-06T23:42:52Z",
+        "head": "63be9c5ac84dd76ab64bc381231dc605c8c52b56",
+        "head_repo": "vitorhubdev/Nivra",
+        "url": "https://github.com/vitorhubdev/Nivra/pull/108"
+      },
+      {
+        "number": 107,
+        "title": "feat(forum): tag chips, filter bar and the composer tag picker",
+        "state": "closed",
+        "merged_at": "2026-10-06T22:24:27Z",
+        "head": "2e2e10e7da416c22dc28c24118a364ed6025ec7f",
+        "head_repo": "vitorhubdev/Nivra",
+        "url": "https://github.com/vitorhubdev/Nivra/pull/107"
+      },
+      {
+        "number": 106,
+        "title": "perf(forum): prefetch the next screen of thumbnails off the paint path",
+        "state": "closed",
+        "merged_at": "2026-10-06T21:56:18Z",
+        "head": "5f0e9ffc4a0fa7b8805d5f7454443365418cb104",
+        "head_repo": "vitorhubdev/Nivra",
+        "url": "https://github.com/vitorhubdev/Nivra/pull/106"
+      },
+      {
+        "number": 105,
+        "title": "feat(forum): gallery layout with starter mosaics",
+        "state": "closed",
+        "merged_at": "2026-10-06T21:14:30Z",
+        "head": "cd7a6af5dc5282ca2ec086f6bda5e0b8034f9514",
+        "head_repo": "vitorhubdev/Nivra",
+        "url": "https://github.com/vitorhubdev/Nivra/pull/105"
+      },
+      {
+        "number": 104,
+        "title": "fix(downloads): trust a resized rendition's length and translate transfer errors",
+        "state": "closed",
+        "merged_at": "2026-10-06T20:34:05Z",
+        "head": "49e361d4badd2601689a81edcfb9adbe82f02c7f",
+        "head_repo": "vitorhubdev/Nivra",
+        "url": "https://github.com/vitorhubdev/Nivra/pull/104"
+      },
+      {
+        "number": 103,
+        "title": "feat(forum): load post cards from the search page's starters",
+        "state": "closed",
+        "merged_at": "2026-10-06T20:26:13Z",
+        "head": "e5d7a4fd68e35d68e00622530d3fee6a6d7e2ffa",
+        "head_repo": "vitorhubdev/Nivra",
+        "url": "https://github.com/vitorhubdev/Nivra/pull/103"
+      },
+      {
+        "number": 102,
+        "title": "feat(i18n): translate the tray labels and rebuild them on language change",
+        "state": "closed",
+        "merged_at": "2026-10-06T18:49:26Z",
+        "head": "0908da18d909ec4d118b318c1eb904d0e00af407",
+        "head_repo": "vitorhubdev/Nivra",
+        "url": "https://github.com/vitorhubdev/Nivra/pull/102"
+      },
+      {
+        "number": 101,
+        "title": "fix(ui): show the microphone cut while deafened in the card and call bar",
+        "state": "closed",
+        "merged_at": "2026-10-06T18:16:56Z",
+        "head": "f15ceeaa93d66b384086b44ee121e0edd592adea",
+        "head_repo": "vitorhubdev/Nivra",
+        "url": "https://github.com/vitorhubdev/Nivra/pull/101"
+      },
+      {
+        "number": 100,
+        "title": "fix(voice): keep every call cue and test them from Settings",
+        "state": "closed",
+        "merged_at": "2026-10-06T18:41:21Z",
+        "head": "399ea5d4a0f07d08535ddaed0d4866bc84bc0871",
+        "head_repo": "vitorhubdev/Nivra",
+        "url": "https://github.com/vitorhubdev/Nivra/pull/100"
+      },
+      {
+        "number": 99,
+        "title": "docs(readme): Nivra's own identity, screenshots and measurements",
+        "state": "closed",
+        "merged_at": "2026-10-06T18:01:13Z",
+        "head": "a8701eea258e6c6a48fac90ffa06965df8b4f089",
+        "head_repo": "vitorhubdev/Nivra",
+        "url": "https://github.com/vitorhubdev/Nivra/pull/99"
+      },
+      {
+        "number": 98,
+        "title": "fix(upload): one paste per Ctrl+V, retry a refused connection and show the real reason",
+        "state": "closed",
+        "merged_at": "2026-10-06T18:11:16Z",
+        "head": "03014316e63c410d85544ce6db155572da0e360a",
+        "head_repo": "vitorhubdev/Nivra",
+        "url": "https://github.com/vitorhubdev/Nivra/pull/98"
+      },
+      {
+        "number": 97,
+        "title": "feat(voice): bounded auto-rejoin, close-code table and diagnostics export",
+        "state": "closed",
+        "merged_at": "2026-10-06T17:40:11Z",
+        "head": "4a88d15377d5aa6c64826af178302b1ba648126a",
+        "head_repo": "vitorhubdev/Nivra",
+        "url": "https://github.com/vitorhubdev/Nivra/pull/97"
+      },
+      {
+        "number": 96,
+        "title": "docs(readme): refresh for 1.0.12 and move old history to CHANGELOG",
+        "state": "closed",
+        "merged_at": "2026-10-06T07:33:45Z",
+        "head": "38e1cfe91ca79a43997dd6ff0871e2a06ea0d6ac",
+        "head_repo": "vitorhubdev/Nivra",
+        "url": "https://github.com/vitorhubdev/Nivra/pull/96"
+      },
+      {
+        "number": 95,
+        "title": "fix(preview): resolve both signed sources, log every stage and isolate test logs",
+        "state": "closed",
+        "merged_at": "2026-10-06T15:31:04Z",
+        "head": "2d949ae49f18ea10e334c57a3e67cf8cd980d3ef",
+        "head_repo": "vitorhubdev/Nivra",
+        "url": "https://github.com/vitorhubdev/Nivra/pull/95"
+      },
+      {
+        "number": 94,
+        "title": "fix(i18n): translate channel menus and their dialogs",
+        "state": "closed",
+        "merged_at": "2026-10-06T15:53:42Z",
+        "head": "19373d34344eecd5bac54fc00e7a24cdedd1993a",
+        "head_repo": "vitorhubdev/Nivra",
+        "url": "https://github.com/vitorhubdev/Nivra/pull/94"
+      },
+      {
+        "number": 93,
+        "title": "feat(video): autoplay short visible videos muted and looping",
+        "state": "closed",
+        "merged_at": "2026-10-06T15:55:25Z",
+        "head": "715c75336031dc84bbd08f84bc262dec534e5d12",
+        "head_repo": "vitorhubdev/Nivra",
+        "url": "https://github.com/vitorhubdev/Nivra/pull/93"
+      },
+      {
+        "number": 92,
+        "title": "chore(release): 1.0.12",
+        "state": "closed",
+        "merged_at": "2026-10-06T00:06:39Z",
+        "head": "134b7d1d783f3e22ae4bff35f2021ec3558a4ca6",
+        "head_repo": "vitorhubdev/Nivra",
+        "url": "https://github.com/vitorhubdev/Nivra/pull/92"
+      },
+      {
+        "number": 91,
+        "title": "feat(diagnostics): bounded redacted error log, crash report and Help page",
+        "state": "closed",
+        "merged_at": "2026-10-05T07:46:48Z",
+        "head": "0a5ef49ec380462c082b2e65d6efcf23136b07ac",
+        "head_repo": "vitorhubdev/Nivra",
+        "url": "https://github.com/vitorhubdev/Nivra/pull/91"
+      },
+      {
+        "number": 90,
+        "title": "test(video): seek while paused so the clip end cannot race the assertion",
+        "state": "closed",
+        "merged_at": "2026-10-05T07:46:28Z",
+        "head": "bc6fffd3023592bd7bf19bdc47f28d1f52d2ed01",
+        "head_repo": "vitorhubdev/Nivra",
+        "url": "https://github.com/vitorhubdev/Nivra/pull/90"
+      },
+      {
+        "number": 89,
+        "title": "feat(windows): harden the DLL search path and warn about planted modules",
+        "state": "closed",
+        "merged_at": "2026-10-05T06:39:41Z",
+        "head": "467b857437bf80b582f1f8cf0b2cbc5ff0aa6c62",
+        "head_repo": "vitorhubdev/Nivra",
+        "url": "https://github.com/vitorhubdev/Nivra/pull/89"
+      },
+      {
+        "number": 88,
+        "title": "fix(video): scale any resolution into the preview box",
+        "state": "closed",
+        "merged_at": "2026-10-05T05:14:08Z",
+        "head": "458e85ee359cdf7287e22cac504394fdd2dab2f6",
+        "head_repo": "vitorhubdev/Nivra",
+        "url": "https://github.com/vitorhubdev/Nivra/pull/88"
+      },
+      {
+        "number": 87,
+        "title": "feat(voice): play call cues with the window minimized or hidden",
+        "state": "closed",
+        "merged_at": "2026-10-05T04:17:04Z",
+        "head": "99ee5ce8c3e7b4703f8a044693fb0b730203c362",
+        "head_repo": "vitorhubdev/Nivra",
+        "url": "https://github.com/vitorhubdev/Nivra/pull/87"
+      },
+      {
+        "number": 86,
+        "title": "fix(ui): keep the account card at its content height",
+        "state": "closed",
+        "merged_at": "2026-10-05T03:46:43Z",
+        "head": "ef29167ada849d99ad43a44cbc2961ac58c65654",
+        "head_repo": "vitorhubdev/Nivra",
+        "url": "https://github.com/vitorhubdev/Nivra/pull/86"
+      },
+      {
+        "number": 85,
+        "title": "fix(ui): draw the text preview and licenses outside the notices dialog",
+        "state": "closed",
+        "merged_at": "2026-10-05T03:02:15Z",
+        "head": "07910df5efb6e9043c668c4e7fa6f8784b39528a",
+        "head_repo": "vitorhubdev/Nivra",
+        "url": "https://github.com/vitorhubdev/Nivra/pull/85"
+      },
+      {
+        "number": 84,
+        "title": "feat(ui): name disabled icon buttons and cover confirmations",
+        "state": "closed",
+        "merged_at": "2026-10-05T01:43:44Z",
+        "head": "0fa70a182a44a9bf1293ba3cad723be29c1e51a3",
+        "head_repo": "vitorhubdev/Nivra",
+        "url": "https://github.com/vitorhubdev/Nivra/pull/84"
+      },
+      {
+        "number": 83,
+        "title": "feat(ui): one motion token set, reduce motion, and animated surfaces",
+        "state": "closed",
+        "merged_at": "2026-10-05T01:31:17Z",
+        "head": "8a7e573b6c4836b7b3cb18a62808d6c7d8f3ccea",
+        "head_repo": "vitorhubdev/Nivra",
+        "url": "https://github.com/vitorhubdev/Nivra/pull/83"
+      },
+      {
+        "number": 82,
+        "title": "perf(release): fat LTO and one codegen unit for a smaller executable",
+        "state": "closed",
+        "merged_at": "2026-10-05T00:56:43Z",
+        "head": "c68e35bd4b588ee834f9de577873443ee1b21b05",
+        "head_repo": "vitorhubdev/Nivra",
+        "url": "https://github.com/vitorhubdev/Nivra/pull/82"
+      },
+      {
+        "number": 81,
+        "title": "test(ci): de-flake the pillar 1 benchmark and starved login test",
+        "state": "closed",
+        "merged_at": "2026-10-04T21:25:29Z",
+        "head": "b063038ec2c7e204fc23d89458b47a3fee50d7f9",
+        "head_repo": "vitorhubdev/Nivra",
+        "url": "https://github.com/vitorhubdev/Nivra/pull/81"
+      },
+      {
+        "number": 80,
+        "title": "chore(release): 1.0.11",
+        "state": "closed",
+        "merged_at": "2026-10-04T09:53:25Z",
+        "head": "d32d9276be2943147d93d02648855d7b02e44245",
+        "head_repo": "vitorhubdev/Nivra",
+        "url": "https://github.com/vitorhubdev/Nivra/pull/80"
+      },
+      {
+        "number": 79,
+        "title": "feat(polls): view, vote and live results for Discord polls",
+        "state": "closed",
+        "merged_at": "2026-10-04T08:08:45Z",
+        "head": "54be401f2762ce002f1abdd25bf3f37951f5eaa9",
+        "head_repo": "vitorhubdev/Nivra",
+        "url": "https://github.com/vitorhubdev/Nivra/pull/79"
+      },
+      {
+        "number": 78,
+        "title": "fix(video): stop the egui deadlock and make silent clips play to the end",
+        "state": "closed",
+        "merged_at": "2026-10-04T02:51:49Z",
+        "head": "c70f3420942fc8bea182b9a46e102fbf77f7ec06",
+        "head_repo": "vitorhubdev/Nivra",
+        "url": "https://github.com/vitorhubdev/Nivra/pull/78"
+      },
+      {
+        "number": 77,
+        "title": "feat(media): HEIC preview via Windows WIC with download fallback",
+        "state": "closed",
+        "merged_at": "2026-10-04T00:34:52Z",
+        "head": "c6ed700a88c4aab381226a90244e53c97f1648d7",
+        "head_repo": "vitorhubdev/Nivra",
+        "url": "https://github.com/vitorhubdev/Nivra/pull/77"
+      },
+      {
+        "number": 76,
+        "title": "feat(ui): compact timeline layout with time gutter",
+        "state": "closed",
+        "merged_at": "2026-10-03T23:42:57Z",
+        "head": "35e747804f9b024da76599906a737b40028a3926",
+        "head_repo": "vitorhubdev/Nivra",
+        "url": "https://github.com/vitorhubdev/Nivra/pull/76"
+      },
+      {
+        "number": 75,
+        "title": "feat(tray): voice-state mapping tests and icon proofs",
+        "state": "closed",
+        "merged_at": "2026-10-03T21:19:12Z",
+        "head": "ff62855a8507cf6e70e9ad7c25a404ffe84a6830",
+        "head_repo": "vitorhubdev/Nivra",
+        "url": "https://github.com/vitorhubdev/Nivra/pull/75"
+      },
+      {
+        "number": 74,
+        "title": "feat(voice): push to mute with mouse 4/5 bindings",
+        "state": "closed",
+        "merged_at": "2026-10-03T22:13:07Z",
+        "head": "dfa342c6baed6d782a4b026a5139b288f4d3c817",
+        "head_repo": "vitorhubdev/Nivra",
+        "url": "https://github.com/vitorhubdev/Nivra/pull/74"
+      },
+      {
+        "number": 73,
+        "title": "fix(video): bounded workers and logs, first-frame stall, true first-byte; recipients warning",
+        "state": "closed",
+        "merged_at": "2026-10-03T22:04:22Z",
+        "head": "3e6f4c1518c9b33d23a3e25d06572c05deee35a4",
+        "head_repo": "vitorhubdev/Nivra",
+        "url": "https://github.com/vitorhubdev/Nivra/pull/73"
+      },
+      {
+        "number": 72,
+        "title": "fix(voice): rekey deadline arms on pending transitions (Codex PR #69 P1)",
+        "state": "closed",
+        "merged_at": "2026-10-03T21:43:05Z",
+        "head": "c12f3c9db026705aa40ea8cefc7cbe4bcbdb1e50",
+        "head_repo": "vitorhubdev/Nivra",
+        "url": "https://github.com/vitorhubdev/Nivra/pull/72"
+      },
+      {
+        "number": 71,
+        "title": "fix(p1): message-scoped attachments, video stall state, drag seek, DM timer, updates i18n",
+        "state": "closed",
+        "merged_at": "2026-10-03T18:22:42Z",
+        "head": "7b23d4a946e54a39113088bb6bb1b241b341300a",
+        "head_repo": "vitorhubdev/Nivra",
+        "url": "https://github.com/vitorhubdev/Nivra/pull/71"
+      },
+      {
+        "number": 70,
+        "title": "fix(p0): READY capacity bound, HTML export XSS, malformed-guild login survival",
+        "state": "closed",
+        "merged_at": "2026-10-03T17:49:47Z",
+        "head": "2b4a7600ae5443f8599d2cd840eb26c2bbc9539b",
+        "head_repo": "vitorhubdev/Nivra",
+        "url": "https://github.com/vitorhubdev/Nivra/pull/70"
+      },
+      {
+        "number": 69,
+        "title": "fix(voice): non-blocking UDP send, jitter recovery, stale-mix drop, rekey deadline, newest cue wins",
+        "state": "closed",
+        "merged_at": "2026-10-03T17:17:55Z",
+        "head": "9f698a281262163ee6d07e687551221bad97718a",
+        "head_repo": "vitorhubdev/Nivra",
+        "url": "https://github.com/vitorhubdev/Nivra/pull/69"
+      },
+      {
+        "number": 68,
+        "title": "test(voice): add e2e speak-hear, blackout recovery and state-icon pillars",
+        "state": "closed",
+        "merged_at": "2026-10-03T14:34:52Z",
+        "head": "5244d7c54dcb68c3631fad4d5f847b26a62760a2",
+        "head_repo": "vitorhubdev/Nivra",
+        "url": "https://github.com/vitorhubdev/Nivra/pull/68"
+      },
+      {
+        "number": 67,
+        "title": "test(platform): prove concurrent instance lock has one winner",
+        "state": "closed",
+        "merged_at": "2026-10-03T14:04:05Z",
+        "head": "8cee3b6184ff28ec1aacc20b44ae66b9432c1c89",
+        "head_repo": "vitorhubdev/Nivra",
+        "url": "https://github.com/vitorhubdev/Nivra/pull/67"
+      },
+      {
+        "number": 66,
+        "title": "chore(release): bump workspace version to 1.0.10",
+        "state": "closed",
+        "merged_at": "2026-10-03T12:51:01Z",
+        "head": "9bbe41b337e04d41756bbdb43d4699c910b7c42f",
+        "head_repo": "vitorhubdev/Nivra",
+        "url": "https://github.com/vitorhubdev/Nivra/pull/66"
+      },
+      {
+        "number": 65,
+        "title": "feat(ui): answer batch follow-ups, add single-instance guard and twemoji attribution",
+        "state": "closed",
+        "merged_at": "2026-10-03T12:35:22Z",
+        "head": "8326419a82e4db70aa3ecd6238f29e4a27e0021b",
+        "head_repo": "vitorhubdev/Nivra",
+        "url": "https://github.com/vitorhubdev/Nivra/pull/65"
+      },
+      {
+        "number": 64,
+        "title": "fix(voice): crossfade suppression transitions and tune deepfilter intensity",
+        "state": "closed",
+        "merged_at": "2026-10-03T11:48:15Z",
+        "head": "cf20aefe936b6d6f7b5db8feb7701cb848e8eea4",
+        "head_repo": "vitorhubdev/Nivra",
+        "url": "https://github.com/vitorhubdev/Nivra/pull/64"
+      },
+      {
+        "number": 63,
+        "title": "feat(updater): refine updater layout, background flow, and safety guards",
+        "state": "closed",
+        "merged_at": "2026-10-03T10:58:37Z",
+        "head": "ac63cb46eb878557540c6665eb2680cd6811d844",
+        "head_repo": "vitorhubdev/Nivra",
+        "url": "https://github.com/vitorhubdev/Nivra/pull/63"
+      },
+      {
+        "number": 62,
+        "title": "feat(ui): dynamic batch selection actions, quick filter menu, and html export (#B4)",
+        "state": "closed",
+        "merged_at": "2026-10-03T10:17:09Z",
+        "head": "a5d4a4c8f3bac7f392cdeed3cb4e44cc8194365e",
+        "head_repo": "vitorhubdev/Nivra",
+        "url": "https://github.com/vitorhubdev/Nivra/pull/62"
+      },
+      {
+        "number": 61,
+        "title": "feat(ui): external links always open option, domain whitelist, and safety guards (#B7)",
+        "state": "closed",
+        "merged_at": "2026-10-03T09:23:41Z",
+        "head": "d9fe34f3e2754dd38a252f1c6b61e661d9c4d93d",
+        "head_repo": "vitorhubdev/Nivra",
+        "url": "https://github.com/vitorhubdev/Nivra/pull/61"
+      },
+      {
+        "number": 60,
+        "title": "fix(i18n): preserve key whitespace, encode multiline keys, record static misses, warm tables",
+        "state": "closed",
+        "merged_at": "2026-10-03T08:24:26Z",
+        "head": "7c0cb531b5e81db429944791624a7631818a99f7",
+        "head_repo": "vitorhubdev/Nivra",
+        "url": "https://github.com/vitorhubdev/Nivra/pull/60"
+      },
+      {
+        "number": 59,
+        "title": "fix(ui): vertically center user panel, align baseline with composer, and localize presence (#B5)",
+        "state": "closed",
+        "merged_at": "2026-10-03T07:03:32Z",
+        "head": "a0fd96157fea4532e14a87ebcf51e555cda48084",
+        "head_repo": "vitorhubdev/Nivra",
+        "url": "https://github.com/vitorhubdev/Nivra/pull/59"
+      },
+      {
+        "number": 58,
+        "title": "fix(downloads): answer Codex registry follow-ups",
+        "state": "closed",
+        "merged_at": "2026-10-03T05:45:20Z",
+        "head": "9a8bfd7a50d32c9fb1970e6558ad5ea70747b84f",
+        "head_repo": "vitorhubdev/Nivra",
+        "url": "https://github.com/vitorhubdev/Nivra/pull/58"
+      },
+      {
+        "number": 57,
+        "title": "fix(voice): call sounds on the configured output, never dropped, event-driven",
+        "state": "closed",
+        "merged_at": "2026-10-03T04:52:57Z",
+        "head": "4aa92ef1f67eaa3a7be2427e452da0dc6aa2b280",
+        "head_repo": "vitorhubdev/Nivra",
+        "url": "https://github.com/vitorhubdev/Nivra/pull/57"
+      },
+      {
+        "number": 56,
+        "title": "fix(ui): collapse failed embed images and localize captions (#B3)",
+        "state": "closed",
+        "merged_at": "2026-10-03T04:53:55Z",
+        "head": "4c7132f28b168f1f65d8bb78b9ccaaf0e1ba500a",
+        "head_repo": "vitorhubdev/Nivra",
+        "url": "https://github.com/vitorhubdev/Nivra/pull/56"
+      },
+      {
+        "number": 55,
+        "title": "fix(voice): release replaced local call sessions safely and improve session stability (#524, #537, #544)",
+        "state": "closed",
+        "merged_at": "2026-10-03T02:46:59Z",
+        "head": "dfcaf1309408870bba42cbcbfeb54c8896cd117d",
+        "head_repo": "vitorhubdev/Nivra",
+        "url": "https://github.com/vitorhubdev/Nivra/pull/55"
+      },
+      {
+        "number": 54,
+        "title": "fix(downloads): announce completion and remember saved files",
+        "state": "closed",
+        "merged_at": "2026-10-03T01:34:21Z",
+        "head": "2482b3683063b1e6a0327c2d31cd3413ca187d4b",
+        "head_repo": "vitorhubdev/Nivra",
+        "url": "https://github.com/vitorhubdev/Nivra/pull/54"
+      },
+      {
+        "number": 53,
+        "title": "fix(preview): follow Discord redirects and retry expired links via proxy",
+        "state": "closed",
+        "merged_at": "2026-10-03T00:39:25Z",
+        "head": "17d9339d889184d2ede280f079b8ecad6721a258",
+        "head_repo": "vitorhubdev/Nivra",
+        "url": "https://github.com/vitorhubdev/Nivra/pull/53"
+      },
+      {
+        "number": 52,
+        "title": "perf(desktop): reduce DX12 allocation reserves",
+        "state": "closed",
+        "merged_at": "2026-10-03T00:35:47Z",
+        "head": "6cc93716163ec48a750a67bfbea54fe3bd1f5db5",
+        "head_repo": "vitorhubdev/Nivra",
+        "url": "https://github.com/vitorhubdev/Nivra/pull/52"
+      },
+      {
+        "number": 51,
+        "title": "perf(memory): bound decoded images and avoid history copies",
+        "state": "closed",
+        "merged_at": "2026-10-03T01:07:55Z",
+        "head": "1e6b9359acbb60deed2ec4f1694ee8c225498872",
+        "head_repo": "vitorhubdev/Nivra",
+        "url": "https://github.com/vitorhubdev/Nivra/pull/51"
+      },
+      {
+        "number": 50,
+        "title": "perf(runtime): reduce timeline CPU and image allocation pressure",
+        "state": "closed",
+        "merged_at": "2026-10-03T00:17:31Z",
+        "head": "b39a1324dbaca86575f049964ed4236c0b5360e0",
+        "head_repo": "vitorhubdev/Nivra",
+        "url": "https://github.com/vitorhubdev/Nivra/pull/50"
+      },
+      {
+        "number": 49,
+        "title": "fix(voice): keep shared window aspect ratio",
+        "state": "closed",
+        "merged_at": "2026-10-02T23:15:41Z",
+        "head": "5c42f9fd535ff50bd32e54bbea4912eea1213ebf",
+        "head_repo": "vitorhubdev/Nivra",
+        "url": "https://github.com/vitorhubdev/Nivra/pull/49"
+      },
+      {
+        "number": 48,
+        "title": "fix(ui): open missing DMs from the friends list",
+        "state": "closed",
+        "merged_at": "2026-10-02T23:25:40Z",
+        "head": "c984e0f9ff0e4cc127d7cd0da28554b736b45934",
+        "head_repo": "vitorhubdev/Nivra",
+        "url": "https://github.com/vitorhubdev/Nivra/pull/48"
+      },
+      {
+        "number": 47,
+        "title": "fix(platform): wake background voice keybinds",
+        "state": "closed",
+        "merged_at": "2026-10-02T22:54:55Z",
+        "head": "c83d81627415c86114a2fe30cb86bbc7bbd75e9a",
+        "head_repo": "vitorhubdev/Nivra",
+        "url": "https://github.com/vitorhubdev/Nivra/pull/47"
+      },
+      {
+        "number": 46,
+        "title": "fix(protocol): normalize messy server folder layouts",
+        "state": "closed",
+        "merged_at": "2026-10-02T22:54:35Z",
+        "head": "08efbf823b037097fe5d9b157c8fbae1f5a6b243",
+        "head_repo": "vitorhubdev/Nivra",
+        "url": "https://github.com/vitorhubdev/Nivra/pull/46"
+      },
+      {
+        "number": 45,
+        "title": "fix(media): load embed author avatars behind encoded proxy queries",
+        "state": "closed",
+        "merged_at": "2026-10-02T22:44:14Z",
+        "head": "bd963c79dd387c9c2cdf744dd4a15becf7a132ce",
+        "head_repo": "vitorhubdev/Nivra",
+        "url": "https://github.com/vitorhubdev/Nivra/pull/45"
+      },
+      {
+        "number": 44,
+        "title": "fix(timeline): read live arrivals at the bottom and reset the unread count",
+        "state": "closed",
+        "merged_at": "2026-10-02T22:10:11Z",
+        "head": "691038eec23f58b78c25f69b5b0630bcda09cf41",
+        "head_repo": "vitorhubdev/Nivra",
+        "url": "https://github.com/vitorhubdev/Nivra/pull/44"
+      },
+      {
+        "number": 43,
+        "title": "fix(audio): remove voice start delay and fix waveform seeking",
+        "state": "closed",
+        "merged_at": "2026-10-02T18:09:37Z",
+        "head": "1c23289bf9a52eb3eb217e1eb241191833fe697c",
+        "head_repo": "vitorhubdev/Nivra",
+        "url": "https://github.com/vitorhubdev/Nivra/pull/43"
+      },
+      {
+        "number": 42,
+        "title": "fix(audio): remove 20 MiB playback size cap",
+        "state": "closed",
+        "merged_at": "2026-10-02T17:46:01Z",
+        "head": "142f266ba68e77894d9265136df365000932d44b",
+        "head_repo": "vitorhubdev/Nivra",
+        "url": "https://github.com/vitorhubdev/Nivra/pull/42"
+      },
+      {
+        "number": 41,
+        "title": "fix(gateway): complete large guild subscriptions",
+        "state": "closed",
+        "merged_at": "2026-10-02T17:00:41Z",
+        "head": "e2912fc8223b11e2d37bf477f9ee58fafd9e4f4e",
+        "head_repo": "vitorhubdev/Nivra",
+        "url": "https://github.com/vitorhubdev/Nivra/pull/41"
+      },
+      {
+        "number": 40,
+        "title": "fix(notifications): honor expired DM mute timers",
+        "state": "closed",
+        "merged_at": "2026-10-02T16:39:10Z",
+        "head": "a498f7c7a8a82ab3fad5a32c889d178285eac0b2",
+        "head_repo": "vitorhubdev/Nivra",
+        "url": "https://github.com/vitorhubdev/Nivra/pull/40"
+      },
+      {
+        "number": 39,
+        "title": "fix(api): clear mute config when unmuting a DM",
+        "state": "closed",
+        "merged_at": "2026-10-02T16:21:19Z",
+        "head": "593f2e1a5cf52fdd3a6b52104f600604a74b05d4",
+        "head_repo": "vitorhubdev/Nivra",
+        "url": "https://github.com/vitorhubdev/Nivra/pull/39"
+      }
+    ]
+  }
+]

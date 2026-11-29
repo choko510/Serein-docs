@@ -1,0 +1,295 @@
+{
+  "database": "3eebb903ba6c43f60c57dc0e15fa61eef06231d1",
+  "start": 162,
+  "end": 179,
+  "records": [
+    {
+      "path": "crates/aes-gcm/RUSTSEC-2023-0096.md",
+      "title": "See https://docs.rs/rustsec/latest/rustsec/advisory/enum.Category.html",
+      "patched": [
+        ">= 0.10.3"
+      ],
+      "unaffected": [
+        "< 0.10.0"
+      ],
+      "informational": null,
+      "withdrawn": null,
+      "cvss": "CVSS:3.1/AV:L/AC:H/PR:H/UI:N/S:U/C:L/I:H/A:N",
+      "aliases": [
+        "CVE-2023-42811",
+        "GHSA-423w-p2w9-r7vq"
+      ]
+    },
+    {
+      "path": "crates/borsh/RUSTSEC-2023-0033.md",
+      "title": "Parsing borsh messages with ZST which are not-copy/clone is unsound",
+      "patched": [
+        ">= 1.0.0-alpha.1",
+        "^0.10.4"
+      ],
+      "unaffected": null,
+      "informational": "unsound",
+      "withdrawn": null,
+      "cvss": null,
+      "aliases": [
+        "GHSA-fjx5-qpf4-xjf2"
+      ]
+    },
+    {
+      "path": "crates/enumflags2/RUSTSEC-2023-0035.md",
+      "title": "[affected.macros]",
+      "patched": [
+        ">= 0.7.7"
+      ],
+      "unaffected": [
+        "< 0.7.0"
+      ],
+      "informational": "unsound",
+      "withdrawn": null,
+      "cvss": null,
+      "aliases": [
+        "GHSA-qvc4-78gw-pv8p"
+      ]
+    },
+    {
+      "path": "crates/h2/RUSTSEC-2023-0034.md",
+      "title": "Resource exhaustion vulnerability in h2 may lead to Denial of Service (DoS)",
+      "patched": [
+        ">= 0.3.17"
+      ],
+      "unaffected": null,
+      "informational": null,
+      "withdrawn": null,
+      "cvss": null,
+      "aliases": [
+        "CVE-2023-26964",
+        "GHSA-f8vr-r385-rh5r"
+      ]
+    },
+    {
+      "path": "crates/inventory/RUSTSEC-2023-0057.md",
+      "title": "Fails to prohibit standard library access prior to initialization of Rust standard library runtime",
+      "patched": [
+        ">= 0.2.0"
+      ],
+      "unaffected": null,
+      "informational": "unsound",
+      "withdrawn": null,
+      "cvss": null,
+      "aliases": [
+        "GHSA-ghc8-5cgm-5rpf"
+      ]
+    },
+    {
+      "path": "crates/inventory/RUSTSEC-2023-0058.md",
+      "title": "Exposes reference to non-Sync data to an arbitrary thread",
+      "patched": [
+        ">= 0.2.0"
+      ],
+      "unaffected": null,
+      "informational": "unsound",
+      "withdrawn": null,
+      "cvss": null,
+      "aliases": [
+        "GHSA-36xm-35qq-795w"
+      ]
+    },
+    {
+      "path": "crates/memoffset/RUSTSEC-2023-0045.md",
+      "title": "memoffset allows reading uninitialized memory",
+      "patched": [
+        ">= 0.6.2"
+      ],
+      "unaffected": null,
+      "informational": "unsound",
+      "withdrawn": null,
+      "cvss": null,
+      "aliases": [
+        "GHSA-wfg4-322g-9vqv"
+      ]
+    },
+    {
+      "path": "crates/quinn-proto/RUSTSEC-2023-0063.md",
+      "title": "Denial of service in Quinn servers",
+      "patched": [
+        "^0.9.5",
+        ">= 0.10.5"
+      ],
+      "unaffected": null,
+      "informational": null,
+      "withdrawn": null,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "aliases": [
+        "CVE-2023-42805",
+        "GHSA-q8wc-j5m9-27w3"
+      ]
+    },
+    {
+      "path": "crates/rsa/RUSTSEC-2023-0071.md",
+      "title": "Marvin Attack: potential key recovery through timing sidechannels",
+      "patched": [
+        ">= 0.10.0"
+      ],
+      "unaffected": null,
+      "informational": null,
+      "withdrawn": null,
+      "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:N/A:N",
+      "aliases": [
+        "CVE-2023-49092",
+        "GHSA-c38w-74pg-36hr",
+        "GHSA-4grx-2x9w-596c"
+      ]
+    },
+    {
+      "path": "crates/rustls-webpki/RUSTSEC-2023-0053.md",
+      "title": "rustls-webpki: CPU denial of service in certificate path building",
+      "patched": [
+        ">= 0.100.2, < 0.101.0",
+        ">= 0.101.4"
+      ],
+      "unaffected": null,
+      "informational": null,
+      "withdrawn": null,
+      "cvss": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "aliases": [
+        "GHSA-fh2r-99q2-6mmg"
+      ]
+    },
+    {
+      "path": "crates/self_cell/RUSTSEC-2023-0070.md",
+      "title": "Insufficient covariance check makes self_cell unsound",
+      "patched": [
+        ">= 0.10.3, < 1.0.0",
+        ">= 1.0.2"
+      ],
+      "unaffected": null,
+      "informational": null,
+      "withdrawn": null,
+      "cvss": null,
+      "aliases": [
+        "GHSA-48m6-wm5p-rr6h"
+      ]
+    },
+    {
+      "path": "crates/spin/RUSTSEC-2023-0031.md",
+      "title": "Initialisation failure in `Once::try_call_once` can lead to undefined behaviour for other initialisers",
+      "patched": [
+        ">= 0.9.8"
+      ],
+      "unaffected": [
+        "< 0.9.3"
+      ],
+      "informational": "unsound",
+      "withdrawn": null,
+      "cvss": null,
+      "aliases": [
+        "GHSA-2qv5-7mw5-j3cg"
+      ]
+    },
+    {
+      "path": "crates/tokio/RUSTSEC-2023-0001.md",
+      "title": "reject_remote_clients Configuration corruption",
+      "patched": [
+        ">= 1.18.4, < 1.19.0",
+        ">= 1.20.3, < 1.21.0",
+        ">= 1.23.1"
+      ],
+      "unaffected": [
+        "< 1.7.0"
+      ],
+      "informational": null,
+      "withdrawn": null,
+      "cvss": null,
+      "aliases": [
+        "CVE-2023-22466",
+        "GHSA-7rrj-xr53-82p7"
+      ]
+    },
+    {
+      "path": "crates/tokio/RUSTSEC-2023-0005.md",
+      "title": "`tokio::io::ReadHalf<T>::unsplit` is Unsound",
+      "patched": [
+        ">= 1.18.5, < 1.19.0",
+        ">= 1.20.4, < 1.21.0",
+        ">= 1.24.2"
+      ],
+      "unaffected": [
+        "< 0.2.0"
+      ],
+      "informational": "unsound",
+      "withdrawn": null,
+      "cvss": null,
+      "aliases": [
+        "GHSA-4q83-7cq4-p6wg"
+      ]
+    },
+    {
+      "path": "crates/tracing/RUSTSEC-2023-0078.md",
+      "title": "Potential stack use-after-free in `Instrumented::into_inner`",
+      "patched": [
+        ">= 0.1.40"
+      ],
+      "unaffected": [
+        "<= 0.1.37"
+      ],
+      "informational": "unsound",
+      "withdrawn": null,
+      "cvss": null,
+      "aliases": [
+        "GHSA-8f24-6m29-wm2r"
+      ]
+    },
+    {
+      "path": "crates/transpose/RUSTSEC-2023-0080.md",
+      "title": "Buffer overflow due to integer overflow in `transpose`",
+      "patched": [
+        ">= 0.2.3"
+      ],
+      "unaffected": null,
+      "informational": null,
+      "withdrawn": null,
+      "cvss": null,
+      "aliases": [
+        "CVE-2023-53156",
+        "GHSA-5gmm-6m36-r7jh"
+      ]
+    },
+    {
+      "path": "crates/tungstenite/RUSTSEC-2023-0065.md",
+      "title": "Tungstenite allows remote attackers to cause a denial of service",
+      "patched": [
+        ">= 0.20.1"
+      ],
+      "unaffected": null,
+      "informational": null,
+      "withdrawn": null,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "aliases": [
+        "CVE-2023-43669",
+        "GHSA-9mcr-873m-xcxp"
+      ]
+    },
+    {
+      "path": "crates/zerocopy/RUSTSEC-2023-0074.md",
+      "title": "Some Ref methods are unsound with some type parameters",
+      "patched": [
+        ">= 0.2.9, < 0.3.0",
+        ">= 0.3.2, < 0.4.0",
+        ">= 0.4.1, < 0.5.0",
+        ">= 0.5.2, < 0.6.0",
+        ">= 0.6.6, < 0.7.0",
+        ">= 0.7.31"
+      ],
+      "unaffected": [
+        "< 0.2.2"
+      ],
+      "informational": null,
+      "withdrawn": null,
+      "cvss": null,
+      "aliases": [
+        "GHSA-3mv5-343c-w2qg",
+        "GHSA-rjhf-4mh8-9xjq"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+name: R07 additional evidence gates
+on:
+  push:
+    branches: [research/r07-upstream-architecture]
+    paths:
+      - 'research/reports/R07/extra-verification/gates.py'
+      - 'research/reports/R07/verification/verify.py'
+      - '.github/workflows/r07-extra.yml'
+permissions:
+  contents: read
+concurrency:
+  group: r07-extra-${{ github.ref_name }}
+  cancel-in-progress: false
+jobs:
+  evidence:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        gate: [sdk, audit, perf]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Linux prerequisites
+        run: sudo apt-get update && sudo apt-get install -y libgtk-4-dev libwebkitgtk-6.0-dev libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev libxkbcommon-dev libwayland-dev libx11-dev libxi-dev libxrandr-dev libxcursor-dev libvulkan-dev libasound2-dev libpulse-dev cmake libclang-dev python3 time
+      - name: Verify additional gate
+        run: python3 research/reports/R07/extra-verification/gates.py ${{ matrix.gate }}
+      - name: Results
+        if: always()
+        run: |
+          if test -f r07-evidence/results.json; then
+            cat r07-evidence/results.json
+            { echo '## R07 additional evidence'; echo '~~~json'; cat r07-evidence/results.json; echo '~~~'; } >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r07-extra-${{ matrix.gate }}
+          path: r07-evidence/

@@ -1,0 +1,830 @@
+[
+  {
+    "repository_full_name": "RshaCuDeVidro/larperCord",
+    "ref": "29eb58c71603a41c59fd5cbef20dc97bf3b6c334",
+    "path": "src/net/msg_cache.zig",
+    "n": 552,
+    "hits": [
+      [
+        29,
+        "pub const total_cap: u64 = 50 * 1024 * 1024;"
+      ],
+      [
+        30,
+        "pub const channel_msgs: usize = 200;"
+      ],
+      [
+        31,
+        "pub const channel_bytes: usize = 1024 * 1024;"
+      ],
+      [
+        60,
+        "pub fn init(qa: bool) void {"
+      ],
+      [
+        71,
+        "pub fn deinit() void {"
+      ],
+      [
+        75,
+        "fn root() []const u8 {"
+      ],
+      [
+        80,
+        "pub fn usable() bool {"
+      ],
+      [
+        86,
+        "pub const search_index_file = \"busca.lci\";"
+      ],
+      [
+        89,
+        "pub fn accountDir(buf: []u8) ?[]const u8 {"
+      ],
+      [
+        95,
+        "pub fn setAccount(id: Id) void {"
+      ],
+      [
+        107,
+        "pub fn detach() void {"
+      ],
+      [
+        114,
+        "fn channelPath(buf: []u8, ch: Id, suffix: []const u8) ?[:0]const u8 {"
+      ],
+      [
+        121,
+        "fn ensureDirs() bool {"
+      ],
+      [
+        131,
+        "pub fn accountFile(buf: []u8, name: []const u8) ?[:0]const u8 {"
+      ],
+      [
+        137,
+        "pub fn ensureAccountDir() bool {"
+      ],
+      [
+        141,
+        "fn fileSize(path: [*:0]const u8) u64 {"
+      ],
+      [
+        147,
+        "fn dupeAttachments(list: []const types.Attachment) ![]const types.Attachment {"
+      ],
+      [
+        184,
+        "pub fn readChannel(arena: std.mem.Allocator, ch: Id) ?format.Decoded {"
+      ],
+      [
+        189,
+        "fn readSized(arena: std.mem.Allocator, ch: Id, size_out: *usize) ?format.Decoded {"
+      ],
+      [
+        209,
+        "pub fn restore(store: *Store, cs: *ChannelState) void {"
+      ],
+      [
+        253,
+        "fn dirty(cs: *const ChannelState) bool {"
+      ],
+      [
+        262,
+        "pub fn save(store: *Store, cs: *ChannelState) void {"
+      ],
+      [
+        334,
+        "pub fn flushDirty(store: *Store) void {"
+      ],
+      [
+        342,
+        "pub fn leaving(store: *Store, opened: Id) void {"
+      ],
+      [
+        351,
+        "pub fn flushSome(store: *Store, max: usize) bool {"
+      ],
+      [
+        378,
+        "/// Store.on_evict: a conversa vai sair da memória; o disco fica com ela."
+      ],
+      [
+        379,
+        "pub fn onEvict(store: *Store, cs: *ChannelState) void {"
+      ],
+      [
+        388,
+        "fn walk(cb: anytype) void {"
+      ],
+      [
+        414,
+        "pub fn totalBytes() u64 {"
+      ],
+      [
+        418,
+        "            fn file(s: *@This(), _: [:0]const u8, size: u64, _: i64) void {"
+      ],
+      [
+        431,
+        "fn enforceCap() void {"
+      ],
+      [
+        434,
+        "        fn file(l: *@This(), p: [:0]const u8, size: u64, mtime: i64) void {"
+      ],
+      [
+        446,
+        "        fn lt(_: void, a: FileInfo, b: FileInfo) bool {"
+      ],
+      [
+        463,
+        "fn removeDir(path: [:0]const u8) u64 {"
+      ],
+      [
+        487,
+        "pub fn clearAll(store: *Store) void {"
+      ]
+    ]
+  },
+  {
+    "repository_full_name": "RshaCuDeVidro/larperCord",
+    "ref": "29eb58c71603a41c59fd5cbef20dc97bf3b6c334",
+    "path": "src/qa_cache.zig",
+    "n": 228,
+    "hits": [
+      [
+        18,
+        "const send_limits = @import(\"ui/composer_limits.zig\");"
+      ],
+      [
+        25,
+        "fn s(name: []const u8) Op {"
+      ],
+      [
+        28,
+        "fn expect(name: []const u8, f: *const fn (*App) bool) Op {"
+      ],
+      [
+        31,
+        "fn run(f: *const fn (*App) void) Op {"
+      ],
+      [
+        35,
+        "fn active(app: *App) ?*@import(\"core/store.zig\").ChannelState {"
+      ],
+      [
+        40,
+        "fn find(comptime fmt: []const u8, args: anytype) ?Rect {"
+      ],
+      [
+        50,
+        "fn saveTabSet(app: *App) void {"
+      ],
+      [
+        60,
+        "fn tabSetOn(app: *App) bool {"
+      ],
+      [
+        64,
+        "fn tabSetSaved(app: *App) bool {"
+      ],
+      [
+        72,
+        "fn saveNow(app: *App) void {"
+      ],
+      [
+        76,
+        "fn snapshotSaved(app: *App) bool {"
+      ],
+      [
+        84,
+        "pub const ops_a = [_]Op{"
+      ],
+      [
+        94,
+        "fn cachedOpen(app: *App) bool {"
+      ],
+      [
+        97,
+        "fn railShown(app: *App) bool {"
+      ],
+      [
+        102,
+        "fn channelListed(app: *App) bool {"
+      ],
+      [
+        108,
+        "fn lastId(app: *App) Id {"
+      ],
+      [
+        118,
+        "fn cachedMessages(app: *App) bool {"
+      ],
+      [
+        126,
+        "fn facesAndStatus(app: *App) bool {"
+      ],
+      [
+        132,
+        "fn connectingNote(app: *App) bool {"
+      ],
+      [
+        134,
+        "    return send_limits.blockFor(&app.store, &cs.info, gw.nowMs()).reason == .connecting;"
+      ],
+      [
+        136,
+        "fn composerShown(app: *App) bool {"
+      ],
+      [
+        142,
+        "fn trySend(app: *App) void {"
+      ],
+      [
+        149,
+        "fn notSent(app: *App) bool {"
+      ],
+      [
+        156,
+        "fn clearBox(app: *App) void {"
+      ],
+      [
+        168,
+        "fn recordPlaces(app: *App) void {"
+      ],
+      [
+        176,
+        "fn placesRecorded(_: *App) bool {"
+      ],
+      [
+        180,
+        "fn synced(app: *App) bool {"
+      ],
+      [
+        185,
+        "fn near(a: f32, b: f32) bool {"
+      ],
+      [
+        188,
+        "fn noJump(app: *App) bool {"
+      ],
+      [
+        196,
+        "fn sendsAgain(app: *App) bool {"
+      ],
+      [
+        198,
+        "    return send_limits.blockFor(&app.store, &cs.info, gw.nowMs()).reason != .connecting;"
+      ],
+      [
+        201,
+        "pub const ops_b = [_]Op{"
+      ]
+    ]
+  },
+  {
+    "repository_full_name": "Ak4ai/Litecord",
+    "ref": "332dd878a058d989b777aaa8d3285be3dbeebb40",
+    "path": "src/utils/attachment_cache.rs",
+    "n": 446,
+    "hits": [
+      [
+        23,
+        "fn pending_attachment_updates() -> &'static Mutex<HashSet<String>> {"
+      ],
+      [
+        30,
+        "fn downloads_in_flight() -> &'static Mutex<HashSet<String>> {"
+      ],
+      [
+        37,
+        "fn queue_attachment_update(att_id: &str, app_weak: slint::Weak<crate::AppWindow>) {"
+      ],
+      [
+        55,
+        "fn flush_attachment_updates(app_weak: slint::Weak<crate::AppWindow>) {"
+      ],
+      [
+        131,
+        "fn ui_image_get(att_id: &str) -> Option<slint::Image> {"
+      ],
+      [
+        143,
+        "fn ui_image_put(att_id: &str, image: slint::Image) {"
+      ],
+      [
+        170,
+        "pub fn get_attachment_cache() -> Arc<AttachmentCache> {"
+      ],
+      [
+        188,
+        "pub fn cleanup_temp_attachments() {"
+      ],
+      [
+        198,
+        "pub fn sanitize_filename(filename: &str) -> String {"
+      ],
+      [
+        211,
+        "    pub fn get_preview(&self, att_id: &str) -> Option<slint::Image> {"
+      ],
+      [
+        230,
+        "    pub fn get_full(&self, att_id: &str, filename: &str) -> Option<slint::Image> {"
+      ],
+      [
+        280,
+        "    pub fn get_full_for_ui(&self, att_id: &str, filename: &str) -> Option<slint::Image> {"
+      ],
+      [
+        290,
+        "    pub fn clear_memory(&self) {"
+      ],
+      [
+        299,
+        "    pub fn fetch_preview_async(&self, att_id: &str, url: &str, app_weak: slint::Weak<crate::AppWindow>) {"
+      ],
+      [
+        345,
+        "    pub fn download_full_async(&self, att_id: &str, filename: &str, url: &str, app_weak: slint::Weak<crate::AppWindow>) {"
+      ],
+      [
+        399,
+        "fn decode_bytes_to_rgba(bytes: &[u8]) -> Option<DecodedImage> {"
+      ],
+      [
+        424,
+        "fn decode_bytes_to_minecraft_pixel_art(bytes: &[u8]) -> Option<DecodedImage> {"
+      ]
+    ]
+  },
+  {
+    "repository_full_name": "RoxasYTB/project-phoenix",
+    "ref": "35586285faa37bdb0b76ef0442c7f3a0aac4bf45",
+    "path": "crates/phoenix-api/tests/gateway_mock.rs",
+    "n": 371,
+    "hits": [
+      [
+        24,
+        "    async fn accept(l: &TcpListener) -> Conn {"
+      ],
+      [
+        36,
+        "    async fn send(&mut self, v: Value) {"
+      ],
+      [
+        43,
+        "    async fn hello(&mut self, interval_ms: u64) {"
+      ],
+      [
+        47,
+        "    async fn recv_non_heartbeat(&mut self, ack: bool) -> Value {"
+      ],
+      [
+        60,
+        "    async fn recv_any(&mut self) -> Option<Value> {"
+      ],
+      [
+        70,
+        "    async fn recv_close(&mut self) -> Option<u16> {"
+      ],
+      [
+        81,
+        "async fn wait_for(rx: &mut UnboundedReceiver<GatewayEvent>, pred: impl Fn(&GatewayEvent) -> bool) -> GatewayEvent {"
+      ],
+      [
+        91,
+        "async fn hello_identify_ready_heartbeat_reconnect_resume() {"
+      ],
+      [
+        98,
+        "    cfg.max_backoff = Duration::from_millis(50);"
+      ],
+      [
+        138,
+        "    assert_ne!(code, Some(1000), \"reconnect must not invalidate the session\");"
+      ],
+      [
+        139,
+        "    let GatewayEvent::Reconnecting { resume, .. } = wait_for(&mut rx, |e| matches!(e, GatewayEvent::Reconnecting { .. })).await else { unreachable!() };"
+      ],
+      [
+        180,
+        "async fn fatal_close_stops() {"
+      ],
+      [
+        200,
+        "fn ready_payload(session: &str, resume_url: &str) -> Value {"
+      ],
+      [
+        208,
+        "fn fast_config(addr: &str) -> GatewayConfig {"
+      ],
+      [
+        212,
+        "    cfg.max_backoff = Duration::from_millis(20);"
+      ],
+      [
+        216,
+        "async fn bind() -> (TcpListener, String) {"
+      ],
+      [
+        222,
+        "async fn ready_conn(l: &TcpListener, session: &str, resume_url: &str) -> Conn {"
+      ],
+      [
+        231,
+        "async fn invalid_session_resumable_resumes_on_the_same_socket() {"
+      ],
+      [
+        243,
+        "async fn reset_without_close_drops_the_resume_url_and_resumes_on_the_main_gateway() {"
+      ],
+      [
+        267,
+        "async fn five_failed_attempts_reset_the_session_and_identify() {"
+      ],
+      [
+        287,
+        "async fn close_4007_starts_a_new_session() {"
+      ],
+      [
+        299,
+        "async fn non_auth_close_codes_reconnect() {"
+      ],
+      [
+        304,
+        "    c.ws.close(Some(tokio_tungstenite::tungstenite::protocol::CloseFrame { code: 4008u16.into(), reason: \"Rate limited.\".into() })).await.unwrap();"
+      ],
+      [
+        311,
+        "async fn becoming_active_sends_a_qos_heartbeat_at_once() {"
+      ],
+      [
+        332,
+        "async fn expedited_heartbeat_without_ack_reconnects() {"
+      ],
+      [
+        348,
+        "async fn hello_timeout_reconnects() {"
+      ],
+      [
+        361,
+        "async fn network_changes_send_an_expedited_heartbeat() {"
+      ]
+    ]
+  },
+  {
+    "repository_full_name": "LoreanXavier/gravecord",
+    "ref": "2a73c7e8513aac5cdb7a920ab8721ddeebfdfb07",
+    "path": "app/src/ui/image_cache.rs",
+    "n": 344,
+    "hits": [
+      [
+        1,
+        "//! The decoded pictures of the app: a byte budget and a least-recently-painted order over what gpui keeps for every"
+      ],
+      [
+        7,
+        "//! screen: over the budget the longest unpainted first, and anything unpainted for a while even under it. A picture"
+      ],
+      [
+        10,
+        "//! Nothing that is on screen is ever dropped: the pictures a window painted in its latest frames are protected until"
+      ],
+      [
+        18,
+        "/// Most decoded bytes kept for pictures that are not on screen. The idle budget of the whole process is 150 MB"
+      ],
+      [
+        20,
+        "/// seen pictures beside it keeps the last views warm without letting the total drift past the budget."
+      ],
+      [
+        21,
+        "pub(super) const BUDGET: usize = 32 * 1024 * 1024;"
+      ],
+      [
+        22,
+        "/// A picture not painted for this long is dropped even when the cache is under its budget, so a view that was closed"
+      ],
+      [
+        29,
+        "pub(super) fn render_bytes(image: &RenderImage) -> usize {"
+      ],
+      [
+        45,
+        "/// painted, and per window the ids its latest frames painted."
+      ],
+      [
+        50,
+        "    budget: usize,"
+      ],
+      [
+        52,
+        "    evicted: usize,"
+      ],
+      [
+        56,
+        "    pub(super) fn new(budget: usize, idle_after: Duration) -> Self {"
+      ],
+      [
+        61,
+        "            budget,"
+      ],
+      [
+        63,
+        "            evicted: 0,"
+      ],
+      [
+        69,
+        "    pub(super) fn painted("
+      ],
+      [
+        106,
+        "    /// unpainted until the rest fits the budget. A picture a window painted in its latest frames is never returned."
+      ],
+      [
+        107,
+        "    pub(super) fn evict(&mut self, now: Instant) -> Vec<V> {"
+      ],
+      [
+        119,
+        "            if !stale && self.used <= self.budget {"
+      ],
+      [
+        120,
+        "                // Sorted oldest first: everything after this one is newer and the budget holds."
+      ],
+      [
+        125,
+        "                self.evicted += 1;"
+      ],
+      [
+        132,
+        "    /// Whether a later sweep can still drop something: a picture that no window shows in its latest frames."
+      ],
+      [
+        134,
+        "    pub(super) fn has_unprotected(&self) -> bool {"
+      ],
+      [
+        140,
+        "    pub(super) fn len(&self) -> usize {"
+      ],
+      [
+        145,
+        "    pub(super) fn used(&self) -> usize {"
+      ],
+      [
+        150,
+        "    pub(super) fn evicted(&self) -> usize {"
+      ],
+      [
+        151,
+        "        self.evicted"
+      ],
+      [
+        156,
+        "    static CACHE: RefCell<Tracker<PaintedImage>> = RefCell::new(Tracker::new(BUDGET, IDLE_AFTER));"
+      ],
+      [
+        161,
+        "pub(super) fn sweep(cx: &mut App) -> bool {"
+      ],
+      [
+        175,
+        "        let dropped = cache.evict(now);"
+      ],
+      [
+        190,
+        "/// Starts the timer that keeps the cache within its budget, unless it runs. It stops by itself once every picture"
+      ],
+      [
+        193,
+        "pub(crate) fn start(cx: &mut App) {"
+      ],
+      [
+        212,
+        "pub(super) fn perf_size() -> (crate::perf::Size, usize) {"
+      ],
+      [
+        220,
+        "            cache.evicted(),"
+      ],
+      [
+        229,
+        "    fn tracker() -> (Tracker<u64>, Instant) {"
+      ],
+      [
+        233,
+        "    fn at(base: Instant, seconds: u64) -> Instant {"
+      ]
+    ]
+  },
+  {
+    "repository_full_name": "DGriffin91/egui_software_backend",
+    "ref": "c70e02d3d95c75a82733deb97e516b13a6c86dc6",
+    "path": "src/render.rs",
+    "n": 323,
+    "hits": [
+      [
+        16,
+        "pub fn draw_egui_mesh<const SUBPIX_BITS: i32>("
+      ],
+      [
+        43,
+        "fn draw_egui_mesh_impl<const SUBPIX_BITS: i32>("
+      ],
+      [
+        259,
+        "    pub const_tex_color: Vec4,"
+      ],
+      [
+        260,
+        "    pub const_tex_color_u8x4: [u8; 4],"
+      ],
+      [
+        261,
+        "    pub const_vert_color: Vec4,"
+      ],
+      [
+        262,
+        "    pub const_vert_color_u8x4: [u8; 4],"
+      ],
+      [
+        263,
+        "    pub const_tri_color_u8x4: [u8; 4],"
+      ],
+      [
+        267,
+        "    fn new("
+      ],
+      [
+        293,
+        "pub fn egui_orient2df(a: &Pos2, b: &Pos2, c: &Pos2) -> f32 {"
+      ],
+      [
+        297,
+        "fn tri_verts_match_corners("
+      ],
+      [
+        304,
+        "    fn close(a: f32, b: f32) -> bool {"
+      ]
+    ]
+  },
+  {
+    "repository_full_name": "DGriffin91/egui_software_backend",
+    "ref": "c70e02d3d95c75a82733deb97e516b13a6c86dc6",
+    "path": "src/test_render.rs",
+    "n": 43,
+    "hits": [
+      [
+        9,
+        "    fn handle_delta(&mut self, delta: &TexturesDelta) {"
+      ],
+      [
+        14,
+        "    fn render("
+      ]
+    ]
+  },
+  {
+    "repository_full_name": "ultragooner763/BetterYapFast",
+    "ref": "0cad05d8d12acd7f92c6206a2bb462cd0543f12b",
+    "path": "crates/yapfast-core/src/discord_text/render.rs",
+    "n": 851,
+    "hits": [
+      [
+        10,
+        "pub(super) fn notification("
+      ],
+      [
+        79,
+        "pub(super) fn found("
+      ],
+      [
+        149,
+        "pub(super) fn chat_notice(message: &Message) -> Option<crate::chat::Notice> {"
+      ],
+      [
+        167,
+        "pub(super) fn system_body(author: &str, system: &str) -> String {"
+      ],
+      [
+        177,
+        "pub(super) fn chat_poll(poll: &yapfast_discord::message::Poll, own: bool) -> Poll {"
+      ],
+      [
+        202,
+        "pub(super) async fn with_previews("
+      ],
+      [
+        257,
+        "pub(super) async fn preview(discord: &Discord, url: &str) -> Option<Arc<Picture>> {"
+      ],
+      [
+        259,
+        "        .download(url, MAX_PREVIEW_DOWNLOAD_BYTES)"
+      ],
+      [
+        278,
+        "pub(super) fn decode(url: &str, data: &[u8], (width, height): (u32, u32)) -> Option<Picture> {"
+      ],
+      [
+        288,
+        "pub(super) fn found_in(discord: &Discord, room: &str, messages: &[Message]) -> Vec<ChatMessage> {"
+      ],
+      [
+        301,
+        "pub(super) fn hits_in(discord: &Discord, guild: &str, messages: &[Message]) -> Vec<SearchHit> {"
+      ],
+      [
+        318,
+        "pub(super) fn custom_emoji(message: &Message) -> Vec<CustomEmoji> {"
+      ],
+      [
+        360,
+        "fn emoji_in(content: &str) -> Vec<CustomEmoji> {"
+      ],
+      [
+        382,
+        "pub(super) fn send_topic("
+      ],
+      [
+        422,
+        "fn topic("
+      ],
+      [
+        436,
+        "pub(super) fn forum_topic(discord: &Discord, guild: &str, forum: &str) -> Option<Arc<Topic>> {"
+      ],
+      [
+        444,
+        "pub(super) fn rendered("
+      ],
+      [
+        484,
+        "pub(super) fn mention_groups(discord: &Discord, room: &str) -> Vec<MentionGroup> {"
+      ],
+      [
+        540,
+        "pub(super) fn chat_badges(badges: Vec<yapfast_discord::profile::Badge>) -> Vec<ProfileBadge> {"
+      ],
+      [
+        557,
+        "pub(super) fn chat_profile("
+      ],
+      [
+        676,
+        "fn button_emoji(row: &yapfast_discord::components::Row) -> Vec<&str> {"
+      ],
+      [
+        694,
+        "pub(super) fn chat_card("
+      ],
+      [
+        748,
+        "pub(super) fn chat_embed("
+      ],
+      [
+        779,
+        "pub(super) fn chat_member(member: ListedMember) -> ChatMember {"
+      ],
+      [
+        804,
+        "pub(super) fn publish("
+      ],
+      [
+        823,
+        "pub(super) fn sent_id(item: &str) -> Option<&str> {"
+      ],
+      [
+        833,
+        "    #[test]"
+      ],
+      [
+        834,
+        "    fn an_animated_emoji_is_asked_for_as_a_gif() {"
+      ]
+    ]
+  },
+  {
+    "repository_full_name": "eaceaser/discord.zig",
+    "ref": "d32f18a4dd6ec86f07c511fde6e1191af8b27e4c",
+    "path": "src/root.zig",
+    "n": 11,
+    "hits": [
+      [
+        4,
+        "export fn add(a: i32, b: i32) i32 {"
+      ],
+      [
+        8,
+        "test \"basic add functionality\" {"
+      ]
+    ]
+  }
+]

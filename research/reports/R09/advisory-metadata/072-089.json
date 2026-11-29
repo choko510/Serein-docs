@@ -1,0 +1,289 @@
+{
+  "database": "3eebb903ba6c43f60c57dc0e15fa61eef06231d1",
+  "start": 72,
+  "end": 89,
+  "records": [
+    {
+      "path": "crates/ruma-identifiers-validation/RUSTSEC-2026-0589.md",
+      "title": "Validating Matrix key IDs may panic",
+      "patched": [
+        ">= 0.14.0"
+      ],
+      "unaffected": null,
+      "informational": null,
+      "withdrawn": null,
+      "cvss": null,
+      "aliases": []
+    },
+    {
+      "path": "crates/rustix/RUSTSEC-2026-0486.md",
+      "title": "xattr functions mark unwritten bytes as initialized when given a zero-length buffer",
+      "patched": [
+        ">= 1.1.6"
+      ],
+      "unaffected": [
+        "< 1.0.0"
+      ],
+      "informational": "unsound",
+      "withdrawn": null,
+      "cvss": null,
+      "aliases": [
+        "GHSA-jh2m-fhpj-3vr7"
+      ]
+    },
+    {
+      "path": "crates/rustls-webpki/RUSTSEC-2026-0049.md",
+      "title": "CRLs not considered authoritative by Distribution Point due to faulty matching logic",
+      "patched": [
+        ">= 0.103.10"
+      ],
+      "unaffected": [
+        "< 0.102.0-alpha.0"
+      ],
+      "informational": null,
+      "withdrawn": null,
+      "cvss": null,
+      "aliases": [
+        "CVE-2026-93602",
+        "GHSA-pwjx-qhcg-rvj4"
+      ]
+    },
+    {
+      "path": "crates/rustls-webpki/RUSTSEC-2026-0098.md",
+      "title": "Name constraints for URI names were incorrectly accepted",
+      "patched": [
+        ">= 0.103.12, < 0.104.0-alpha.1",
+        ">= 0.104.0-alpha.6"
+      ],
+      "unaffected": null,
+      "informational": null,
+      "withdrawn": null,
+      "cvss": null,
+      "aliases": [
+        "CVE-2026-93600",
+        "GHSA-965h-392x-2mh5"
+      ]
+    },
+    {
+      "path": "crates/rustls-webpki/RUSTSEC-2026-0099.md",
+      "title": "Name constraints were accepted for certificates asserting a wildcard name",
+      "patched": [
+        ">= 0.103.12, < 0.104.0-alpha.1",
+        ">= 0.104.0-alpha.6"
+      ],
+      "unaffected": null,
+      "informational": null,
+      "withdrawn": null,
+      "cvss": null,
+      "aliases": [
+        "CVE-2026-93601",
+        "GHSA-xgp8-3hg3-c2mh"
+      ]
+    },
+    {
+      "path": "crates/rustls-webpki/RUSTSEC-2026-0104.md",
+      "title": "Reachable panic in certificate revocation list parsing",
+      "patched": [
+        ">= 0.103.13, < 0.104.0-alpha.1",
+        ">= 0.104.0-alpha.7"
+      ],
+      "unaffected": null,
+      "informational": null,
+      "withdrawn": null,
+      "cvss": null,
+      "aliases": [
+        "CVE-2026-93599",
+        "GHSA-82j2-j2ch-gfr8"
+      ]
+    },
+    {
+      "path": "crates/rustls-webpki/RUSTSEC-2026-0382.md",
+      "title": "Certificate verification may accept distrusted intermediates",
+      "patched": [
+        ">= 0.103.16, < 0.104.0-alpha.1",
+        ">= 0.104.0-alpha.8"
+      ],
+      "unaffected": null,
+      "informational": null,
+      "withdrawn": null,
+      "cvss": null,
+      "aliases": [
+        "CVE-2026-111943"
+      ]
+    },
+    {
+      "path": "crates/rustls/RUSTSEC-2026-0285.md",
+      "title": "TLS 1.3 handshake messages incorrectly accepted across encryption level boundaries",
+      "patched": [
+        ">= 0.23.45"
+      ],
+      "unaffected": [
+        "< 0.23.13"
+      ],
+      "informational": null,
+      "withdrawn": null,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+      "aliases": [
+        "CVE-2026-123613",
+        "GHSA-2mjx-qc3c-rqvc"
+      ]
+    },
+    {
+      "path": "crates/rustls/RUSTSEC-2026-0346.md",
+      "title": "`Debug` impls for client session values expose TLS secrets",
+      "patched": [
+        ">= 0.23.46"
+      ],
+      "unaffected": [
+        "< 0.21.0"
+      ],
+      "informational": null,
+      "withdrawn": null,
+      "cvss": "CVSS:3.1/AV:L/AC:H/PR:H/UI:R/S:U/C:H/I:N/A:N",
+      "aliases": [
+        "CVE-2026-123609",
+        "GHSA-c8m5-c952-6cm4"
+      ]
+    },
+    {
+      "path": "crates/rustls/RUSTSEC-2026-0347.md",
+      "title": "Buffered application data sent to outer server after ECH rejection",
+      "patched": [
+        ">= 0.23.46"
+      ],
+      "unaffected": [
+        "< 0.23.44"
+      ],
+      "informational": null,
+      "withdrawn": null,
+      "cvss": "CVSS:3.1/AV:L/AC:L/PR:H/UI:N/S:U/C:L/I:N/A:N",
+      "aliases": [
+        "CVE-2026-123612",
+        "GHSA-vp88-798v-h67f"
+      ]
+    },
+    {
+      "path": "crates/rustls/RUSTSEC-2026-0348.md",
+      "title": "Brotli certificate decompression can allocate up to 1 GiB before authentication",
+      "patched": [
+        ">= 0.23.46"
+      ],
+      "unaffected": [
+        "< 0.23.9"
+      ],
+      "informational": null,
+      "withdrawn": null,
+      "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:L",
+      "aliases": [
+        "CVE-2026-123610",
+        "GHSA-h2v8-394m-p7vv"
+      ]
+    },
+    {
+      "path": "crates/rustls/RUSTSEC-2026-0349.md",
+      "title": "Unauthenticated ServerHello can downgrade later connections to classical key exchange",
+      "patched": [
+        ">= 0.23.46"
+      ],
+      "unaffected": null,
+      "informational": null,
+      "withdrawn": null,
+      "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:N/A:N",
+      "aliases": [
+        "CVE-2026-123611",
+        "GHSA-w44r-93j7-qv28"
+      ]
+    },
+    {
+      "path": "crates/ruzstd/RUSTSEC-2026-0344.md",
+      "title": "Decompression bomb in `ruzstd`: a tiny input can exhaust memory (OOM)",
+      "patched": [
+        ">= 0.9.1"
+      ],
+      "unaffected": null,
+      "informational": null,
+      "withdrawn": null,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "aliases": []
+    },
+    {
+      "path": "crates/tar/RUSTSEC-2026-0067.md",
+      "title": "`unpack_in` can chmod arbitrary directories by following symlinks",
+      "patched": [
+        ">= 0.4.45"
+      ],
+      "unaffected": null,
+      "informational": null,
+      "withdrawn": null,
+      "cvss": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:A/VC:N/VI:L/VA:N/SC:N/SI:N/SA:N",
+      "aliases": [
+        "CVE-2026-33056",
+        "GHSA-j4xf-2g29-59ph"
+      ]
+    },
+    {
+      "path": "crates/tar/RUSTSEC-2026-0068.md",
+      "title": "tar-rs incorrectly ignores PAX size headers if header size is nonzero",
+      "patched": [
+        ">= 0.4.45"
+      ],
+      "unaffected": null,
+      "informational": null,
+      "withdrawn": null,
+      "cvss": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:A/VC:L/VI:L/VA:N/SC:N/SI:N/SA:N",
+      "aliases": [
+        "CVE-2026-33055",
+        "GHSA-gchp-q4r4-x4ff"
+      ]
+    },
+    {
+      "path": "crates/time/RUSTSEC-2026-0009.md",
+      "title": "for all methods: only when `time::format_description::well_known::Rfc2822` is used as the format",
+      "patched": [
+        ">= 0.3.47"
+      ],
+      "unaffected": [
+        "< 0.3.6"
+      ],
+      "informational": null,
+      "withdrawn": null,
+      "cvss": "CVSS:4.0/AV:N/AC:H/AT:N/PR:L/UI:A/VC:N/VI:N/VA:H/SC:N/SI:N/SA:H",
+      "aliases": [
+        "CVE-2026-25727",
+        "GHSA-r6v5-fh4h-64xc"
+      ]
+    },
+    {
+      "path": "crates/tokio/RUSTSEC-2026-0384.md",
+      "title": "Race condition in `tokio::time::Interval` on Tokio v1.54.0",
+      "patched": [
+        ">= 1.54.1"
+      ],
+      "unaffected": [
+        "< 1.54.0"
+      ],
+      "informational": null,
+      "withdrawn": null,
+      "cvss": null,
+      "aliases": [
+        "CVE-2026-115567",
+        "GHSA-5wjr-9356-4wc8"
+      ]
+    },
+    {
+      "path": "crates/tokio/RUSTSEC-2026-0386.md",
+      "title": "`AsyncFd::new` and related constructors violate I/O safety",
+      "patched": [
+        ">= 1.51.6, < 1.52.0",
+        ">= 1.53.3"
+      ],
+      "unaffected": [
+        "< 0.3.2"
+      ],
+      "informational": "unsound",
+      "withdrawn": null,
+      "cvss": null,
+      "aliases": []
+    }
+  ]
+}

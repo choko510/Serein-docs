@@ -1,0 +1,290 @@
+{
+  "database": "3eebb903ba6c43f60c57dc0e15fa61eef06231d1",
+  "start": 216,
+  "end": 233,
+  "records": [
+    {
+      "path": "crates/bumpalo/RUSTSEC-2020-0006.md",
+      "title": "Flaw in `realloc` allows reading unknown memory",
+      "patched": [
+        ">= 3.2.1"
+      ],
+      "unaffected": [
+        "< 3.0.0"
+      ],
+      "informational": null,
+      "withdrawn": null,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+      "aliases": [
+        "CVE-2020-35861",
+        "GHSA-vqx7-pw4r-29rr"
+      ]
+    },
+    {
+      "path": "crates/chrono/RUSTSEC-2020-0159.md",
+      "title": "Potential segfault in `localtime_r` invocations",
+      "patched": [
+        ">=0.4.20"
+      ],
+      "unaffected": null,
+      "informational": null,
+      "withdrawn": null,
+      "cvss": null,
+      "aliases": []
+    },
+    {
+      "path": "crates/crossbeam-channel/RUSTSEC-2020-0052.md",
+      "title": "Undefined Behavior in bounded channel",
+      "patched": [
+        ">= 0.4.4"
+      ],
+      "unaffected": [
+        "< 0.4.3"
+      ],
+      "informational": null,
+      "withdrawn": null,
+      "cvss": null,
+      "aliases": [
+        "CVE-2020-15254",
+        "CVE-2020-35904",
+        "GHSA-m8h8-v6jh-c762",
+        "GHSA-v5m7-53cv-f3hx"
+      ]
+    },
+    {
+      "path": "crates/directories/RUSTSEC-2020-0054.md",
+      "title": "directories is unmaintained, use directories-next instead",
+      "patched": [],
+      "unaffected": null,
+      "informational": "unmaintained",
+      "withdrawn": "\"2021-04-19\"",
+      "cvss": null,
+      "aliases": []
+    },
+    {
+      "path": "crates/dirs/RUSTSEC-2020-0053.md",
+      "title": "dirs is unmaintained, use dirs-next instead",
+      "patched": [],
+      "unaffected": null,
+      "informational": "unmaintained",
+      "withdrawn": "\"2021-04-19\"",
+      "cvss": null,
+      "aliases": []
+    },
+    {
+      "path": "crates/futures-task/RUSTSEC-2020-0060.md",
+      "title": "futures_task::waker may cause a use-after-free if used on a type that isn't 'static",
+      "patched": [
+        ">= 0.3.6"
+      ],
+      "unaffected": [
+        "<= 0.2.1"
+      ],
+      "informational": null,
+      "withdrawn": null,
+      "cvss": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+      "aliases": [
+        "CVE-2020-35906",
+        "GHSA-r93v-9p5q-vhpf"
+      ]
+    },
+    {
+      "path": "crates/futures-task/RUSTSEC-2020-0061.md",
+      "title": "futures_task::noop_waker_ref can segfault due to dereferencing a NULL pointer",
+      "patched": [
+        ">= 0.3.5"
+      ],
+      "unaffected": null,
+      "informational": null,
+      "withdrawn": null,
+      "cvss": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H",
+      "aliases": [
+        "CVE-2020-35907",
+        "GHSA-p9m5-3hj7-cp5r"
+      ]
+    },
+    {
+      "path": "crates/futures-util/RUSTSEC-2020-0059.md",
+      "title": "MutexGuard::map can cause a data race in safe code",
+      "patched": [
+        ">= 0.3.7"
+      ],
+      "unaffected": [
+        "< 0.3.2"
+      ],
+      "informational": null,
+      "withdrawn": null,
+      "cvss": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:N/I:N/A:H",
+      "aliases": [
+        "CVE-2020-35905",
+        "GHSA-rh4w-94hh-9943"
+      ]
+    },
+    {
+      "path": "crates/futures-util/RUSTSEC-2020-0062.md",
+      "title": "Improper `Sync` implementation on `FuturesUnordered` in futures-utils can cause data corruption",
+      "patched": [
+        ">= 0.3.2"
+      ],
+      "unaffected": [
+        "< 0.3.0"
+      ],
+      "informational": null,
+      "withdrawn": null,
+      "cvss": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H",
+      "aliases": [
+        "CVE-2020-35908",
+        "GHSA-5r9g-j7jj-hw6c"
+      ]
+    },
+    {
+      "path": "crates/generator/RUSTSEC-2020-0151.md",
+      "title": "Generators can cause data races if non-Send types are used in their generator functions",
+      "patched": [
+        ">= 0.7.0"
+      ],
+      "unaffected": null,
+      "informational": null,
+      "withdrawn": null,
+      "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "aliases": [
+        "CVE-2020-36471",
+        "GHSA-w3g5-2848-2v8r"
+      ]
+    },
+    {
+      "path": "crates/generic-array/RUSTSEC-2020-0146.md",
+      "title": "arr! macro erases lifetimes",
+      "patched": [
+        ">= 0.8.4, < 0.9.0",
+        ">= 0.9.1, < 0.10.0",
+        ">= 0.10.1, < 0.11.0",
+        ">= 0.11.2, < 0.12.0",
+        ">= 0.12.4, < 0.13.0",
+        ">= 0.13.3"
+      ],
+      "unaffected": [
+        "< 0.8.0"
+      ],
+      "informational": null,
+      "withdrawn": null,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "aliases": [
+        "CVE-2020-36465",
+        "GHSA-3358-4f7f-p4j4"
+      ]
+    },
+    {
+      "path": "crates/heapless/RUSTSEC-2020-0145.md",
+      "title": "Use-after-free when cloning a partially consumed `Vec` iterator",
+      "patched": [
+        ">= 0.6.1"
+      ],
+      "unaffected": null,
+      "informational": "unsound",
+      "withdrawn": null,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "aliases": [
+        "CVE-2020-36464",
+        "GHSA-qgwf-r2jj-2ccv"
+      ]
+    },
+    {
+      "path": "crates/hyper/RUSTSEC-2020-0008.md",
+      "title": "Flaw in hyper allows request smuggling by sending a body in GET requests",
+      "patched": [
+        ">= 0.12.34"
+      ],
+      "unaffected": [
+        "< 0.11.0"
+      ],
+      "informational": null,
+      "withdrawn": null,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "aliases": [
+        "CVE-2020-35863",
+        "GHSA-h3qr-rq2j-74w4"
+      ]
+    },
+    {
+      "path": "crates/image/RUSTSEC-2020-0073.md",
+      "title": "Mutable reference with immutable provenance",
+      "patched": [
+        ">= 0.23.12"
+      ],
+      "unaffected": null,
+      "informational": "unsound",
+      "withdrawn": null,
+      "cvss": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H",
+      "aliases": [
+        "CVE-2020-35916",
+        "GHSA-9wgh-vjj7-7433"
+      ]
+    },
+    {
+      "path": "crates/libpulse-binding/RUSTSEC-2020-0055.md",
+      "title": "Please see RUSTSEC-2018-0020",
+      "patched": [],
+      "unaffected": [
+        "> 0"
+      ],
+      "informational": null,
+      "withdrawn": "\"2020-10-22\"",
+      "cvss": null,
+      "aliases": []
+    },
+    {
+      "path": "crates/lock_api/RUSTSEC-2020-0070.md",
+      "title": "Some lock_api lock guard objects can cause data races",
+      "patched": [
+        ">= 0.4.2"
+      ],
+      "unaffected": null,
+      "informational": "unsound",
+      "withdrawn": null,
+      "cvss": null,
+      "aliases": [
+        "CVE-2020-35910",
+        "CVE-2020-35911",
+        "CVE-2020-35912",
+        "CVE-2020-35913",
+        "CVE-2020-35914",
+        "GHSA-5wg8-7c9q-794v",
+        "GHSA-gmv4-vmx3-x9f3",
+        "GHSA-hj9h-wrgg-hgmx",
+        "GHSA-ppj3-7jw3-8vc4",
+        "GHSA-vh4p-6j7g-f4j9"
+      ]
+    },
+    {
+      "path": "crates/mio/RUSTSEC-2020-0081.md",
+      "title": "`mio` invalidly assumes the memory layout of std::net::SocketAddr",
+      "patched": [
+        ">= 0.7.6"
+      ],
+      "unaffected": [
+        "< 0.7.0"
+      ],
+      "informational": "unsound",
+      "withdrawn": null,
+      "cvss": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H",
+      "aliases": [
+        "CVE-2020-35922",
+        "GHSA-pf3p-x6qj-6j7q"
+      ]
+    },
+    {
+      "path": "crates/model/RUSTSEC-2020-0140.md",
+      "title": "`Shared` can cause a data race",
+      "patched": [],
+      "unaffected": null,
+      "informational": "unsound",
+      "withdrawn": null,
+      "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "aliases": [
+        "CVE-2020-36460",
+        "GHSA-mxv6-q98x-h958"
+      ]
+    }
+  ]
+}

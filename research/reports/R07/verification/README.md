@@ -1,0 +1,11 @@
+# R07 real-upstream verification harness
+
+This research-only runner creates disposable local clones and three representative probes. It does not write to Serein, create an implementation repository, use Discord accounts, publish packages, or merge PRs. The two intervals are B→A→H, pinned in verify.py. Git history uses a blob-filtered clone without depth restriction, counts first-parent and reachable nonmerge histories separately, and exports CSV. Scope is actual Git history and code-level contract/build probes, not product-level feature implementations. A is a SDK author-side fixture (not an installed Wasm package); B is a feature-gated diagnostic seam probe (not connected to runtime); C changes the library cache cap with default unchanged. All changes exist only in the runner checkout.
+
+GitHub workflow records results and raw command logs, including errors. PASS on individual gates is not a claim that all Phase 0 requirements pass. No automatic conflict resolution; unresolved conflicts stop the stack. Report human repair time only if repair is performed. No production user data or credentials. Native replay is a reducer benchmark, not an OS process-tree RSS/VRAM/audio measurement. Real UX/OS install/rollback, SDK host grants and full security/license release gates remain separate; actual R08 native benchmark cannot be inferred from these checks.
+
+Run from a clean directory with Python 3 and Git, network and upstream pinned Rust toolchain available: `python verify.py --mode history` or `python verify.py --mode test --native`. Results under r07-evidence. Use a fresh working directory per run. Workflow uses read-only permissions and pinned checkout/upload action revisions. No candidate is promoted. Results are pending until the Actions run actually executes and is inspected.
+
+R07-B: original failure investigation and corrected-run evidence: [r07b-contract-failure.md](r07b-contract-failure.md). The corrected probe retains exact fixture invariants, explicitly runs enabled replay/soak/wide, and rejects named semantic mutations. Historical failed runs remain evidence; no PASS claim until corrected run completes. The original and corrected candidate are distinct.
+
+Focused historical backtrace and Rust drift: `python focused.py` from a full docs checkout. See [status](status.md). No deployment or external writes.
