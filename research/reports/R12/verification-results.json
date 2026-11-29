@@ -1,0 +1,162 @@
+{
+  "input_sha": "f209330ec51216fea7e2471a213cbbacccf5c38d",
+  "execution": "connector JS V8, independent CSV/graph parser and synthetic mutations; no process exit code",
+  "graph": {
+    "node_count": 48,
+    "dependency_edges": 80,
+    "coupling_edges": 8,
+    "declared_total_edges": 88,
+    "errors": [
+      "unknown:F04->F21",
+      "unknown:F04.1->F21",
+      "unknown:F04.2->F21",
+      "unknown:F06->F21",
+      "unknown:F08->F21",
+      "unknown:F11->F21",
+      "unknown:F13->F21",
+      "unknown:F14->F21",
+      "unknown:F16.3->F21",
+      "unknown:F18->F21"
+    ],
+    "matrix_only": [],
+    "graph_only": []
+  },
+  "pr_graph": {
+    "count": 18,
+    "errors": []
+  },
+  "tests": [
+    {
+      "name": "valid",
+      "expected": [],
+      "actual": [],
+      "pass": true
+    },
+    {
+      "name": "unknown_target",
+      "expected": [
+        "unknown:"
+      ],
+      "actual": [
+        "unknown:A->F21"
+      ],
+      "pass": true
+    },
+    {
+      "name": "unknown_source",
+      "expected": [
+        "unknown:"
+      ],
+      "actual": [
+        "unknown:X->A"
+      ],
+      "pass": true
+    },
+    {
+      "name": "duplicate_edge",
+      "expected": [
+        "duplicate-edge"
+      ],
+      "actual": [
+        "duplicate-edge"
+      ],
+      "pass": true
+    },
+    {
+      "name": "self_loop",
+      "expected": [
+        "self-loop"
+      ],
+      "actual": [
+        "self-loop",
+        "cycle"
+      ],
+      "pass": true
+    },
+    {
+      "name": "cycle",
+      "expected": [
+        "cycle"
+      ],
+      "actual": [
+        "cycle"
+      ],
+      "pass": true
+    },
+    {
+      "name": "duplicate_node",
+      "expected": [
+        "duplicate-node"
+      ],
+      "actual": [
+        "duplicate-node"
+      ],
+      "pass": true
+    }
+  ],
+  "git": {
+    "command": "python /tmp/r12/git_test.py",
+    "git_version": "2.47.3",
+    "python_version": "3.13.5",
+    "exit_code": 0,
+    "fixture_only": true,
+    "observations": [
+      {
+        "name": "normal_replay",
+        "expected": true,
+        "actual": true
+      },
+      {
+        "name": "dependent_replay",
+        "expected": true,
+        "actual": true
+      },
+      {
+        "name": "withdraw_semantic_failure",
+        "expected": true,
+        "actual": true
+      },
+      {
+        "name": "same_tree_different_commit",
+        "expected": true,
+        "actual": true
+      },
+      {
+        "name": "final_ancestry",
+        "expected": true,
+        "actual": true
+      },
+      {
+        "name": "stale_main_cas_rejected",
+        "expected": true,
+        "actual": true
+      },
+      {
+        "name": "stale_candidate_detected",
+        "expected": true,
+        "actual": true
+      },
+      {
+        "name": "tree_difference_detected",
+        "expected": true,
+        "actual": true
+      },
+      {
+        "name": "non_ff_upstream_detected",
+        "expected": true,
+        "actual": true
+      }
+    ],
+    "run_id": null,
+    "job_id": null,
+    "artifact_id": null
+  },
+  "not_run": [
+    "original validate_r11.py",
+    "actual upstream replay",
+    "full source/history and raw artifact audit",
+    "product cargo build/test/audit/deny",
+    "all OS isolation and real GitHub protection",
+    "hardware/IME/GUI/runtime"
+  ]
+}
