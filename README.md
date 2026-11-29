@@ -1,6 +1,8 @@
 # Serein-derived client — Research & Design
 
-状態: Phase 0 / 調査・設計段階（実装未着手）。更新日: 2026-11-28
+状態: Phase 0 統合版 / AWAITING_HUMAN_APPROVAL（製品実装未着手）。R13は継続検証。更新日: 2026-11-29
+
+**現行の入口:** [統合設計・承認・実装計画](docs/00-current-plan.md) · [残作業台帳](docs/05-remaining-gates.md) · [固定SHA・研究索引](research/integration/README.md)。下記の初期文書は背景資料。
 
 Serein の進化に追従できる軽量な Rust ネイティブ Discord クライアントを構想する。NuSerein、Nivra、dsrp、YapFast の有用な機能・設計を比較し、必要なものを選択的に取り入れる。製品名・実装リポジトリ・最終ライセンスは未決定。
 
