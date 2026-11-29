@@ -1,0 +1,152 @@
+[
+  {
+    "repo": "DatSass/Serein",
+    "count": 0,
+    "items": []
+  },
+  {
+    "repo": "lucasapolinarioo/Serein",
+    "count": 0,
+    "items": []
+  },
+  {
+    "repo": "anakafeel/Serein",
+    "count": 0,
+    "items": []
+  },
+  {
+    "repo": "TaxMachine/Serein",
+    "count": 0,
+    "items": []
+  },
+  {
+    "repo": "Tu2525/Serein",
+    "count": 0,
+    "items": []
+  },
+  {
+    "repo": "makquella/Serein",
+    "count": 0,
+    "items": []
+  },
+  {
+    "repo": "Jazzmedo/Serein",
+    "count": 0,
+    "items": []
+  },
+  {
+    "repo": "CC-David-CC/Serein",
+    "count": 0,
+    "items": []
+  },
+  {
+    "repo": "Fusionzx/Serein",
+    "count": 0,
+    "items": []
+  },
+  {
+    "repo": "Botsailer/Serein",
+    "count": 0,
+    "items": []
+  },
+  {
+    "repo": "Stepqq/Serein",
+    "count": 1,
+    "items": [
+      {
+        "number": 1,
+        "title": "fix(voice): accept padded UDP discovery replies",
+        "state": "open",
+        "merged_at": null,
+        "head": "e90c1049e1ccece2daf591ca8df8fd95a77bb43e",
+        "head_repo": "Stepqq/Serein",
+        "url": "https://github.com/Stepqq/Serein/pull/1"
+      }
+    ]
+  },
+  {
+    "repo": "IMDSFULL/Serein",
+    "count": 0,
+    "items": []
+  },
+  {
+    "repo": "hyxsbcjg/Serein",
+    "count": 0,
+    "items": []
+  },
+  {
+    "repo": "SergeyKDEV/Serein",
+    "count": 0,
+    "items": []
+  },
+  {
+    "repo": "CinnamonNug/Serein",
+    "count": 0,
+    "items": []
+  },
+  {
+    "repo": "joaoliveira6704/Serein",
+    "count": 0,
+    "items": []
+  },
+  {
+    "repo": "Neur0nz/Serein",
+    "count": 6,
+    "items": [
+      {
+        "number": 6,
+        "title": "perf(video): prepare YUV pipelines on demand",
+        "state": "open",
+        "merged_at": null,
+        "head": "74e437e4298dfb9f832ab6120014776d5d8a751a",
+        "head_repo": "Neur0nz/Serein",
+        "url": "https://github.com/Neur0nz/Serein/pull/6"
+      },
+      {
+        "number": 5,
+        "title": "perf(hotkeys): wake X11 registration immediately",
+        "state": "open",
+        "merged_at": null,
+        "head": "ccf289d8f6bd0a8ae0cf2a3f862f5cbc85c9c160",
+        "head_repo": "Neur0nz/Serein",
+        "url": "https://github.com/Neur0nz/Serein/pull/5"
+      },
+      {
+        "number": 4,
+        "title": "perf(tray): wake resident X11 Show immediately",
+        "state": "open",
+        "merged_at": null,
+        "head": "7009145b2abbecfc70e15cbe5925ac55ae5fb504",
+        "head_repo": "Neur0nz/Serein",
+        "url": "https://github.com/Neur0nz/Serein/pull/4"
+      },
+      {
+        "number": 3,
+        "title": "perf(startup): load visible icon layers and stabilize first sign-in",
+        "state": "open",
+        "merged_at": null,
+        "head": "b7a679b5f2698d1f14e94da17caa1a0e0ab959b8",
+        "head_repo": "Neur0nz/Serein",
+        "url": "https://github.com/Neur0nz/Serein/pull/3"
+      },
+      {
+        "number": 2,
+        "title": "perf(emoji): prepare the bundled atlas on visible demand",
+        "state": "open",
+        "merged_at": null,
+        "head": "6e5c6c85aeed910ab42f8d31f1c6405e15bc15e5",
+        "head_repo": "Neur0nz/Serein",
+        "url": "https://github.com/Neur0nz/Serein/pull/2"
+      },
+      {
+        "number": 1,
+        "title": "feat(desktop): show a startup shell and reconcile optimistic writes",
+        "state": "open",
+        "merged_at": null,
+        "head": "5340c069fc42616ddd01836c1cf27a1028ebfdd8",
+        "head_repo": "Neur0nz/Serein",
+        "url": "https://github.com/Neur0nz/Serein/pull/1"
+      }
+    ]
+  }
+]

@@ -1,0 +1,1514 @@
+{
+  "method": "heuristic lexical indicators; not findings or whole-file semantic audit; first 12 matching line numbers and total counts; comments/test code included; no secret values captured",
+  "start": 252,
+  "end": 269,
+  "records": [
+    {
+      "repo": "dsrp",
+      "head": "f5a8dfec0dfbfd345ad94dac980251783d90ac61",
+      "path": "crates/discord-api/src/messaging_permissions.rs",
+      "blob_sha": "a67eb6d3e909e71a8ac05582ed85f38a6f8e8d9d",
+      "line_count": 54,
+      "character_count": 1675,
+      "indicators": {
+        "permissions": {
+          "count": 5,
+          "lines": [
+            3,
+            4,
+            7,
+            15,
+            17
+          ]
+        },
+        "retry": {
+          "count": 1,
+          "lines": [
+            17
+          ]
+        },
+        "resource_limits": {
+          "count": 3,
+          "lines": [
+            3,
+            23,
+            44
+          ]
+        },
+        "files": {
+          "count": 1,
+          "lines": [
+            7
+          ]
+        }
+      }
+    },
+    {
+      "repo": "dsrp",
+      "head": "f5a8dfec0dfbfd345ad94dac980251783d90ac61",
+      "path": "crates/discord-api/src/proxy.rs",
+      "blob_sha": "99b9872365fd006615fdb748eedb15fa5a1e06df",
+      "line_count": 193,
+      "character_count": 5374,
+      "indicators": {
+        "explicit_direct": {
+          "count": 3,
+          "lines": [
+            121,
+            127,
+            133
+          ]
+        },
+        "proxy_route": {
+          "count": 26,
+          "lines": [
+            2,
+            47,
+            50,
+            54,
+            56,
+            65,
+            90,
+            107,
+            127,
+            128,
+            129,
+            134
+          ]
+        },
+        "auth_secret": {
+          "count": 11,
+          "lines": [
+            18,
+            60,
+            78,
+            83,
+            87,
+            126,
+            130,
+            154,
+            159,
+            177,
+            179
+          ]
+        },
+        "redaction_zeroize": {
+          "count": 2,
+          "lines": [
+            17,
+            18
+          ]
+        },
+        "resource_limits": {
+          "count": 1,
+          "lines": [
+            143
+          ]
+        },
+        "panic": {
+          "count": 10,
+          "lines": [
+            149,
+            164,
+            166,
+            174,
+            175,
+            181,
+            183,
+            184,
+            187,
+            188
+          ]
+        },
+        "tests": {
+          "count": 2,
+          "lines": [
+            139,
+            142
+          ]
+        }
+      }
+    },
+    {
+      "repo": "dsrp",
+      "head": "f5a8dfec0dfbfd345ad94dac980251783d90ac61",
+      "path": "crates/discord-api/src/server_audit_log.rs",
+      "blob_sha": "2f9fc8fa045f494a3b992c3e96ac1239ddf09f2d",
+      "line_count": 68,
+      "character_count": 3250,
+      "indicators": {
+        "retry": {
+          "count": 1,
+          "lines": [
+            41
+          ]
+        },
+        "resource_limits": {
+          "count": 1,
+          "lines": [
+            24
+          ]
+        },
+        "worker": {
+          "count": 1,
+          "lines": [
+            46
+          ]
+        },
+        "timeouts": {
+          "count": 2,
+          "lines": [
+            42,
+            57
+          ]
+        },
+        "panic": {
+          "count": 14,
+          "lines": [
+            43,
+            44,
+            45,
+            52,
+            53,
+            54,
+            55,
+            57,
+            60,
+            61,
+            62,
+            63
+          ]
+        },
+        "files": {
+          "count": 1,
+          "lines": [
+            55
+          ]
+        },
+        "logs": {
+          "count": 1,
+          "lines": [
+            5
+          ]
+        },
+        "tests": {
+          "count": 2,
+          "lines": [
+            31,
+            40
+          ]
+        }
+      }
+    },
+    {
+      "repo": "dsrp",
+      "head": "f5a8dfec0dfbfd345ad94dac980251783d90ac61",
+      "path": "crates/discord-gateway/Cargo.toml",
+      "blob_sha": "f941e9c43b066db0964088eedbfb06fa71d229ec",
+      "line_count": 22,
+      "character_count": 447,
+      "indicators": {
+        "redaction_zeroize": {
+          "count": 1,
+          "lines": [
+            18
+          ]
+        }
+      }
+    },
+    {
+      "repo": "dsrp",
+      "head": "f5a8dfec0dfbfd345ad94dac980251783d90ac61",
+      "path": "crates/discord-gateway/src/activity.rs",
+      "blob_sha": "df3d33f4939a12ca24e752fa53a518d6cdddcd5f",
+      "line_count": 490,
+      "character_count": 17781,
+      "indicators": {
+        "epoch": {
+          "count": 2,
+          "lines": [
+            5,
+            45
+          ]
+        },
+        "resource_limits": {
+          "count": 1,
+          "lines": [
+            197
+          ]
+        },
+        "timeouts": {
+          "count": 7,
+          "lines": [
+            103,
+            110,
+            303,
+            353,
+            449,
+            457,
+            478
+          ]
+        },
+        "panic": {
+          "count": 83,
+          "lines": [
+            136,
+            173,
+            178,
+            179,
+            180,
+            192,
+            193,
+            195,
+            206,
+            207,
+            212,
+            213
+          ]
+        },
+        "logs": {
+          "count": 1,
+          "lines": [
+            246
+          ]
+        },
+        "tests": {
+          "count": 6,
+          "lines": [
+            251,
+            275,
+            306,
+            369,
+            389,
+            433
+          ]
+        }
+      }
+    },
+    {
+      "repo": "dsrp",
+      "head": "f5a8dfec0dfbfd345ad94dac980251783d90ac61",
+      "path": "crates/discord-gateway/src/channel_events.rs",
+      "blob_sha": "08c9811cab11b72e1d1bc37bd7362776eb389435",
+      "line_count": 309,
+      "character_count": 9475,
+      "indicators": {
+        "permissions": {
+          "count": 4,
+          "lines": [
+            150,
+            151,
+            154,
+            254
+          ]
+        },
+        "resource_limits": {
+          "count": 5,
+          "lines": [
+            12,
+            67,
+            85,
+            87,
+            130
+          ]
+        },
+        "panic": {
+          "count": 26,
+          "lines": [
+            216,
+            218,
+            219,
+            222,
+            224,
+            232,
+            234,
+            238,
+            240,
+            243,
+            245,
+            247
+          ]
+        },
+        "tests": {
+          "count": 3,
+          "lines": [
+            209,
+            214,
+            253
+          ]
+        }
+      }
+    },
+    {
+      "repo": "dsrp",
+      "head": "f5a8dfec0dfbfd345ad94dac980251783d90ac61",
+      "path": "crates/discord-gateway/src/lib.rs",
+      "blob_sha": "5bdaa7cdfcd4c2a044015ba10e1c7f6370115e3b",
+      "line_count": 3764,
+      "character_count": 169019,
+      "indicators": {
+        "auth_secret": {
+          "count": 21,
+          "lines": [
+            79,
+            1005,
+            1011,
+            1024,
+            1031,
+            1046,
+            1060,
+            1081,
+            1096,
+            1122,
+            1131,
+            1145
+          ]
+        },
+        "redaction_zeroize": {
+          "count": 6,
+          "lines": [
+            37,
+            39,
+            140,
+            1298,
+            1629,
+            3143
+          ]
+        },
+        "permissions": {
+          "count": 40,
+          "lines": [
+            599,
+            698,
+            803,
+            1620,
+            1675,
+            1714,
+            1715,
+            1851,
+            1852,
+            1875,
+            1889,
+            1892
+          ]
+        },
+        "epoch": {
+          "count": 36,
+          "lines": [
+            27,
+            92,
+            95,
+            129,
+            142,
+            289,
+            452,
+            453,
+            456,
+            803,
+            1289,
+            1290
+          ]
+        },
+        "retry": {
+          "count": 14,
+          "lines": [
+            210,
+            514,
+            596,
+            1197,
+            1204,
+            1237,
+            1263,
+            1426,
+            1559,
+            1773,
+            1997,
+            2185
+          ]
+        },
+        "resource_limits": {
+          "count": 54,
+          "lines": [
+            1,
+            17,
+            51,
+            52,
+            214,
+            276,
+            317,
+            318,
+            348,
+            418,
+            645,
+            652
+          ]
+        },
+        "unbounded": {
+          "count": 1,
+          "lines": [
+            701
+          ]
+        },
+        "worker": {
+          "count": 1,
+          "lines": [
+            261
+          ]
+        },
+        "retirement": {
+          "count": 4,
+          "lines": [
+            223,
+            276,
+            552,
+            1548
+          ]
+        },
+        "timeouts": {
+          "count": 82,
+          "lines": [
+            31,
+            247,
+            266,
+            415,
+            587,
+            897,
+            986,
+            988,
+            993,
+            1229,
+            1247,
+            1301
+          ]
+        },
+        "panic": {
+          "count": 328,
+          "lines": [
+            240,
+            246,
+            252,
+            265,
+            271,
+            274,
+            278,
+            422,
+            424,
+            441,
+            443,
+            444
+          ]
+        },
+        "files": {
+          "count": 2,
+          "lines": [
+            1620,
+            1851
+          ]
+        },
+        "integrity": {
+          "count": 2,
+          "lines": [
+            1871,
+            1926
+          ]
+        },
+        "logs": {
+          "count": 31,
+          "lines": [
+            159,
+            189,
+            209,
+            297,
+            302,
+            1178,
+            1180,
+            1182,
+            1184,
+            1371,
+            1407,
+            1548
+          ]
+        },
+        "tests": {
+          "count": 29,
+          "lines": [
+            6,
+            10,
+            1017,
+            1037,
+            1072,
+            1109,
+            1128,
+            1138,
+            1152,
+            1216,
+            2053,
+            2056
+          ]
+        }
+      }
+    },
+    {
+      "repo": "dsrp",
+      "head": "f5a8dfec0dfbfd345ad94dac980251783d90ac61",
+      "path": "crates/discord-gateway/src/login_tests.rs",
+      "blob_sha": "b9d5084146b749c36e54a8591a6307247b4430d7",
+      "line_count": 374,
+      "character_count": 10734,
+      "indicators": {
+        "auth_secret": {
+          "count": 2,
+          "lines": [
+            96,
+            285
+          ]
+        },
+        "permissions": {
+          "count": 3,
+          "lines": [
+            148,
+            151,
+            158
+          ]
+        },
+        "epoch": {
+          "count": 5,
+          "lines": [
+            66,
+            77,
+            82,
+            111,
+            112
+          ]
+        },
+        "resource_limits": {
+          "count": 6,
+          "lines": [
+            140,
+            255,
+            278,
+            280,
+            306,
+            313
+          ]
+        },
+        "retirement": {
+          "count": 1,
+          "lines": [
+            171
+          ]
+        },
+        "timeouts": {
+          "count": 5,
+          "lines": [
+            36,
+            140,
+            262,
+            313,
+            325
+          ]
+        },
+        "panic": {
+          "count": 31,
+          "lines": [
+            15,
+            19,
+            20,
+            22,
+            37,
+            38,
+            47,
+            48,
+            63,
+            64,
+            92,
+            96
+          ]
+        },
+        "files": {
+          "count": 1,
+          "lines": [
+            158
+          ]
+        },
+        "logs": {
+          "count": 1,
+          "lines": [
+            162
+          ]
+        },
+        "tests": {
+          "count": 8,
+          "lines": [
+            157,
+            170,
+            208,
+            216,
+            225,
+            245,
+            259,
+            317
+          ]
+        }
+      }
+    },
+    {
+      "repo": "dsrp",
+      "head": "f5a8dfec0dfbfd345ad94dac980251783d90ac61",
+      "path": "crates/discord-gateway/src/presence.rs",
+      "blob_sha": "2aa872a2bd339fd71de791399561c4a126d7ab25",
+      "line_count": 198,
+      "character_count": 6470,
+      "indicators": {
+        "permissions": {
+          "count": 1,
+          "lines": [
+            60
+          ]
+        },
+        "resource_limits": {
+          "count": 13,
+          "lines": [
+            2,
+            39,
+            62,
+            75,
+            107,
+            124,
+            134,
+            135,
+            144,
+            155,
+            161,
+            179
+          ]
+        },
+        "timeouts": {
+          "count": 4,
+          "lines": [
+            12,
+            44,
+            48,
+            133
+          ]
+        },
+        "panic": {
+          "count": 18,
+          "lines": [
+            128,
+            130,
+            134,
+            135,
+            137,
+            141,
+            144,
+            150,
+            155,
+            160,
+            161,
+            162
+          ]
+        },
+        "tests": {
+          "count": 4,
+          "lines": [
+            53,
+            118,
+            123,
+            167
+          ]
+        }
+      }
+    },
+    {
+      "repo": "dsrp",
+      "head": "f5a8dfec0dfbfd345ad94dac980251783d90ac61",
+      "path": "crates/discord-gateway/src/recovery_tests.rs",
+      "blob_sha": "1d057a34b27895b065c9ee3c1955039d80656197",
+      "line_count": 205,
+      "character_count": 5669,
+      "indicators": {
+        "auth_secret": {
+          "count": 1,
+          "lines": [
+            37
+          ]
+        },
+        "epoch": {
+          "count": 1,
+          "lines": [
+            89
+          ]
+        },
+        "resource_limits": {
+          "count": 2,
+          "lines": [
+            1,
+            63
+          ]
+        },
+        "retirement": {
+          "count": 6,
+          "lines": [
+            105,
+            135,
+            156,
+            175,
+            186,
+            201
+          ]
+        },
+        "timeouts": {
+          "count": 2,
+          "lines": [
+            31,
+            63
+          ]
+        },
+        "panic": {
+          "count": 13,
+          "lines": [
+            22,
+            23,
+            32,
+            33,
+            38,
+            63,
+            68,
+            69,
+            72,
+            87,
+            109,
+            110
+          ]
+        },
+        "tests": {
+          "count": 5,
+          "lines": [
+            125,
+            140,
+            161,
+            180,
+            191
+          ]
+        }
+      }
+    },
+    {
+      "repo": "dsrp",
+      "head": "f5a8dfec0dfbfd345ad94dac980251783d90ac61",
+      "path": "crates/discord-gateway/src/thread_events.rs",
+      "blob_sha": "f4b707f4f739b67258e0b2ebf0f6dc2d062d6325",
+      "line_count": 230,
+      "character_count": 6791,
+      "indicators": {
+        "permissions": {
+          "count": 1,
+          "lines": [
+            87
+          ]
+        },
+        "epoch": {
+          "count": 2,
+          "lines": [
+            149,
+            159
+          ]
+        },
+        "resource_limits": {
+          "count": 2,
+          "lines": [
+            145,
+            147
+          ]
+        },
+        "panic": {
+          "count": 24,
+          "lines": [
+            89,
+            94,
+            115,
+            116,
+            129,
+            130,
+            138,
+            140,
+            141,
+            142,
+            147,
+            152
+          ]
+        },
+        "tests": {
+          "count": 3,
+          "lines": [
+            83,
+            86,
+            170
+          ]
+        }
+      }
+    },
+    {
+      "repo": "dsrp",
+      "head": "f5a8dfec0dfbfd345ad94dac980251783d90ac61",
+      "path": "crates/discord-gateway/src/voice.rs",
+      "blob_sha": "da51ff4c123e36d25d98a29c6839d444aecaf7a2",
+      "line_count": 2546,
+      "character_count": 69938,
+      "indicators": {
+        "auth_secret": {
+          "count": 50,
+          "lines": [
+            6,
+            46,
+            50,
+            61,
+            656,
+            667,
+            668,
+            676,
+            775,
+            786,
+            787,
+            795
+          ]
+        },
+        "redaction_zeroize": {
+          "count": 9,
+          "lines": [
+            17,
+            45,
+            182,
+            667,
+            786,
+            828,
+            1001,
+            1041,
+            1881
+          ]
+        },
+        "permissions": {
+          "count": 4,
+          "lines": [
+            1107,
+            1454,
+            2352,
+            2384
+          ]
+        },
+        "epoch": {
+          "count": 5,
+          "lines": [
+            506,
+            1454,
+            1802,
+            1839,
+            2539
+          ]
+        },
+        "retry": {
+          "count": 3,
+          "lines": [
+            592,
+            1114,
+            1116
+          ]
+        },
+        "resource_limits": {
+          "count": 35,
+          "lines": [
+            128,
+            136,
+            146,
+            156,
+            170,
+            182,
+            189,
+            190,
+            206,
+            207,
+            223,
+            225
+          ]
+        },
+        "retirement": {
+          "count": 8,
+          "lines": [
+            1562,
+            1743,
+            1802,
+            1836,
+            1855,
+            1926,
+            2067,
+            2113
+          ]
+        },
+        "timeouts": {
+          "count": 23,
+          "lines": [
+            58,
+            62,
+            75,
+            89,
+            92,
+            115,
+            348,
+            373,
+            377,
+            411,
+            418,
+            422
+          ]
+        },
+        "panic": {
+          "count": 314,
+          "lines": [
+            638,
+            757,
+            809,
+            843,
+            889,
+            964,
+            1120,
+            1129,
+            1132,
+            1140,
+            1143,
+            1146
+          ]
+        },
+        "logs": {
+          "count": 3,
+          "lines": [
+            1094,
+            1100,
+            1101
+          ]
+        },
+        "tests": {
+          "count": 13,
+          "lines": [
+            1159,
+            1161,
+            1181,
+            1267,
+            1453,
+            1535,
+            1612,
+            1727,
+            1838,
+            1955,
+            2037,
+            2156
+          ]
+        }
+      }
+    },
+    {
+      "repo": "dsrp",
+      "head": "f5a8dfec0dfbfd345ad94dac980251783d90ac61",
+      "path": "crates/discord-protocol/src/permissions.rs",
+      "blob_sha": "6141be65e1ffcdb3b1871bfb392f52ea016068d1",
+      "line_count": 979,
+      "character_count": 30107,
+      "indicators": {
+        "redaction_zeroize": {
+          "count": 1,
+          "lines": [
+            471
+          ]
+        },
+        "permissions": {
+          "count": 44,
+          "lines": [
+            1,
+            6,
+            14,
+            29,
+            36,
+            63,
+            67,
+            71,
+            82,
+            123,
+            258,
+            341
+          ]
+        },
+        "resource_limits": {
+          "count": 35,
+          "lines": [
+            13,
+            14,
+            15,
+            25,
+            26,
+            29,
+            36,
+            44,
+            48,
+            128,
+            244,
+            246
+          ]
+        },
+        "timeouts": {
+          "count": 4,
+          "lines": [
+            216,
+            375,
+            727,
+            747
+          ]
+        },
+        "panic": {
+          "count": 70,
+          "lines": [
+            647,
+            660,
+            663,
+            664,
+            668,
+            670,
+            684,
+            685,
+            691,
+            697,
+            698,
+            700
+          ]
+        },
+        "logs": {
+          "count": 1,
+          "lines": [
+            473
+          ]
+        },
+        "tests": {
+          "count": 5,
+          "lines": [
+            636,
+            641,
+            681,
+            754,
+            905
+          ]
+        }
+      }
+    },
+    {
+      "repo": "dsrp",
+      "head": "f5a8dfec0dfbfd345ad94dac980251783d90ac61",
+      "path": "crates/discord-voice/examples/voice_diagnostics.rs",
+      "blob_sha": "20be5c674336d6f9299b074cf9b9d7e5e07e625f",
+      "line_count": 253,
+      "character_count": 8405,
+      "indicators": {
+        "epoch": {
+          "count": 2,
+          "lines": [
+            220,
+            236
+          ]
+        },
+        "resource_limits": {
+          "count": 1,
+          "lines": [
+            250
+          ]
+        },
+        "panic": {
+          "count": 21,
+          "lines": [
+            23,
+            28,
+            52,
+            88,
+            97,
+            114,
+            140,
+            147,
+            149,
+            151,
+            154,
+            156
+          ]
+        },
+        "files": {
+          "count": 1,
+          "lines": [
+            196
+          ]
+        },
+        "logs": {
+          "count": 3,
+          "lines": [
+            3,
+            249,
+            250
+          ]
+        }
+      }
+    },
+    {
+      "repo": "dsrp",
+      "head": "f5a8dfec0dfbfd345ad94dac980251783d90ac61",
+      "path": "crates/discord-voice/src/audio/permission_macos.rs",
+      "blob_sha": "5a037590ad7c1c3d32276ede2d85f08a7187fd2a",
+      "line_count": 89,
+      "character_count": 3009,
+      "indicators": {
+        "auth_secret": {
+          "count": 2,
+          "lines": [
+            1,
+            20
+          ]
+        },
+        "permissions": {
+          "count": 8,
+          "lines": [
+            15,
+            22,
+            25,
+            26,
+            48,
+            54,
+            58,
+            71
+          ]
+        },
+        "resource_limits": {
+          "count": 1,
+          "lines": [
+            18
+          ]
+        },
+        "retirement": {
+          "count": 1,
+          "lines": [
+            71
+          ]
+        },
+        "timeouts": {
+          "count": 5,
+          "lines": [
+            42,
+            50,
+            53,
+            56,
+            61
+          ]
+        },
+        "unsafe_ffi": {
+          "count": 1,
+          "lines": [
+            19
+          ]
+        },
+        "panic": {
+          "count": 3,
+          "lines": [
+            77,
+            84,
+            86
+          ]
+        },
+        "tests": {
+          "count": 2,
+          "lines": [
+            66,
+            70
+          ]
+        }
+      }
+    },
+    {
+      "repo": "dsrp",
+      "head": "f5a8dfec0dfbfd345ad94dac980251783d90ac61",
+      "path": "crates/discord-voice/src/crypto.rs",
+      "blob_sha": "414a3423d6b6dd7dedf0541bbb1099e6490197ec",
+      "line_count": 968,
+      "character_count": 31737,
+      "indicators": {
+        "redaction_zeroize": {
+          "count": 3,
+          "lines": [
+            12,
+            31,
+            32
+          ]
+        },
+        "permissions": {
+          "count": 1,
+          "lines": [
+            496
+          ]
+        },
+        "epoch": {
+          "count": 20,
+          "lines": [
+            43,
+            201,
+            203,
+            205,
+            294,
+            316,
+            344,
+            423,
+            426,
+            436,
+            441,
+            558
+          ]
+        },
+        "resource_limits": {
+          "count": 23,
+          "lines": [
+            15,
+            16,
+            17,
+            74,
+            81,
+            89,
+            103,
+            122,
+            125,
+            142,
+            252,
+            372
+          ]
+        },
+        "unbounded": {
+          "count": 3,
+          "lines": [
+            81,
+            103,
+            142
+          ]
+        },
+        "retirement": {
+          "count": 2,
+          "lines": [
+            29,
+            666
+          ]
+        },
+        "panic": {
+          "count": 90,
+          "lines": [
+            332,
+            464,
+            679,
+            680,
+            681,
+            682,
+            683,
+            684,
+            685,
+            686,
+            687,
+            688
+          ]
+        },
+        "archive": {
+          "count": 1,
+          "lines": [
+            512
+          ]
+        },
+        "logs": {
+          "count": 3,
+          "lines": [
+            22,
+            859,
+            860
+          ]
+        },
+        "tests": {
+          "count": 9,
+          "lines": [
+            116,
+            321,
+            672,
+            676,
+            702,
+            754,
+            821,
+            856,
+            933
+          ]
+        }
+      }
+    },
+    {
+      "repo": "dsrp",
+      "head": "f5a8dfec0dfbfd345ad94dac980251783d90ac61",
+      "path": "crates/discord-voice/src/diagnostics.rs",
+      "blob_sha": "84d0d17fcd67fdaab0c6ed9e0f3f3f0186502fcc",
+      "line_count": 529,
+      "character_count": 16384,
+      "indicators": {
+        "epoch": {
+          "count": 8,
+          "lines": [
+            59,
+            88,
+            114,
+            115,
+            484,
+            487,
+            501,
+            511
+          ]
+        },
+        "resource_limits": {
+          "count": 18,
+          "lines": [
+            229,
+            230,
+            231,
+            249,
+            250,
+            305,
+            306,
+            316,
+            335,
+            344,
+            351,
+            352
+          ]
+        },
+        "worker": {
+          "count": 1,
+          "lines": [
+            248
+          ]
+        },
+        "retirement": {
+          "count": 2,
+          "lines": [
+            166,
+            413
+          ]
+        },
+        "files": {
+          "count": 1,
+          "lines": [
+            527
+          ]
+        },
+        "logs": {
+          "count": 6,
+          "lines": [
+            242,
+            247,
+            298,
+            310,
+            328,
+            338
+          ]
+        }
+      }
+    },
+    {
+      "repo": "dsrp",
+      "head": "f5a8dfec0dfbfd345ad94dac980251783d90ac61",
+      "path": "crates/model/src/permissions.rs",
+      "blob_sha": "db1a58a33b282447fa4bb8c55a62ffb895ef1651",
+      "line_count": 610,
+      "character_count": 15470,
+      "indicators": {
+        "permissions": {
+          "count": 3,
+          "lines": [
+            2,
+            86,
+            457
+          ]
+        },
+        "resource_limits": {
+          "count": 18,
+          "lines": [
+            44,
+            45,
+            46,
+            75,
+            88,
+            111,
+            192,
+            199,
+            200,
+            213,
+            219,
+            220
+          ]
+        },
+        "retirement": {
+          "count": 1,
+          "lines": [
+            107
+          ]
+        },
+        "timeouts": {
+          "count": 13,
+          "lines": [
+            167,
+            168,
+            227,
+            299,
+            386,
+            392,
+            443,
+            451,
+            457,
+            463,
+            525,
+            532
+          ]
+        },
+        "panic": {
+          "count": 8,
+          "lines": [
+            431,
+            443,
+            453,
+            459,
+            478,
+            595,
+            601,
+            604
+          ]
+        },
+        "integrity": {
+          "count": 12,
+          "lines": [
+            86,
+            140,
+            143,
+            144,
+            154,
+            156,
+            157,
+            158,
+            159,
+            160,
+            161,
+            310
+          ]
+        },
+        "tests": {
+          "count": 4,
+          "lines": [
+            305,
+            309,
+            391,
+            475
+          ]
+        }
+      }
+    }
+  ]
+}

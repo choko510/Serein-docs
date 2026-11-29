@@ -1,0 +1,1793 @@
+{
+  "method": "heuristic lexical indicators; not findings or whole-file semantic audit; first 12 matching line numbers and total counts; comments/test code included; no secret values captured",
+  "start": 180,
+  "end": 197,
+  "records": [
+    {
+      "repo": "Nivra",
+      "head": "53f89bf4f7e2a64f3d57093ab505716ac163ae37",
+      "path": "apps/desktop/src/protect_profiles.rs",
+      "blob_sha": "812ce5e7fe31e9382378a5cdbc20423175553f91",
+      "line_count": 1258,
+      "character_count": 38485,
+      "indicators": {
+        "proxy_route": {
+          "count": 9,
+          "lines": [
+            3,
+            360,
+            462,
+            650,
+            681,
+            769,
+            778,
+            779,
+            797
+          ]
+        },
+        "auth_secret": {
+          "count": 8,
+          "lines": [
+            168,
+            190,
+            232,
+            243,
+            369,
+            871,
+            1247,
+            1251
+          ]
+        },
+        "redaction_zeroize": {
+          "count": 4,
+          "lines": [
+            11,
+            165,
+            173,
+            215
+          ]
+        },
+        "permissions": {
+          "count": 2,
+          "lines": [
+            111,
+            112
+          ]
+        },
+        "epoch": {
+          "count": 11,
+          "lines": [
+            18,
+            274,
+            275,
+            520,
+            545,
+            546,
+            556,
+            1050,
+            1106,
+            1138,
+            1189
+          ]
+        },
+        "retry": {
+          "count": 1,
+          "lines": [
+            599
+          ]
+        },
+        "resource_limits": {
+          "count": 27,
+          "lines": [
+            13,
+            19,
+            24,
+            27,
+            128,
+            135,
+            149,
+            202,
+            212,
+            263,
+            277,
+            313
+          ]
+        },
+        "unbounded": {
+          "count": 4,
+          "lines": [
+            150,
+            202,
+            314,
+            406
+          ]
+        },
+        "worker": {
+          "count": 22,
+          "lines": [
+            2,
+            18,
+            31,
+            518,
+            536,
+            537,
+            547,
+            548,
+            569,
+            579,
+            586,
+            595
+          ]
+        },
+        "retirement": {
+          "count": 47,
+          "lines": [
+            17,
+            18,
+            106,
+            107,
+            250,
+            251,
+            272,
+            275,
+            316,
+            365,
+            376,
+            387
+          ]
+        },
+        "timeouts": {
+          "count": 5,
+          "lines": [
+            777,
+            795,
+            1159,
+            1161,
+            1169
+          ]
+        },
+        "panic": {
+          "count": 64,
+          "lines": [
+            937,
+            951,
+            956,
+            961,
+            962,
+            988,
+            989,
+            990,
+            993,
+            994,
+            995,
+            996
+          ]
+        },
+        "files": {
+          "count": 25,
+          "lines": [
+            112,
+            147,
+            250,
+            253,
+            287,
+            288,
+            292,
+            307,
+            326,
+            362,
+            367,
+            377
+          ]
+        },
+        "integrity": {
+          "count": 6,
+          "lines": [
+            529,
+            530,
+            719,
+            974,
+            1017,
+            1061
+          ]
+        },
+        "tests": {
+          "count": 11,
+          "lines": [
+            929,
+            948,
+            971,
+            1013,
+            1058,
+            1087,
+            1119,
+            1151,
+            1179,
+            1231,
+            1241
+          ]
+        }
+      }
+    },
+    {
+      "repo": "Nivra",
+      "head": "53f89bf4f7e2a64f3d57093ab505716ac163ae37",
+      "path": "apps/desktop/src/protect_startup.rs",
+      "blob_sha": "c5dc96acf460ae447789b94507d53b64cc04364b",
+      "line_count": 151,
+      "character_count": 4309,
+      "indicators": {
+        "proxy_route": {
+          "count": 1,
+          "lines": [
+            2
+          ]
+        },
+        "retry": {
+          "count": 1,
+          "lines": [
+            103
+          ]
+        },
+        "resource_limits": {
+          "count": 3,
+          "lines": [
+            1,
+            6,
+            136
+          ]
+        },
+        "retirement": {
+          "count": 1,
+          "lines": [
+            6
+          ]
+        },
+        "timeouts": {
+          "count": 10,
+          "lines": [
+            12,
+            14,
+            26,
+            50,
+            64,
+            77,
+            79,
+            84,
+            136,
+            147
+          ]
+        },
+        "panic": {
+          "count": 17,
+          "lines": [
+            96,
+            98,
+            100,
+            101,
+            106,
+            107,
+            109,
+            121,
+            123,
+            125,
+            130,
+            132
+          ]
+        },
+        "tests": {
+          "count": 4,
+          "lines": [
+            88,
+            91,
+            115,
+            135
+          ]
+        }
+      }
+    },
+    {
+      "repo": "Nivra",
+      "head": "53f89bf4f7e2a64f3d57093ab505716ac163ae37",
+      "path": "apps/desktop/src/updater.rs",
+      "blob_sha": "f7ec94c64b2aaa4ed5f84337a89854bc85588015",
+      "line_count": 1175,
+      "character_count": 37054,
+      "indicators": {
+        "explicit_direct": {
+          "count": 1,
+          "lines": [
+            532
+          ]
+        },
+        "auth_secret": {
+          "count": 2,
+          "lines": [
+            1,
+            555
+          ]
+        },
+        "retry": {
+          "count": 4,
+          "lines": [
+            25,
+            26,
+            318,
+            325
+          ]
+        },
+        "resource_limits": {
+          "count": 20,
+          "lines": [
+            22,
+            23,
+            332,
+            333,
+            351,
+            424,
+            462,
+            514,
+            515,
+            583,
+            605,
+            674
+          ]
+        },
+        "unbounded": {
+          "count": 1,
+          "lines": [
+            97
+          ]
+        },
+        "worker": {
+          "count": 15,
+          "lines": [
+            141,
+            145,
+            151,
+            326,
+            335,
+            353,
+            438,
+            439,
+            441,
+            442,
+            446,
+            517
+          ]
+        },
+        "retirement": {
+          "count": 58,
+          "lines": [
+            67,
+            95,
+            139,
+            141,
+            151,
+            160,
+            222,
+            240,
+            245,
+            254,
+            256,
+            301
+          ]
+        },
+        "timeouts": {
+          "count": 3,
+          "lines": [
+            538,
+            539,
+            540
+          ]
+        },
+        "panic": {
+          "count": 29,
+          "lines": [
+            347,
+            372,
+            376,
+            1060,
+            1062,
+            1068,
+            1069,
+            1070,
+            1071,
+            1074,
+            1086,
+            1089
+          ]
+        },
+        "files": {
+          "count": 5,
+          "lines": [
+            98,
+            846,
+            895,
+            917,
+            1171
+          ]
+        },
+        "archive": {
+          "count": 2,
+          "lines": [
+            835,
+            862
+          ]
+        },
+        "process": {
+          "count": 1,
+          "lines": [
+            1164
+          ]
+        },
+        "integrity": {
+          "count": 46,
+          "lines": [
+            4,
+            52,
+            692,
+            718,
+            724,
+            725,
+            731,
+            761,
+            762,
+            766,
+            779,
+            780
+          ]
+        },
+        "tests": {
+          "count": 6,
+          "lines": [
+            1043,
+            1047,
+            1066,
+            1077,
+            1093,
+            1127
+          ]
+        }
+      }
+    },
+    {
+      "repo": "Nivra",
+      "head": "53f89bf4f7e2a64f3d57093ab505716ac163ae37",
+      "path": "apps/desktop/src/updater_delta.rs",
+      "blob_sha": "cb67b844f0b99301926200c970ab152e3ed274be",
+      "line_count": 451,
+      "character_count": 14369,
+      "indicators": {
+        "resource_limits": {
+          "count": 8,
+          "lines": [
+            1,
+            10,
+            11,
+            25,
+            79,
+            99,
+            140,
+            231
+          ]
+        },
+        "worker": {
+          "count": 2,
+          "lines": [
+            244,
+            316
+          ]
+        },
+        "retirement": {
+          "count": 29,
+          "lines": [
+            95,
+            132,
+            135,
+            155,
+            159,
+            227,
+            231,
+            240,
+            242,
+            252,
+            267,
+            268
+          ]
+        },
+        "timeouts": {
+          "count": 2,
+          "lines": [
+            256,
+            274
+          ]
+        },
+        "files": {
+          "count": 12,
+          "lines": [
+            166,
+            245,
+            258,
+            300,
+            322,
+            393,
+            394,
+            405,
+            429,
+            430,
+            438,
+            448
+          ]
+        },
+        "process": {
+          "count": 1,
+          "lines": [
+            356
+          ]
+        },
+        "integrity": {
+          "count": 19,
+          "lines": [
+            4,
+            33,
+            44,
+            64,
+            102,
+            103,
+            119,
+            139,
+            140,
+            225,
+            230,
+            233
+          ]
+        }
+      }
+    },
+    {
+      "repo": "Nivra",
+      "head": "53f89bf4f7e2a64f3d57093ab505716ac163ae37",
+      "path": "apps/desktop/src/updater_install.rs",
+      "blob_sha": "b37d453a1125278f52c68db24d6a56cb468e39ba",
+      "line_count": 1067,
+      "character_count": 33355,
+      "indicators": {
+        "permissions": {
+          "count": 7,
+          "lines": [
+            286,
+            517,
+            518,
+            642,
+            643,
+            645,
+            651
+          ]
+        },
+        "resource_limits": {
+          "count": 11,
+          "lines": [
+            16,
+            17,
+            125,
+            231,
+            416,
+            464,
+            542,
+            576,
+            578,
+            627,
+            1025
+          ]
+        },
+        "unbounded": {
+          "count": 3,
+          "lines": [
+            63,
+            257,
+            1026
+          ]
+        },
+        "worker": {
+          "count": 3,
+          "lines": [
+            771,
+            795,
+            837
+          ]
+        },
+        "retirement": {
+          "count": 35,
+          "lines": [
+            151,
+            218,
+            257,
+            267,
+            273,
+            274,
+            275,
+            276,
+            290,
+            300,
+            507,
+            510
+          ]
+        },
+        "unsafe_ffi": {
+          "count": 1,
+          "lines": [
+            380
+          ]
+        },
+        "panic": {
+          "count": 3,
+          "lines": [
+            1054,
+            1062,
+            1064
+          ]
+        },
+        "files": {
+          "count": 14,
+          "lines": [
+            120,
+            219,
+            222,
+            340,
+            518,
+            521,
+            525,
+            563,
+            609,
+            632,
+            643,
+            666
+          ]
+        },
+        "archive": {
+          "count": 5,
+          "lines": [
+            386,
+            477,
+            504,
+            534,
+            1009
+          ]
+        },
+        "process": {
+          "count": 12,
+          "lines": [
+            3,
+            262,
+            290,
+            310,
+            678,
+            689,
+            714,
+            761,
+            765,
+            783,
+            789,
+            813
+          ]
+        },
+        "integrity": {
+          "count": 5,
+          "lines": [
+            5,
+            477,
+            547,
+            684,
+            686
+          ]
+        },
+        "tests": {
+          "count": 2,
+          "lines": [
+            1041,
+            1046
+          ]
+        }
+      }
+    },
+    {
+      "repo": "Nivra",
+      "head": "53f89bf4f7e2a64f3d57093ab505716ac163ae37",
+      "path": "crates/client-core/src/auth.rs",
+      "blob_sha": "c40f9ab9261c542778d648c45dcd1b71f1396925",
+      "line_count": 143,
+      "character_count": 4717,
+      "indicators": {
+        "auth_secret": {
+          "count": 5,
+          "lines": [
+            74,
+            128,
+            129,
+            131,
+            132
+          ]
+        },
+        "redaction_zeroize": {
+          "count": 6,
+          "lines": [
+            2,
+            70,
+            73,
+            88,
+            96,
+            106
+          ]
+        },
+        "permissions": {
+          "count": 2,
+          "lines": [
+            19,
+            52
+          ]
+        },
+        "retry": {
+          "count": 8,
+          "lines": [
+            21,
+            22,
+            23,
+            25,
+            26,
+            53,
+            55,
+            120
+          ]
+        },
+        "resource_limits": {
+          "count": 11,
+          "lines": [
+            32,
+            33,
+            36,
+            57,
+            58,
+            109,
+            110,
+            111,
+            112,
+            122,
+            123
+          ]
+        },
+        "panic": {
+          "count": 9,
+          "lines": [
+            111,
+            112,
+            113,
+            114,
+            115,
+            128,
+            129,
+            131,
+            139
+          ]
+        },
+        "tests": {
+          "count": 2,
+          "lines": [
+            102,
+            105
+          ]
+        }
+      }
+    },
+    {
+      "repo": "Nivra",
+      "head": "53f89bf4f7e2a64f3d57093ab505716ac163ae37",
+      "path": "crates/client-core/src/permissions.rs",
+      "blob_sha": "cdf2dd0ddc7b63224c2eb9b9e44ad8d47f689491",
+      "line_count": 1058,
+      "character_count": 30252,
+      "indicators": {
+        "permissions": {
+          "count": 54,
+          "lines": [
+            3,
+            9,
+            11,
+            16,
+            28,
+            95,
+            278,
+            337,
+            342,
+            368,
+            383,
+            419
+          ]
+        },
+        "epoch": {
+          "count": 1,
+          "lines": [
+            646
+          ]
+        },
+        "resource_limits": {
+          "count": 22,
+          "lines": [
+            1,
+            9,
+            13,
+            74,
+            78,
+            86,
+            90,
+            145,
+            146,
+            152,
+            158,
+            336
+          ]
+        },
+        "retirement": {
+          "count": 1,
+          "lines": [
+            990
+          ]
+        },
+        "timeouts": {
+          "count": 16,
+          "lines": [
+            52,
+            118,
+            340,
+            344,
+            350,
+            352,
+            389,
+            399,
+            402,
+            407,
+            408,
+            409
+          ]
+        },
+        "panic": {
+          "count": 7,
+          "lines": [
+            1047,
+            1050,
+            1051,
+            1052,
+            1053,
+            1054,
+            1055
+          ]
+        },
+        "files": {
+          "count": 2,
+          "lines": [
+            419,
+            985
+          ]
+        },
+        "tests": {
+          "count": 2,
+          "lines": [
+            1021,
+            1024
+          ]
+        }
+      }
+    },
+    {
+      "repo": "Nivra",
+      "head": "53f89bf4f7e2a64f3d57093ab505716ac163ae37",
+      "path": "crates/client-core/src/permissions_tests.rs",
+      "blob_sha": "f7a1127e9f8cc3d637e4bd0a9ac1ac202044b771",
+      "line_count": 1707,
+      "character_count": 43713,
+      "indicators": {
+        "permissions": {
+          "count": 110,
+          "lines": [
+            1,
+            4,
+            23,
+            36,
+            37,
+            38,
+            39,
+            61,
+            84,
+            115,
+            117,
+            137
+          ]
+        },
+        "epoch": {
+          "count": 6,
+          "lines": [
+            218,
+            221,
+            370,
+            950,
+            1000,
+            1482
+          ]
+        },
+        "retry": {
+          "count": 2,
+          "lines": [
+            1559,
+            1566
+          ]
+        },
+        "resource_limits": {
+          "count": 4,
+          "lines": [
+            86,
+            229,
+            239,
+            798
+          ]
+        },
+        "unbounded": {
+          "count": 1,
+          "lines": [
+            239
+          ]
+        },
+        "retirement": {
+          "count": 2,
+          "lines": [
+            1028,
+            1573
+          ]
+        },
+        "timeouts": {
+          "count": 10,
+          "lines": [
+            336,
+            533,
+            546,
+            642,
+            685,
+            783,
+            831,
+            860,
+            870,
+            1694
+          ]
+        },
+        "panic": {
+          "count": 189,
+          "lines": [
+            38,
+            86,
+            90,
+            95,
+            98,
+            109,
+            123,
+            136,
+            150,
+            169,
+            172,
+            178
+          ]
+        },
+        "files": {
+          "count": 1,
+          "lines": [
+            1225
+          ]
+        },
+        "tests": {
+          "count": 21,
+          "lines": [
+            83,
+            153,
+            228,
+            434,
+            581,
+            649,
+            761,
+            830,
+            888,
+            916,
+            949,
+            1018
+          ]
+        }
+      }
+    },
+    {
+      "repo": "Nivra",
+      "head": "53f89bf4f7e2a64f3d57093ab505716ac163ae37",
+      "path": "crates/client-core/src/server_audit_log.rs",
+      "blob_sha": "9e05ddb221d665a978c52e6b24463cf31fbd1a02",
+      "line_count": 293,
+      "character_count": 8003,
+      "indicators": {
+        "permissions": {
+          "count": 9,
+          "lines": [
+            5,
+            11,
+            74,
+            101,
+            144,
+            161,
+            228,
+            232,
+            236
+          ]
+        },
+        "epoch": {
+          "count": 4,
+          "lines": [
+            152,
+            161,
+            200,
+            231
+          ]
+        },
+        "resource_limits": {
+          "count": 6,
+          "lines": [
+            6,
+            33,
+            34,
+            61,
+            271,
+            286
+          ]
+        },
+        "timeouts": {
+          "count": 1,
+          "lines": [
+            108
+          ]
+        },
+        "panic": {
+          "count": 24,
+          "lines": [
+            144,
+            146,
+            163,
+            164,
+            168,
+            175,
+            189,
+            207,
+            211,
+            219,
+            221,
+            223
+          ]
+        },
+        "logs": {
+          "count": 3,
+          "lines": [
+            6,
+            76,
+            273
+          ]
+        },
+        "tests": {
+          "count": 3,
+          "lines": [
+            69,
+            160,
+            246
+          ]
+        }
+      }
+    },
+    {
+      "repo": "Nivra",
+      "head": "53f89bf4f7e2a64f3d57093ab505716ac163ae37",
+      "path": "crates/discord-api/src/messaging_permissions.rs",
+      "blob_sha": "a67eb6d3e909e71a8ac05582ed85f38a6f8e8d9d",
+      "line_count": 54,
+      "character_count": 1675,
+      "indicators": {
+        "permissions": {
+          "count": 5,
+          "lines": [
+            3,
+            4,
+            7,
+            15,
+            17
+          ]
+        },
+        "retry": {
+          "count": 1,
+          "lines": [
+            17
+          ]
+        },
+        "resource_limits": {
+          "count": 3,
+          "lines": [
+            3,
+            23,
+            44
+          ]
+        },
+        "files": {
+          "count": 1,
+          "lines": [
+            7
+          ]
+        }
+      }
+    },
+    {
+      "repo": "Nivra",
+      "head": "53f89bf4f7e2a64f3d57093ab505716ac163ae37",
+      "path": "crates/discord-api/src/server_audit_log.rs",
+      "blob_sha": "68ecc4c1a4f84c639623d29e835024a0ac6fa56a",
+      "line_count": 69,
+      "character_count": 3282,
+      "indicators": {
+        "retry": {
+          "count": 1,
+          "lines": [
+            41
+          ]
+        },
+        "resource_limits": {
+          "count": 1,
+          "lines": [
+            24
+          ]
+        },
+        "worker": {
+          "count": 1,
+          "lines": [
+            47
+          ]
+        },
+        "timeouts": {
+          "count": 2,
+          "lines": [
+            43,
+            58
+          ]
+        },
+        "panic": {
+          "count": 14,
+          "lines": [
+            44,
+            45,
+            46,
+            53,
+            54,
+            55,
+            56,
+            58,
+            61,
+            62,
+            63,
+            64
+          ]
+        },
+        "files": {
+          "count": 1,
+          "lines": [
+            56
+          ]
+        },
+        "logs": {
+          "count": 1,
+          "lines": [
+            5
+          ]
+        },
+        "tests": {
+          "count": 2,
+          "lines": [
+            31,
+            40
+          ]
+        }
+      }
+    },
+    {
+      "repo": "Nivra",
+      "head": "53f89bf4f7e2a64f3d57093ab505716ac163ae37",
+      "path": "crates/discord-gateway/Cargo.toml",
+      "blob_sha": "bdeae643c2291edf801eb736f2b28bbcd594d0b8",
+      "line_count": 28,
+      "character_count": 566,
+      "indicators": {
+        "redaction_zeroize": {
+          "count": 1,
+          "lines": [
+            20
+          ]
+        }
+      }
+    },
+    {
+      "repo": "Nivra",
+      "head": "53f89bf4f7e2a64f3d57093ab505716ac163ae37",
+      "path": "crates/discord-gateway/src/activity.rs",
+      "blob_sha": "0e3e80e926ac7497e6d0791ac7a63240483b6cbc",
+      "line_count": 405,
+      "character_count": 14481,
+      "indicators": {
+        "epoch": {
+          "count": 2,
+          "lines": [
+            5,
+            45
+          ]
+        },
+        "resource_limits": {
+          "count": 1,
+          "lines": [
+            187
+          ]
+        },
+        "timeouts": {
+          "count": 6,
+          "lines": [
+            103,
+            110,
+            312,
+            364,
+            372,
+            393
+          ]
+        },
+        "panic": {
+          "count": 68,
+          "lines": [
+            163,
+            168,
+            169,
+            170,
+            182,
+            183,
+            185,
+            196,
+            197,
+            202,
+            203,
+            206
+          ]
+        },
+        "logs": {
+          "count": 1,
+          "lines": [
+            236
+          ]
+        },
+        "tests": {
+          "count": 4,
+          "lines": [
+            241,
+            265,
+            328,
+            348
+          ]
+        }
+      }
+    },
+    {
+      "repo": "Nivra",
+      "head": "53f89bf4f7e2a64f3d57093ab505716ac163ae37",
+      "path": "crates/discord-gateway/src/channel_events.rs",
+      "blob_sha": "434abf03874a837d3901b07208570924fff9fd52",
+      "line_count": 309,
+      "character_count": 9481,
+      "indicators": {
+        "permissions": {
+          "count": 4,
+          "lines": [
+            150,
+            151,
+            154,
+            254
+          ]
+        },
+        "resource_limits": {
+          "count": 5,
+          "lines": [
+            12,
+            67,
+            85,
+            87,
+            130
+          ]
+        },
+        "panic": {
+          "count": 26,
+          "lines": [
+            216,
+            218,
+            219,
+            222,
+            224,
+            232,
+            234,
+            238,
+            240,
+            243,
+            245,
+            247
+          ]
+        },
+        "tests": {
+          "count": 3,
+          "lines": [
+            209,
+            214,
+            253
+          ]
+        }
+      }
+    },
+    {
+      "repo": "Nivra",
+      "head": "53f89bf4f7e2a64f3d57093ab505716ac163ae37",
+      "path": "crates/discord-gateway/src/compression.rs",
+      "blob_sha": "54b778e17f763b9f75ac354a1f3001e03d4b530f",
+      "line_count": 177,
+      "character_count": 5248,
+      "indicators": {
+        "resource_limits": {
+          "count": 17,
+          "lines": [
+            1,
+            27,
+            28,
+            51,
+            52,
+            68,
+            82,
+            107,
+            116,
+            120,
+            121,
+            153
+          ]
+        },
+        "unbounded": {
+          "count": 1,
+          "lines": [
+            160
+          ]
+        },
+        "panic": {
+          "count": 16,
+          "lines": [
+            96,
+            97,
+            100,
+            103,
+            107,
+            112,
+            115,
+            116,
+            119,
+            134,
+            135,
+            138
+          ]
+        },
+        "files": {
+          "count": 2,
+          "lines": [
+            96,
+            134
+          ]
+        },
+        "tests": {
+          "count": 3,
+          "lines": [
+            76,
+            81,
+            125
+          ]
+        }
+      }
+    },
+    {
+      "repo": "Nivra",
+      "head": "53f89bf4f7e2a64f3d57093ab505716ac163ae37",
+      "path": "crates/discord-gateway/src/lib.rs",
+      "blob_sha": "e09ecfb45aa647fe4c6fce4d9928bc1717a64be7",
+      "line_count": 4141,
+      "character_count": 178060,
+      "indicators": {
+        "proxy_route": {
+          "count": 1,
+          "lines": [
+            1378
+          ]
+        },
+        "auth_secret": {
+          "count": 19,
+          "lines": [
+            70,
+            1165,
+            1171,
+            1185,
+            1192,
+            1208,
+            1222,
+            1242,
+            1257,
+            1278,
+            1422,
+            1428
+          ]
+        },
+        "redaction_zeroize": {
+          "count": 6,
+          "lines": [
+            28,
+            30,
+            153,
+            1430,
+            1782,
+            3523
+          ]
+        },
+        "permissions": {
+          "count": 42,
+          "lines": [
+            602,
+            704,
+            809,
+            1774,
+            1832,
+            1875,
+            1876,
+            2021,
+            2022,
+            2042,
+            2056,
+            2059
+          ]
+        },
+        "epoch": {
+          "count": 37,
+          "lines": [
+            83,
+            86,
+            105,
+            108,
+            142,
+            155,
+            455,
+            456,
+            459,
+            809,
+            1421,
+            1422
+          ]
+        },
+        "retry": {
+          "count": 20,
+          "lines": [
+            186,
+            250,
+            252,
+            272,
+            517,
+            599,
+            1336,
+            1345,
+            1354,
+            1359,
+            1364,
+            1665
+          ]
+        },
+        "resource_limits": {
+          "count": 59,
+          "lines": [
+            1,
+            15,
+            42,
+            43,
+            176,
+            190,
+            216,
+            313,
+            314,
+            344,
+            421,
+            648
+          ]
+        },
+        "unbounded": {
+          "count": 1,
+          "lines": [
+            707
+          ]
+        },
+        "retirement": {
+          "count": 10,
+          "lines": [
+            555,
+            1081,
+            1092,
+            1097,
+            1654,
+            2439,
+            2485,
+            2503,
+            2522,
+            2540
+          ]
+        },
+        "timeouts": {
+          "count": 79,
+          "lines": [
+            25,
+            418,
+            590,
+            903,
+            992,
+            994,
+            999,
+            1147,
+            1155,
+            1376,
+            1386,
+            1433
+          ]
+        },
+        "panic": {
+          "count": 339,
+          "lines": [
+            425,
+            427,
+            444,
+            446,
+            447,
+            450,
+            451,
+            457,
+            459,
+            460,
+            464,
+            466
+          ]
+        },
+        "files": {
+          "count": 2,
+          "lines": [
+            1774,
+            2021
+          ]
+        },
+        "integrity": {
+          "count": 2,
+          "lines": [
+            2038,
+            2093
+          ]
+        },
+        "logs": {
+          "count": 31,
+          "lines": [
+            202,
+            216,
+            237,
+            280,
+            285,
+            1311,
+            1313,
+            1315,
+            1317,
+            1503,
+            1539,
+            1654
+          ]
+        },
+        "tests": {
+          "count": 39,
+          "lines": [
+            6,
+            1178,
+            1199,
+            1270,
+            1285,
+            1369,
+            2255,
+            2258,
+            2271,
+            2337,
+            2438,
+            2543
+          ]
+        }
+      }
+    },
+    {
+      "repo": "Nivra",
+      "head": "53f89bf4f7e2a64f3d57093ab505716ac163ae37",
+      "path": "crates/discord-gateway/src/login_tests.rs",
+      "blob_sha": "3f49fdea792f5b62c3052400831e305d6b80c92f",
+      "line_count": 571,
+      "character_count": 16783,
+      "indicators": {
+        "auth_secret": {
+          "count": 3,
+          "lines": [
+            153,
+            396,
+            537
+          ]
+        },
+        "permissions": {
+          "count": 3,
+          "lines": [
+            210,
+            213,
+            220
+          ]
+        },
+        "epoch": {
+          "count": 5,
+          "lines": [
+            119,
+            130,
+            135,
+            168,
+            169
+          ]
+        },
+        "resource_limits": {
+          "count": 9,
+          "lines": [
+            22,
+            47,
+            331,
+            342,
+            364,
+            365,
+            380,
+            391,
+            418
+          ]
+        },
+        "retirement": {
+          "count": 2,
+          "lines": [
+            233,
+            271
+          ]
+        },
+        "timeouts": {
+          "count": 2,
+          "lines": [
+            36,
+            50
+          ]
+        },
+        "panic": {
+          "count": 41,
+          "lines": [
+            25,
+            32,
+            38,
+            39,
+            40,
+            42,
+            44,
+            52,
+            94,
+            95,
+            100,
+            101
+          ]
+        },
+        "files": {
+          "count": 1,
+          "lines": [
+            220
+          ]
+        },
+        "logs": {
+          "count": 3,
+          "lines": [
+            53,
+            224,
+            383
+          ]
+        },
+        "tests": {
+          "count": 10,
+          "lines": [
+            219,
+            232,
+            270,
+            291,
+            299,
+            308,
+            328,
+            346,
+            428,
+            486
+          ]
+        }
+      }
+    },
+    {
+      "repo": "Nivra",
+      "head": "53f89bf4f7e2a64f3d57093ab505716ac163ae37",
+      "path": "crates/discord-gateway/src/presence.rs",
+      "blob_sha": "7cf3a79010fc96abfa528c84c7d1ee19ae7dafe4",
+      "line_count": 217,
+      "character_count": 7235,
+      "indicators": {
+        "permissions": {
+          "count": 1,
+          "lines": [
+            60
+          ]
+        },
+        "resource_limits": {
+          "count": 14,
+          "lines": [
+            2,
+            39,
+            62,
+            75,
+            107,
+            129,
+            143,
+            153,
+            154,
+            163,
+            174,
+            180
+          ]
+        },
+        "timeouts": {
+          "count": 4,
+          "lines": [
+            12,
+            44,
+            48,
+            152
+          ]
+        },
+        "panic": {
+          "count": 22,
+          "lines": [
+            127,
+            130,
+            132,
+            137,
+            147,
+            149,
+            153,
+            154,
+            156,
+            160,
+            163,
+            169
+          ]
+        },
+        "tests": {
+          "count": 5,
+          "lines": [
+            53,
+            118,
+            123,
+            142,
+            186
+          ]
+        }
+      }
+    }
+  ]
+}

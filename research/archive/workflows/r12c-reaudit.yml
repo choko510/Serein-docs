@@ -1,0 +1,59 @@
+name: R12-C independent research audit
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'research/reports/R12/**'
+      - '.github/workflows/r12c-reaudit.yml'
+permissions:
+  contents: read
+jobs:
+  independent:
+    if: github.event.pull_request.number == 19 && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+          path: audit
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: bad806fd23af31be924081712f048201a9d4a4d0
+          persist-credentials: false
+          path: target
+          fetch-depth: 0
+      - name: Independent commands and evidence
+        shell: bash
+        run: |
+          set -uo pipefail
+          mkdir -p evidence
+          exec > >(tee evidence/commands.log) 2>&1
+          git --version; python3 --version; node --version
+          git -C target rev-parse HEAD; git -C audit rev-parse HEAD
+          failed=0
+          run() { printf 'ARGV: '; printf '%q ' "$@"; printf '\n'; "$@"; code=$?; echo "EXIT_CODE=$code"; if [ "$code" != 0 ]; then failed=1; fi; }
+          root=target/research/reports/R11
+          scripts=audit/research/reports/R12/validators
+          run git -C target fetch --no-tags origin f209330ec51216fea7e2471a213cbbacccf5c38d
+          run git -C target worktree add --detach ../original f209330ec51216fea7e2471a213cbbacccf5c38d
+          run python3 original/research/reports/R11/validate_r11.py
+          run python3 "$root/validate_r11.py"
+          run python3 "$scripts/check_graph.py" "$root"
+          run python3 "$root/git_contract.py"
+          run node "$scripts/r12c-adversarial.mjs" "$root" evidence/adversarial.json
+          run python3 "$scripts/r12c-reference.py" evidence/reference.json
+          while read -r sha; do run git -C target fetch --no-tags origin "$sha"; done < <(python3 -c 'import json; print("\n".join(sorted({x["head"] for x in json.load(open("target/research/reports/R11/source-coverage-summary.json"))["inventories"]})))')
+          run python3 "$scripts/r12c-independent.py" "$root" target evidence/independent.json
+          run git -C target fetch --no-tags origin 5a2eafb50956cc5b6124498f9431feffb283ea3f
+          git -C target show 5a2eafb50956cc5b6124498f9431feffb283ea3f:research/reports/R07/verification/verify.py > evidence/r07-pinned.py
+          run python3 "$scripts/r12c-replay.py" evidence/r07-pinned.py evidence/replay.json
+          exit "$failed"
+      - uses: actions/upload-artifact@65c4c4a1ddee5b72f698fdd19549f0f0fb45cf08
+        if: always()
+        with:
+          name: r12c-evidence
+          path: |
+            evidence/
+            r07-evidence/

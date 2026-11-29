@@ -1,0 +1,179 @@
+{
+  "base": "6d1fa13f776545492a0250ca3973c54890d8a286",
+  "out": [
+    {
+      "path": "crates/platform/src/idle.rs",
+      "n": 367,
+      "lines": [
+        [
+          1,
+          "use std::time::Duration;"
+        ],
+        [
+          2,
+          ""
+        ],
+        [
+          3,
+          "/// Time since the last keyboard/mouse input anywhere on the system, `Duration::MAX` while the"
+        ],
+        [
+          6,
+          "pub fn system_idle() -> Option<Duration> {"
+        ]
+      ]
+    },
+    {
+      "path": "crates/client-core/src/thread_pane.rs",
+      "error": "NOT_FOUND: Error code: NOT_FOUND; Error: GitHub API error 404: {\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/contents#get-repository-content\",\"status\":\"404\"}"
+    },
+    {
+      "path": "crates/extensions/src/decorations.rs",
+      "error": "NOT_FOUND: Error code: NOT_FOUND; Error: GitHub API error 404: {\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/contents#get-repository-content\",\"status\":\"404\"}"
+    },
+    {
+      "path": "crates/extension-host/src/network.rs",
+      "error": "NOT_FOUND: Error code: NOT_FOUND; Error: GitHub API error 404: {\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/contents#get-repository-content\",\"status\":\"404\"}"
+    },
+    {
+      "path": "crates/ui/src/local_translate.rs",
+      "error": "NOT_FOUND: Error code: NOT_FOUND; Error: GitHub API error 404: {\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/contents#get-repository-content\",\"status\":\"404\"}"
+    },
+    {
+      "path": "crates/discord-voice/src/p2p_fec.rs",
+      "error": "NOT_FOUND: Error code: NOT_FOUND; Error: GitHub API error 404: {\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/contents#get-repository-content\",\"status\":\"404\"}"
+    },
+    {
+      "path": "apps/desktop/src/game_activity.rs",
+      "n": 1748,
+      "lines": [
+        [
+          1,
+          "//! Local Rich Presence: Discord-compatible IPC and WebSocket transports plus opt-in"
+        ],
+        [
+          2,
+          "//! detection of running games. Everything here is off until activity sharing is enabled."
+        ],
+        [
+          3,
+          "use discord_api::{"
+        ],
+        [
+          1239,
+          "async fn websocket_requires_a_discord_origin_and_publishes_activity() {"
+        ]
+      ]
+    },
+    {
+      "path": "crates/discord-voice/src/screen/audio_windows.rs",
+      "n": 1678,
+      "lines": [
+        [
+          1,
+          "use crate::screen::{AudioChunk, MAX_AUDIO_SAMPLES};"
+        ],
+        [
+          2,
+          "use std::sync::{"
+        ],
+        [
+          3,
+          "Arc,"
+        ]
+      ]
+    },
+    {
+      "path": "crates/client-core/src/authorized_apps.rs",
+      "error": "NOT_FOUND: Error code: NOT_FOUND; Error: GitHub API error 404: {\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/contents#get-repository-content\",\"status\":\"404\"}"
+    },
+    {
+      "path": "crates/client-core/src/read_state.rs",
+      "n": 2175,
+      "lines": [
+        [
+          1,
+          "use crate::{"
+        ],
+        [
+          2,
+          "State,"
+        ],
+        [
+          3,
+          "auth::{AuthState, Failure},"
+        ],
+        [
+          473,
+          "fn loaded_guild_mentions(&self, channel: Id, after: Id) -> Option<u32> {"
+        ]
+      ]
+    },
+    {
+      "path": "crates/client-core/src/soundboard.rs",
+      "error": "NOT_FOUND: Error code: NOT_FOUND; Error: GitHub API error 404: {\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/contents#get-repository-content\",\"status\":\"404\"}"
+    },
+    {
+      "path": "apps/desktop/src/watch.rs",
+      "n": 806,
+      "lines": [
+        [
+          1,
+          "//! Desktop ownership for watching one other participant's screen share. The choice is an"
+        ],
+        [
+          2,
+          "//! explicit click; frames are decoded off the render thread and never written to disk."
+        ],
+        [
+          3,
+          "use crate::gpu_video::Wake;"
+        ],
+        [
+          614,
+          "fn watch_survives_call_recovery_until_its_selection_ends() {"
+        ]
+      ]
+    },
+    {
+      "path": "crates/client-core/src/profile.rs",
+      "n": 1724,
+      "lines": [
+        [
+          1,
+          "//! A single explicitly requested profile; no directory or persistent profile cache."
+        ],
+        [
+          2,
+          "use crate::{"
+        ],
+        [
+          3,
+          "Command, State,"
+        ],
+        [
+          782,
+          "fn a_closed_adopted_profile_cannot_restore_invalidated_cosmetics() {"
+        ]
+      ]
+    },
+    {
+      "path": "crates/ui/src/extensions_ui.rs",
+      "n": 4749,
+      "lines": [
+        [
+          1,
+          "//! Native community extensions UI. The desktop owns all package IO and execution."
+        ],
+        [
+          2,
+          "use crate::{design, icons};"
+        ],
+        [
+          3,
+          "use client_core::{MAX_CONTENT, MAX_DRAFT_BYTES, State};"
+        ]
+      ]
+    }
+  ]
+}

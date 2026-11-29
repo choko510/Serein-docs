@@ -1,0 +1,106 @@
+project,repo,sha,scenario_id,scenario,lane,status,trials,reason
+Serein,ViceVerse-cz/Serein,6d1fa13f776545492a0250ca3973c54890d8a286,S01,cold,R08-native,NOT_RUN,0,No native executable or validated common offline adapter in current session
+Serein,ViceVerse-cz/Serein,6d1fa13f776545492a0250ca3973c54890d8a286,S02,warm,R08-native,NOT_RUN,0,No native executable or validated common offline adapter in current session
+Serein,ViceVerse-cz/Serein,6d1fa13f776545492a0250ca3973c54890d8a286,S03,idle,R08-native,NOT_RUN,0,No native executable or validated common offline adapter in current session
+Serein,ViceVerse-cz/Serein,6d1fa13f776545492a0250ca3973c54890d8a286,S04,tray,R08-native,NOT_RUN,0,No native executable or validated common offline adapter in current session
+Serein,ViceVerse-cz/Serein,6d1fa13f776545492a0250ca3973c54890d8a286,S05,history,R08-native,NOT_RUN,0,No native executable or validated common offline adapter in current session
+Serein,ViceVerse-cz/Serein,6d1fa13f776545492a0250ca3973c54890d8a286,S06,scroll,R08-native,NOT_RUN,0,No native executable or validated common offline adapter in current session
+Serein,ViceVerse-cz/Serein,6d1fa13f776545492a0250ca3973c54890d8a286,S07,scale,R08-native,NOT_RUN,0,No native executable or validated common offline adapter in current session
+Serein,ViceVerse-cz/Serein,6d1fa13f776545492a0250ca3973c54890d8a286,S08,images,R08-native,NOT_RUN,0,No native executable or validated common offline adapter in current session
+Serein,ViceVerse-cz/Serein,6d1fa13f776545492a0250ca3973c54890d8a286,S09,GIF,R08-native,NOT_RUN,0,No native executable or validated common offline adapter in current session
+Serein,ViceVerse-cz/Serein,6d1fa13f776545492a0250ca3973c54890d8a286,S10,IME,R08-native,NOT_RUN,0,No native executable or validated common offline adapter in current session
+Serein,ViceVerse-cz/Serein,6d1fa13f776545492a0250ca3973c54890d8a286,S11,voice,R08-native,NOT_RUN,0,No native executable or validated common offline adapter in current session
+Serein,ViceVerse-cz/Serein,6d1fa13f776545492a0250ca3973c54890d8a286,S12,share1080,R08-native,NOT_RUN,0,No native executable or validated common offline adapter in current session
+Serein,ViceVerse-cz/Serein,6d1fa13f776545492a0250ca3973c54890d8a286,S13,share4K,R08-native,NOT_RUN,0,No native executable or validated common offline adapter in current session
+Serein,ViceVerse-cz/Serein,6d1fa13f776545492a0250ca3973c54890d8a286,S14,multiwatch,R08-native,NOT_RUN,0,No native executable or validated common offline adapter in current session
+Serein,ViceVerse-cz/Serein,6d1fa13f776545492a0250ca3973c54890d8a286,S15,release,R08-native,NOT_RUN,0,No native executable or validated common offline adapter in current session
+Serein,ViceVerse-cz/Serein,6d1fa13f776545492a0250ca3973c54890d8a286,S16,sync,R08-native,NOT_RUN,0,No native executable or validated common offline adapter in current session
+Serein,ViceVerse-cz/Serein,6d1fa13f776545492a0250ca3973c54890d8a286,S17,soak24h,R08-native,NOT_RUN,0,No native executable or validated common offline adapter in current session
+NuSerein,MCShotty/NuSerein,d63ec3b7055b6a122ea4df469e6c6be82c7fa4e3,S01,cold,R08-native,NOT_RUN,0,No native executable or validated common offline adapter in current session
+NuSerein,MCShotty/NuSerein,d63ec3b7055b6a122ea4df469e6c6be82c7fa4e3,S02,warm,R08-native,NOT_RUN,0,No native executable or validated common offline adapter in current session
+NuSerein,MCShotty/NuSerein,d63ec3b7055b6a122ea4df469e6c6be82c7fa4e3,S03,idle,R08-native,NOT_RUN,0,No native executable or validated common offline adapter in current session
+NuSerein,MCShotty/NuSerein,d63ec3b7055b6a122ea4df469e6c6be82c7fa4e3,S04,tray,R08-native,NOT_RUN,0,No native executable or validated common offline adapter in current session
+NuSerein,MCShotty/NuSerein,d63ec3b7055b6a122ea4df469e6c6be82c7fa4e3,S05,history,R08-native,NOT_RUN,0,No native executable or validated common offline adapter in current session
+NuSerein,MCShotty/NuSerein,d63ec3b7055b6a122ea4df469e6c6be82c7fa4e3,S06,scroll,R08-native,NOT_RUN,0,No native executable or validated common offline adapter in current session
+NuSerein,MCShotty/NuSerein,d63ec3b7055b6a122ea4df469e6c6be82c7fa4e3,S07,scale,R08-native,NOT_RUN,0,No native executable or validated common offline adapter in current session
+NuSerein,MCShotty/NuSerein,d63ec3b7055b6a122ea4df469e6c6be82c7fa4e3,S08,images,R08-native,NOT_RUN,0,No native executable or validated common offline adapter in current session
+NuSerein,MCShotty/NuSerein,d63ec3b7055b6a122ea4df469e6c6be82c7fa4e3,S09,GIF,R08-native,NOT_RUN,0,No native executable or validated common offline adapter in current session
+NuSerein,MCShotty/NuSerein,d63ec3b7055b6a122ea4df469e6c6be82c7fa4e3,S10,IME,R08-native,NOT_RUN,0,No native executable or validated common offline adapter in current session
+NuSerein,MCShotty/NuSerein,d63ec3b7055b6a122ea4df469e6c6be82c7fa4e3,S11,voice,R08-native,NOT_RUN,0,No native executable or validated common offline adapter in current session
+NuSerein,MCShotty/NuSerein,d63ec3b7055b6a122ea4df469e6c6be82c7fa4e3,S12,share1080,R08-native,NOT_RUN,0,No native executable or validated common offline adapter in current session
+NuSerein,MCShotty/NuSerein,d63ec3b7055b6a122ea4df469e6c6be82c7fa4e3,S13,share4K,R08-native,NOT_RUN,0,No native executable or validated common offline adapter in current session
+NuSerein,MCShotty/NuSerein,d63ec3b7055b6a122ea4df469e6c6be82c7fa4e3,S14,multiwatch,R08-native,NOT_RUN,0,No native executable or validated common offline adapter in current session
+NuSerein,MCShotty/NuSerein,d63ec3b7055b6a122ea4df469e6c6be82c7fa4e3,S15,release,R08-native,NOT_RUN,0,No native executable or validated common offline adapter in current session
+NuSerein,MCShotty/NuSerein,d63ec3b7055b6a122ea4df469e6c6be82c7fa4e3,S16,sync,R08-native,NOT_RUN,0,No native executable or validated common offline adapter in current session
+NuSerein,MCShotty/NuSerein,d63ec3b7055b6a122ea4df469e6c6be82c7fa4e3,S17,soak24h,R08-native,NOT_RUN,0,No native executable or validated common offline adapter in current session
+Nivra,vitorhubdev/Nivra,53f89bf4f7e2a64f3d57093ab505716ac163ae37,S01,cold,R08-native,NOT_RUN,0,No native executable or validated common offline adapter in current session
+Nivra,vitorhubdev/Nivra,53f89bf4f7e2a64f3d57093ab505716ac163ae37,S02,warm,R08-native,NOT_RUN,0,No native executable or validated common offline adapter in current session
+Nivra,vitorhubdev/Nivra,53f89bf4f7e2a64f3d57093ab505716ac163ae37,S03,idle,R08-native,NOT_RUN,0,No native executable or validated common offline adapter in current session
+Nivra,vitorhubdev/Nivra,53f89bf4f7e2a64f3d57093ab505716ac163ae37,S04,tray,R08-native,NOT_RUN,0,No native executable or validated common offline adapter in current session
+Nivra,vitorhubdev/Nivra,53f89bf4f7e2a64f3d57093ab505716ac163ae37,S05,history,R08-native,NOT_RUN,0,No native executable or validated common offline adapter in current session
+Nivra,vitorhubdev/Nivra,53f89bf4f7e2a64f3d57093ab505716ac163ae37,S06,scroll,R08-native,NOT_RUN,0,No native executable or validated common offline adapter in current session
+Nivra,vitorhubdev/Nivra,53f89bf4f7e2a64f3d57093ab505716ac163ae37,S07,scale,R08-native,NOT_RUN,0,No native executable or validated common offline adapter in current session
+Nivra,vitorhubdev/Nivra,53f89bf4f7e2a64f3d57093ab505716ac163ae37,S08,images,R08-native,NOT_RUN,0,No native executable or validated common offline adapter in current session
+Nivra,vitorhubdev/Nivra,53f89bf4f7e2a64f3d57093ab505716ac163ae37,S09,GIF,R08-native,NOT_RUN,0,No native executable or validated common offline adapter in current session
+Nivra,vitorhubdev/Nivra,53f89bf4f7e2a64f3d57093ab505716ac163ae37,S10,IME,R08-native,NOT_RUN,0,No native executable or validated common offline adapter in current session
+Nivra,vitorhubdev/Nivra,53f89bf4f7e2a64f3d57093ab505716ac163ae37,S11,voice,R08-native,NOT_RUN,0,No native executable or validated common offline adapter in current session
+Nivra,vitorhubdev/Nivra,53f89bf4f7e2a64f3d57093ab505716ac163ae37,S12,share1080,R08-native,NOT_RUN,0,No native executable or validated common offline adapter in current session
+Nivra,vitorhubdev/Nivra,53f89bf4f7e2a64f3d57093ab505716ac163ae37,S13,share4K,R08-native,NOT_RUN,0,No native executable or validated common offline adapter in current session
+Nivra,vitorhubdev/Nivra,53f89bf4f7e2a64f3d57093ab505716ac163ae37,S14,multiwatch,R08-native,NOT_RUN,0,No native executable or validated common offline adapter in current session
+Nivra,vitorhubdev/Nivra,53f89bf4f7e2a64f3d57093ab505716ac163ae37,S15,release,R08-native,NOT_RUN,0,No native executable or validated common offline adapter in current session
+Nivra,vitorhubdev/Nivra,53f89bf4f7e2a64f3d57093ab505716ac163ae37,S16,sync,R08-native,NOT_RUN,0,No native executable or validated common offline adapter in current session
+Nivra,vitorhubdev/Nivra,53f89bf4f7e2a64f3d57093ab505716ac163ae37,S17,soak24h,R08-native,NOT_RUN,0,No native executable or validated common offline adapter in current session
+dsrp,projecthorizon993/dsrp,f5a8dfec0dfbfd345ad94dac980251783d90ac61,S01,cold,R08-native,NOT_RUN,0,No native executable or validated common offline adapter in current session
+dsrp,projecthorizon993/dsrp,f5a8dfec0dfbfd345ad94dac980251783d90ac61,S02,warm,R08-native,NOT_RUN,0,No native executable or validated common offline adapter in current session
+dsrp,projecthorizon993/dsrp,f5a8dfec0dfbfd345ad94dac980251783d90ac61,S03,idle,R08-native,NOT_RUN,0,No native executable or validated common offline adapter in current session
+dsrp,projecthorizon993/dsrp,f5a8dfec0dfbfd345ad94dac980251783d90ac61,S04,tray,R08-native,NOT_RUN,0,No native executable or validated common offline adapter in current session
+dsrp,projecthorizon993/dsrp,f5a8dfec0dfbfd345ad94dac980251783d90ac61,S05,history,R08-native,NOT_RUN,0,No native executable or validated common offline adapter in current session
+dsrp,projecthorizon993/dsrp,f5a8dfec0dfbfd345ad94dac980251783d90ac61,S06,scroll,R08-native,NOT_RUN,0,No native executable or validated common offline adapter in current session
+dsrp,projecthorizon993/dsrp,f5a8dfec0dfbfd345ad94dac980251783d90ac61,S07,scale,R08-native,NOT_RUN,0,No native executable or validated common offline adapter in current session
+dsrp,projecthorizon993/dsrp,f5a8dfec0dfbfd345ad94dac980251783d90ac61,S08,images,R08-native,NOT_RUN,0,No native executable or validated common offline adapter in current session
+dsrp,projecthorizon993/dsrp,f5a8dfec0dfbfd345ad94dac980251783d90ac61,S09,GIF,R08-native,NOT_RUN,0,No native executable or validated common offline adapter in current session
+dsrp,projecthorizon993/dsrp,f5a8dfec0dfbfd345ad94dac980251783d90ac61,S10,IME,R08-native,NOT_RUN,0,No native executable or validated common offline adapter in current session
+dsrp,projecthorizon993/dsrp,f5a8dfec0dfbfd345ad94dac980251783d90ac61,S11,voice,R08-native,NOT_RUN,0,No native executable or validated common offline adapter in current session
+dsrp,projecthorizon993/dsrp,f5a8dfec0dfbfd345ad94dac980251783d90ac61,S12,share1080,R08-native,NOT_RUN,0,No native executable or validated common offline adapter in current session
+dsrp,projecthorizon993/dsrp,f5a8dfec0dfbfd345ad94dac980251783d90ac61,S13,share4K,R08-native,NOT_RUN,0,No native executable or validated common offline adapter in current session
+dsrp,projecthorizon993/dsrp,f5a8dfec0dfbfd345ad94dac980251783d90ac61,S14,multiwatch,R08-native,NOT_RUN,0,No native executable or validated common offline adapter in current session
+dsrp,projecthorizon993/dsrp,f5a8dfec0dfbfd345ad94dac980251783d90ac61,S15,release,R08-native,NOT_RUN,0,No native executable or validated common offline adapter in current session
+dsrp,projecthorizon993/dsrp,f5a8dfec0dfbfd345ad94dac980251783d90ac61,S16,sync,R08-native,NOT_RUN,0,No native executable or validated common offline adapter in current session
+dsrp,projecthorizon993/dsrp,f5a8dfec0dfbfd345ad94dac980251783d90ac61,S17,soak24h,R08-native,NOT_RUN,0,No native executable or validated common offline adapter in current session
+YapFast,yapfast/yapfast,cfa11e7cad4849dd4b29307ef862ac4216deb6c7,S01,cold,R08-native,NOT_RUN,0,No native executable or validated common offline adapter in current session
+YapFast,yapfast/yapfast,cfa11e7cad4849dd4b29307ef862ac4216deb6c7,S02,warm,R08-native,NOT_RUN,0,No native executable or validated common offline adapter in current session
+YapFast,yapfast/yapfast,cfa11e7cad4849dd4b29307ef862ac4216deb6c7,S03,idle,R08-native,NOT_RUN,0,No native executable or validated common offline adapter in current session
+YapFast,yapfast/yapfast,cfa11e7cad4849dd4b29307ef862ac4216deb6c7,S04,tray,R08-native,NOT_RUN,0,No native executable or validated common offline adapter in current session
+YapFast,yapfast/yapfast,cfa11e7cad4849dd4b29307ef862ac4216deb6c7,S05,history,R08-native,NOT_RUN,0,No native executable or validated common offline adapter in current session
+YapFast,yapfast/yapfast,cfa11e7cad4849dd4b29307ef862ac4216deb6c7,S06,scroll,R08-native,NOT_RUN,0,No native executable or validated common offline adapter in current session
+YapFast,yapfast/yapfast,cfa11e7cad4849dd4b29307ef862ac4216deb6c7,S07,scale,R08-native,NOT_RUN,0,No native executable or validated common offline adapter in current session
+YapFast,yapfast/yapfast,cfa11e7cad4849dd4b29307ef862ac4216deb6c7,S08,images,R08-native,NOT_RUN,0,No native executable or validated common offline adapter in current session
+YapFast,yapfast/yapfast,cfa11e7cad4849dd4b29307ef862ac4216deb6c7,S09,GIF,R08-native,NOT_RUN,0,No native executable or validated common offline adapter in current session
+YapFast,yapfast/yapfast,cfa11e7cad4849dd4b29307ef862ac4216deb6c7,S10,IME,R08-native,NOT_RUN,0,No native executable or validated common offline adapter in current session
+YapFast,yapfast/yapfast,cfa11e7cad4849dd4b29307ef862ac4216deb6c7,S11,voice,R08-native,NOT_RUN,0,No native executable or validated common offline adapter in current session
+YapFast,yapfast/yapfast,cfa11e7cad4849dd4b29307ef862ac4216deb6c7,S12,share1080,R08-native,NOT_RUN,0,No native executable or validated common offline adapter in current session
+YapFast,yapfast/yapfast,cfa11e7cad4849dd4b29307ef862ac4216deb6c7,S13,share4K,R08-native,NOT_RUN,0,No native executable or validated common offline adapter in current session
+YapFast,yapfast/yapfast,cfa11e7cad4849dd4b29307ef862ac4216deb6c7,S14,multiwatch,R08-native,NOT_RUN,0,No native executable or validated common offline adapter in current session
+YapFast,yapfast/yapfast,cfa11e7cad4849dd4b29307ef862ac4216deb6c7,S15,release,R08-native,NOT_RUN,0,No native executable or validated common offline adapter in current session
+YapFast,yapfast/yapfast,cfa11e7cad4849dd4b29307ef862ac4216deb6c7,S16,sync,R08-native,NOT_RUN,0,No native executable or validated common offline adapter in current session
+YapFast,yapfast/yapfast,cfa11e7cad4849dd4b29307ef862ac4216deb6c7,S17,soak24h,R08-native,NOT_RUN,0,No native executable or validated common offline adapter in current session
+Serein,ViceVerse-cz/Serein,6d1fa13f776545492a0250ca3973c54890d8a286,CORE-default,default,inherited-replay,MEASURED_ADVISORY,5,Run 46169203227 verified native replay contract; separate hosts and fixtures; no R08 parity
+Serein,ViceVerse-cz/Serein,6d1fa13f776545492a0250ca3973c54890d8a286,CORE-wide-channels,wide-channels,inherited-replay,MEASURED_ADVISORY,5,Run 46169203227 verified native replay contract; separate hosts and fixtures; no R08 parity
+Serein,ViceVerse-cz/Serein,6d1fa13f776545492a0250ca3973c54890d8a286,CORE-soak-5,soak-5,inherited-replay,MEASURED_ADVISORY,5,Run 46169203227 verified native replay contract; separate hosts and fixtures; no R08 parity
+NuSerein,MCShotty/NuSerein,d63ec3b7055b6a122ea4df469e6c6be82c7fa4e3,CORE-default,default,inherited-replay,MEASURED_ADVISORY,5,Run 46169203227 verified native replay contract; separate hosts and fixtures; no R08 parity
+NuSerein,MCShotty/NuSerein,d63ec3b7055b6a122ea4df469e6c6be82c7fa4e3,CORE-wide-channels,wide-channels,inherited-replay,MEASURED_ADVISORY,5,Run 46169203227 verified native replay contract; separate hosts and fixtures; no R08 parity
+NuSerein,MCShotty/NuSerein,d63ec3b7055b6a122ea4df469e6c6be82c7fa4e3,CORE-soak-5,soak-5,inherited-replay,MEASURED_ADVISORY,5,Run 46169203227 verified native replay contract; separate hosts and fixtures; no R08 parity
+Nivra,vitorhubdev/Nivra,53f89bf4f7e2a64f3d57093ab505716ac163ae37,CORE-default,default,inherited-replay,MEASURED_ADVISORY,5,Run 46169203227 verified native replay contract; separate hosts and fixtures; no R08 parity
+Nivra,vitorhubdev/Nivra,53f89bf4f7e2a64f3d57093ab505716ac163ae37,CORE-wide-channels,wide-channels,inherited-replay,MEASURED_ADVISORY,5,Run 46169203227 verified native replay contract; separate hosts and fixtures; no R08 parity
+Nivra,vitorhubdev/Nivra,53f89bf4f7e2a64f3d57093ab505716ac163ae37,CORE-soak-5,soak-5,inherited-replay,MEASURED_ADVISORY,5,Run 46169203227 verified native replay contract; separate hosts and fixtures; no R08 parity
+dsrp,projecthorizon993/dsrp,f5a8dfec0dfbfd345ad94dac980251783d90ac61,CORE-default,default,inherited-replay,MEASURED_ADVISORY,5,Run 46169203227 verified native replay contract; separate hosts and fixtures; no R08 parity
+dsrp,projecthorizon993/dsrp,f5a8dfec0dfbfd345ad94dac980251783d90ac61,CORE-wide-channels,wide-channels,inherited-replay,MEASURED_ADVISORY,5,Run 46169203227 verified native replay contract; separate hosts and fixtures; no R08 parity
+dsrp,projecthorizon993/dsrp,f5a8dfec0dfbfd345ad94dac980251783d90ac61,CORE-soak-5,soak-5,inherited-replay,MEASURED_ADVISORY,5,Run 46169203227 verified native replay contract; separate hosts and fixtures; no R08 parity
+YapFast,yapfast/yapfast,cfa11e7cad4849dd4b29307ef862ac4216deb6c7,CORE-default,default,inherited-replay,UNSUPPORTED,0,No equivalent reducer CLI established
+YapFast,yapfast/yapfast,cfa11e7cad4849dd4b29307ef862ac4216deb6c7,CORE-wide-channels,wide-channels,inherited-replay,UNSUPPORTED,0,No equivalent reducer CLI established
+YapFast,yapfast/yapfast,cfa11e7cad4849dd4b29307ef862ac4216deb6c7,CORE-soak-5,soak-5,inherited-replay,UNSUPPORTED,0,No equivalent reducer CLI established
+Serein,ViceVerse-cz/Serein,6d1fa13f776545492a0250ca3973c54890d8a286,PREVIEW,offline-preview,advisory-native-preview,PENDING,0,job 141054394729 in_progress; not R08 semantic or device evidence
+NuSerein,MCShotty/NuSerein,d63ec3b7055b6a122ea4df469e6c6be82c7fa4e3,PREVIEW,offline-preview,advisory-native-preview,PENDING,0,job 141056782401 in_progress; retry pinned FFmpeg; first run failed missing libavcodec-serein
+Nivra,vitorhubdev/Nivra,53f89bf4f7e2a64f3d57093ab505716ac163ae37,PREVIEW,offline-preview,advisory-native-preview,PENDING,0,job 141054394692 in_progress; not R08 semantic or device evidence
+dsrp,projecthorizon993/dsrp,f5a8dfec0dfbfd345ad94dac980251783d90ac61,PREVIEW,offline-preview,advisory-native-preview,BLOCKED,0,job 141054394423 failure; E0004 MarkAllServersRead at fixed HEAD
+YapFast,yapfast/yapfast,cfa11e7cad4849dd4b29307ef862ac4216deb6c7,PREVIEW,offline-preview,advisory-native-preview,PENDING,0,job 141054394743 in_progress; not R08 semantic or device evidence

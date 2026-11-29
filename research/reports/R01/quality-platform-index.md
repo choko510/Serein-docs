@@ -1,0 +1,574 @@
+# R01 / Build, test, package and documentation index
+
+Pinned 6d1fa13f776545492a0250ca3973c54890d8a286. Workflow definitions and tool source are evidence of configured checks, not executed results. Document headings/statements are DOC only. Source index is lexical.
+
+## .github/workflows/ci.yml
+Blob e76e0f138970e0f33b08b86066270bb2fd8984eb; 175 split lines. [Source](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/ci.yml)
+- [L1](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/ci.yml#L1) `name: native-client`
+- [L2](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/ci.yml#L2) `on:`
+- [L7](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/ci.yml#L7) `workflow_dispatch:`
+- [L11](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/ci.yml#L11) `permissions:`
+- [L15](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/ci.yml#L15) `if: github.event_name != 'pull_request' || github.event.pull_request.draft == false`
+- [L18](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/ci.yml#L18) `matrix:`
+- [L19](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/ci.yml#L19) `os: [macos-latest, windows-latest, windows-11-arm, ubuntu-latest]`
+- [L20](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/ci.yml#L20) `runs-on: ${{ matrix.os }}`
+- [L25](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/ci.yml#L25) `- name: Mac signing regression (offline)`
+- [L26](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/ci.yml#L26) `if: runner.os != 'Windows'`
+- [L27](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/ci.yml#L27) `run: bash packaging/macos/test_sign_release.sh`
+- [L29](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/ci.yml#L29) `if: runner.os == 'Linux'`
+- [L30](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/ci.yml#L30) `run: sudo apt-get update && sudo apt-get install -y libgtk-4-dev libwebkitgtk-6.0-dev libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev gstreamer1.0-plugins-base gstreamer1.0-plugins-good gstreamer1.0-libav libxkbcommon-dev libwayland-dev libx11-dev libxi-dev libxrandr-dev libxcursor-dev libvulkan-dev libasound2-dev libpulse-dev cmake libclang-dev python3 dpkg-dev desktop-file-utils xvfb xauth`
+- [L43](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/ci.yml#L43) `run: cargo check --locked -p serein --bin serein --no-default-features`
+- [L45](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/ci.yml#L45) `run: cargo check --locked -p serein -p ui --all-targets --features serein/demo`
+- [L47](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/ci.yml#L47) `run: cargo test --locked -p serein -p ui -p client-core -p discord-api --features serein/demo --lib --bins typing`
+- [L48](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/ci.yml#L48) `- run: cargo xtask check`
+- [L51](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/ci.yml#L51) `if: runner.os == 'Linux'`
+- [L52](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/ci.yml#L52) `run: xvfb-run -a cargo test --locked -p platform --features winit/x11,winit/wayland --lib flatpak_locale_tests::post_gtk_flatpak_encoding_preflight -- --exact --ignored`
+- [L56](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/ci.yml#L56) `if: runner.os == 'Linux'`
+- [L57](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/ci.yml#L57) `run: PYTHONDONTWRITEBYTECODE=1 python3 packaging/linux/test_package.py`
+- [L60](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/ci.yml#L60) `run: cargo replay`
+- [L62](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/ci.yml#L62) `run: cargo replay --soak 5`
+- [L64](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/ci.yml#L64) `if: github.event_name != 'pull_request'`
+- [L65](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/ci.yml#L65) `run: cargo xtask package`
+- [L67](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/ci.yml#L67) `uses: actions/upload-artifact@v7.0.1`
+- [L69](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/ci.yml#L69) `name: serein-${{ runner.os }}-${{ runner.arch }}-unsigned`
+- [L72](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/ci.yml#L72) `runs-on: ubuntu-latest`
+- [L92](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/ci.yml#L92) `run: |`
+- [L95](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/ci.yml#L95) `- run: cargo fmt --manifest-path examples/extensions/Cargo.toml --all -- --check`
+- [L96](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/ci.yml#L96) `- run: cargo fmt --manifest-path extensions/Cargo.toml --all -- --check`
+- [L98](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/ci.yml#L98) `- run: cargo test --manifest-path examples/extensions/Cargo.toml --workspace --locked`
+- [L99](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/ci.yml#L99) `- run: cargo test --manifest-path extensions/Cargo.toml --workspace --locked`
+- [L100](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/ci.yml#L100) `- run: cargo test --locked -p extensions --test app_contract --example manifest_check`
+- [L102](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/ci.yml#L102) `- run: cargo clippy --manifest-path examples/extensions/Cargo.toml --workspace --all-targets --locked -- -D warnings`
+- [L103](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/ci.yml#L103) `- run: cargo clippy --manifest-path extensions/Cargo.toml --workspace --all-targets --locked -- -D warnings`
+- [L105](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/ci.yml#L105) `- run: cargo build --manifest-path examples/extensions/Cargo.toml --workspace --locked --release --target wasm32-unknown-unknown`
+- [L106](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/ci.yml#L106) `- run: cargo build --manifest-path extensions/Cargo.toml --workspace --locked --release --target wasm32-unknown-unknown`
+- [L108](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/ci.yml#L108) `run: cargo run --locked --release -p extensions --example sdk_check -- examples/extensions/target/wasm32-unknown-unknown/release extensions/target/wasm32-unknown-unknown/release`
+- [L109](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/ci.yml#L109) `- run: cargo run --locked --release -p extensions --example legacy_sdk_check`
+- [L111](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/ci.yml#L111) `if: github.event_name != 'pull_request' || github.event.pull_request.draft == false`
+- [L112](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/ci.yml#L112) `runs-on: ubuntu-latest`
+- [L122](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/ci.yml#L122) `- run: cargo install cargo-audit --version 0.22.2 --locked --no-default-features`
+- [L123](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/ci.yml#L123) `- run: cargo audit --deny warnings`
+- [L125](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/ci.yml#L125) `if: github.event_name != 'pull_request' || github.event.pull_request.draft == false`
+- [L126](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/ci.yml#L126) `runs-on: ubuntu-latest`
+- [L136](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/ci.yml#L136) `- run: cargo install cargo-deny --version 0.20.2 --locked`
+- [L137](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/ci.yml#L137) `- run: cargo fetch --locked`
+- [L138](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/ci.yml#L138) `- run: cargo fetch --locked --manifest-path fuzz/Cargo.toml`
+- [L143](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/ci.yml#L143) `- run: cargo xtask licenses`
+- [L146](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/ci.yml#L146) `if: github.event_name != 'pull_request' || github.event.pull_request.draft == false`
+- [L147](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/ci.yml#L147) `runs-on: ubuntu-latest`
+- [L164](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/ci.yml#L164) `- run: cargo install cargo-fuzz --version 0.13.2 --locked`
+- [L165](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/ci.yml#L165) `- run: cargo fetch --locked --manifest-path fuzz/Cargo.toml`
+- [L166](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/ci.yml#L166) `- run: cargo fmt --manifest-path fuzz/Cargo.toml --all -- --check`
+- [L167](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/ci.yml#L167) `- run: cargo xtask fuzz`
+- [L168](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/ci.yml#L168) `- uses: actions/upload-artifact@v7.0.1`
+- [L169](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/ci.yml#L169) `if: failure()`
+- [L171](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/ci.yml#L171) `name: synthetic-fuzz-failures`
+
+## .github/workflows/release.yml
+Blob cd3531c045cf8236f154f48bdc1b438941361851; 209 split lines. [Source](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/release.yml)
+- [L1](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/release.yml#L1) `name: Release`
+- [L4](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/release.yml#L4) `on:`
+- [L5](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/release.yml#L5) `schedule:`
+- [L7](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/release.yml#L7) `workflow_dispatch:`
+- [L16](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/release.yml#L16) `permissions:`
+- [L28](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/release.yml#L28) `runs-on: ubuntu-latest`
+- [L29](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/release.yml#L29) `permissions:`
+- [L49](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/release.yml#L49) `run: bun .github/release/release.mjs plan`
+- [L50](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/release.yml#L50) `- name: Require Mac signing credentials before building`
+- [L51](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/release.yml#L51) `if: steps.version.outputs.release == 'true'`
+- [L59](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/release.yml#L59) `run: |`
+- [L64](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/release.yml#L64) `if: steps.version.outputs.release == 'true'`
+- [L67](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/release.yml#L67) `run: python3 .github/release/version.py "$VERSION"`
+- [L68](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/release.yml#L68) `- uses: actions/upload-artifact@v7.0.1`
+- [L69](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/release.yml#L69) `if: steps.version.outputs.release == 'true'`
+- [L71](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/release.yml#L71) `name: release-manifests`
+- [L83](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/release.yml#L83) `if: needs.prepare.outputs.release == 'true'`
+- [L86](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/release.yml#L86) `matrix:`
+- [L87](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/release.yml#L87) `os: [macos-latest, windows-latest, windows-11-arm]`
+- [L88](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/release.yml#L88) `runs-on: ${{ matrix.os }}`
+- [L95](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/release.yml#L95) `run:`
+- [L101](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/release.yml#L101) `- uses: actions/download-artifact@v8.0.1`
+- [L103](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/release.yml#L103) `name: release-manifests`
+- [L109](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/release.yml#L109) `if: runner.os == 'Windows'`
+- [L110](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/release.yml#L110) `run: choco install nsis --no-progress -y`
+- [L112](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/release.yml#L112) `run: cargo xtask check`
+- [L118](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/release.yml#L118) `run: |`
+- [L119](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/release.yml#L119) `cargo xtask package`
+- [L123](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/release.yml#L123) `if: runner.os == 'macOS'`
+- [L131](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/release.yml#L131) `run: bash packaging/macos/sign-release.sh "$PACKAGE_ROOT/Serein.app"`
+- [L133](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/release.yml#L133) `if: runner.os == 'macOS'`
+- [L134](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/release.yml#L134) `run: ditto -c -k --sequesterRsrc "$PACKAGE_ROOT" "release-assets/$ASSET.zip"`
+- [L136](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/release.yml#L136) `if: runner.os == 'Windows'`
+- [L138](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/release.yml#L138) `run: |`
+- [L144](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/release.yml#L144) `- uses: actions/upload-artifact@v7.0.1`
+- [L146](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/release.yml#L146) `name: ${{ env.ASSET }}`
+- [L153](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/release.yml#L153) `if: needs.prepare.outputs.release == 'true'`
+- [L154](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/release.yml#L154) `uses: ./.github/workflows/linux-packages.yml`
+- [L161](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/release.yml#L161) `runs-on: ubuntu-latest`
+- [L162](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/release.yml#L162) `permissions:`
+- [L177](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/release.yml#L177) `- uses: actions/download-artifact@v8.0.1`
+- [L179](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/release.yml#L179) `name: release-manifests`
+- [L181](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/release.yml#L181) `- uses: actions/download-artifact@v8.0.1`
+- [L188](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/release.yml#L188) `run: sha256sum ./* > SHA256SUMS.txt`
+- [L193](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/release.yml#L193) `run: bun .github/release/release.mjs publish`
+- [L197](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/release.yml#L197) `if: needs.prepare.outputs.release == 'true'`
+- [L198](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/release.yml#L198) `permissions:`
+- [L202](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/release.yml#L202) `uses: ./.github/workflows/package-repositories.yml`
+
+## .github/workflows/linux-packages.yml
+Blob 234dbe3d6db09f0c1bbf967f8647e500f3012d9f; 208 split lines. [Source](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/linux-packages.yml)
+- [L1](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/linux-packages.yml#L1) `name: Linux packages`
+- [L3](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/linux-packages.yml#L3) `on:`
+- [L7](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/linux-packages.yml#L7) `workflow_call:`
+- [L15](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/linux-packages.yml#L15) `workflow_dispatch:`
+- [L17](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/linux-packages.yml#L17) `permissions:`
+- [L24](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/linux-packages.yml#L24) `matrix:`
+- [L45](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/linux-packages.yml#L45) `runs-on: ${{ matrix.runner || 'ubuntu-latest' }}`
+- [L52](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/linux-packages.yml#L52) `- uses: actions/download-artifact@v8.0.1`
+- [L53](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/linux-packages.yml#L53) `if: inputs.release == true`
+- [L55](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/linux-packages.yml#L55) `name: release-manifests`
+- [L58](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/linux-packages.yml#L58) `run: bash packaging/linux/install-build-deps.sh`
+- [L60](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/linux-packages.yml#L60) `if: matrix.format == 'deb'`
+- [L61](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/linux-packages.yml#L61) `run: |`
+- [L66](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/linux-packages.yml#L66) `run: |`
+- [L72](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/linux-packages.yml#L72) `run: |`
+- [L80](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/linux-packages.yml#L80) `cargo xtask package --format "$FORMAT"`
+- [L96](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/linux-packages.yml#L96) `run: |`
+- [L103](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/linux-packages.yml#L103) `- uses: actions/upload-artifact@v7.0.1`
+- [L105](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/linux-packages.yml#L105) `name: serein-linux-${{ matrix.distribution }}-${{ runner.arch }}`
+- [L111](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/linux-packages.yml#L111) `runs-on: ubuntu-latest`
+- [L118](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/linux-packages.yml#L118) `- uses: actions/download-artifact@v8.0.1`
+- [L119](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/linux-packages.yml#L119) `if: inputs.release == true`
+- [L121](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/linux-packages.yml#L121) `name: release-manifests`
+- [L124](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/linux-packages.yml#L124) `run: |`
+- [L128](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/linux-packages.yml#L128) `run: |`
+- [L134](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/linux-packages.yml#L134) `run: |`
+- [L142](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/linux-packages.yml#L142) `cargo xtask package --format appimage`
+- [L145](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/linux-packages.yml#L145) `run: |`
+- [L152](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/linux-packages.yml#L152) `- uses: actions/upload-artifact@v7.0.1`
+- [L154](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/linux-packages.yml#L154) `name: serein-linux-appimage`
+- [L160](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/linux-packages.yml#L160) `runs-on: ubuntu-latest`
+- [L166](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/linux-packages.yml#L166) `- uses: actions/download-artifact@v8.0.1`
+- [L167](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/linux-packages.yml#L167) `if: inputs.release == true`
+- [L169](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/linux-packages.yml#L169) `name: release-manifests`
+- [L173](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/linux-packages.yml#L173) `run: |`
+- [L179](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/linux-packages.yml#L179) `run: |`
+- [L185](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/linux-packages.yml#L185) `run: |`
+- [L189](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/linux-packages.yml#L189) `- uses: actions/upload-artifact@v7.0.1`
+- [L191](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/linux-packages.yml#L191) `name: serein-linux-flatpak`
+- [L196](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/linux-packages.yml#L196) `run: |`
+- [L202](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/linux-packages.yml#L202) `- uses: actions/upload-artifact@v7.0.1`
+- [L204](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/linux-packages.yml#L204) `name: flatpak-site`
+
+## .github/workflows/nix.yml
+Blob 6e461e2167debdf1f65d42f870eee93831a8b26a; 78 split lines. [Source](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/nix.yml)
+- [L1](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/nix.yml#L1) `name: Nix test build`
+- [L2](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/nix.yml#L2) `on:`
+- [L19](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/nix.yml#L19) `workflow_dispatch:`
+- [L25](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/nix.yml#L25) `permissions:`
+- [L32](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/nix.yml#L32) `matrix:`
+- [L33](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/nix.yml#L33) `os: [ubuntu-latest, macos-latest]`
+- [L34](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/nix.yml#L34) `runs-on: ${{ matrix.os }}`
+- [L46](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/nix.yml#L46) `run: nix build --print-build-logs --show-trace .#serein`
+- [L48](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/nix.yml#L48) `run: test -x result/bin/serein`
+- [L51](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/nix.yml#L51) `run: |`
+- [L69](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/nix.yml#L69) `if: runner.os == 'Linux'`
+- [L70](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/nix.yml#L70) `run: |`
+- [L74](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/nix.yml#L74) `if: runner.os == 'macOS'`
+- [L75](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/nix.yml#L75) `run: |`
+
+## .github/workflows/package-repositories.yml
+Blob 31657233fd31562ba20eb0bb285880f7fab9cec7; 233 split lines. [Source](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/package-repositories.yml)
+- [L1](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/package-repositories.yml#L1) `name: Prepare signed package repositories`
+- [L3](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/package-repositories.yml#L3) `on:`
+- [L4](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/package-repositories.yml#L4) `workflow_dispatch:`
+- [L21](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/package-repositories.yml#L21) `description: Deploy the signed tree to the configured GitHub Pages site`
+- [L25](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/package-repositories.yml#L25) `workflow_call:`
+- [L40](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/package-repositories.yml#L40) `description: Deploy the signed tree to the configured GitHub Pages site`
+- [L48](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/package-repositories.yml#L48) `permissions:`
+- [L53](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/package-repositories.yml#L53) `runs-on: ubuntu-latest`
+- [L63](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/package-repositories.yml#L63) `run: |`
+- [L66](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/package-repositories.yml#L66) `- uses: actions/upload-artifact@v7.0.1`
+- [L68](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/package-repositories.yml#L68) `name: repository-inputs`
+- [L77](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/package-repositories.yml#L77) `matrix:`
+- [L104](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/package-repositories.yml#L104) `runs-on: ${{ matrix.runner || 'ubuntu-latest' }}`
+- [L114](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/package-repositories.yml#L114) `run: |`
+- [L117](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/package-repositories.yml#L117) `rpm) dnf install -y python3 rpm-sign createrepo_c gnupg2 ;;`
+- [L120](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/package-repositories.yml#L120) `- uses: actions/download-artifact@v8.0.1`
+- [L122](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/package-repositories.yml#L122) `name: repository-inputs`
+- [L133](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/package-repositories.yml#L133) `run: |`
+- [L135](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/package-repositories.yml#L135) `export GNUPGHOME="$RUNNER_TEMP/serein-signing"`
+- [L144](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/package-repositories.yml#L144) `- uses: actions/upload-artifact@v7.0.1`
+- [L146](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/package-repositories.yml#L146) `name: signed-repository-${{ matrix.distribution }}-${{ matrix.architecture }}`
+- [L153](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/package-repositories.yml#L153) `runs-on: ubuntu-latest`
+- [L158](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/package-repositories.yml#L158) `- uses: actions/download-artifact@v8.0.1`
+- [L160](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/package-repositories.yml#L160) `pattern: signed-repository-*`
+- [L162](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/package-repositories.yml#L162) `- uses: actions/download-artifact@v8.0.1`
+- [L164](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/package-repositories.yml#L164) `name: repository-inputs`
+- [L169](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/package-repositories.yml#L169) `run: |`
+- [L172](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/package-repositories.yml#L172) `for repository in downloads/signed-repository-*; do`
+- [L205](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/package-repositories.yml#L205) `- uses: actions/upload-artifact@v7.0.1`
+- [L207](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/package-repositories.yml#L207) `name: signed-package-repositories`
+- [L214](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/package-repositories.yml#L214) `if: inputs.deploy == true`
+- [L215](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/package-repositories.yml#L215) `runs-on: ubuntu-latest`
+- [L217](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/package-repositories.yml#L217) `name: github-pages`
+- [L219](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/package-repositories.yml#L219) `permissions:`
+- [L223](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/package-repositories.yml#L223) `- uses: actions/download-artifact@v8.0.1`
+- [L225](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/package-repositories.yml#L225) `name: signed-package-repositories`
+- [L227](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/package-repositories.yml#L227) `- uses: actions/upload-pages-artifact@v5.0.0`
+- [L230](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/package-repositories.yml#L230) `- name: Deploy signed repositories to GitHub Pages`
+- [L232](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/package-repositories.yml#L232) `uses: actions/deploy-pages@v5.0.1`
+
+## .github/workflows/extension-catalog.yml
+Blob f37bc7b6377e400ebc89e1e8f0969a8dc45d88da; 57 split lines. [Source](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/extension-catalog.yml)
+- [L5](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/extension-catalog.yml#L5) `name: Extension catalog`
+- [L6](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/extension-catalog.yml#L6) `on:`
+- [L18](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/extension-catalog.yml#L18) `workflow_dispatch:`
+- [L19](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/extension-catalog.yml#L19) `permissions:`
+- [L27](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/extension-catalog.yml#L27) `runs-on: ubuntu-latest`
+- [L28](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/extension-catalog.yml#L28) `permissions:`
+- [L33](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/extension-catalog.yml#L33) `run: |`
+- [L37](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/extension-catalog.yml#L37) `run: python3 extensions/catalog.py --pin "$GITHUB_SHA"`
+- [L39](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/.github/workflows/extension-catalog.yml#L39) `run: |`
+
+## tools/xtask/src/main.rs
+Blob a2bdaa5234e3d3a70d081de264cea8e985cfd8db; 549 split lines. [Source](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/tools/xtask/src/main.rs)
+- [L5](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/tools/xtask/src/main.rs#L5) `fn run(args: &[&str]) -> Result<(), String> {`
+- [L8](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/tools/xtask/src/main.rs#L8) `fn run_tool(program: &str, args: &[&str]) -> Result<(), String> {`
+- [L20](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/tools/xtask/src/main.rs#L20) `fn rust_host() -> Result<String, String> {`
+- [L32](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/tools/xtask/src/main.rs#L32) `fn policy() -> Result<(), String> {`
+- [L46](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/tools/xtask/src/main.rs#L46) `return Err("cargo metadata failed".into());`
+- [L106](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/tools/xtask/src/main.rs#L106) `fn rust_sources(root: &std::path::Path, out: &mut Vec<std::path::PathBuf>) -> Result<(), String> {`
+- [L119](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/tools/xtask/src/main.rs#L119) `fn licenses() -> Result<(), String> {`
+- [L123](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/tools/xtask/src/main.rs#L123) `.map_err(|_| "Install the checker: cargo install cargo-deny --version 0.20.2 --locked")?;`
+- [L135](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/tools/xtask/src/main.rs#L135) `"fuzz/Cargo.toml",`
+- [L142](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/tools/xtask/src/main.rs#L142) `fn fuzz() -> Result<(), String> {`
+- [L143](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/tools/xtask/src/main.rs#L143) `let version = Command::new("cargo-fuzz")`
+- [L146](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/tools/xtask/src/main.rs#L146) `.map_err(|_| "Install the checker: cargo install cargo-fuzz --version 0.13.2 --locked")?;`
+- [L148](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/tools/xtask/src/main.rs#L148) `|| String::from_utf8_lossy(&version.stdout).trim() != "cargo-fuzz 0.13.2"`
+- [L150](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/tools/xtask/src/main.rs#L150) `return Err("Fuzz smoke requires cargo-fuzz 0.13.2".into());`
+- [L152](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/tools/xtask/src/main.rs#L152) `let lock = std::fs::read("fuzz/Cargo.lock").map_err(|e| e.to_string())?;`
+- [L158](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/tools/xtask/src/main.rs#L158) `"fuzz/Cargo.toml",`
+- [L160](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/tools/xtask/src/main.rs#L160) `let root = PathBuf::from("target/fuzz-smoke");`
+- [L175](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/tools/xtask/src/main.rs#L175) `copy_directory(&PathBuf::from("fuzz/seeds").join(seed), &seeds)?;`
+- [L178](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/tools/xtask/src/main.rs#L178) `.args(["+nightly-2026-09-09", "fuzz", "run", target])`
+- [L193](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/tools/xtask/src/main.rs#L193) `return Err(format!("{target} fuzz smoke failed"));`
+- [L201](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/tools/xtask/src/main.rs#L201) `return Err("Unexpected fuzz corpus location".into());`
+- [L204](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/tools/xtask/src/main.rs#L204) `if std::fs::read("fuzz/Cargo.lock").map_err(|e| e.to_string())? != lock {`
+- [L205](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/tools/xtask/src/main.rs#L205) `return Err("Fuzzing changed fuzz/Cargo.lock; review the dependency resolution".into());`
+- [L209](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/tools/xtask/src/main.rs#L209) `fn copy_directory(source: &std::path::Path, destination: &std::path::Path) -> Result<(), String> {`
+- [L227](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/tools/xtask/src/main.rs#L227) `fn package_windows(root: &std::path::Path) -> Result<(), String> {`
+- [L274](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/tools/xtask/src/main.rs#L274) `fn package() -> Result<(), String> {`
+- [L287](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/tools/xtask/src/main.rs#L287) `"Use cargo xtask package [--format deb|rpm|arch|dir|appimage (Linux only)]".into(),`
+- [L499](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/tools/xtask/src/main.rs#L499) `fn enter_workspace() -> Result<(), String> {`
+- [L516](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/tools/xtask/src/main.rs#L516) `fn main() -> ExitCode {`
+- [L536](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/tools/xtask/src/main.rs#L536) `"fuzz" => fuzz(),`
+- [L538](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/tools/xtask/src/main.rs#L538) `_ => Err("Use cargo xtask [check|policy|licenses|fuzz|package]".into()),`
+
+## tools/replay-bench/src/main.rs
+Blob a4191371f4eacdd9fbb6d0ff82519163fc4de383; 386 split lines. [Source](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/tools/replay-bench/src/main.rs)
+- [L4](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/tools/replay-bench/src/main.rs#L4) `mod soak;`
+- [L6](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/tools/replay-bench/src/main.rs#L6) `fn main() {`
+- [L7](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/tools/replay-bench/src/main.rs#L7) `if std::env::args().nth(1).as_deref() == Some("--soak") {`
+- [L16](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/tools/replay-bench/src/main.rs#L16) `soak::run(std::time::Duration::from_secs(seconds));`
+- [L47](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/tools/replay-bench/src/main.rs#L47) `"Synthetic reducer replay: 100000 events in {:?}; retained timeline {}..{} estimated bytes, {} records. This is not process RSS, UI frame time, or live compatibility.",`
+- [L58](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/tools/replay-bench/src/main.rs#L58) `fn wide_channels() {`
+- [L88](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/tools/replay-bench/src/main.rs#L88) `fn navigation() {`
+- [L186](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/tools/replay-bench/src/main.rs#L186) `fn hover_navigation() {`
+- [L289](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/tools/replay-bench/src/main.rs#L289) `fn ack_reconciliation() {`
+- [L292](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/tools/replay-bench/src/main.rs#L292) `fn full_ledger() -> State {`
+
+## tools/replay-bench/src/soak.rs
+Blob cfe3d245715826ff2a972e81c10418519b370950; 235 split lines. [Source](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/tools/replay-bench/src/soak.rs)
+- [L6](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/tools/replay-bench/src/soak.rs#L6) `fn apply(state: &mut State, event: Event) {`
+- [L18](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/tools/replay-bench/src/soak.rs#L18) `fn ready(state: &mut State) {`
+- [L34](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/tools/replay-bench/src/soak.rs#L34) `name: format!("Synthetic soak {id}"),`
+- [L47](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/tools/replay-bench/src/soak.rs#L47) `fn message(id: u64, channel: Id, large: bool) -> Message {`
+- [L53](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/tools/replay-bench/src/soak.rs#L53) `fn request(command: Command) -> u64 {`
+- [L60](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/tools/replay-bench/src/soak.rs#L60) `fn page(state: &mut State, channel: Id, request: u64, base: u64, large: bool) {`
+- [L74](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/tools/replay-bench/src/soak.rs#L74) `pub fn run(duration: Duration) {`
+- [L223](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/tools/replay-bench/src/soak.rs#L223) `"Synthetic lifecycle soak: {} passes, {} channel visits, {} live inserts in {:?}; row-pressure visits {}, byte-pressure visits {}, logout cycles {}. Steady retained history estimates: small {:?}, large {:?} bytes. No network, storage, renderer or audio devices; not process RSS, native scrolling or live compatibility.",`
+
+## fuzz/fuzz_targets/decode.rs
+Blob cb91fc29f6199c808cab7f32ae19ea7375134f3d; 77 split lines. [Source](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/fuzz/fuzz_targets/decode.rs)
+- [L4](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/fuzz/fuzz_targets/decode.rs#L4) `use libfuzzer_sys::fuzz_target;`
+- [L7](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/fuzz/fuzz_targets/decode.rs#L7) `fuzz_target!(|data: &[u8]| {`
+- [L15](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/fuzz/fuzz_targets/decode.rs#L15) `// requiring a fuzzer to grow a small seed to MAX_WIRE first.`
+
+## fuzz/fuzz_targets/state_transitions.rs
+Blob ee4299388fb60f0fce0ebfed09c3b7ada41f50a5; 400 split lines. [Source](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/fuzz/fuzz_targets/state_transitions.rs)
+- [L4](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/fuzz/fuzz_targets/state_transitions.rs#L4) `use libfuzzer_sys::fuzz_target;`
+- [L8](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/fuzz/fuzz_targets/state_transitions.rs#L8) `fn user() -> User {`
+- [L22](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/fuzz/fuzz_targets/state_transitions.rs#L22) `fn ready() -> Event {`
+- [L84](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/fuzz/fuzz_targets/state_transitions.rs#L84) `fn payload(selector: u8, remaining: &mut usize) -> String {`
+- [L92](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/fuzz/fuzz_targets/state_transitions.rs#L92) `fn message(id: Id, channel: Id, content: String) -> Message {`
+- [L129](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/fuzz/fuzz_targets/state_transitions.rs#L129) `fn apply(state: &mut State, event: Event) {`
+- [L157](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/fuzz/fuzz_targets/state_transitions.rs#L157) `fn invariants(state: &State) {`
+- [L181](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/fuzz/fuzz_targets/state_transitions.rs#L181) `fn fingerprint(state: &State) -> u64 {`
+- [L216](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/fuzz/fuzz_targets/state_transitions.rs#L216) `fuzz_target!(|data: &[u8]| {`
+
+## apps/desktop/build.rs
+Blob b6e4296ffce2f906c42d8b8f7789d6e1d920e41e; 64 split lines. [Source](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/build.rs)
+- [L1](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/build.rs#L1) `fn main() {`
+- [L13](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/build.rs#L13) `// cargo run has no app bundle: embed the same microphone usage description.`
+- [L23](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/apps/desktop/build.rs#L23) `fn windows_icon() {`
+
+## docs/platform-support.md
+Blob 075896dd82fa16be1b3f450b402a20ac4dc285ab; 560 split lines. [Source](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/platform-support.md)
+- [L1](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/platform-support.md#L1) `# Platform support and packaging`
+- [L3](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/platform-support.md#L3) `## Window size and placement`
+- [L7](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/platform-support.md#L7) `supports it (including Linux X11); disconnected-monitor positions are ignored.`
+- [L35](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/platform-support.md#L35) `Native restart/resize behavior on Niri and other Linux desktops remains unverified.`
+- [L37](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/platform-support.md#L37) `## Build and runtime support`
+- [L39](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/platform-support.md#L39) `Target platforms are Windows, macOS and Linux. **macOS arm64, Windows x64 and Linux x64 have local build evidence.** The release workflow also targets Windows arm64 and Ubuntu 26.04 ARM64 on native GitHub Actions runners; build and runtime validation remain pending. macOS has native visual checks; Windows has offline tests and a process/window startup smoke check only. Minimum OS versions, other architectures, real screen-reader support and native login-method support are not certified.`
+- [L75](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/platform-support.md#L75) `maximized windows square, and older releases ignore the unsupported preference.`
+- [L83](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/platform-support.md#L83) `driver/DWM presentation on that machine. Windows visual acceptance remains unverified.`
+- [L99](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/platform-support.md#L99) `behavior on other machines and native macOS/Linux window movement remain unverified.`
+- [L111](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/platform-support.md#L111) `winit uses its Adwaita frame instead of the basic fallback. GNOME rendering remains unverified`
+- [L120](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/platform-support.md#L120) `| Windows | Rust MSVC toolchain, Visual Studio C++ build tools, CMake, Git, LLVM (libclang), NASM on x64, system graphics drivers, WebView2 Runtime 101+ (current supported runtime recommended), Credential Manager | Local x64 checks and unsigned release packaging on Windows 11 build 26200; synthetic process/window startup passed. Visual interaction, InPrivate behavior, IME and accessibility unverified |`
+- [L121](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/platform-support.md#L121) `| Linux | Rust, C/C++ compiler, CMake, Git, libclang, binutils, pkg-config, GTK >=4.10, WebKitGTK 6.0, fontconfig, libxkbcommon, X11/Wayland development packages, Vulkan-compatible GPU/driver, Secret Service session bus/keyring | Ubuntu 26.04 x64 / WSL2 text and voice releases and Debian package smoke passed; X11/Wayland rendering and login window unverified |`
+- [L130](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/platform-support.md#L130) `dependencies, installation commands and supported distribution versions.`
+- [L138](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/platform-support.md#L138) `upgrading remain unverified in`
+- [L143](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/platform-support.md#L143) `Windows/Linux local staging artifacts remain unsigned. These are not certified installers. Use 'ditto -c -k --keepParent dist/Serein.app dist/Serein-macos.zip' on macOS; normal archive tools may package Windows staging output. Do not modify bundle resources after sealing; rerun packaging when source documentation changes. Linux additionally supports '--format rpm', '--format arch' and '--format dir'; release jobs target Ubuntu 26.04 (x86_64 and ARM64), Fedora 43/44, openSUSE Tumbleweed and Arch independently. Fedora 43 packaging was added in a local fast pass; its build and installation remain unverified until Linux CI and desktop validation. [Flatpak](../packaging/flatpak/README.md) builds offline against GNOME SDK 51 with the pinned Rust compiler and locked vendored sources. Its sandbox currently excludes direct V4L2 camera access, and host game IPC needs the documented socket link; desktop login/keyring/audio still need Linux runtime validation. [Signed repository preparation](../packaging/repositories/README.md) supports apt, dnf/zypper and pacman, but requires configured signing credentials and an HTTPS host; preparing artifacts does not publish repositories. Windows installer/signing and release reproducibility remain open work.`
+- [L147](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/platform-support.md#L147) `## Linux system appearance`
+- [L160](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/platform-support.md#L160) `Real Linux desktop/portal rendering is unverified in this macOS repair session.`
+- [L162](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/platform-support.md#L162) `## Go idle when away`
+- [L179](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/platform-support.md#L179) `Linux behavior is unverified on a live session. A setting change invalidates an`
+- [L186](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/platform-support.md#L186) `## Window transparency and blur`
+- [L189](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/platform-support.md#L189) `rendering surface. Transparency works where the OS/compositor supports alpha windows.`
+- [L190](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/platform-support.md#L190) `Blur is requested through macOS winit support, Windows 11 22H2+ desktop Acrylic,`
+- [L194](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/platform-support.md#L194) `Unsupported compositors/older Windows retain transparency without native blur;`
+- [L198](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/platform-support.md#L198) `Windows native appearance remains unverified in this macOS local pass.`
+- [L200](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/platform-support.md#L200) `## Variable refresh rate displays`
+- [L224](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/platform-support.md#L224) `driver, and FreeSync or other variable refresh rate on AMD and Intel GPUs were not tested; the`
+- [L230](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/platform-support.md#L230) `Linux VRR behavior remain unverified.`
+- [L232](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/platform-support.md#L232) `## Built-in voice`
+- [L243](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/platform-support.md#L243) `'cargo xtask package' stages the standard release including voice under 'dist' ('dist/Serein.app' on macOS). The macOS bundle includes its microphone-use description; actual microphone permission, capture/playback, device switching and sleep/resume have not been exercised. Windows x64 voice release packaging and synthetic protocol/audio tests pass; physical audio and live calls remain unverified on Windows. Linux x64 text/voice release builds and Debian package smoke passed on Ubuntu 26.04 under WSL2; native Linux desktop/audio runtime remains unverified. CMake is a source-build dependency, not a runtime voice service.`
+- [L245](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/platform-support.md#L245) `Device choices, voice keybinds and the owner's mute/deafen intent are device-local. Mute and deafen can be changed while idle, survive restart and apply to the first voice-state packet when the next call is joined. Voice bindings with a modifier use native global registration on supported Windows/macOS/Linux X11 setups and the desktop GlobalShortcuts portal on Wayland. Like Discord, single keys (V by default for Push to Talk), numpad keys and mouse buttons are not registered: on Windows, macOS and X11 a background thread reads the physical key state every 10 ms during a call (30 ms otherwise), so the key still reaches the focused app. It runs only while such a binding exists, watches keyboard keys only while another app is focused, and watches Push to Talk only in push-to-talk mode. Voice actions can also use a lone Left or Right Ctrl, Shift or Alt (Option on macOS); the same thread watches it even while Serein is focused, because focused shortcuts never match a modifier on its own, so it needs global keybinds enabled and is unavailable on Wayland (unverified on macOS and X11 hardware). On Windows the Left Ctrl that AltGr reports is ignored. macOS asks for Input Monitoring when a push-to-talk call starts, as Discord does (unverified on hardware). On Wayland, single keys stay focused-only. Known limits: on macOS a watched letter is the key at its US position, so it differs from what a non-US layout types there; a modified keypad digit registers as the top-row digit; Windows reading keys while an elevated app is focused is unverified. Missing/denied portal access and unavailable/conflicting registrations fall back to focused input. Use headphones because there is no acoustic echo cancellation. No signing, desktop integration, physical audio or live-compatibility claim follows from compilation alone.`
+- [L267](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/platform-support.md#L267) `10, 2026. Windows/Linux emoji coverage is unverified and depends on installed fonts`
+- [L271](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/platform-support.md#L271) `## Camera capture (September 12, 2026)`
+- [L277](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/platform-support.md#L277) `selects the closest supported dimensions/rate within a 1280×720 input ceiling`
+- [L279](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/platform-support.md#L279) `converts to the existing encoder size; hardware negotiation remains unverified.`
+- [L281](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/platform-support.md#L281) `'/dev/videoN' node supporting progressive YUYV or MJPEG. Linux portal-only camera`
+- [L285](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/platform-support.md#L285) `local camera preview outside calls. Physical selection/preview remains unverified.`
+- [L288](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/platform-support.md#L288) `physical capture or delivery to an official Discord client; these remain unverified.`
+- [L290](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/platform-support.md#L290) `## Invite verification (September 13, 2026)`
+- [L300](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/platform-support.md#L300) `live CAPTCHA acceptance remains unverified. Widget`
+- [L303](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/platform-support.md#L303) `## Persistent tray icon and close behavior (October 2, 2026)`
+- [L335](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/platform-support.md#L335) `merely to update the icon. Windows shell behavior remains unverified in this macOS`
+- [L371](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/platform-support.md#L371) `## Opt-in automatic startup`
+- [L388](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/platform-support.md#L388) `Native macOS sign-out/sign-in remains unverified.`
+- [L392](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/platform-support.md#L392) `## In-app updates`
+- [L416](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/platform-support.md#L416) `to a full download. The built-in implementation supports the zsync 0.6.2/MD4 format`
+- [L419](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/platform-support.md#L419) `bandwidth savings and Linux upgrade behavior remain unverified.`
+- [L428](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/platform-support.md#L428) `x86-64 AppImage in a writable directory on a filesystem supporting hard links.`
+- [L443](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/platform-support.md#L443) `## Linux screen sharing`
+- [L448](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/platform-support.md#L448) `needs the applicable VA, NVCodec and OpenGL plugins and working driver support.`
+- [L458](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/platform-support.md#L458) `unverified. See [the screen-sharing checks](voice.md) for build/run commands.`
+- [L470](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/platform-support.md#L470) `cancelled portal request. X11 capture and live delivery remain unverified.`
+- [L480](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/platform-support.md#L480) `exclusion and receiving sound in an official client remain unverified.`
+- [L482](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/platform-support.md#L482) `## High-resolution video attachments`
+- [L484](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/platform-support.md#L484) `Inline playback accepts source resolutions supported by the installed native codec and device,`
+- [L496](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/platform-support.md#L496) `last ui pass's shapes without running the ui again (wgpu renderer; unverified on Windows),`
+- [L501](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/platform-support.md#L501) `duration limit still apply. Supporting a source does not promise native-resolution rendering`
+- [L504](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/platform-support.md#L504) `## Additional macOS attachment codecs`
+- [L519](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/platform-support.md#L519) `## HEIC still images`
+- [L545](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/platform-support.md#L545) `checking dimensions and pixel conversion. Owner photos and live Discord remain unverified.`
+- [L547](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/platform-support.md#L547) `## Windows screenshots-and-recording permission — November 4, 2026`
+
+## docs/performance.md
+Blob 42c4ca16101f3eaf7365785d14234186e42110ec; 2148 split lines. [Source](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/performance.md)
+- [L1](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/performance.md#L1) `# Performance findings`
+- [L3](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/performance.md#L3) `## Voice connection ping`
+- [L33](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/performance.md#L33) `## DeepFilterNet in plain Rust — November 20, 2026`
+- [L79](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/performance.md#L79) `## G-SYNC steady refresh offer — November 10, 2026`
+- [L103](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/performance.md#L103) `## Discord message toolbar and safe extension ports — November 8, 2026`
+- [L109](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/performance.md#L109) `so the default '.deb' command failed for that external reason; the supported directory package was`
+- [L146](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/performance.md#L146) `## High-resolution attachment sources — November 6, 2026`
+- [L173](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/performance.md#L173) `## Window placement save after a move — November 5, 2026`
+- [L196](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/performance.md#L196) `## Window drags on Windows — November 5, 2026`
+- [L263](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/performance.md#L263) `## Steady refresh rate for VRR displays — November 5, 2026`
+- [L304](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/performance.md#L304) `## Push-to-talk notification cues — October 29, 2026`
+- [L324](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/performance.md#L324) `## Incoming stream quality, pacing and recovery — October 22, 2026`
+- [L346](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/performance.md#L346) `### Linux HEVC reception extension`
+- [L380](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/performance.md#L380) `is claimed. Native idle CPU/RSS and Windows/macOS HEVC support are unmeasured. The later owner`
+- [L384](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/performance.md#L384) `### Receive payload routing correction`
+- [L410](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/performance.md#L410) `### UHD live reception — October 23, 2026`
+- [L457](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/performance.md#L457) `Reception supports up to 4K60, but live 4K60 validation remains pending.`
+- [L458](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/performance.md#L458) `Windows/macOS native behavior is not locally verified. Discord's [official screen-share documentation](https://support.discord.com/hc/en-us/articles/360040816151-Go-Live-and-Screen-Share)`
+- [L467](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/performance.md#L467) `### Adaptive packet-repair allowance — October 23, 2026`
+- [L523](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/performance.md#L523) `### Receive-only AV1 — October 23, 2026`
+- [L553](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/performance.md#L553) `fragment continuity and truncated/oversized/unsupported sequence headers.`
+- [L565](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/performance.md#L565) `### Watched-stream transport feedback — October 23, 2026`
+- [L594](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/performance.md#L594) `### AV1 temporal delimiter repair — October 24, 2026`
+- [L627](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/performance.md#L627) `### Final owner playback evidence — October 24, 2026`
+- [L638](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/performance.md#L638) `Smooth playback is confirmed for this Linux 1440p60 test. Reception supports up to`
+- [L644](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/performance.md#L644) `### Review validation — October 25, 2026`
+- [L670](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/performance.md#L670) `### Upstream integration — October 27, 2026`
+- [L697](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/performance.md#L697) `### CI follow-up — October 27, 2026`
+- [L749](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/performance.md#L749) `### Upstream integration — November 1, 2026`
+- [L783](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/performance.md#L783) `### Upstream integration and parser security patch — November 3, 2026`
+- [L811](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/performance.md#L811) `### Earlier playback recovery evidence`
+- [L958](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/performance.md#L958) `## Shared output-format selection — October 24, 2026`
+- [L998](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/performance.md#L998) `## Server folder mark-as-read — October 15, 2026 (PR #672)`
+- [L1032](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/performance.md#L1032) `## Name styles and bundled name fonts - October 15, 2026`
+- [L1051](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/performance.md#L1051) `## Game mention catalog and review fixes - October 14, 2026`
+- [L1072](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/performance.md#L1072) `## Hover preload review repairs - October 14, 2026`
+- [L1102](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/performance.md#L1102) `## Hover preloading — October 13, 2026`
+- [L1130](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/performance.md#L1130) `## Embed styling review - October 14, 2026`
+- [L1171](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/performance.md#L1171) `## Profile cosmetics — October 11, 2026`
+- [L1198](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/performance.md#L1198) `## GPU colour conversion for decoded video — October 11, 2026`
+- [L1224](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/performance.md#L1224) `## Long-session live memory inspection — October 9, 2026`
+- [L1231](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/performance.md#L1231) `main's October 8 idle-animation cleanup ('1b3e4a7b'), but this is not verified build provenance.`
+- [L1295](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/performance.md#L1295) `## Allocation-stack follow-up and idle artwork — October 10, 2026`
+- [L1379](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/performance.md#L1379) `## Gateway resume fallback — October 8, 2026`
+- [L1415](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/performance.md#L1415) `## Animation frame retention — October 8, 2026`
+- [L1443](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/performance.md#L1443) `## Active-call repaint cadence — October 8, 2026`
+- [L1475](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/performance.md#L1475) `## Native camera 15/30 fps selection (2026-11-08)`
+- [L1512](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/performance.md#L1512) `## Camera continuity during Gateway resume (2026-10-29)`
+- [L1542](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/performance.md#L1542) `## Voice default-device polling — October 7, 2026`
+- [L1556](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/performance.md#L1556) `## CPU and memory audit — October 2, 2026`
+- [L1575](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/performance.md#L1575) `108.766 MiB and 111.484 MiB. This small, noisy sample supports no idle-performance improvement`
+- [L1583](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/performance.md#L1583) `## Voice participant controls (#592): Windows integration evidence - October 8, 2026`
+- [L1599](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/performance.md#L1599) `## Window geometry minimum — October 7, 2026`
+- [L1633](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/performance.md#L1633) `## Window minimum and restoration (PR #583): Windows integration evidence - October 8, 2026`
+- [L1647](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/performance.md#L1647) `### Window minimum after monitor changes — review follow-up (2026-10-08)`
+- [L1671](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/performance.md#L1671) `## Watched-stream recovery — October 8, 2026`
+- [L1683](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/performance.md#L1683) `## Channel and message pills — October 7, 2026`
+- [L1704](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/performance.md#L1704) `it supports no performance improvement claim. Native frame/startup latency and`
+- [L1721](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/performance.md#L1721) `screen-reader operation remain unverified. Workspace checking reached 1,154`
+- [L1727](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/performance.md#L1727) `### Review follow-up package`
+- [L1743](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/performance.md#L1743) `were not repeated for the review fixes and support no claim about changed CPU`
+- [L1747](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/performance.md#L1747) `Clippy passed. Native input/capture remain unverified; merge blockers persist.`
+- [L1749](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/performance.md#L1749) `### Reply message-link preview follow-up (2026-10-08)`
+- [L1790](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/performance.md#L1790) `## Post rename review repair (2026-10-14, PR #655)`
+- [L1817](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/performance.md#L1817) `and owner-controlled live validation remain unavailable/unverified.`
+- [L1821](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/performance.md#L1821) `## URL markup parsing (2026-10-14, issue #656)`
+- [L1856](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/performance.md#L1856) `## Review batch integration (2026-11-01)`
+- [L1883](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/performance.md#L1883) `### UHD inline playback — November 6, 2026`
+- [L1894](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/performance.md#L1894) `## Graphics API picker — November 6, 2026`
+- [L1931](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/performance.md#L1931) `## Read ACK reconciliation — November 6, 2026`
+- [L1961](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/performance.md#L1961) `## Mention shortcuts — November 6, 2026`
+- [L1993](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/performance.md#L1993) `## Browser transport identity (PR #904) — November 10, 2026`
+- [L2016](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/performance.md#L2016) `## REST admission verification — November 12, 2026`
+- [L2039](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/performance.md#L2039) `## 'interface_ui' extension layout — November 17, 2026`
+- [L2066](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/performance.md#L2066) `## 'start_screen' player — November 17, 2026`
+- [L2089](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/performance.md#L2089) `## Inline video without a ui pass per frame — November 23, 2026`
+- [L2095](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/performance.md#L2095) `- A new picture asks for a paint-only frame (egui fork patch 0029): the picture goes into`
+- [L2099](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/performance.md#L2099) `- On macOS the converter samples the decoder's IOSurface planes in place`
+- [L2102](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/performance.md#L2102) `- The player sleeps until the next picture is due instead of polling every 5 ms, and runs`
+
+## docs/storage-policy.md
+Blob c6bf4b11a8ce149f491030513990936005922fec; 2147 split lines. [Source](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/storage-policy.md)
+- [L1](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/storage-policy.md#L1) `# Local storage policy and audit`
+- [L3](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/storage-policy.md#L3) `## Discord device state (November 13, 2026)`
+- [L7](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/storage-policy.md#L7) `after solving a captcha in Serein; the cause is unverified. Yapfast and SakuraCord keep the same state.`
+- [L9](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/storage-policy.md#L9) `- Scope: only 'https://discord.com' responses are stored and only 'https://discord.com' requests`
+- [L12](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/storage-policy.md#L12) `- Bounds: at most 16 cookies of 4 KiB (name plus value) each, lifetimes capped at 400 days. A full`
+- [L14](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/storage-policy.md#L14) `- Persistence: session cookies stay in memory. Persistent cookies and the installation ID that`
+- [L18](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/storage-policy.md#L18) `- Lifetime: the file is device state, not a credential, and survives logout like a browser's`
+- [L21](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/storage-policy.md#L21) `## Logical RTL message layout (November 9, 2026)`
+- [L56](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/storage-policy.md#L56) `## Typing indicators (October 23, 2026)`
+- [L67](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/storage-policy.md#L67) `## Per-conversation reply and attachment staging (October 16, 2026)`
+- [L80](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/storage-policy.md#L80) `## Game mention catalog (October 14, 2026)`
+- [L91](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/storage-policy.md#L91) `## GIF preview recovery (October 13, 2026)`
+- [L108](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/storage-policy.md#L108) `## Image cache settings and shared artwork (October 12, 2026)`
+- [L121](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/storage-policy.md#L121) `- Media: 256 MiB to 4 GiB, default 1 GiB. Files are capped at budget / 256 KiB, so the`
+- [L123](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/storage-policy.md#L123) `- Shared artwork: 64 to 512 MiB, default 128 MiB. Files are capped at budget / 32 KiB.`
+- [L124](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/storage-policy.md#L124) `- Retention of images not shown again: 7, 30, 90, 180 or 365 days, default 90.`
+- [L139](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/storage-policy.md#L139) `## Off-screen artwork retention (October 10, 2026)`
+- [L154](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/storage-policy.md#L154) `## Off-screen inline image retention (October 9, 2026)`
+- [L167](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/storage-policy.md#L167) `## Profile board games (October 7, 2026)`
+- [L172](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/storage-policy.md#L172) `supported kinds, and caps their games at 1/5/20/20 respectively. Each game retains`
+- [L182](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/storage-policy.md#L182) `## Voice audio host lifetime (October 7, 2026)`
+- [L191](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/storage-policy.md#L191) `## Linux native live decoder admission (October 3, 2026)`
+- [L206](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/storage-policy.md#L206) `## macOS system sharing picker (October 2, 2026)`
+- [L219](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/storage-policy.md#L219) `## Image decoder lifetime and stream frame reuse (October 2, 2026)`
+- [L244](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/storage-policy.md#L244) `## Image decoding and edited-field allocations (September 28, 2026)`
+- [L265](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/storage-policy.md#L265) `## App extension snapshots and proposals (September 22, 2026)`
+- [L304](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/storage-policy.md#L304) `only an absent/unsupported marker; questions, options and results are not retained.`
+- [L311](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/storage-policy.md#L311) `Public host discovery adds only fixed API/SDK revision and supported capability/`
+- [L352](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/storage-policy.md#L352) `## Navigation and process-scan allocation reductions (September 22, 2026)`
+- [L371](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/storage-policy.md#L371) `## Remote video lifetime cleanup (September 21, 2026)`
+- [L387](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/storage-policy.md#L387) `## Startup and Gateway allocation reuse (September 21, 2026)`
+- [L408](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/storage-policy.md#L408) `## Leading text-row measurements (September 19, 2026)`
+- [L417](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/storage-policy.md#L417) `## Query and decoder reuse (September 19, 2026)`
+- [L432](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/storage-policy.md#L432) `## Profile server identity tags (September 19, 2026)`
+- [L440](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/storage-policy.md#L440) `## Server-wide member lookup (September 17, 2026)`
+- [L450](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/storage-policy.md#L450) `## Forum post context menu (September 15, 2026)`
+- [L458](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/storage-policy.md#L458) `## Theme maker and embedded backgrounds (September 15, 2026)`
+- [L484](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/storage-policy.md#L484) `## Last-viewed server channels (September 14, 2026)`
+- [L491](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/storage-policy.md#L491) `current channel membership, supported kind, and view permission before selecting`
+- [L501](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/storage-policy.md#L501) `## Friends-home derived UI caches (September 14, 2026)`
+- [L512](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/storage-policy.md#L512) `16 bytes each on the supported 64-bit targets (2 MiB). Folder rows retain at most`
+- [L519](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/storage-policy.md#L519) `## Large account startup (September 14, 2026)`
+- [L521](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/storage-policy.md#L521) `Account navigation supports 131,072 guild/channel entries within 128 MiB of estimated`
+- [L720](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/storage-policy.md#L720) `unsupported-content 'extra_content' and the reading/layout singleton. Both independent`
+- [L774](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/storage-policy.md#L774) `on the gateway delivering every such event for the channel (unverified for very large servers); the`
+- [L855](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/storage-policy.md#L855) `database/cache limits and logout deletion remain unchanged; unsupported content is not rendered`
+- [L869](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/storage-policy.md#L869) `The owner explicitly withdrew the no-storage policy on 2026-09-09. Local files, SQLite, saved drafts, settings and caches are permitted. The implementation persists **history with embeds, attachments and mentioned users; avatar/server-icon/banner/preview images; drafts; appearance; reading/layout preferences; and the login token**. Normal window size and supported outer position are retained in the bounded device-local app_preferences singleton.`
+- [L897](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/storage-policy.md#L897) `Typical packaged-build database directories: macOS '~/Library/Application Support/serein', Windows '%LOCALAPPDATA%/serein', Linux '$XDG_DATA_HOME/serein' or '~/.local/share/serein'; default source builds use the sibling 'serein-development' directory. An absolute 'SEREIN_DATA_DIR' selects the root for SQLite, image caches, extensions and detectable-game metadata; an empty or relative override disables those stores instead of falling back to production data. 'cargo xtask package' disables the development feature, so distributed executables use the packaged-build directory and credential namespace. Newly created Unix data directories are private (0700); existing override permissions are preserved. Database contents are **not encrypted by Serein**. OS token protection does not encrypt history, backups or drafts, and the override does not relocate OS credential entries. Fallback plaintext login files use the selected data root.`
+- [L938](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/storage-policy.md#L938) `SQLite work is serialized on a worker. Normal startup opens the database to load appearance and reading/layout preferences before authentication; '--demo' does not open the account database or credential store. Extension catalog refresh, previews and selected package installs may download public GitHub content; extension files use a separate bounded temporary demo profile. Schema version 8 adds the bounded reading/layout singleton while preserving author metadata, embeds/suppression, attachments, mentioned users and unsupported-content presence bits; older history and drafts remain readable. Embed and attachment JSON are each capped at 256 KiB per message; mentioned users are capped at 100 entries and 128 KiB JSON. All three contribute to eviction accounting. Signed original/preview URLs and mention names/avatar hashes may be retained in unencrypted cached message metadata. Draft save status is visible; a full queue or disk failure is reported and must not be described as saved. An interrupted send may leave a saved draft for content Discord already accepted: recovered text never automatically sends. Normal close waits for queued store work if necessary; logout orders one transactional account deletion after earlier writes. Deletion is not a forensic erasure guarantee.`
+- [L944](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/storage-policy.md#L944) `Offline SQLite tests exercise real temporary-file reopen, schema upgrade, appearance reset, read-only failure, draft capacity rollback, account isolation, 20-channel eviction and atomic logout rollback/deletion. They remove their synthetic test files. OS credential-store and webview write tracing remain unverified. Windows WebView2 may create user-data/runtime artifacts even for InPrivate mode; this must be measured, and old WebView2 runtimes that ignore incognito must not be claimed ephemeral. No zero-byte storage claim is made.`
+- [L1029](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/storage-policy.md#L1029) `Explicit Download creates an original attachment file only at the user-selected location. Suggested filenames are sanitized; downloads never reinterpret message filenames as destination paths, follow redirects, or send credentials to the CDN. Existing regular files are replaced only after native Save confirmation and a complete, flushed transfer. A new destination is published without overwriting a file created meanwhile. The one worker closes/removes its sibling partial on cancellation or failure; cleanup failures are visible. Forced termination or a filesystem error can leave a '.serein-*.partial' sibling, and macOS, Linux and Windows publish new files with exclusive native moves so hard-link support is not required. Normal close waits for the active worker; a cancelled native dialog must still be dismissed. Downloads are explicit user files, not account cache entries, and survive logout/cache clearing. Limits and transfer bounds are strictly enforced.`
+- [L1079](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/storage-policy.md#L1079) `account-wide ClearHistory operation; readable-to-unsupported channel changes count as removal.`
+- [L1084](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/storage-policy.md#L1084) `readable-to-unsupported change, still queue the clear.`
+- [L1108](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/storage-policy.md#L1108) `workspace test-support crate through a dev-dependency.`
+- [L1146](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/storage-policy.md#L1146) `## September 10: message type retention`
+- [L1148](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/storage-policy.md#L1148) `Schema 7 adds one checked integer 'message_kind' (0..255) per cached message, with no new payload or cache. Existing unsupported rows migrate to the unknown sentinel 255; ordinary rows use 0. Reloaded history supplies the actual type. Existing account/item/byte/page limits remain in force. Migration and reopen/roundtrip tests cover retained rows and invalid values. Builds limited to schema 6 cannot reopen this cache. PR #28 independently uses schema 7 for content markers; merge both column-detected migrations and both save/load fields when integrating these branches.`
+- [L1151](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/storage-policy.md#L1151) `### Opt-in synchronization and compatibility diagnostics`
+- [L1232](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/storage-policy.md#L1232) `decode/range/capacity failure and timeout. Gateway labels distinguish an unsupported dispatch,`
+- [L1233](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/storage-policy.md#L1233) `a missing/empty dispatch name, and an unsupported opcode that stops the connection. Unsupported`
+- [L1245](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/storage-policy.md#L1245) `heartbeat sequencing after unsupported dispatches. No live interoperability claim follows.`
+- [L1247](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/storage-policy.md#L1247) `### Opt-in diagnostic log`
+- [L1249](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/storage-policy.md#L1249) `Settings › Updates › Support & diagnostics chooses **Off**, **Errors**, **Errors and warnings**,`
+- [L1296](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/storage-policy.md#L1296) `### Existing DM call presence`
+- [L1346](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/storage-policy.md#L1346) `### Received activity metadata (September 10, 2026)`
+- [L1367](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/storage-policy.md#L1367) `### Native font fallback (egui main experiment)`
+- [L1387](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/storage-policy.md#L1387) `### Inline audio streaming (October 1, 2026)`
+- [L1396](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/storage-policy.md#L1396) `support ranges for files larger than that cache. Audio stays in RAM: one second`
+- [L1410](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/storage-policy.md#L1410) `## Screen sharing`
+- [L1435](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/storage-policy.md#L1435) `### Own game activity (September 11, 2026)`
+- [L1494](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/storage-policy.md#L1494) `### Tray and account activity privacy (September 11, 2026)`
+- [L1509](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/storage-policy.md#L1509) `Close keeps the process running only with an available tray. X11 supports hiding;`
+- [L1526](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/storage-policy.md#L1526) `### Account menu presence (September 12, 2026)`
+- [L1538](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/storage-policy.md#L1538) `### Inline attachment video`
+- [L1547](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/storage-policy.md#L1547) `native codec/device allocations are additional and can reject unsupported sizes.`
+- [L1558](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/storage-policy.md#L1558) `### Friends overview`
+- [L1569](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/storage-policy.md#L1569) `### Opt-in Windows startup`
+- [L1584](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/storage-policy.md#L1584) `### Account-type badges (schema 14)`
+- [L1599](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/storage-policy.md#L1599) `out-of-range cache values are rejected. Existing rows remain unverified until history`
+- [L1611](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/storage-policy.md#L1611) `### Server role editor`
+- [L1626](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/storage-policy.md#L1626) `### Server invite settings`
+- [L1652](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/storage-policy.md#L1652) `### Messaging permissions`
+- [L1661](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/storage-policy.md#L1661) `### Server audit log`
+- [L1673](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/storage-policy.md#L1673) `### Application updates`
+- [L1715](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/storage-policy.md#L1715) `### Thread participant snapshots — September 15, 2026`
+- [L1724](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/storage-policy.md#L1724) `### Opt-in macOS startup`
+- [L1736](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/storage-policy.md#L1736) `### Per-participant voice volume`
+- [L1779](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/storage-policy.md#L1779) `### Application components and private replies (schema 20)`
+- [L1797](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/storage-policy.md#L1797) `### Slash command catalogs and inputs`
+- [L1830](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/storage-policy.md#L1830) `### Forum card summaries`
+- [L1846](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/storage-policy.md#L1846) `### Stickers (schema 21)`
+- [L1869](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/storage-policy.md#L1869) `### Search rich-text previews`
+- [L1880](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/storage-policy.md#L1880) `### Emoji and sticker image sharing`
+- [L1898](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/storage-policy.md#L1898) `### Local camera settings preview`
+- [L1908](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/storage-policy.md#L1908) `### Forward picker`
+- [L1940](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/storage-policy.md#L1940) `## Connection-scoped API proxy plugin (preview)`
+- [L1960](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/storage-policy.md#L1960) `written to plugin data or included in errors. URL credentials are unsupported.`
+- [L1997](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/storage-policy.md#L1997) `## Plugin start screen (preview)`
+- [L2025](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/storage-policy.md#L2025) `## Native camera format selection`
+- [L2048](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/storage-policy.md#L2048) `loading a zoom value outside their supported range.`
+- [L2050](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/storage-policy.md#L2050) `## Explicit public attachment hosting (October 2, 2026)`
+- [L2072](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/storage-policy.md#L2072) `## Voice session takeover identity`
+- [L2136](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/storage-policy.md#L2136) `## REST admission (November 12, 2026)`
+
+## SECURITY.md
+Blob 3bc831109f91055d83f81359950003fa57d839a1; 8 split lines. [Source](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/SECURITY.md)
+- [L1](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/SECURITY.md#L1) `# Security`
+- [L5](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/SECURITY.md#L5) `Use synthetic reproductions. The unofficial normal-user adapter is experimental and carries Discord account risk. No bot substitute, credential extraction from other applications, challenge bypass, telemetry or hidden messaging backend is supported. See docs/threat-model.md and docs/storage-policy.md.`
+- [L7](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/SECURITY.md#L7) `The project does not yet promise production security support or full protocol compatibility. Dependency audit and platform release gates must pass before publishing a supported release.`
+
+## docs/threat-model.md
+Blob be2fbfa72ca8187675f3c647dd54b4a157b9ab6b; 67 split lines. [Source](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/threat-model.md)
+- [L1](https://github.com/ViceVerse-cz/Serein/blob/6d1fa13f776545492a0250ca3973c54890d8a286/docs/threat-model.md#L1) `# Threat model`

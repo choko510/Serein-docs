@@ -1,0 +1,113 @@
+name: R18 research harness
+on:
+  pull_request:
+    paths:
+      - 'research/reports/R18/**'
+      - '.github/workflows/r18-mod-verification.yml'
+permissions:
+  contents: read
+jobs:
+  synthetic-and-original:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2025]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Synthetic receipt negative tests
+        run: node research/reports/R18/harness/receipt-test.mjs
+      - name: Read-only disposable source checkout
+        shell: bash
+        run: |
+          git init dsrp-r18
+          git -C dsrp-r18 remote add origin https://github.com/projecthorizon993/dsrp.git
+          git -C dsrp-r18 fetch --depth=1 origin f5a8dfec0dfbfd345ad94dac980251783d90ac61
+          git -C dsrp-r18 checkout --detach FETCH_HEAD
+      - name: Observe original harness and mutations
+        run: node research/reports/R18/harness/probe-original.mjs dsrp-r18 r18-results
+      - name: Hardened static source gate and canonical inventory
+        run: node research/reports/R18/harness/source-gate.mjs dsrp-r18 r18-results
+      - name: Evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: r18-${{ matrix.os }}
+          path: r18-results/
+          if-no-files-found: error
+
+  rust-offline:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2025]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Pinned disposable checkout
+        shell: bash
+        run: |
+          git -c core.autocrlf=false clone --no-checkout --filter=blob:none https://github.com/projecthorizon993/dsrp.git dsrp-r18
+          git -C dsrp-r18 -c core.autocrlf=false checkout --detach f5a8dfec0dfbfd345ad94dac980251783d90ac61
+          test "$(git -C dsrp-r18 rev-parse HEAD)" = f5a8dfec0dfbfd345ad94dac980251783d90ac61
+      - name: Rust toolchain and Linux build dependencies
+        shell: bash
+        run: |
+          rustup toolchain install 1.98.1 --profile minimal
+          rustup run 1.98.1 rustc --version
+          if [ "$RUNNER_OS" = Linux ]; then
+            sudo apt-get update
+            sudo apt-get install -y libgtk-4-dev libwebkitgtk-6.0-dev libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev libxkbcommon-dev libwayland-dev libx11-dev libxi-dev libxrandr-dev libxcursor-dev libvulkan-dev libasound2-dev libpulse-dev cmake
+          fi
+      - name: Actual SQLite reopen, toggle isolation and disabled state
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p dsrp-r18/crates/local-store/tests rust-results
+          cp research/reports/R18/harness/mod-preferences.rs dsrp-r18/crates/local-store/tests/r18_mod_preferences.rs
+          cd dsrp-r18
+          cargo +1.98.1 test --locked -p local-store --test r18_mod_preferences -- --nocapture --test-threads=1 2>&1 | tee ../rust-results/preferences.log
+          grep -q '1 passed; 0 failed' ../rust-results/preferences.log
+      - name: Existing headless UI behavior tests
+        if: success()
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd dsrp-r18
+          for name in the_saved_preference_decides_what_reaches_the_clipboard exact_timestamps_floor_where_the_default_rounds a_plain_folder_tile_drops_the_server_mosaic_and_keeps_the_folder server_emoji_leave_the_suggestions_when_the_preference_asks a_reply_preview_carries_the_quoted_time_only_when_asked a_code_block_is_unindented_only_when_asked; do
+            cargo +1.98.1 test --locked -p ui --lib "$name" -- --nocapture --test-threads=1 2>&1 | tee "../rust-results/$name.log"
+            grep -q '1 passed; 0 failed' "../rust-results/$name.log"
+          done
+      - name: Real behavior no-op negative test
+        if: success()
+        run: node research/reports/R18/harness/real-negative.mjs dsrp-r18 rust-results
+      - name: Rust evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: r18-rust-${{ matrix.os }}
+          path: rust-results/
+          if-no-files-found: warn
+
+  betterdiscord-source-discovery:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Public store snapshot and pinned source hashes (never execute)
+        run: node research/reports/R18/harness/bd-source-discovery.mjs bd-results
+      - name: Store discovery evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: r18-bd-source-discovery
+          path: bd-results/
+          if-no-files-found: error

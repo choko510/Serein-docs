@@ -1,0 +1,113 @@
+{
+  "kind": "synthetic_schema_shape_test",
+  "runtime": "JavaScript V8 code-mode, restricted schema-keyword evaluator; not formal Draft 2020-12 validation",
+  "count": 21,
+  "passed": 21,
+  "results": [
+    {
+      "id": "not_run_null_provenance",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "id": "not_run_fake_measurement",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "not_run_fake_assertion",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "not_run_reason_empty",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "completed_no_provenance",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "individual_trial_pass_field",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "negative_slope_unknown",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "id": "slope_wrong_unit",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "decision_shape",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "id": "no_required_metric",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "missing_required_metric",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "few_pairs",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "too_few_trial_hashes",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "duplicate_trial_hash",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "noisy",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "failed_quality",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "wrong_decision_unit",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "missing_ci",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "exception_on_pass",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "waiver_no_regression",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "waiver_actual_regression",
+      "expected": true,
+      "actual": true
+    }
+  ]
+}

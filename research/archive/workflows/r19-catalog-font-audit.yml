@@ -1,0 +1,32 @@
+name: R19 independent catalog and font audit
+on:
+  push:
+    branches: ['research/r19-japanese-support']
+    paths:
+      - '.github/workflows/r19-catalog-font-audit.yml'
+      - 'research/reports/R19/verify_catalog_font.py'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Parse pinned catalogs and inspect font data
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/r19-evidence"
+          python3 -m venv "$RUNNER_TEMP/r19-venv"
+          "$RUNNER_TEMP/r19-venv/bin/pip" install --disable-pip-version-check fluent.syntax==0.19.0 fonttools==4.55.3 zstandard==0.23.0
+          "$RUNNER_TEMP/r19-venv/bin/python" research/reports/R19/verify_catalog_font.py "$RUNNER_TEMP/r19-evidence"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r19-catalog-font-evidence
+          path: ${{ runner.temp }}/r19-evidence/
+          if-no-files-found: error
+          retention-days: 14

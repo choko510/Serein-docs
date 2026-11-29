@@ -1,0 +1,828 @@
+{
+  "schema_version": "3.0",
+  "acyclic_verified": true,
+  "node_count": 48,
+  "edge_count": 69,
+  "nodes": [
+    {
+      "id": "F01",
+      "mode": "REQUIRED",
+      "profile_tier": "S0_SECURITY_FLOOR",
+      "proposal": "KEEP_UPSTREAM"
+    },
+    {
+      "id": "F01.1",
+      "mode": "OPTIONAL",
+      "profile_tier": "OPTIONAL_X",
+      "proposal": "UPSTREAM_CONTRIBUTION"
+    },
+    {
+      "id": "F01.2",
+      "mode": "OPTIONAL",
+      "profile_tier": "OPTIONAL_X",
+      "proposal": "UPSTREAM_CONTRIBUTION"
+    },
+    {
+      "id": "F02",
+      "mode": "REQUIRED",
+      "profile_tier": "S0_SECURITY_FLOOR",
+      "proposal": "KEEP_UPSTREAM"
+    },
+    {
+      "id": "F02.1",
+      "mode": "OUT_OF_SCOPE",
+      "profile_tier": "OUT_OF_SCOPE",
+      "proposal": "DEFER"
+    },
+    {
+      "id": "F03",
+      "mode": "OUT_OF_SCOPE",
+      "profile_tier": "OUT_OF_SCOPE",
+      "proposal": "REJECT"
+    },
+    {
+      "id": "F03.1",
+      "mode": "OPTIONAL",
+      "profile_tier": "OPTIONAL_X",
+      "proposal": "REIMPLEMENT"
+    },
+    {
+      "id": "F03.2",
+      "mode": "OUT_OF_SCOPE",
+      "profile_tier": "OUT_OF_SCOPE",
+      "proposal": "DEFER"
+    },
+    {
+      "id": "F04",
+      "mode": "REQUIRED",
+      "profile_tier": "S0_SECURITY_FLOOR",
+      "proposal": "KEEP_UPSTREAM"
+    },
+    {
+      "id": "F04.1",
+      "mode": "OPTIONAL",
+      "profile_tier": "OPTIONAL_X",
+      "proposal": "REIMPLEMENT"
+    },
+    {
+      "id": "F04.2",
+      "mode": "REQUIRED",
+      "profile_tier": "S0_SECURITY_FLOOR",
+      "proposal": "ADOPT"
+    },
+    {
+      "id": "F05",
+      "mode": "OPTIONAL",
+      "profile_tier": "OPTIONAL_X",
+      "proposal": "REIMPLEMENT"
+    },
+    {
+      "id": "F06",
+      "mode": "OUT_OF_SCOPE",
+      "profile_tier": "OUT_OF_SCOPE",
+      "proposal": "DEFER"
+    },
+    {
+      "id": "F06.1",
+      "mode": "CONDITIONAL",
+      "profile_tier": "CONDITIONAL_X",
+      "proposal": "CONDITIONAL"
+    },
+    {
+      "id": "F07",
+      "mode": "CONDITIONAL",
+      "profile_tier": "CONDITIONAL_X",
+      "proposal": "CONDITIONAL"
+    },
+    {
+      "id": "F07.1",
+      "mode": "OUT_OF_SCOPE",
+      "profile_tier": "OUT_OF_SCOPE",
+      "proposal": "DEFER"
+    },
+    {
+      "id": "F08",
+      "mode": "OUT_OF_SCOPE",
+      "profile_tier": "OUT_OF_SCOPE",
+      "proposal": "DEFER"
+    },
+    {
+      "id": "F09",
+      "mode": "OPTIONAL",
+      "profile_tier": "OPTIONAL_X",
+      "proposal": "REIMPLEMENT"
+    },
+    {
+      "id": "F09.1",
+      "mode": "OUT_OF_SCOPE",
+      "profile_tier": "OUT_OF_SCOPE",
+      "proposal": "DEFER"
+    },
+    {
+      "id": "F10",
+      "mode": "REQUIRED",
+      "profile_tier": "S0_SECURITY_FLOOR",
+      "proposal": "KEEP_UPSTREAM"
+    },
+    {
+      "id": "F10.1",
+      "mode": "OPTIONAL",
+      "profile_tier": "OPTIONAL_X",
+      "proposal": "REIMPLEMENT"
+    },
+    {
+      "id": "F11",
+      "mode": "OUT_OF_SCOPE",
+      "profile_tier": "OUT_OF_SCOPE",
+      "proposal": "DEFER"
+    },
+    {
+      "id": "F12",
+      "mode": "OUT_OF_SCOPE",
+      "profile_tier": "OUT_OF_SCOPE",
+      "proposal": "DEFER"
+    },
+    {
+      "id": "F12.1",
+      "mode": "OPTIONAL",
+      "profile_tier": "OPTIONAL_X",
+      "proposal": "REIMPLEMENT"
+    },
+    {
+      "id": "F13",
+      "mode": "REQUIRED",
+      "profile_tier": "S0_SECURITY_FLOOR",
+      "proposal": "REIMPLEMENT"
+    },
+    {
+      "id": "F13.1",
+      "mode": "REQUIRED",
+      "profile_tier": "S0_SECURITY_FLOOR",
+      "proposal": "UPSTREAM_CONTRIBUTION"
+    },
+    {
+      "id": "F14",
+      "mode": "OPTIONAL",
+      "profile_tier": "OPTIONAL_X",
+      "proposal": "REIMPLEMENT"
+    },
+    {
+      "id": "F14.1",
+      "mode": "OUT_OF_SCOPE",
+      "profile_tier": "OUT_OF_SCOPE",
+      "proposal": "DEFER"
+    },
+    {
+      "id": "F15",
+      "mode": "OPTIONAL",
+      "profile_tier": "EXTENSION_INFRA",
+      "proposal": "ADOPT"
+    },
+    {
+      "id": "F15.1",
+      "mode": "OUT_OF_SCOPE",
+      "profile_tier": "OUT_OF_SCOPE",
+      "proposal": "REJECT"
+    },
+    {
+      "id": "F15.2",
+      "mode": "OUT_OF_SCOPE",
+      "profile_tier": "OUT_OF_SCOPE",
+      "proposal": "REJECT"
+    },
+    {
+      "id": "F16.1",
+      "mode": "OPTIONAL",
+      "profile_tier": "OPTIONAL_X",
+      "proposal": "REIMPLEMENT"
+    },
+    {
+      "id": "F16.2",
+      "mode": "OPTIONAL",
+      "profile_tier": "OPTIONAL_X",
+      "proposal": "REIMPLEMENT"
+    },
+    {
+      "id": "F16.3",
+      "mode": "OPTIONAL",
+      "profile_tier": "OPTIONAL_X",
+      "proposal": "REIMPLEMENT"
+    },
+    {
+      "id": "F16.4",
+      "mode": "REQUIRED",
+      "profile_tier": "S0_SECURITY_FLOOR",
+      "proposal": "KEEP_UPSTREAM"
+    },
+    {
+      "id": "F17",
+      "mode": "OPTIONAL",
+      "profile_tier": "OPTIONAL_X",
+      "proposal": "ADOPT"
+    },
+    {
+      "id": "F17.1",
+      "mode": "EXPERIMENT_ONLY",
+      "profile_tier": "EXPERIMENT_ONLY",
+      "proposal": "EXPERIMENT_ONLY"
+    },
+    {
+      "id": "F17.2",
+      "mode": "OUT_OF_SCOPE",
+      "profile_tier": "OUT_OF_SCOPE",
+      "proposal": "REJECT"
+    },
+    {
+      "id": "F18",
+      "mode": "CONDITIONAL",
+      "profile_tier": "CONDITIONAL_X",
+      "proposal": "CONDITIONAL"
+    },
+    {
+      "id": "F19",
+      "mode": "OPTIONAL",
+      "profile_tier": "OPTIONAL_X",
+      "proposal": "REIMPLEMENT"
+    },
+    {
+      "id": "F19.1",
+      "mode": "OUT_OF_SCOPE",
+      "profile_tier": "OUT_OF_SCOPE",
+      "proposal": "REJECT"
+    },
+    {
+      "id": "F20",
+      "mode": "REQUIRED",
+      "profile_tier": "S0_SECURITY_FLOOR",
+      "proposal": "UPSTREAM_CONTRIBUTION"
+    },
+    {
+      "id": "F20.1",
+      "mode": "REQUIRED",
+      "profile_tier": "S1_PRODUCT_UX",
+      "proposal": "REIMPLEMENT"
+    },
+    {
+      "id": "F21.1",
+      "mode": "REQUIRED",
+      "profile_tier": "S0_SECURITY_FLOOR",
+      "proposal": "UPSTREAM_CONTRIBUTION"
+    },
+    {
+      "id": "F21.2",
+      "mode": "REQUIRED",
+      "profile_tier": "S0_SECURITY_FLOOR",
+      "proposal": "ADOPT"
+    },
+    {
+      "id": "F21.3",
+      "mode": "REQUIRED",
+      "profile_tier": "S0_SECURITY_FLOOR",
+      "proposal": "REIMPLEMENT"
+    },
+    {
+      "id": "F22",
+      "mode": "REQUIRED",
+      "profile_tier": "S0_SECURITY_FLOOR",
+      "proposal": "ADOPT"
+    },
+    {
+      "id": "F23",
+      "mode": "REQUIRED",
+      "profile_tier": "S0_SECURITY_FLOOR",
+      "proposal": "ADOPT"
+    }
+  ],
+  "dependency_edges": [
+    {
+      "from": "F01.1",
+      "to": "F01",
+      "type": "hard_dependency"
+    },
+    {
+      "from": "F01.1",
+      "to": "F22",
+      "type": "hard_dependency"
+    },
+    {
+      "from": "F01.2",
+      "to": "F01",
+      "type": "hard_dependency"
+    },
+    {
+      "from": "F02",
+      "to": "F01",
+      "type": "hard_dependency"
+    },
+    {
+      "from": "F02.1",
+      "to": "F02",
+      "type": "hard_dependency"
+    },
+    {
+      "from": "F03",
+      "to": "F01",
+      "type": "hard_dependency"
+    },
+    {
+      "from": "F03.1",
+      "to": "F01",
+      "type": "hard_dependency"
+    },
+    {
+      "from": "F03.1",
+      "to": "F02",
+      "type": "hard_dependency"
+    },
+    {
+      "from": "F03.2",
+      "to": "F01",
+      "type": "hard_dependency"
+    },
+    {
+      "from": "F04",
+      "to": "F01",
+      "type": "hard_dependency"
+    },
+    {
+      "from": "F04.1",
+      "to": "F04",
+      "type": "hard_dependency"
+    },
+    {
+      "from": "F04.2",
+      "to": "F04",
+      "type": "hard_dependency"
+    },
+    {
+      "from": "F05",
+      "to": "F01",
+      "type": "hard_dependency"
+    },
+    {
+      "from": "F05",
+      "to": "F20",
+      "type": "hard_dependency"
+    },
+    {
+      "from": "F06",
+      "to": "F01",
+      "type": "hard_dependency"
+    },
+    {
+      "from": "F06",
+      "to": "F18",
+      "type": "hard_dependency"
+    },
+    {
+      "from": "F06.1",
+      "to": "F01",
+      "type": "hard_dependency"
+    },
+    {
+      "from": "F06.1",
+      "to": "F23",
+      "type": "hard_dependency"
+    },
+    {
+      "from": "F07",
+      "to": "F01",
+      "type": "hard_dependency"
+    },
+    {
+      "from": "F07",
+      "to": "F23",
+      "type": "hard_dependency"
+    },
+    {
+      "from": "F07.1",
+      "to": "F07",
+      "type": "hard_dependency"
+    },
+    {
+      "from": "F08",
+      "to": "F10",
+      "type": "hard_dependency"
+    },
+    {
+      "from": "F08",
+      "to": "F18",
+      "type": "hard_dependency"
+    },
+    {
+      "from": "F09",
+      "to": "F01",
+      "type": "hard_dependency"
+    },
+    {
+      "from": "F09",
+      "to": "F10",
+      "type": "hard_dependency"
+    },
+    {
+      "from": "F09.1",
+      "to": "F01",
+      "type": "hard_dependency"
+    },
+    {
+      "from": "F10",
+      "to": "F01",
+      "type": "hard_dependency"
+    },
+    {
+      "from": "F10.1",
+      "to": "F10",
+      "type": "hard_dependency"
+    },
+    {
+      "from": "F11",
+      "to": "F01",
+      "type": "hard_dependency"
+    },
+    {
+      "from": "F12",
+      "to": "F01",
+      "type": "hard_dependency"
+    },
+    {
+      "from": "F12",
+      "to": "F06.1",
+      "type": "hard_dependency"
+    },
+    {
+      "from": "F12",
+      "to": "F23",
+      "type": "hard_dependency"
+    },
+    {
+      "from": "F12.1",
+      "to": "F01",
+      "type": "hard_dependency"
+    },
+    {
+      "from": "F13",
+      "to": "F01",
+      "type": "hard_dependency"
+    },
+    {
+      "from": "F13.1",
+      "to": "F01",
+      "type": "hard_dependency"
+    },
+    {
+      "from": "F14",
+      "to": "F01",
+      "type": "hard_dependency"
+    },
+    {
+      "from": "F14.1",
+      "to": "F01",
+      "type": "hard_dependency"
+    },
+    {
+      "from": "F14.1",
+      "to": "F19",
+      "type": "hard_dependency"
+    },
+    {
+      "from": "F15",
+      "to": "F02",
+      "type": "hard_dependency"
+    },
+    {
+      "from": "F15",
+      "to": "F22",
+      "type": "hard_dependency"
+    },
+    {
+      "from": "F15.1",
+      "to": "F02",
+      "type": "hard_dependency"
+    },
+    {
+      "from": "F16.1",
+      "to": "F02",
+      "type": "hard_dependency"
+    },
+    {
+      "from": "F16.1",
+      "to": "F15",
+      "type": "hard_dependency"
+    },
+    {
+      "from": "F16.2",
+      "to": "F02",
+      "type": "hard_dependency"
+    },
+    {
+      "from": "F16.2",
+      "to": "F15",
+      "type": "hard_dependency"
+    },
+    {
+      "from": "F16.2",
+      "to": "F20",
+      "type": "hard_dependency"
+    },
+    {
+      "from": "F16.3",
+      "to": "F02",
+      "type": "hard_dependency"
+    },
+    {
+      "from": "F16.3",
+      "to": "F18",
+      "type": "hard_dependency"
+    },
+    {
+      "from": "F16.4",
+      "to": "F01",
+      "type": "hard_dependency"
+    },
+    {
+      "from": "F17",
+      "to": "F01",
+      "type": "hard_dependency"
+    },
+    {
+      "from": "F17",
+      "to": "F23",
+      "type": "hard_dependency"
+    },
+    {
+      "from": "F17.1",
+      "to": "F17",
+      "type": "hard_dependency"
+    },
+    {
+      "from": "F17.1",
+      "to": "F23",
+      "type": "hard_dependency"
+    },
+    {
+      "from": "F18",
+      "to": "F01",
+      "type": "hard_dependency"
+    },
+    {
+      "from": "F18",
+      "to": "F23",
+      "type": "hard_dependency"
+    },
+    {
+      "from": "F19",
+      "to": "F01",
+      "type": "hard_dependency"
+    },
+    {
+      "from": "F19",
+      "to": "F23",
+      "type": "hard_dependency"
+    },
+    {
+      "from": "F19.1",
+      "to": "F23",
+      "type": "hard_dependency"
+    },
+    {
+      "from": "F20",
+      "to": "F01",
+      "type": "hard_dependency"
+    },
+    {
+      "from": "F20.1",
+      "to": "F01",
+      "type": "hard_dependency"
+    },
+    {
+      "from": "F20.1",
+      "to": "F20",
+      "type": "hard_dependency"
+    },
+    {
+      "from": "F21.1",
+      "to": "F01",
+      "type": "hard_dependency"
+    },
+    {
+      "from": "F21.1",
+      "to": "F22",
+      "type": "hard_dependency"
+    },
+    {
+      "from": "F21.2",
+      "to": "F01",
+      "type": "hard_dependency"
+    },
+    {
+      "from": "F21.2",
+      "to": "F21.1",
+      "type": "hard_dependency"
+    },
+    {
+      "from": "F21.3",
+      "to": "F01",
+      "type": "hard_dependency"
+    },
+    {
+      "from": "F22",
+      "to": "F01",
+      "type": "hard_dependency"
+    },
+    {
+      "from": "F23",
+      "to": "F01",
+      "type": "hard_dependency"
+    },
+    {
+      "from": "F23",
+      "to": "F22",
+      "type": "hard_dependency"
+    }
+  ],
+  "conflict_and_coupling_edges": [
+    {
+      "from": "F03",
+      "to": "F03.1",
+      "type": "mutually_exclusive",
+      "note": "Full Signal Desk vs narrow Busy widget"
+    },
+    {
+      "from": "F17",
+      "to": "F17.2",
+      "type": "mutually_exclusive",
+      "note": "Keep egui vs iced/GPUI rewrite"
+    },
+    {
+      "from": "F06",
+      "to": "F06.1",
+      "type": "mutually_exclusive",
+      "note": "GPL FFmpeg replacement vs native NVENC"
+    },
+    {
+      "from": "F06",
+      "to": "F21.3",
+      "type": "license_dependency",
+      "note": "Shared MIT/Apache vs GPL distribution decision (ADR-005)"
+    },
+    {
+      "from": "F08",
+      "to": "F21.3",
+      "type": "license_dependency",
+      "note": "Model weight provenance (B17)"
+    },
+    {
+      "from": "F04.1",
+      "to": "F04",
+      "type": "shared_schema",
+      "note": "Must isolate checkpoint DB from upstream LocalStore v29"
+    },
+    {
+      "from": "F20.1",
+      "to": "F16.2",
+      "type": "shared_upstream_hook",
+      "note": "Both touch composer in crates/ui/src/lib.rs"
+    },
+    {
+      "from": "F12",
+      "to": "F12.1",
+      "type": "shared_state",
+      "note": "Both touch active.watching voice state"
+    }
+  ],
+  "shared_hotspot_coordination": [
+    {
+      "resource": "Cargo.toml / Cargo.lock",
+      "owner": "Integration Lead / Security Gate",
+      "rule": "並列AIによる同時編集禁止。F21.1(crypto-bigint)完了後にロック更新を直列化"
+    },
+    {
+      "resource": "crates/ui/src/lib.rs",
+      "owner": "UI/IME Integrator",
+      "rule": "最頻hotspot(414回/90日)。F20.1(IME)とF16.2(QuickReply)は共通hook経由で直列統合"
+    },
+    {
+      "resource": "apps/desktop/src/main.rs",
+      "owner": "Host Integrator",
+      "rule": "90日337回変更。新機能は独立crateに分離しmain.rsへの追加は登録1行のみ"
+    },
+    {
+      "resource": "crates/local-store (SQLite v29)",
+      "owner": "Storage Integrator",
+      "rule": "上流schema v29を直接変更しない。F04.1等は別DBファイルまたは別テーブル空間へ分離"
+    },
+    {
+      "resource": "crates/discord-voice",
+      "owner": "Media/Audio Integrator",
+      "rule": "DAVE暗号境界を不変とし、F06.1/F10.1/F09は個別ブランチで順次統合"
+    }
+  ],
+  "requirement_edges": [
+    {
+      "from": "F04",
+      "to": "SEC-CRYPTO",
+      "type": "security_requirement"
+    },
+    {
+      "from": "F04",
+      "to": "SEC-CACHE",
+      "type": "security_requirement"
+    },
+    {
+      "from": "F04",
+      "to": "SEC-CREDENTIAL",
+      "type": "security_requirement"
+    },
+    {
+      "from": "F04.1",
+      "to": "SEC-CACHE",
+      "type": "security_requirement"
+    },
+    {
+      "from": "F04.1",
+      "to": "SEC-CREDENTIAL",
+      "type": "security_requirement"
+    },
+    {
+      "from": "F04.2",
+      "to": "SEC-CREDENTIAL",
+      "type": "security_requirement"
+    },
+    {
+      "from": "F06",
+      "to": "SEC-CRYPTO",
+      "type": "security_requirement"
+    },
+    {
+      "from": "F06",
+      "to": "LIC-CODEC",
+      "type": "license_requirement"
+    },
+    {
+      "from": "F08",
+      "to": "SEC-CRYPTO",
+      "type": "security_requirement"
+    },
+    {
+      "from": "F08",
+      "to": "LIC-MODEL",
+      "type": "license_requirement"
+    },
+    {
+      "from": "F11",
+      "to": "SEC-CRYPTO",
+      "type": "security_requirement"
+    },
+    {
+      "from": "F11",
+      "to": "SEC-ROUTE",
+      "type": "security_requirement"
+    },
+    {
+      "from": "F13",
+      "to": "SEC-CRYPTO",
+      "type": "security_requirement"
+    },
+    {
+      "from": "F13",
+      "to": "SEC-CREDENTIAL",
+      "type": "security_requirement"
+    },
+    {
+      "from": "F14",
+      "to": "SEC-CREDENTIAL",
+      "type": "security_requirement"
+    },
+    {
+      "from": "F14",
+      "to": "SEC-CACHE",
+      "type": "security_requirement"
+    },
+    {
+      "from": "F14",
+      "to": "SEC-DOWNLOAD",
+      "type": "security_requirement"
+    },
+    {
+      "from": "F16.3",
+      "to": "SEC-CREDENTIAL",
+      "type": "security_requirement"
+    },
+    {
+      "from": "F16.3",
+      "to": "SEC-BROKER",
+      "type": "security_requirement"
+    },
+    {
+      "from": "F16.3",
+      "to": "LIC-PROVENANCE",
+      "type": "license_requirement"
+    },
+    {
+      "from": "F18",
+      "to": "SEC-WORKER",
+      "type": "security_requirement"
+    }
+  ],
+  "policy_version": "R11-D/1"
+}

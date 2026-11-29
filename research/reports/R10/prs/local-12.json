@@ -1,0 +1,66 @@
+[
+  {
+    "repo": "dfrnoch/Serein",
+    "count": 0,
+    "items": []
+  },
+  {
+    "repo": "defaultdino/Serein",
+    "count": 0,
+    "items": []
+  },
+  {
+    "repo": "citizenfortytwo/Serein",
+    "count": 0,
+    "items": []
+  },
+  {
+    "repo": "TBNRFPS01/serein",
+    "count": 2,
+    "items": [
+      {
+        "number": 2,
+        "title": "ci(windows): provide installable setup artifact",
+        "state": "open",
+        "merged_at": null,
+        "head": "f0532d00c9f4f341759cf2da671f32caa8c40d79",
+        "head_repo": "kimoo99123/serein",
+        "url": "https://github.com/TBNRFPS01/serein/pull/2"
+      },
+      {
+        "number": 1,
+        "title": "fix(ui): support Arabic bidirectional text",
+        "state": "open",
+        "merged_at": null,
+        "head": "8ef3c1e6d9072b941aad4e09b2f6fadeb9fa07e5",
+        "head_repo": "kimoo99123/serein",
+        "url": "https://github.com/TBNRFPS01/serein/pull/1"
+      }
+    ]
+  },
+  {
+    "repo": "Satanas1275/Serein",
+    "count": 0,
+    "items": []
+  },
+  {
+    "repo": "vitaly-zdanevich/Serein",
+    "count": 0,
+    "items": []
+  },
+  {
+    "repo": "Atsukoro1/Serein",
+    "count": 0,
+    "items": []
+  },
+  {
+    "repo": "RussPalms/Serein_dev",
+    "count": 0,
+    "items": []
+  },
+  {
+    "repo": "ryukiheun/Serein",
+    "count": 0,
+    "items": []
+  }
+]

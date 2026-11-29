@@ -1,0 +1,109 @@
+name: R17 research measurement
+on:
+  push:
+    branches: [research/r17-memory-measurement]
+    paths:
+      - '.github/workflows/r17-research-measurement.yml'
+      - 'research/reports/R17/collect.py'
+      - 'research/reports/R17/cache_probe.py'
+      - 'research/reports/R17/isolation_exec.py'
+permissions:
+  contents: read
+jobs:
+  synthetic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: python -m pip install psutil==7.2.2
+      - run: |
+          mkdir -p evidence
+          python research/reports/R17/cache_probe.py evidence/cache-probe-raw.json > evidence/summary.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r17-synthetic-cache
+          path: evidence/
+          retention-days: 30
+  core:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Serein
+            repo: ViceVerse-cz/Serein
+            sha: 6d1fa13f776545492a0250ca3973c54890d8a286
+            rust: '1.99.1'
+          - name: NuSerein
+            repo: MCShotty/NuSerein
+            sha: d63ec3b7055b6a122ea4df469e6c6be82c7fa4e3
+            rust: '1.98.1'
+          - name: Nivra
+            repo: vitorhubdev/Nivra
+            sha: 53f89bf4f7e2a64f3d57093ab505716ac163ae37
+            rust: '1.98.1'
+          - name: dsrp
+            repo: projecthorizon993/dsrp
+            sha: f5a8dfec0dfbfd345ad94dac980251783d90ac61
+            rust: '1.98.1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      TARGET_REPO: ${{ matrix.repo }}
+      TARGET_SHA: ${{ matrix.sha }}
+      RUST_VERSION: ${{ matrix.rust }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Prepare independent source
+        run: |
+          mkdir -p evidence
+          git init client
+          git -C client remote add origin "https://github.com/$TARGET_REPO.git"
+          git -C client fetch --depth=1 origin "$TARGET_SHA"
+          git -C client checkout --detach FETCH_HEAD
+          test "$(git -C client rev-parse HEAD)" = "$TARGET_SHA"
+          git -C client rev-parse HEAD > evidence/source-sha.txt
+          uname -a > evidence/environment.txt
+          lscpu >> evidence/environment.txt
+          rustup toolchain install "$RUST_VERSION" --profile minimal
+          rustc "+$RUST_VERSION" -Vv >> evidence/environment.txt
+          python -m pip install psutil==7.2.2
+      - name: Build fixed release reducer
+        run: |
+          set -o pipefail
+          cd client
+          cargo "+$RUST_VERSION" build --release --locked -p replay-bench 2>&1 | tee ../evidence/build.log
+          sha256sum target/release/replay-bench > ../evidence/binary-sha.txt
+      - name: Offline advisory samples
+        run: |
+          set -euo pipefail
+          SCRATCH="$(mktemp -d)"
+          python -m venv "$SCRATCH/venv"
+          "$SCRATCH/venv/bin/python" -m pip install psutil==7.2.2
+          mkdir "$SCRATCH/home"
+          PYTHON="$SCRATCH/venv/bin/python"
+          BINARY="$PWD/client/target/release/replay-bench"
+          COLLECT="$PWD/research/reports/R17/collect.py"
+          # Root creates only the network namespace, then drops identity and privileges.
+          # A denied namespace creation or bad preflight is a hard failure, not a network fallback.
+          HOST_NET="$(readlink /proc/self/ns/net)"
+          ISOLATOR="$PWD/research/reports/R17/isolation_exec.py"
+          isolated() {
+            sudo -n unshare --net -- setpriv --reuid="$(id -u)" --regid="$(id -g)" --clear-groups --no-new-privs -- /usr/bin/env -i HOME="$SCRATCH/home" PATH=/usr/bin:/bin "$PYTHON" "$ISOLATOR" "$(id -u)" "$HOST_NET" "$@"
+          }
+          isolated "$PYTHON" -c 'print("isolation preflight passed")' | tee evidence/isolation.txt
+          status=0
+          isolated "$PYTHON" "$COLLECT" --out evidence/default --replay-mode default -- "$BINARY" || status=1
+          isolated "$PYTHON" "$COLLECT" --out evidence/wide --replay-mode wide -- "$BINARY" --wide-channels || status=1
+          isolated "$PYTHON" "$COLLECT" --out evidence/soak --replay-mode soak -- "$BINARY" --soak 5 || status=1
+          exit "$status"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r17-core-${{ matrix.name }}
+          path: evidence/
+          retention-days: 30

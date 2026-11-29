@@ -1,0 +1,227 @@
+{
+  "database": "3eebb903ba6c43f60c57dc0e15fa61eef06231d1",
+  "start": 18,
+  "end": 35,
+  "records": [
+    {
+      "path": "crates/heapless/RUSTSEC-2026-0574.md",
+      "title": "`FindMutView::pop` after mutating the value would lead to a use after free",
+      "patched": [
+        ">= 0.9.4"
+      ],
+      "unaffected": null,
+      "informational": "unsound",
+      "withdrawn": null,
+      "cvss": null,
+      "aliases": []
+    },
+    {
+      "path": "crates/heapless/RUSTSEC-2026-0575.md",
+      "title": "`Spsc::peek` used `Relaxed` ordering where it should have use `Acquire`",
+      "patched": [
+        ">= 0.9.4"
+      ],
+      "unaffected": null,
+      "informational": "unsound",
+      "withdrawn": null,
+      "cvss": null,
+      "aliases": []
+    },
+    {
+      "path": "crates/heapless/RUSTSEC-2026-0576.md",
+      "title": "`IndexMap::truncate` could lead to an inconsistent state",
+      "patched": [
+        ">= 0.9.4"
+      ],
+      "unaffected": null,
+      "informational": "unsound",
+      "withdrawn": null,
+      "cvss": null,
+      "aliases": []
+    },
+    {
+      "path": "crates/heapless/RUSTSEC-2026-0577.md",
+      "title": "Panicking `Drop` implementation could lead to UB",
+      "patched": [
+        ">= 0.9.4"
+      ],
+      "unaffected": null,
+      "informational": "unsound",
+      "withdrawn": null,
+      "cvss": null,
+      "aliases": []
+    },
+    {
+      "path": "crates/heapless/RUSTSEC-2026-0578.md",
+      "title": "`SortedLinkedList::zeroize` lead to an inconsistent state",
+      "patched": [
+        ">= 0.9.4"
+      ],
+      "unaffected": null,
+      "informational": "unsound",
+      "withdrawn": null,
+      "cvss": null,
+      "aliases": []
+    },
+    {
+      "path": "crates/heapless/RUSTSEC-2026-0579.md",
+      "title": "The `Deque` implementation from `TryFrom` was wrong when the `Deque` ended up full",
+      "patched": [
+        ">= 0.9.4"
+      ],
+      "unaffected": null,
+      "informational": "unsound",
+      "withdrawn": null,
+      "cvss": null,
+      "aliases": []
+    },
+    {
+      "path": "crates/heapless/RUSTSEC-2026-0580.md",
+      "title": "The treiber stack implementation in heapless had a race condition",
+      "patched": [
+        ">= 0.9.4"
+      ],
+      "unaffected": null,
+      "informational": "unsound",
+      "withdrawn": null,
+      "cvss": null,
+      "aliases": []
+    },
+    {
+      "path": "crates/heapless/RUSTSEC-2026-0581.md",
+      "title": "`Deque::make_contiguous` could lead to broken invariants",
+      "patched": [
+        ">= 0.9.4"
+      ],
+      "unaffected": null,
+      "informational": "unsound",
+      "withdrawn": null,
+      "cvss": null,
+      "aliases": []
+    },
+    {
+      "path": "crates/heapless/RUSTSEC-2026-0582.md",
+      "title": "On maps of `u16::MAX` elements, `IndexMap::insert` could lead to a broken invariant",
+      "patched": [
+        ">= 0.9.4"
+      ],
+      "unaffected": null,
+      "informational": "unsound",
+      "withdrawn": null,
+      "cvss": null,
+      "aliases": []
+    },
+    {
+      "path": "crates/hpke-rs-rust-crypto/RUSTSEC-2026-0072.md",
+      "title": "Missing Check for All-Zero X25519 Shared Secret",
+      "patched": [
+        ">= 0.6.0"
+      ],
+      "unaffected": null,
+      "informational": null,
+      "withdrawn": null,
+      "cvss": null,
+      "aliases": [
+        "GHSA-g433-pq76-6cmf"
+      ]
+    },
+    {
+      "path": "crates/hpke-rs/RUSTSEC-2026-0069.md",
+      "title": "Incorrect Length Encoding on KDF Export",
+      "patched": [
+        ">= 0.6.0"
+      ],
+      "unaffected": null,
+      "informational": null,
+      "withdrawn": null,
+      "cvss": null,
+      "aliases": [
+        "GHSA-g433-pq76-6cmf"
+      ]
+    },
+    {
+      "path": "crates/hpke-rs/RUSTSEC-2026-0070.md",
+      "title": "Panic When Opening or Sealing on Export-Only Context",
+      "patched": [
+        ">= 0.6.0"
+      ],
+      "unaffected": null,
+      "informational": null,
+      "withdrawn": null,
+      "cvss": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N",
+      "aliases": [
+        "GHSA-g433-pq76-6cmf"
+      ]
+    },
+    {
+      "path": "crates/hpke-rs/RUSTSEC-2026-0071.md",
+      "title": "Nonce Reuse in HPKE Context",
+      "patched": [
+        ">= 0.6.0"
+      ],
+      "unaffected": null,
+      "informational": null,
+      "withdrawn": null,
+      "cvss": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N",
+      "aliases": [
+        "GHSA-g433-pq76-6cmf"
+      ]
+    },
+    {
+      "path": "crates/imbl-sized-chunks/RUSTSEC-2026-0292.md",
+      "title": "Double free / use-after-free in `Chunk` and `InlineArray` removal methods when an element's `Drop` panics",
+      "patched": [
+        ">= 0.2.0"
+      ],
+      "unaffected": null,
+      "informational": null,
+      "withdrawn": null,
+      "cvss": null,
+      "aliases": []
+    },
+    {
+      "path": "crates/keccak/RUSTSEC-2026-0012.md",
+      "title": "Unsoundness in opt-in ARMv8 assembly backend for `keccak`",
+      "patched": [
+        ">= 0.1.6"
+      ],
+      "unaffected": null,
+      "informational": "unsound",
+      "withdrawn": null,
+      "cvss": null,
+      "aliases": [
+        "GHSA-3288-p39f-rqpv"
+      ]
+    },
+    {
+      "path": "crates/libcrux-aesgcm/RUSTSEC-2026-0209.md",
+      "title": "AES-GCM did not enforce limits on AAD length",
+      "patched": [],
+      "unaffected": null,
+      "informational": null,
+      "withdrawn": null,
+      "cvss": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:L/VA:N/SC:N/SI:N/SA:N",
+      "aliases": []
+    },
+    {
+      "path": "crates/libcrux-aesgcm/RUSTSEC-2026-0210.md",
+      "title": "`libcrux-aesgcm` Renamed to `libcrux-aes`",
+      "patched": [],
+      "unaffected": null,
+      "informational": "unmaintained",
+      "withdrawn": null,
+      "cvss": null,
+      "aliases": []
+    },
+    {
+      "path": "crates/libcrux-aesgcm/RUSTSEC-2026-0211.md",
+      "title": "Non-constant time Authentication Tag Check in AES-GCM Decryption",
+      "patched": [],
+      "unaffected": null,
+      "informational": null,
+      "withdrawn": null,
+      "cvss": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:L/VA:N/SC:N/SI:N/SA:N",
+      "aliases": []
+    }
+  ]
+}

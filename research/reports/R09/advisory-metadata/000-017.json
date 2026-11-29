@@ -1,0 +1,265 @@
+{
+  "database": "3eebb903ba6c43f60c57dc0e15fa61eef06231d1",
+  "start": 0,
+  "end": 17,
+  "records": [
+    {
+      "path": "crates/anyhow/RUSTSEC-2026-0190.md",
+      "title": "Unsoundness in `Error::downcast_mut()`",
+      "patched": [
+        ">= 1.0.103"
+      ],
+      "unaffected": null,
+      "informational": "unsound",
+      "withdrawn": null,
+      "cvss": null,
+      "aliases": []
+    },
+    {
+      "path": "crates/anymap2/RUSTSEC-2026-0319.md",
+      "title": "anymap2 is unmaintained",
+      "patched": [],
+      "unaffected": [],
+      "informational": "unmaintained",
+      "withdrawn": null,
+      "cvss": null,
+      "aliases": []
+    },
+    {
+      "path": "crates/arrayref/RUSTSEC-2026-0260.md",
+      "title": "`arrayref` 0.3.10 was removed from crates.io due to a malicious dependency",
+      "patched": [],
+      "unaffected": [
+        "<= 0.3.9"
+      ],
+      "informational": null,
+      "withdrawn": null,
+      "cvss": null,
+      "aliases": []
+    },
+    {
+      "path": "crates/aws-lc-sys/RUSTSEC-2026-0044.md",
+      "title": "AWS-LC X.509 Name Constraints Bypass via Wildcard/Unicode CN",
+      "patched": [
+        ">= 0.39.0"
+      ],
+      "unaffected": [
+        "< 0.32.0"
+      ],
+      "informational": null,
+      "withdrawn": null,
+      "cvss": null,
+      "aliases": [
+        "GHSA-394x-vwmw-crm3"
+      ]
+    },
+    {
+      "path": "crates/aws-lc-sys/RUSTSEC-2026-0045.md",
+      "title": "Timing Side-Channel in AES-CCM Tag Verification in AWS-LC",
+      "patched": [
+        ">= 0.38.0"
+      ],
+      "unaffected": [
+        "< 0.14.0"
+      ],
+      "informational": null,
+      "withdrawn": null,
+      "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:H/A:N",
+      "aliases": [
+        "CVE-2026-3337",
+        "GHSA-65p9-r9h6-22vj",
+        "GHSA-frmv-5gcm-jwxh"
+      ]
+    },
+    {
+      "path": "crates/aws-lc-sys/RUSTSEC-2026-0046.md",
+      "title": "PKCS7_verify Certificate Chain Validation Bypass in AWS-LC",
+      "patched": [
+        ">= 0.38.0"
+      ],
+      "unaffected": [
+        "< 0.24.0"
+      ],
+      "informational": null,
+      "withdrawn": null,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N",
+      "aliases": [
+        "CVE-2026-3336",
+        "GHSA-cfwj-9wp5-wqvp",
+        "GHSA-vw5v-4f2q-w9xf"
+      ]
+    },
+    {
+      "path": "crates/aws-lc-sys/RUSTSEC-2026-0047.md",
+      "title": "PKCS7_verify Signature Validation Bypass in AWS-LC",
+      "patched": [
+        ">= 0.38.0"
+      ],
+      "unaffected": [
+        "< 0.24.0"
+      ],
+      "informational": null,
+      "withdrawn": null,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N",
+      "aliases": [
+        "CVE-2026-3338",
+        "GHSA-hfpc-8r3f-gw53",
+        "GHSA-jchq-39cv-q4wj"
+      ]
+    },
+    {
+      "path": "crates/aws-lc-sys/RUSTSEC-2026-0048.md",
+      "title": "CRL Distribution Point Scope Check Logic Error in AWS-LC",
+      "patched": [
+        ">= 0.39.0"
+      ],
+      "unaffected": [
+        "< 0.15.0"
+      ],
+      "informational": null,
+      "withdrawn": null,
+      "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N",
+      "aliases": [
+        "CVE-2026-4428",
+        "GHSA-9f94-5g5w-gf6r"
+      ]
+    },
+    {
+      "path": "crates/bytes/RUSTSEC-2026-0007.md",
+      "title": "Integer overflow in `BytesMut::reserve`",
+      "patched": [
+        ">= 1.11.1"
+      ],
+      "unaffected": [
+        "< 1.2.1"
+      ],
+      "informational": null,
+      "withdrawn": null,
+      "cvss": null,
+      "aliases": [
+        "CVE-2026-25541",
+        "GHSA-434x-w66g-qw3r"
+      ]
+    },
+    {
+      "path": "crates/chrono/RUSTSEC-2026-0543.md",
+      "title": "chrono is unmaintained",
+      "patched": [],
+      "unaffected": null,
+      "informational": "unmaintained",
+      "withdrawn": null,
+      "cvss": null,
+      "aliases": []
+    },
+    {
+      "path": "crates/cmov/RUSTSEC-2026-0003.md",
+      "title": "Non-constant-time code generation on ARM32 targets",
+      "patched": [
+        ">= 0.4.4"
+      ],
+      "unaffected": null,
+      "informational": null,
+      "withdrawn": null,
+      "cvss": "CVSS:4.0/AV:N/AC:H/AT:N/PR:N/UI:N/VC:H/VI:N/VA:N/SC:H/SI:N/SA:N",
+      "aliases": [
+        "CVE-2026-23519",
+        "GHSA-2gqc-6j2q-83qp"
+      ]
+    },
+    {
+      "path": "crates/cookie/RUSTSEC-2026-0594.md",
+      "title": "Private cookie nonces can repeat in processes that fork",
+      "patched": [
+        ">= 0.18.3"
+      ],
+      "unaffected": [
+        "< 0.11.3",
+        ">= 0.12.0, < 0.14.0"
+      ],
+      "informational": null,
+      "withdrawn": null,
+      "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:H/A:N",
+      "aliases": [
+        "GHSA-8wcq-xq25-7fhm"
+      ]
+    },
+    {
+      "path": "crates/crossbeam-epoch/RUSTSEC-2026-0204.md",
+      "title": "Invalid pointer dereference in `fmt::Pointer` impl for `Atomic` and `Shared` when the underlying pointer is invalid",
+      "patched": [
+        ">= 0.9.20"
+      ],
+      "unaffected": [
+        "< 0.9.0"
+      ],
+      "informational": null,
+      "withdrawn": null,
+      "cvss": null,
+      "aliases": []
+    },
+    {
+      "path": "crates/crypto-bigint/RUSTSEC-2026-0387.md",
+      "title": "Multiple timing variability issues in operations intended to be constant-time",
+      "patched": [
+        ">= 0.7.6"
+      ],
+      "unaffected": null,
+      "informational": null,
+      "withdrawn": null,
+      "cvss": null,
+      "aliases": []
+    },
+    {
+      "path": "crates/ctutils/RUSTSEC-2026-0385.md",
+      "title": "Non-constant-time mask generation and `u128` comparisons",
+      "patched": [
+        ">= 0.4.4"
+      ],
+      "unaffected": null,
+      "informational": null,
+      "withdrawn": null,
+      "cvss": null,
+      "aliases": []
+    },
+    {
+      "path": "crates/cxx/RUSTSEC-2026-0202.md",
+      "title": "`let_cxx_string!` uses uninitialized value due to exception safety violations",
+      "patched": [
+        ">= 1.0.195"
+      ],
+      "unaffected": null,
+      "informational": "unsound",
+      "withdrawn": null,
+      "cvss": null,
+      "aliases": []
+    },
+    {
+      "path": "crates/event-listener/RUSTSEC-2026-0221.md",
+      "title": "`event-listener` allows `!Send` tags to cross thread boundaries via `StackSlot`",
+      "patched": [
+        ">= 5.4.2"
+      ],
+      "unaffected": [
+        "< 5.1.0"
+      ],
+      "informational": "unsound",
+      "withdrawn": null,
+      "cvss": null,
+      "aliases": []
+    },
+    {
+      "path": "crates/h2/RUSTSEC-2026-0258.md",
+      "title": "h2 unbounded empty DATA frames",
+      "patched": [
+        ">= 0.4.16"
+      ],
+      "unaffected": null,
+      "informational": null,
+      "withdrawn": null,
+      "cvss": null,
+      "aliases": [
+        "GHSA-q83h-524g-xf6h"
+      ]
+    }
+  ]
+}

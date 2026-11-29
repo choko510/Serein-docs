@@ -1,0 +1,257 @@
+{
+  "status": "PROPOSED_NOT_APPROVED",
+  "nodes": [
+    {
+      "id": "PR-101",
+      "phase": 1,
+      "title": "Initialize pinned Serein baseline & cross-OS isolated CI",
+      "deps": [],
+      "mode": "isolated_only"
+    },
+    {
+      "id": "PR-102",
+      "phase": 1,
+      "title": "Build upstream-first sync & patch-stack verification harness",
+      "deps": [
+        "PR-101"
+      ],
+      "mode": "required_or_explicitly_excluded"
+    },
+    {
+      "id": "PR-103",
+      "phase": 1,
+      "title": "Establish strict cargo-audit / cargo-deny / fuzz CI gate & crypto-bigint update plan",
+      "deps": [
+        "PR-101",
+        "PR-102"
+      ],
+      "mode": "required_or_explicitly_excluded"
+    },
+    {
+      "id": "PR-104",
+      "phase": 1,
+      "title": "Integrate R08/R17 independent performance benchmark harness & F1 fixtures",
+      "deps": [
+        "PR-101"
+      ],
+      "mode": "required_or_explicitly_excluded"
+    },
+    {
+      "id": "PR-105",
+      "phase": 1,
+      "title": "Complete Japanese FTL +252 keys & replace ungranted notification assets (B18)",
+      "deps": [
+        "PR-101"
+      ],
+      "mode": "required_or_explicitly_excluded"
+    },
+    {
+      "id": "PR-201",
+      "phase": 2,
+      "title": "Automate semantic conflict & feature-on/off contract checks in sync pipeline",
+      "deps": [
+        "PR-102",
+        "M-01"
+      ],
+      "mode": "required_or_explicitly_excluded"
+    },
+    {
+      "id": "PR-401",
+      "phase": 4,
+      "title": "Create ext/serein-flags, ext/serein-ext-adapters & R18 tools/mod-verify gate",
+      "deps": [
+        "M-02",
+        "M-03"
+      ],
+      "mode": "required_or_explicitly_excluded"
+    },
+    {
+      "id": "PR-402",
+      "phase": 4,
+      "title": "Implement centralized typed diagnostic redaction (F13 / B05)",
+      "deps": [
+        "PR-401"
+      ],
+      "mode": "required_or_explicitly_excluded"
+    },
+    {
+      "id": "PR-501",
+      "phase": 5,
+      "title": "Low-intrusion offscreen image eviction & integer downscale (F19)",
+      "deps": [
+        "PR-104",
+        "PR-401"
+      ],
+      "mode": "required_or_explicitly_excluded"
+    },
+    {
+      "id": "PR-502",
+      "phase": 5,
+      "title": "Hidden/tray repaint suppression & allocator trim verification (F17)",
+      "deps": [
+        "PR-104",
+        "PR-401"
+      ],
+      "mode": "required_or_explicitly_excluded"
+    },
+    {
+      "id": "PR-601",
+      "phase": 6,
+      "title": "Upstream-bound Core fixes: Gateway recovery fixtures & oversize atomicity",
+      "deps": [
+        "PR-401"
+      ],
+      "mode": "required_or_explicitly_excluded"
+    },
+    {
+      "id": "PR-602",
+      "phase": 6,
+      "title": "Durable cache cleanup (F04.2) & independent Force Sync controller (F04.1)",
+      "deps": [
+        "PR-401"
+      ],
+      "mode": "required_or_explicitly_excluded"
+    },
+    {
+      "id": "PR-701",
+      "phase": 7,
+      "title": "Voice device recovery (F10.1) & Soundboard clean-room integration (F09)",
+      "deps": [
+        "PR-401"
+      ],
+      "mode": "required_or_explicitly_excluded"
+    },
+    {
+      "id": "PR-702",
+      "phase": 7,
+      "title": "Single-stream PiP independently of NVENC",
+      "deps": [
+        "PR-502",
+        "PR-701"
+      ],
+      "mode": "conditional"
+    },
+    {
+      "id": "PR-801",
+      "phase": 8,
+      "title": "Priority clean-room Native Mods (ClearURLs, PinDMs, QuickReply, ImageZoom)",
+      "deps": [
+        "PR-401"
+      ],
+      "mode": "required_or_explicitly_excluded"
+    },
+    {
+      "id": "PR-802",
+      "phase": 8,
+      "title": "Explicit local/external translation broker (F16.3) & bounded batch download (F14)",
+      "deps": [
+        "PR-401"
+      ],
+      "mode": "required_or_explicitly_excluded"
+    },
+    {
+      "id": "PR-901",
+      "phase": 9,
+      "title": "Japanese IME Enter safety guard, Unicode search normalization & Busy a11y (F20.1, F03.1, F13.1)",
+      "deps": [
+        "PR-105",
+        "PR-401"
+      ],
+      "mode": "required_or_explicitly_excluded"
+    },
+    {
+      "id": "PR-1101",
+      "phase": 11,
+      "title": "Signed updater verifier (minisign), SBOM/NOTICE & release provenance pipeline",
+      "deps": [
+        "M-10"
+      ],
+      "mode": "required_or_explicitly_excluded"
+    },
+    {
+      "id": "PR-703",
+      "phase": 7,
+      "title": "Optional NVENC/capture capability integration after upstream verification",
+      "deps": [
+        "PR-701"
+      ],
+      "mode": "conditional"
+    },
+    {
+      "id": "PR-106",
+      "phase": 3,
+      "title": "Credential fallback and mandatory security baseline (T06)",
+      "deps": [
+        "PR-103"
+      ],
+      "mode": "required"
+    },
+    {
+      "id": "M-01",
+      "phase": 1,
+      "title": "Isolated bootstrap complete (not product promotion)",
+      "deps": [
+        "PR-101",
+        "PR-102",
+        "PR-103",
+        "PR-104",
+        "PR-105"
+      ],
+      "mode": "milestone"
+    },
+    {
+      "id": "M-02",
+      "phase": 2,
+      "title": "Sync exact final commit and semantic checks verified",
+      "deps": [
+        "M-01",
+        "PR-201"
+      ],
+      "mode": "milestone"
+    },
+    {
+      "id": "M-03",
+      "phase": 3,
+      "title": "Secure promotion and performance baseline acceptance",
+      "deps": [
+        "M-01",
+        "PR-106"
+      ],
+      "mode": "milestone"
+    },
+    {
+      "id": "M-10",
+      "phase": 10,
+      "title": "All selected features integrated; real OS/perf/IME/security/license acceptance exact candidate",
+      "deps": [
+        "PR-401",
+        "PR-402",
+        "PR-501",
+        "PR-502",
+        "PR-601",
+        "PR-602",
+        "PR-701",
+        "PR-702",
+        "PR-801",
+        "PR-802",
+        "PR-901"
+      ],
+      "mode": "milestone"
+    }
+  ],
+  "graph_validation_errors": [],
+  "conditional_rule": "A dependency on a conditional node requires either exact candidate PASS or approved explicit exclusion with absent feature/dependencies and no required consumer. Not a bypass.",
+  "unresolved_feature_edges": [
+    "unknown:F04->F21",
+    "unknown:F04.1->F21",
+    "unknown:F04.2->F21",
+    "unknown:F06->F21",
+    "unknown:F08->F21",
+    "unknown:F11->F21",
+    "unknown:F13->F21",
+    "unknown:F14->F21",
+    "unknown:F16.3->F21",
+    "unknown:F18->F21"
+  ],
+  "release_rule": "M-10 exact-candidate evidence revalidated after PR-1101 changes; final release only after all release checks"
+}

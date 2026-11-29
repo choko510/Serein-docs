@@ -1,0 +1,2225 @@
+[
+  {
+    "pr": 12,
+    "head": "5392ce5de3bfa296f1cf4d1e8827207841e586cb",
+    "source": ".github/workflows/r18-mod-verification.yml",
+    "destination": "research/archive/workflows/r18-mod-verification.yml",
+    "sha": "38ff43419c7f36ad6b54c4f0bb07e1a1158a0a92",
+    "mode": "100644",
+    "size": 5052
+  },
+  {
+    "pr": 12,
+    "head": "5392ce5de3bfa296f1cf4d1e8827207841e586cb",
+    "source": "research/reports/R18-mod-verification.md",
+    "destination": "research/reports/R18-mod-verification.md",
+    "sha": "aab42bc771466da0d82c0f13bc5f9424bfea8ed5",
+    "mode": "100644",
+    "size": 7912
+  },
+  {
+    "pr": 12,
+    "head": "5392ce5de3bfa296f1cf4d1e8827207841e586cb",
+    "source": "research/reports/R18/betterdiscord-evidence.md",
+    "destination": "research/reports/R18/betterdiscord-evidence.md",
+    "sha": "d43c0585cd3a2390847fd4b93ba4ab8d996931c0",
+    "mode": "100644",
+    "size": 5239
+  },
+  {
+    "pr": 12,
+    "head": "5392ce5de3bfa296f1cf4d1e8827207841e586cb",
+    "source": "research/reports/R18/betterdiscord-source-inventory.csv",
+    "destination": "research/reports/R18/betterdiscord-source-inventory.csv",
+    "sha": "4b5085ee9f4806aa7caf0581d8f3063d8e97575d",
+    "mode": "100644",
+    "size": 35426
+  },
+  {
+    "pr": 12,
+    "head": "5392ce5de3bfa296f1cf4d1e8827207841e586cb",
+    "source": "research/reports/R18/deduplicated-mods.csv",
+    "destination": "research/reports/R18/deduplicated-mods.csv",
+    "sha": "6497a4421103bf9d35bb611189fbd1c02f37b1b4",
+    "mode": "100644",
+    "size": 309027
+  },
+  {
+    "pr": 12,
+    "head": "5392ce5de3bfa296f1cf4d1e8827207841e586cb",
+    "source": "research/reports/R18/harness-test-results.md",
+    "destination": "research/reports/R18/harness-test-results.md",
+    "sha": "3c8636e7d116210446a4cc61c305120c728e0107",
+    "mode": "100644",
+    "size": 7058
+  },
+  {
+    "pr": 12,
+    "head": "5392ce5de3bfa296f1cf4d1e8827207841e586cb",
+    "source": "research/reports/R18/harness/bd-r04-names.json",
+    "destination": "research/reports/R18/harness/bd-r04-names.json",
+    "sha": "ad5e7276558d8dad6ac0bfc4286d233cae48cc85",
+    "mode": "100644",
+    "size": 5026
+  },
+  {
+    "pr": 12,
+    "head": "5392ce5de3bfa296f1cf4d1e8827207841e586cb",
+    "source": "research/reports/R18/harness/bd-source-discovery.mjs",
+    "destination": "research/reports/R18/harness/bd-source-discovery.mjs",
+    "sha": "7b8e47d3d114baff4a0b062d823fb2cbd19a2b07",
+    "mode": "100644",
+    "size": 6419
+  },
+  {
+    "pr": 12,
+    "head": "5392ce5de3bfa296f1cf4d1e8827207841e586cb",
+    "source": "research/reports/R18/harness/mod-preferences.rs",
+    "destination": "research/reports/R18/harness/mod-preferences.rs",
+    "sha": "a4c07dd82236823c674a3fb605d4531187b0f03e",
+    "mode": "100644",
+    "size": 1837
+  },
+  {
+    "pr": 12,
+    "head": "5392ce5de3bfa296f1cf4d1e8827207841e586cb",
+    "source": "research/reports/R18/harness/probe-original.mjs",
+    "destination": "research/reports/R18/harness/probe-original.mjs",
+    "sha": "f89399fb0f8a9ce2b63c7613b6df482bcfc9d782",
+    "mode": "100644",
+    "size": 4403
+  },
+  {
+    "pr": 12,
+    "head": "5392ce5de3bfa296f1cf4d1e8827207841e586cb",
+    "source": "research/reports/R18/harness/real-negative.mjs",
+    "destination": "research/reports/R18/harness/real-negative.mjs",
+    "sha": "552b1904a70561ce7e5977412758174e933c2ecd",
+    "mode": "100644",
+    "size": 1597
+  },
+  {
+    "pr": 12,
+    "head": "5392ce5de3bfa296f1cf4d1e8827207841e586cb",
+    "source": "research/reports/R18/harness/receipt-test.mjs",
+    "destination": "research/reports/R18/harness/receipt-test.mjs",
+    "sha": "247445049ec192c5fed8d0274d27ed18624b2943",
+    "mode": "100644",
+    "size": 2867
+  },
+  {
+    "pr": 12,
+    "head": "5392ce5de3bfa296f1cf4d1e8827207841e586cb",
+    "source": "research/reports/R18/harness/source-gate.mjs",
+    "destination": "research/reports/R18/harness/source-gate.mjs",
+    "sha": "e158fd5bc22515206851d79f86a7b8117c7e5d7e",
+    "mode": "100644",
+    "size": 6052
+  },
+  {
+    "pr": 12,
+    "head": "5392ce5de3bfa296f1cf4d1e8827207841e586cb",
+    "source": "research/reports/R18/priority-port-plan.md",
+    "destination": "research/reports/R18/priority-port-plan.md",
+    "sha": "966532e3e79f8ae9f022e0d84f98e5ee3476b451",
+    "mode": "100644",
+    "size": 8193
+  },
+  {
+    "pr": 12,
+    "head": "5392ce5de3bfa296f1cf4d1e8827207841e586cb",
+    "source": "research/reports/R18/verified-mods.csv",
+    "destination": "research/reports/R18/verified-mods.csv",
+    "sha": "5909626594a6b746c2616d1606ec51906ff9f76d",
+    "mode": "100644",
+    "size": 18648
+  },
+  {
+    "pr": 13,
+    "head": "79ba790e9d93fba8b6941997e109c06293ddb510",
+    "source": ".github/workflows/r17-fixtures.yml",
+    "destination": "research/archive/workflows/r17-fixtures.yml",
+    "sha": "0fdcbce00fdfbd9c1567362eb2f404c62ed2e7d1",
+    "mode": "100644",
+    "size": 1792
+  },
+  {
+    "pr": 13,
+    "head": "79ba790e9d93fba8b6941997e109c06293ddb510",
+    "source": ".github/workflows/r17-mechanisms.yml",
+    "destination": "research/archive/workflows/r17-mechanisms.yml",
+    "sha": "a84ae77d8dcf7828fb654aaf6334820c0f69f0b9",
+    "mode": "100644",
+    "size": 1111
+  },
+  {
+    "pr": 13,
+    "head": "79ba790e9d93fba8b6941997e109c06293ddb510",
+    "source": ".github/workflows/r17-nuserein-preview.yml",
+    "destination": "research/archive/workflows/r17-nuserein-preview.yml",
+    "sha": "b78da3e1a97de41016ecc15b95d4a21c633a08c0",
+    "mode": "100644",
+    "size": 4362
+  },
+  {
+    "pr": 13,
+    "head": "79ba790e9d93fba8b6941997e109c06293ddb510",
+    "source": ".github/workflows/r17-offline-preview.yml",
+    "destination": "research/archive/workflows/r17-offline-preview.yml",
+    "sha": "6b8c9ac7bab6c0807cc7248aa312e1cfe00e3d3f",
+    "mode": "100644",
+    "size": 4698
+  },
+  {
+    "pr": 13,
+    "head": "79ba790e9d93fba8b6941997e109c06293ddb510",
+    "source": ".github/workflows/r17-research-measurement.yml",
+    "destination": "research/archive/workflows/r17-research-measurement.yml",
+    "sha": "62c4b971d63e8faa1a478c4c6a74cc471065f007",
+    "mode": "100644",
+    "size": 4573
+  },
+  {
+    "pr": 13,
+    "head": "79ba790e9d93fba8b6941997e109c06293ddb510",
+    "source": "research/reports/R17-memory-measurement.md",
+    "destination": "research/reports/R17-memory-measurement.md",
+    "sha": "2bfbf0528004011cba0d38935711e726e3a7b4c8",
+    "mode": "100644",
+    "size": 9709
+  },
+  {
+    "pr": 13,
+    "head": "79ba790e9d93fba8b6941997e109c06293ddb510",
+    "source": "research/reports/R17/baseline-results.csv",
+    "destination": "research/reports/R17/baseline-results.csv",
+    "sha": "dff4fda9f48c2e0f539e2c38489bd66f92a98428",
+    "mode": "100644",
+    "size": 19011
+  },
+  {
+    "pr": 13,
+    "head": "79ba790e9d93fba8b6941997e109c06293ddb510",
+    "source": "research/reports/R17/cache_probe.py",
+    "destination": "research/reports/R17/cache_probe.py",
+    "sha": "83faf2baead189e2ef6cfdb9f9e437e46d26cdb5",
+    "mode": "100644",
+    "size": 3174
+  },
+  {
+    "pr": 13,
+    "head": "79ba790e9d93fba8b6941997e109c06293ddb510",
+    "source": "research/reports/R17/collect.py",
+    "destination": "research/reports/R17/collect.py",
+    "sha": "217548874f3108523f295f9488e3b5533b9f9b46",
+    "mode": "100644",
+    "size": 6984
+  },
+  {
+    "pr": 13,
+    "head": "79ba790e9d93fba8b6941997e109c06293ddb510",
+    "source": "research/reports/R17/core-results.csv",
+    "destination": "research/reports/R17/core-results.csv",
+    "sha": "99cbd9d81e393649f092fc02c047a7b6258879c0",
+    "mode": "100644",
+    "size": 2359
+  },
+  {
+    "pr": 13,
+    "head": "79ba790e9d93fba8b6941997e109c06293ddb510",
+    "source": "research/reports/R17/desktop_probe.py",
+    "destination": "research/reports/R17/desktop_probe.py",
+    "sha": "0695df41d9b486d844f2c4c21ec68ebd9fdd0519",
+    "mode": "100644",
+    "size": 7898
+  },
+  {
+    "pr": 13,
+    "head": "79ba790e9d93fba8b6941997e109c06293ddb510",
+    "source": "research/reports/R17/fixture-evidence.md",
+    "destination": "research/reports/R17/fixture-evidence.md",
+    "sha": "10f4b6bb76b28a8d3e8edc5ea3cb3a8927c741b4",
+    "mode": "100644",
+    "size": 2554
+  },
+  {
+    "pr": 13,
+    "head": "79ba790e9d93fba8b6941997e109c06293ddb510",
+    "source": "research/reports/R17/fixture_f1.py",
+    "destination": "research/reports/R17/fixture_f1.py",
+    "sha": "fd0ddd6334bf27640ee1f96f52ff33b311d7b1bd",
+    "mode": "100644",
+    "size": 9008
+  },
+  {
+    "pr": 13,
+    "head": "79ba790e9d93fba8b6941997e109c06293ddb510",
+    "source": "research/reports/R17/hosted-evidence.md",
+    "destination": "research/reports/R17/hosted-evidence.md",
+    "sha": "f2b7d45066835c1265ea1c3f200164ce5053fa27",
+    "mode": "100644",
+    "size": 11778
+  },
+  {
+    "pr": 13,
+    "head": "79ba790e9d93fba8b6941997e109c06293ddb510",
+    "source": "research/reports/R17/isolation_exec.py",
+    "destination": "research/reports/R17/isolation_exec.py",
+    "sha": "874f7c24b547506779e493a81809f1c9616ebb84",
+    "mode": "100644",
+    "size": 1215
+  },
+  {
+    "pr": 13,
+    "head": "79ba790e9d93fba8b6941997e109c06293ddb510",
+    "source": "research/reports/R17/mechanism-evidence.md",
+    "destination": "research/reports/R17/mechanism-evidence.md",
+    "sha": "3ba29b69582e7ccb81628d7b2920a79a5b3cb4e9",
+    "mode": "100644",
+    "size": 4570
+  },
+  {
+    "pr": 13,
+    "head": "79ba790e9d93fba8b6941997e109c06293ddb510",
+    "source": "research/reports/R17/mechanism_probe.py",
+    "destination": "research/reports/R17/mechanism_probe.py",
+    "sha": "817ac300a7787ff4c59e02e8bcfa50d26e97c105",
+    "mode": "100644",
+    "size": 5908
+  },
+  {
+    "pr": 13,
+    "head": "79ba790e9d93fba8b6941997e109c06293ddb510",
+    "source": "research/reports/R17/memory-breakdown.md",
+    "destination": "research/reports/R17/memory-breakdown.md",
+    "sha": "885ca388ff8323112109735afb01a22b592b9993",
+    "mode": "100644",
+    "size": 3437
+  },
+  {
+    "pr": 13,
+    "head": "79ba790e9d93fba8b6941997e109c06293ddb510",
+    "source": "research/reports/R17/optimization-ranking.md",
+    "destination": "research/reports/R17/optimization-ranking.md",
+    "sha": "87b0ad1054de0fd15a4ee06f2707d9f732dbb986",
+    "mode": "100644",
+    "size": 3590
+  },
+  {
+    "pr": 13,
+    "head": "79ba790e9d93fba8b6941997e109c06293ddb510",
+    "source": "research/reports/R17/poc-results.csv",
+    "destination": "research/reports/R17/poc-results.csv",
+    "sha": "637abd3d56980e7e4027384223d8618f9e2fc103",
+    "mode": "100644",
+    "size": 7765
+  },
+  {
+    "pr": 13,
+    "head": "79ba790e9d93fba8b6941997e109c06293ddb510",
+    "source": "research/reports/R17/runner-guide.md",
+    "destination": "research/reports/R17/runner-guide.md",
+    "sha": "1e8593885af8cb588bc22b2c92c82087c6238ac7",
+    "mode": "100644",
+    "size": 9175
+  },
+  {
+    "pr": 13,
+    "head": "79ba790e9d93fba8b6941997e109c06293ddb510",
+    "source": "research/reports/R17/windows-sample.ps1",
+    "destination": "research/reports/R17/windows-sample.ps1",
+    "sha": "b5d5b1b1d539b3cadd20c8d3683cb737f9c8028b",
+    "mode": "100644",
+    "size": 7846
+  },
+  {
+    "pr": 14,
+    "head": "1d750578e5980d16ef7686bf0a49431e9d9f55a8",
+    "source": ".github/workflows/r14-fork-census.yml",
+    "destination": "research/archive/workflows/r14-fork-census.yml",
+    "sha": "823ae94eddcbe6685f457893499885951dde8ae3",
+    "mode": "100644",
+    "size": 1193
+  },
+  {
+    "pr": 14,
+    "head": "1d750578e5980d16ef7686bf0a49431e9d9f55a8",
+    "source": ".github/workflows/r14-publish.yml",
+    "destination": "research/archive/workflows/r14-publish.yml",
+    "sha": "aa00394f45c152254d190e3d9ccdbd2b3ac45931",
+    "mode": "100644",
+    "size": 2538
+  },
+  {
+    "pr": 14,
+    "head": "1d750578e5980d16ef7686bf0a49431e9d9f55a8",
+    "source": "research/reports/R14-fork-closure.md",
+    "destination": "research/reports/R14-fork-closure.md",
+    "sha": "fc218d80319628ba2401bb0fc52f5b495b9ad1ad",
+    "mode": "100644",
+    "size": 11337
+  },
+  {
+    "pr": 14,
+    "head": "1d750578e5980d16ef7686bf0a49431e9d9f55a8",
+    "source": "research/reports/R14/census.csv",
+    "destination": "research/reports/R14/census.csv",
+    "sha": "48d05486937747fee2f14e5e4fa3da7e3af9b238",
+    "mode": "100644",
+    "size": 23195
+  },
+  {
+    "pr": 14,
+    "head": "1d750578e5980d16ef7686bf0a49431e9d9f55a8",
+    "source": "research/reports/R14/coverage.json",
+    "destination": "research/reports/R14/coverage.json",
+    "sha": "47d07f92e566f9bfdf290ba166cba1cb16acec0d",
+    "mode": "100644",
+    "size": 5114
+  },
+  {
+    "pr": 14,
+    "head": "1d750578e5980d16ef7686bf0a49431e9d9f55a8",
+    "source": "research/reports/R14/feature-shortlist.md",
+    "destination": "research/reports/R14/feature-shortlist.md",
+    "sha": "c49069a1ff3d8bf8e3144ab2c1c1d822a8801925",
+    "mode": "100644",
+    "size": 11035
+  },
+  {
+    "pr": 14,
+    "head": "1d750578e5980d16ef7686bf0a49431e9d9f55a8",
+    "source": "research/reports/R14/publish-evidence.py",
+    "destination": "research/reports/R14/publish-evidence.py",
+    "sha": "b573793f3aba63c442268a03256b1179d728edca",
+    "mode": "100644",
+    "size": 8855
+  },
+  {
+    "pr": 14,
+    "head": "1d750578e5980d16ef7686bf0a49431e9d9f55a8",
+    "source": "research/reports/R14/r10-source-reuse.csv",
+    "destination": "research/reports/R14/r10-source-reuse.csv",
+    "sha": "6a295f5f5659ab6b74f049f53856826973363436",
+    "mode": "100644",
+    "size": 20173
+  },
+  {
+    "pr": 14,
+    "head": "1d750578e5980d16ef7686bf0a49431e9d9f55a8",
+    "source": "research/reports/R14/run-census.py",
+    "destination": "research/reports/R14/run-census.py",
+    "sha": "a1d13a4bd28e844729afa72a1c60dd549165848a",
+    "mode": "100644",
+    "size": 13636
+  },
+  {
+    "pr": 14,
+    "head": "1d750578e5980d16ef7686bf0a49431e9d9f55a8",
+    "source": "research/reports/R14/unique-heads.csv",
+    "destination": "research/reports/R14/unique-heads.csv",
+    "sha": "e329e20de5e4ae0934af74958a4d8771d3dc021b",
+    "mode": "100644",
+    "size": 135724
+  },
+  {
+    "pr": 14,
+    "head": "1d750578e5980d16ef7686bf0a49431e9d9f55a8",
+    "source": "research/reports/R14/unmerged-candidates.csv",
+    "destination": "research/reports/R14/unmerged-candidates.csv",
+    "sha": "4c1fbd7161ba3f86f21092718f7be31615784b34",
+    "mode": "100644",
+    "size": 159108
+  },
+  {
+    "pr": 15,
+    "head": "cfbecf32497eff92f19820decf0036af79ea2066",
+    "source": ".github/workflows/r15-git-evidence.yml",
+    "destination": "research/archive/workflows/r15-git-evidence.yml",
+    "sha": "83f0509ef506b336a18f36ae61edcad8585ff7a4",
+    "mode": "100644",
+    "size": 925
+  },
+  {
+    "pr": 15,
+    "head": "cfbecf32497eff92f19820decf0036af79ea2066",
+    "source": ".github/workflows/r15-semantic-evidence.yml",
+    "destination": "research/archive/workflows/r15-semantic-evidence.yml",
+    "sha": "c2d235f99f88cf8a75c38f709cde487ff3abe69c",
+    "mode": "100644",
+    "size": 1334
+  },
+  {
+    "pr": 15,
+    "head": "cfbecf32497eff92f19820decf0036af79ea2066",
+    "source": "research/reports/R15-semantic-diff.md",
+    "destination": "research/reports/R15-semantic-diff.md",
+    "sha": "5805eeff24833c1b2d602ff23ee361558566f241",
+    "mode": "100644",
+    "size": 20517
+  },
+  {
+    "pr": 15,
+    "head": "cfbecf32497eff92f19820decf0036af79ea2066",
+    "source": "research/reports/R15/analyze-ast-overlap.py",
+    "destination": "research/reports/R15/analyze-ast-overlap.py",
+    "sha": "d2199fa248ebeda65661c0c573b80ecd545e22a8",
+    "mode": "100644",
+    "size": 2555
+  },
+  {
+    "pr": 15,
+    "head": "cfbecf32497eff92f19820decf0036af79ea2066",
+    "source": "research/reports/R15/change-groups.csv",
+    "destination": "research/reports/R15/change-groups.csv",
+    "sha": "9713ec361e950072e862301c75444f8aca0868f6",
+    "mode": "100644",
+    "size": 11034
+  },
+  {
+    "pr": 15,
+    "head": "cfbecf32497eff92f19820decf0036af79ea2066",
+    "source": "research/reports/R15/commit-to-feature.csv",
+    "destination": "research/reports/R15/commit-to-feature.csv",
+    "sha": "432202443aeaaf947d01df3e6a8f4d80d2440794",
+    "mode": "100644",
+    "size": 677088
+  },
+  {
+    "pr": 15,
+    "head": "cfbecf32497eff92f19820decf0036af79ea2066",
+    "source": "research/reports/R15/equivalence-matrix.csv",
+    "destination": "research/reports/R15/equivalence-matrix.csv",
+    "sha": "207c82dee3d21f3b9c75fc99782afd395b7e977f",
+    "mode": "100644",
+    "size": 38821
+  },
+  {
+    "pr": 15,
+    "head": "cfbecf32497eff92f19820decf0036af79ea2066",
+    "source": "research/reports/R15/git-evidence.py",
+    "destination": "research/reports/R15/git-evidence.py",
+    "sha": "3309ed18a5b0755eb3d77b1f3cb60ca53f526863",
+    "mode": "100644",
+    "size": 5957
+  },
+  {
+    "pr": 15,
+    "head": "cfbecf32497eff92f19820decf0036af79ea2066",
+    "source": "research/reports/R15/git-patch-matches.csv",
+    "destination": "research/reports/R15/git-patch-matches.csv",
+    "sha": "b2dc83f1a774a6491f38b1fdb2f3bde60477f8fd",
+    "mode": "100644",
+    "size": 6577
+  },
+  {
+    "pr": 15,
+    "head": "cfbecf32497eff92f19820decf0036af79ea2066",
+    "source": "research/reports/R15/git-semantic-evidence.py",
+    "destination": "research/reports/R15/git-semantic-evidence.py",
+    "sha": "fe14f6c80444c8188f5bde8637487f483560f56c",
+    "mode": "100644",
+    "size": 10018
+  },
+  {
+    "pr": 15,
+    "head": "cfbecf32497eff92f19820decf0036af79ea2066",
+    "source": "research/reports/R15/inverse-blob-candidates.csv",
+    "destination": "research/reports/R15/inverse-blob-candidates.csv",
+    "sha": "09250a2bf773af314e6118414b720d7e92159504",
+    "mode": "100644",
+    "size": 379
+  },
+  {
+    "pr": 15,
+    "head": "cfbecf32497eff92f19820decf0036af79ea2066",
+    "source": "research/reports/R15/port-candidates.md",
+    "destination": "research/reports/R15/port-candidates.md",
+    "sha": "c3c7335be4c5e6a08564ca43b7fdd8ca45c3dbeb",
+    "mode": "100644",
+    "size": 5425
+  },
+  {
+    "pr": 15,
+    "head": "cfbecf32497eff92f19820decf0036af79ea2066",
+    "source": "research/reports/R15/remaining-merge-evidence.csv",
+    "destination": "research/reports/R15/remaining-merge-evidence.csv",
+    "sha": "0ce4769d7bf249717bc413d7862d86a98c5c7185",
+    "mode": "100644",
+    "size": 1112
+  },
+  {
+    "pr": 15,
+    "head": "cfbecf32497eff92f19820decf0036af79ea2066",
+    "source": "research/reports/R15/supersession.csv",
+    "destination": "research/reports/R15/supersession.csv",
+    "sha": "73861d426691bafe588fa25de8e9283d2af77b16",
+    "mode": "100644",
+    "size": 1908
+  },
+  {
+    "pr": 16,
+    "head": "7b6a6f68caeb23e6acf9e82915e9fed9965f7649",
+    "source": ".github/workflows/r16-deny.yml",
+    "destination": "research/archive/workflows/r16-deny.yml",
+    "sha": "af9cbd507b275ad2f4a50d045f06d55225464a62",
+    "mode": "100644",
+    "size": 794
+  },
+  {
+    "pr": 16,
+    "head": "7b6a6f68caeb23e6acf9e82915e9fed9965f7649",
+    "source": ".github/workflows/r16-research.yml",
+    "destination": "research/archive/workflows/r16-research.yml",
+    "sha": "07faad348f1da5b223d4911b006c8991b4e959c9",
+    "mode": "100644",
+    "size": 2196
+  },
+  {
+    "pr": 16,
+    "head": "7b6a6f68caeb23e6acf9e82915e9fed9965f7649",
+    "source": "research/reports/R16-compliance-closure.md",
+    "destination": "research/reports/R16-compliance-closure.md",
+    "sha": "bf8920003c173a6cfa36557f7a6c31bed5f39618",
+    "mode": "100644",
+    "size": 14430
+  },
+  {
+    "pr": 16,
+    "head": "7b6a6f68caeb23e6acf9e82915e9fed9965f7649",
+    "source": "research/reports/R16/adoption-blockers.md",
+    "destination": "research/reports/R16/adoption-blockers.md",
+    "sha": "e09b50b280fc0deae89d1b5e6de8b393225ebfd5",
+    "mode": "100644",
+    "size": 5899
+  },
+  {
+    "pr": 16,
+    "head": "7b6a6f68caeb23e6acf9e82915e9fed9965f7649",
+    "source": "research/reports/R16/advisory-closure.csv",
+    "destination": "research/reports/R16/advisory-closure.csv",
+    "sha": "838c96ba1fcf4b1f722e7e74394d723650789528",
+    "mode": "100644",
+    "size": 638844
+  },
+  {
+    "pr": 16,
+    "head": "7b6a6f68caeb23e6acf9e82915e9fed9965f7649",
+    "source": "research/reports/R16/audit-evidence.md",
+    "destination": "research/reports/R16/audit-evidence.md",
+    "sha": "a2d4a53e6332aa24c7938c4674ca2f03f9949227",
+    "mode": "100644",
+    "size": 3311
+  },
+  {
+    "pr": 16,
+    "head": "7b6a6f68caeb23e6acf9e82915e9fed9965f7649",
+    "source": "research/reports/R16/audit-findings.csv",
+    "destination": "research/reports/R16/audit-findings.csv",
+    "sha": "425f3ad888661c7688ac7381ce9af07058a56c2c",
+    "mode": "100644",
+    "size": 4640
+  },
+  {
+    "pr": 16,
+    "head": "7b6a6f68caeb23e6acf9e82915e9fed9965f7649",
+    "source": "research/reports/R16/deny-retry.py",
+    "destination": "research/reports/R16/deny-retry.py",
+    "sha": "63a7437cbb37d4962142bcdf29df40ca9a8ac3bb",
+    "mode": "100644",
+    "size": 2461
+  },
+  {
+    "pr": 16,
+    "head": "7b6a6f68caeb23e6acf9e82915e9fed9965f7649",
+    "source": "research/reports/R16/graph-evidence.md",
+    "destination": "research/reports/R16/graph-evidence.md",
+    "sha": "e70419cf2051de067f8fb9920a6f99f4c8bca6a3",
+    "mode": "100644",
+    "size": 5875
+  },
+  {
+    "pr": 16,
+    "head": "7b6a6f68caeb23e6acf9e82915e9fed9965f7649",
+    "source": "research/reports/R16/graph-summary.csv",
+    "destination": "research/reports/R16/graph-summary.csv",
+    "sha": "abd6c8bfdd43fc60708c032560795c052b868414",
+    "mode": "100644",
+    "size": 4630
+  },
+  {
+    "pr": 16,
+    "head": "7b6a6f68caeb23e6acf9e82915e9fed9965f7649",
+    "source": "research/reports/R16/license-closure.csv",
+    "destination": "research/reports/R16/license-closure.csv",
+    "sha": "4de42e9ef6ffbc6a4848696cea5f9461b94e4bed",
+    "mode": "100644",
+    "size": 14316
+  },
+  {
+    "pr": 16,
+    "head": "7b6a6f68caeb23e6acf9e82915e9fed9965f7649",
+    "source": "research/reports/R16/resolved-dependencies.csv",
+    "destination": "research/reports/R16/resolved-dependencies.csv",
+    "sha": "b6cbda4a05ff21485cbdcedff663fcb920283806",
+    "mode": "100644",
+    "size": 88364
+  },
+  {
+    "pr": 16,
+    "head": "7b6a6f68caeb23e6acf9e82915e9fed9965f7649",
+    "source": "research/reports/R16/security-test-evidence.md",
+    "destination": "research/reports/R16/security-test-evidence.md",
+    "sha": "3131a8e0b3fcff7a2338a11fbe2bb332a65fdd4b",
+    "mode": "100644",
+    "size": 7162
+  },
+  {
+    "pr": 16,
+    "head": "7b6a6f68caeb23e6acf9e82915e9fed9965f7649",
+    "source": "research/reports/R16/verification/collect.py",
+    "destination": "research/reports/R16/verification/collect.py",
+    "sha": "fe811caa2580087e6134a17ff423245a970731db",
+    "mode": "100644",
+    "size": 8442
+  },
+  {
+    "pr": 17,
+    "head": "5bfca847190c41749d284a7eecd6455ce9f30c16",
+    "source": ".github/workflows/r19-catalog-font-audit.yml",
+    "destination": "research/archive/workflows/r19-catalog-font-audit.yml",
+    "sha": "6c492c29239749410132a1dbfb653672660074a0",
+    "mode": "100644",
+    "size": 1195
+  },
+  {
+    "pr": 17,
+    "head": "5bfca847190c41749d284a7eecd6455ce9f30c16",
+    "source": ".github/workflows/r19-source-census.yml",
+    "destination": "research/archive/workflows/r19-source-census.yml",
+    "sha": "876888e981a43fd29edba8ed0529cf2b945589f1",
+    "mode": "100644",
+    "size": 2211
+  },
+  {
+    "pr": 17,
+    "head": "5bfca847190c41749d284a7eecd6455ce9f30c16",
+    "source": "research/reports/R19-japanese-support.md",
+    "destination": "research/reports/R19-japanese-support.md",
+    "sha": "5c66758b8457cb4e6cc1f67a346074cc23a9e6e6",
+    "mode": "100644",
+    "size": 32275
+  },
+  {
+    "pr": 17,
+    "head": "5bfca847190c41749d284a7eecd6455ce9f30c16",
+    "source": "research/reports/R19/catalog-font-evidence.json",
+    "destination": "research/reports/R19/catalog-font-evidence.json",
+    "sha": "686e9408ed6d7e86ed972abbaff5bd16d05d6b08",
+    "mode": "100644",
+    "size": 3366
+  },
+  {
+    "pr": 17,
+    "head": "5bfca847190c41749d284a7eecd6455ce9f30c16",
+    "source": "research/reports/R19/font-strategy.md",
+    "destination": "research/reports/R19/font-strategy.md",
+    "sha": "0fc7b65a9ffe2b64be19a3102b975951e9f49820",
+    "mode": "100644",
+    "size": 7316
+  },
+  {
+    "pr": 17,
+    "head": "5bfca847190c41749d284a7eecd6455ce9f30c16",
+    "source": "research/reports/R19/ime-matrix.csv",
+    "destination": "research/reports/R19/ime-matrix.csv",
+    "sha": "9cc635f77b3b28c2b79e5acba38dbe13e3cdc5c6",
+    "mode": "100644",
+    "size": 98224
+  },
+  {
+    "pr": 17,
+    "head": "5bfca847190c41749d284a7eecd6455ce9f30c16",
+    "source": "research/reports/R19/localization-coverage.csv",
+    "destination": "research/reports/R19/localization-coverage.csv",
+    "sha": "05b8471d2c8fbb7f7a1b1839c570998412c61157",
+    "mode": "100644",
+    "size": 773956
+  },
+  {
+    "pr": 17,
+    "head": "5bfca847190c41749d284a7eecd6455ce9f30c16",
+    "source": "research/reports/R19/source-census-evidence.json",
+    "destination": "research/reports/R19/source-census-evidence.json",
+    "sha": "9e8c7afb577bc2d10bad4ecde14cf779fd569fbe",
+    "mode": "100644",
+    "size": 3895
+  },
+  {
+    "pr": 17,
+    "head": "5bfca847190c41749d284a7eecd6455ce9f30c16",
+    "source": "research/reports/R19/test-plan.md",
+    "destination": "research/reports/R19/test-plan.md",
+    "sha": "84a50f9595886e16cabec96756014e22b7b70d27",
+    "mode": "100644",
+    "size": 6681
+  },
+  {
+    "pr": 17,
+    "head": "5bfca847190c41749d284a7eecd6455ce9f30c16",
+    "source": "research/reports/R19/verify_catalog_font.py",
+    "destination": "research/reports/R19/verify_catalog_font.py",
+    "sha": "b792041f0e5f0fc5895e0445c8169994bb5e2aa0",
+    "mode": "100644",
+    "size": 5092
+  },
+  {
+    "pr": 17,
+    "head": "5bfca847190c41749d284a7eecd6455ce9f30c16",
+    "source": "research/reports/R19/verify_source_census.py",
+    "destination": "research/reports/R19/verify_source_census.py",
+    "sha": "f9ee0beb78f5da061e2b1e7bd6ea9308b1adcb89",
+    "mode": "100644",
+    "size": 7841
+  },
+  {
+    "pr": 17,
+    "head": "5bfca847190c41749d284a7eecd6455ce9f30c16",
+    "source": "research/reports/R19/winit-pr-inventory.csv",
+    "destination": "research/reports/R19/winit-pr-inventory.csv",
+    "sha": "c9a21e814d50cfc2b08a92e94c77d69bebfa69a5",
+    "mode": "100644",
+    "size": 64123
+  },
+  {
+    "pr": 18,
+    "head": "40714dcc084b663d846c1dd2064f1986a4e431d3",
+    "source": ".github/workflows/r11b-research-validation.yml",
+    "destination": "research/archive/workflows/r11b-research-validation.yml",
+    "sha": "9e2582cb3db99670b75b8dc102eb9457dfd7784d",
+    "mode": "100644",
+    "size": 1102
+  },
+  {
+    "pr": 18,
+    "head": "40714dcc084b663d846c1dd2064f1986a4e431d3",
+    "source": "research/reports/R11-synthesis.md",
+    "destination": "research/reports/R11-synthesis.md",
+    "sha": "71887f7c0a0cf454e3d4841d776115f8bcb94e79",
+    "mode": "100644",
+    "size": 1439
+  },
+  {
+    "pr": 18,
+    "head": "40714dcc084b663d846c1dd2064f1986a4e431d3",
+    "source": "research/reports/R11/R12-handoff.md",
+    "destination": "research/reports/R11/R12-handoff.md",
+    "sha": "0d7c7e9dc24142408983653beb9b6498200463c6",
+    "mode": "100644",
+    "size": 861
+  },
+  {
+    "pr": 18,
+    "head": "40714dcc084b663d846c1dd2064f1986a4e431d3",
+    "source": "research/reports/R11/R12-reaudit-handoff.md",
+    "destination": "research/reports/R11/R12-reaudit-handoff.md",
+    "sha": "b68a5f36837ce19bd7b1fac3f6b7137dd6c62bce",
+    "mode": "100644",
+    "size": 2098
+  },
+  {
+    "pr": 18,
+    "head": "40714dcc084b663d846c1dd2064f1986a4e431d3",
+    "source": "research/reports/R11/acceptance-gates.md",
+    "destination": "research/reports/R11/acceptance-gates.md",
+    "sha": "14ce518293beadc98913955d615d93ee1a5bdb58",
+    "mode": "100644",
+    "size": 1515
+  },
+  {
+    "pr": 18,
+    "head": "40714dcc084b663d846c1dd2064f1986a4e431d3",
+    "source": "research/reports/R11/adoption-blockers.csv",
+    "destination": "research/reports/R11/adoption-blockers.csv",
+    "sha": "cfc0cdbbd560ba0b0078029a9968319aa1d90eef",
+    "mode": "100644",
+    "size": 3845
+  },
+  {
+    "pr": 18,
+    "head": "40714dcc084b663d846c1dd2064f1986a4e431d3",
+    "source": "research/reports/R11/adr-proposals/ADR-001.md",
+    "destination": "research/reports/R11/adr-proposals/ADR-001.md",
+    "sha": "cd80eee31d5c0a7545a825b223156a5292c15705",
+    "mode": "100644",
+    "size": 590
+  },
+  {
+    "pr": 18,
+    "head": "40714dcc084b663d846c1dd2064f1986a4e431d3",
+    "source": "research/reports/R11/adr-proposals/ADR-002.md",
+    "destination": "research/reports/R11/adr-proposals/ADR-002.md",
+    "sha": "6cef506766b35ee60cfcbd4d011ad04c8572020b",
+    "mode": "100644",
+    "size": 594
+  },
+  {
+    "pr": 18,
+    "head": "40714dcc084b663d846c1dd2064f1986a4e431d3",
+    "source": "research/reports/R11/adr-proposals/ADR-003.md",
+    "destination": "research/reports/R11/adr-proposals/ADR-003.md",
+    "sha": "147ea915b0d314a9cec60d5b7512273a7fdff5aa",
+    "mode": "100644",
+    "size": 592
+  },
+  {
+    "pr": 18,
+    "head": "40714dcc084b663d846c1dd2064f1986a4e431d3",
+    "source": "research/reports/R11/adr-proposals/ADR-004.md",
+    "destination": "research/reports/R11/adr-proposals/ADR-004.md",
+    "sha": "a4808699e1193752e8174e4d1805904aad8fc539",
+    "mode": "100644",
+    "size": 1056
+  },
+  {
+    "pr": 18,
+    "head": "40714dcc084b663d846c1dd2064f1986a4e431d3",
+    "source": "research/reports/R11/adr-proposals/ADR-005.md",
+    "destination": "research/reports/R11/adr-proposals/ADR-005.md",
+    "sha": "d6d14160686fb44446af4343b3805430bf241bc2",
+    "mode": "100644",
+    "size": 1077
+  },
+  {
+    "pr": 18,
+    "head": "40714dcc084b663d846c1dd2064f1986a4e431d3",
+    "source": "research/reports/R11/adr-proposals/ADR-006.md",
+    "destination": "research/reports/R11/adr-proposals/ADR-006.md",
+    "sha": "afde95daa7f439ec52633d247d25de822f7eb787",
+    "mode": "100644",
+    "size": 556
+  },
+  {
+    "pr": 18,
+    "head": "40714dcc084b663d846c1dd2064f1986a4e431d3",
+    "source": "research/reports/R11/adr-proposals/ADR-007.md",
+    "destination": "research/reports/R11/adr-proposals/ADR-007.md",
+    "sha": "fc77387b4f90dc0f5c3caaf13cb21d54d2a4a591",
+    "mode": "100644",
+    "size": 585
+  },
+  {
+    "pr": 18,
+    "head": "40714dcc084b663d846c1dd2064f1986a4e431d3",
+    "source": "research/reports/R11/adr-proposals/ADR-008.md",
+    "destination": "research/reports/R11/adr-proposals/ADR-008.md",
+    "sha": "ed603bc29b52c7811f752d912d0a6189dc5c3c3e",
+    "mode": "100644",
+    "size": 553
+  },
+  {
+    "pr": 18,
+    "head": "40714dcc084b663d846c1dd2064f1986a4e431d3",
+    "source": "research/reports/R11/adr-proposals/ADR-009.md",
+    "destination": "research/reports/R11/adr-proposals/ADR-009.md",
+    "sha": "56850a14036e527b07b89cd356d5ce1f4d54e199",
+    "mode": "100644",
+    "size": 547
+  },
+  {
+    "pr": 18,
+    "head": "40714dcc084b663d846c1dd2064f1986a4e431d3",
+    "source": "research/reports/R11/adr-proposals/ADR-010.md",
+    "destination": "research/reports/R11/adr-proposals/ADR-010.md",
+    "sha": "3cd0625d74a58af530632988172d4c45ab323120",
+    "mode": "100644",
+    "size": 563
+  },
+  {
+    "pr": 18,
+    "head": "40714dcc084b663d846c1dd2064f1986a4e431d3",
+    "source": "research/reports/R11/adr-proposals/ADR-011.md",
+    "destination": "research/reports/R11/adr-proposals/ADR-011.md",
+    "sha": "88e43c8ea6ca2881d2509f14fcbdb42e856889ef",
+    "mode": "100644",
+    "size": 548
+  },
+  {
+    "pr": 18,
+    "head": "40714dcc084b663d846c1dd2064f1986a4e431d3",
+    "source": "research/reports/R11/adr-proposals/ADR-012.md",
+    "destination": "research/reports/R11/adr-proposals/ADR-012.md",
+    "sha": "2bb28ea4bcf9807d9f5a7e0ddfed063309400e07",
+    "mode": "100644",
+    "size": 1061
+  },
+  {
+    "pr": 18,
+    "head": "40714dcc084b663d846c1dd2064f1986a4e431d3",
+    "source": "research/reports/R11/adr-proposals/ADR-013.md",
+    "destination": "research/reports/R11/adr-proposals/ADR-013.md",
+    "sha": "6b1595e05770947ac5f3d980df2137fc12ba65e4",
+    "mode": "100644",
+    "size": 588
+  },
+  {
+    "pr": 18,
+    "head": "40714dcc084b663d846c1dd2064f1986a4e431d3",
+    "source": "research/reports/R11/adr-proposals/ADR-014.md",
+    "destination": "research/reports/R11/adr-proposals/ADR-014.md",
+    "sha": "76cd3614a71b7e00d15a2f99c2bf200bdb7a13c3",
+    "mode": "100644",
+    "size": 1081
+  },
+  {
+    "pr": 18,
+    "head": "40714dcc084b663d846c1dd2064f1986a4e431d3",
+    "source": "research/reports/R11/adr-proposals/ADR-015.md",
+    "destination": "research/reports/R11/adr-proposals/ADR-015.md",
+    "sha": "f73b800f514ecc7e3db0754ce3e8977d22e27ef4",
+    "mode": "100644",
+    "size": 586
+  },
+  {
+    "pr": 18,
+    "head": "40714dcc084b663d846c1dd2064f1986a4e431d3",
+    "source": "research/reports/R11/adr-proposals/ADR-016.md",
+    "destination": "research/reports/R11/adr-proposals/ADR-016.md",
+    "sha": "173e9dc169319faa9deced664e846f3b418d3f3b",
+    "mode": "100644",
+    "size": 1081
+  },
+  {
+    "pr": 18,
+    "head": "40714dcc084b663d846c1dd2064f1986a4e431d3",
+    "source": "research/reports/R11/architecture.md",
+    "destination": "research/reports/R11/architecture.md",
+    "sha": "8f9ee88f0e65158f6e77067c49d38acefaa37773",
+    "mode": "100644",
+    "size": 1362
+  },
+  {
+    "pr": 18,
+    "head": "40714dcc084b663d846c1dd2064f1986a4e431d3",
+    "source": "research/reports/R11/audio-video-architecture.md",
+    "destination": "research/reports/R11/audio-video-architecture.md",
+    "sha": "ae513a5f93e7d9b12f12494511784fca9cdbaf48",
+    "mode": "100644",
+    "size": 781
+  },
+  {
+    "pr": 18,
+    "head": "40714dcc084b663d846c1dd2064f1986a4e431d3",
+    "source": "research/reports/R11/baseline-profiles.md",
+    "destination": "research/reports/R11/baseline-profiles.md",
+    "sha": "5eb14c7d47df6927db45e07cd4b99a6ed63f2f1c",
+    "mode": "100644",
+    "size": 2567
+  },
+  {
+    "pr": 18,
+    "head": "40714dcc084b663d846c1dd2064f1986a4e431d3",
+    "source": "research/reports/R11/bootstrap-state-machine.json",
+    "destination": "research/reports/R11/bootstrap-state-machine.json",
+    "sha": "d895839e5e378fee0bf82cf1a0b5028554a1ef99",
+    "mode": "100644",
+    "size": 9464
+  },
+  {
+    "pr": 18,
+    "head": "40714dcc084b663d846c1dd2064f1986a4e431d3",
+    "source": "research/reports/R11/cache-strategy.md",
+    "destination": "research/reports/R11/cache-strategy.md",
+    "sha": "6edd85c08620992689a550c75ad66cd9230b8841",
+    "mode": "100644",
+    "size": 1000
+  },
+  {
+    "pr": 18,
+    "head": "40714dcc084b663d846c1dd2064f1986a4e431d3",
+    "source": "research/reports/R11/canonical-plan.json",
+    "destination": "research/reports/R11/canonical-plan.json",
+    "sha": "261ef077f6f8031c9789ef62f50832d1ffc573d8",
+    "mode": "100644",
+    "size": 84102
+  },
+  {
+    "pr": 18,
+    "head": "40714dcc084b663d846c1dd2064f1986a4e431d3",
+    "source": "research/reports/R11/deferred-features.md",
+    "destination": "research/reports/R11/deferred-features.md",
+    "sha": "df6902ec0306d9c7b26c4a4d3a8088599af38125",
+    "mode": "100644",
+    "size": 1870
+  },
+  {
+    "pr": 18,
+    "head": "40714dcc084b663d846c1dd2064f1986a4e431d3",
+    "source": "research/reports/R11/dependency-graph.json",
+    "destination": "research/reports/R11/dependency-graph.json",
+    "sha": "2790b0c5aac3dbb400eec4a9e7687135510ce96a",
+    "mode": "100644",
+    "size": 16805
+  },
+  {
+    "pr": 18,
+    "head": "40714dcc084b663d846c1dd2064f1986a4e431d3",
+    "source": "research/reports/R11/dependency-graph.md",
+    "destination": "research/reports/R11/dependency-graph.md",
+    "sha": "7436e7cecd8bf386c08e47c2e8e0842585c3aad4",
+    "mode": "100644",
+    "size": 1171
+  },
+  {
+    "pr": 18,
+    "head": "40714dcc084b663d846c1dd2064f1986a4e431d3",
+    "source": "research/reports/R11/evidence-conflicts.md",
+    "destination": "research/reports/R11/evidence-conflicts.md",
+    "sha": "d63dc654e4fe0b59559625d74f43bd2093e409f4",
+    "mode": "100644",
+    "size": 6483
+  },
+  {
+    "pr": 18,
+    "head": "40714dcc084b663d846c1dd2064f1986a4e431d3",
+    "source": "research/reports/R11/evidence-index.csv",
+    "destination": "research/reports/R11/evidence-index.csv",
+    "sha": "939e9807b31c91e38c68b6fee2df174e93752fde",
+    "mode": "100644",
+    "size": 8162
+  },
+  {
+    "pr": 18,
+    "head": "40714dcc084b663d846c1dd2064f1986a4e431d3",
+    "source": "research/reports/R11/extension-architecture.md",
+    "destination": "research/reports/R11/extension-architecture.md",
+    "sha": "3e01577b790b2b542c9721875a64f2c60c92c8ec",
+    "mode": "100644",
+    "size": 775
+  },
+  {
+    "pr": 18,
+    "head": "40714dcc084b663d846c1dd2064f1986a4e431d3",
+    "source": "research/reports/R11/feature-adoption-matrix.csv",
+    "destination": "research/reports/R11/feature-adoption-matrix.csv",
+    "sha": "c337736399242528d3fe9a454e1d777f4964c241",
+    "mode": "100644",
+    "size": 34727
+  },
+  {
+    "pr": 18,
+    "head": "40714dcc084b663d846c1dd2064f1986a4e431d3",
+    "source": "research/reports/R11/feature-taxonomy.md",
+    "destination": "research/reports/R11/feature-taxonomy.md",
+    "sha": "e2090fa2650140784b3431aaae15770129e6cfc0",
+    "mode": "100644",
+    "size": 648
+  },
+  {
+    "pr": 18,
+    "head": "40714dcc084b663d846c1dd2064f1986a4e431d3",
+    "source": "research/reports/R11/followup-prompts/R13-isolated-native-followup.md",
+    "destination": "research/reports/R11/followup-prompts/R13-isolated-native-followup.md",
+    "sha": "e927e25a96936e5d64949b53a4102ccb7dbe98d1",
+    "mode": "100644",
+    "size": 914
+  },
+  {
+    "pr": 18,
+    "head": "40714dcc084b663d846c1dd2064f1986a4e431d3",
+    "source": "research/reports/R11/followup-prompts/R16-crypto-license-followup.md",
+    "destination": "research/reports/R11/followup-prompts/R16-crypto-license-followup.md",
+    "sha": "2e7021fc6249842c8eeaa515272153d02a013fcb",
+    "mode": "100644",
+    "size": 879
+  },
+  {
+    "pr": 18,
+    "head": "40714dcc084b663d846c1dd2064f1986a4e431d3",
+    "source": "research/reports/R11/followup-prompts/R17-windows-hardware-followup.md",
+    "destination": "research/reports/R11/followup-prompts/R17-windows-hardware-followup.md",
+    "sha": "8bafaf7a9f9915e86f95575a504a07f95c50ec55",
+    "mode": "100644",
+    "size": 913
+  },
+  {
+    "pr": 18,
+    "head": "40714dcc084b663d846c1dd2064f1986a4e431d3",
+    "source": "research/reports/R11/followup-prompts/R19-japanese-ime-runtime-followup.md",
+    "destination": "research/reports/R11/followup-prompts/R19-japanese-ime-runtime-followup.md",
+    "sha": "b39ee3b35b2c6a5b70f2e6bc7ddaac72a80ba524",
+    "mode": "100644",
+    "size": 779
+  },
+  {
+    "pr": 18,
+    "head": "40714dcc084b663d846c1dd2064f1986a4e431d3",
+    "source": "research/reports/R11/generate_projections.py",
+    "destination": "research/reports/R11/generate_projections.py",
+    "sha": "5566e74be499e9e69dba42b3c3421f08473a0874",
+    "mode": "100644",
+    "size": 8861
+  },
+  {
+    "pr": 18,
+    "head": "40714dcc084b663d846c1dd2064f1986a4e431d3",
+    "source": "research/reports/R11/git_contract.py",
+    "destination": "research/reports/R11/git_contract.py",
+    "sha": "b07693d0dd5fb224c79873204097d71b4bd66a09",
+    "mode": "100644",
+    "size": 4340
+  },
+  {
+    "pr": 18,
+    "head": "40714dcc084b663d846c1dd2064f1986a4e431d3",
+    "source": "research/reports/R11/implementation-plan.md",
+    "destination": "research/reports/R11/implementation-plan.md",
+    "sha": "f9d512c05222b997f5cd63f7b9644134db9a3c43",
+    "mode": "100644",
+    "size": 1489
+  },
+  {
+    "pr": 18,
+    "head": "40714dcc084b663d846c1dd2064f1986a4e431d3",
+    "source": "research/reports/R11/input-manifest.json",
+    "destination": "research/reports/R11/input-manifest.json",
+    "sha": "64e55120907435b41858b4fd26427acdb1463895",
+    "mode": "100644",
+    "size": 101703
+  },
+  {
+    "pr": 18,
+    "head": "40714dcc084b663d846c1dd2064f1986a4e431d3",
+    "source": "research/reports/R11/license-strategy.md",
+    "destination": "research/reports/R11/license-strategy.md",
+    "sha": "ea548ade8e4505ceb655ede3d67e434cce195d77",
+    "mode": "100644",
+    "size": 1361
+  },
+  {
+    "pr": 18,
+    "head": "40714dcc084b663d846c1dd2064f1986a4e431d3",
+    "source": "research/reports/R11/localization-strategy.md",
+    "destination": "research/reports/R11/localization-strategy.md",
+    "sha": "4a1b327c7d0f556664ac1a133edada13b2daaf56",
+    "mode": "100644",
+    "size": 869
+  },
+  {
+    "pr": 18,
+    "head": "40714dcc084b663d846c1dd2064f1986a4e431d3",
+    "source": "research/reports/R11/memory-architecture.md",
+    "destination": "research/reports/R11/memory-architecture.md",
+    "sha": "adc8b0f5c3585cae3bd2c365d7cfaa770ddbade1",
+    "mode": "100644",
+    "size": 1063
+  },
+  {
+    "pr": 18,
+    "head": "40714dcc084b663d846c1dd2064f1986a4e431d3",
+    "source": "research/reports/R11/milestone-contracts.md",
+    "destination": "research/reports/R11/milestone-contracts.md",
+    "sha": "8f746ec6468bd94a60a1b6d3c3a7d5cdf500f65c",
+    "mode": "100644",
+    "size": 2655
+  },
+  {
+    "pr": 18,
+    "head": "40714dcc084b663d846c1dd2064f1986a4e431d3",
+    "source": "research/reports/R11/mod-backlog.csv",
+    "destination": "research/reports/R11/mod-backlog.csv",
+    "sha": "48e289861127ccb02371a38c2ddb4918aef439b5",
+    "mode": "100644",
+    "size": 3634
+  },
+  {
+    "pr": 18,
+    "head": "40714dcc084b663d846c1dd2064f1986a4e431d3",
+    "source": "research/reports/R11/module-boundaries.md",
+    "destination": "research/reports/R11/module-boundaries.md",
+    "sha": "9a3e1122dec0013bf2e4fbf46eb1c58aa302c33f",
+    "mode": "100644",
+    "size": 856
+  },
+  {
+    "pr": 18,
+    "head": "40714dcc084b663d846c1dd2064f1986a4e431d3",
+    "source": "research/reports/R11/open-questions.md",
+    "destination": "research/reports/R11/open-questions.md",
+    "sha": "0620ae9407ac318a26e66f2b6d272ec4a47dc4b8",
+    "mode": "100644",
+    "size": 507
+  },
+  {
+    "pr": 18,
+    "head": "40714dcc084b663d846c1dd2064f1986a4e431d3",
+    "source": "research/reports/R11/parallel-development-plan.md",
+    "destination": "research/reports/R11/parallel-development-plan.md",
+    "sha": "a6294689436ef5e977bb2aa1c468f0fdbb39185b",
+    "mode": "100644",
+    "size": 2017
+  },
+  {
+    "pr": 18,
+    "head": "40714dcc084b663d846c1dd2064f1986a4e431d3",
+    "source": "research/reports/R11/patch-budget.md",
+    "destination": "research/reports/R11/patch-budget.md",
+    "sha": "9548edff9eb581968673e14efe5844d29b1109ad",
+    "mode": "100644",
+    "size": 824
+  },
+  {
+    "pr": 18,
+    "head": "40714dcc084b663d846c1dd2064f1986a4e431d3",
+    "source": "research/reports/R11/phase1-plan.md",
+    "destination": "research/reports/R11/phase1-plan.md",
+    "sha": "734477d77bb0bd9051be092c6914bdd326c87c83",
+    "mode": "100644",
+    "size": 1096
+  },
+  {
+    "pr": 18,
+    "head": "40714dcc084b663d846c1dd2064f1986a4e431d3",
+    "source": "research/reports/R11/phase1-prompts/P1-01-repo-baseline-ci.md",
+    "destination": "research/reports/R11/phase1-prompts/P1-01-repo-baseline-ci.md",
+    "sha": "a88a5d3941ba858a486a59a4e643242994a1cd4c",
+    "mode": "100644",
+    "size": 1822
+  },
+  {
+    "pr": 18,
+    "head": "40714dcc084b663d846c1dd2064f1986a4e431d3",
+    "source": "research/reports/R11/phase1-prompts/P1-02-upstream-sync-harness.md",
+    "destination": "research/reports/R11/phase1-prompts/P1-02-upstream-sync-harness.md",
+    "sha": "67c65fe181ce5a6bcd6c75362b6336aa92351671",
+    "mode": "100644",
+    "size": 1662
+  },
+  {
+    "pr": 18,
+    "head": "40714dcc084b663d846c1dd2064f1986a4e431d3",
+    "source": "research/reports/R11/phase1-prompts/P1-03-crypto-security-audit-gate.md",
+    "destination": "research/reports/R11/phase1-prompts/P1-03-crypto-security-audit-gate.md",
+    "sha": "452c27b348a897e71bcd57183c33e83b9b017430",
+    "mode": "100644",
+    "size": 2065
+  },
+  {
+    "pr": 18,
+    "head": "40714dcc084b663d846c1dd2064f1986a4e431d3",
+    "source": "research/reports/R11/phase1-prompts/P1-04-perf-harness-baseline.md",
+    "destination": "research/reports/R11/phase1-prompts/P1-04-perf-harness-baseline.md",
+    "sha": "3f74f72ed3b00fdc9015706b88f62297bc86eb9d",
+    "mode": "100644",
+    "size": 1706
+  },
+  {
+    "pr": 18,
+    "head": "40714dcc084b663d846c1dd2064f1986a4e431d3",
+    "source": "research/reports/R11/phase1-prompts/P1-05-japanese-ftl-asset-compliance.md",
+    "destination": "research/reports/R11/phase1-prompts/P1-05-japanese-ftl-asset-compliance.md",
+    "sha": "823da72c2fb2af74413e132cbb7803643937414c",
+    "mode": "100644",
+    "size": 1798
+  },
+  {
+    "pr": 18,
+    "head": "40714dcc084b663d846c1dd2064f1986a4e431d3",
+    "source": "research/reports/R11/phase1-readiness.md",
+    "destination": "research/reports/R11/phase1-readiness.md",
+    "sha": "b320bef88fb783771a0618a0e8a3fc9c111c5cee",
+    "mode": "100644",
+    "size": 1384
+  },
+  {
+    "pr": 18,
+    "head": "40714dcc084b663d846c1dd2064f1986a4e431d3",
+    "source": "research/reports/R11/pr-plan.csv",
+    "destination": "research/reports/R11/pr-plan.csv",
+    "sha": "bba98b5d0ddd59744ad86a9d2139c52885a84616",
+    "mode": "100644",
+    "size": 10141
+  },
+  {
+    "pr": 18,
+    "head": "40714dcc084b663d846c1dd2064f1986a4e431d3",
+    "source": "research/reports/R11/rejected-features.md",
+    "destination": "research/reports/R11/rejected-features.md",
+    "sha": "d66232aebf8ffa7249b3be4f7a23a1c6ad58f5e9",
+    "mode": "100644",
+    "size": 1102
+  },
+  {
+    "pr": 18,
+    "head": "40714dcc084b663d846c1dd2064f1986a4e431d3",
+    "source": "research/reports/R11/release-receipt-contract.md",
+    "destination": "research/reports/R11/release-receipt-contract.md",
+    "sha": "86ee5f02d84193a16de3d3acf8c5fe6c21c39d24",
+    "mode": "100644",
+    "size": 4581
+  },
+  {
+    "pr": 18,
+    "head": "40714dcc084b663d846c1dd2064f1986a4e431d3",
+    "source": "research/reports/R11/remaining-verification.md",
+    "destination": "research/reports/R11/remaining-verification.md",
+    "sha": "cdaec0e0f3e05da4acea2327ad6a8604f09344db",
+    "mode": "100644",
+    "size": 686
+  },
+  {
+    "pr": 18,
+    "head": "40714dcc084b663d846c1dd2064f1986a4e431d3",
+    "source": "research/reports/R11/remediation-ledger.csv",
+    "destination": "research/reports/R11/remediation-ledger.csv",
+    "sha": "64b5f93e6e0f813a051d20cbe1e4476d90e152ba",
+    "mode": "100644",
+    "size": 16103
+  },
+  {
+    "pr": 18,
+    "head": "40714dcc084b663d846c1dd2064f1986a4e431d3",
+    "source": "research/reports/R11/renderer-strategy.md",
+    "destination": "research/reports/R11/renderer-strategy.md",
+    "sha": "79cf57e559bdbfca0606dc497b6b39b7dd252b73",
+    "mode": "100644",
+    "size": 632
+  },
+  {
+    "pr": 18,
+    "head": "40714dcc084b663d846c1dd2064f1986a4e431d3",
+    "source": "research/reports/R11/research-coverage.md",
+    "destination": "research/reports/R11/research-coverage.md",
+    "sha": "c918de655dfcaffbcfdb3823e4d24dc742d5534f",
+    "mode": "100644",
+    "size": 873
+  },
+  {
+    "pr": 18,
+    "head": "40714dcc084b663d846c1dd2064f1986a4e431d3",
+    "source": "research/reports/R11/security-architecture.md",
+    "destination": "research/reports/R11/security-architecture.md",
+    "sha": "322482df10f7345e98a711acf4e2082cc30b8dc3",
+    "mode": "100644",
+    "size": 1593
+  },
+  {
+    "pr": 18,
+    "head": "40714dcc084b663d846c1dd2064f1986a4e431d3",
+    "source": "research/reports/R11/shared-resource-ownership.csv",
+    "destination": "research/reports/R11/shared-resource-ownership.csv",
+    "sha": "dc171c709629dc393499652a5c91d4baf077534c",
+    "mode": "100644",
+    "size": 4672
+  },
+  {
+    "pr": 18,
+    "head": "40714dcc084b663d846c1dd2064f1986a4e431d3",
+    "source": "research/reports/R11/source-coverage-summary.json",
+    "destination": "research/reports/R11/source-coverage-summary.json",
+    "sha": "d94af1ac1eab808fbb22890d20aab435998fe29c",
+    "mode": "100644",
+    "size": 4985
+  },
+  {
+    "pr": 18,
+    "head": "40714dcc084b663d846c1dd2064f1986a4e431d3",
+    "source": "research/reports/R11/source-coverage.csv",
+    "destination": "research/reports/R11/source-coverage.csv",
+    "sha": "0fe487d6a25d7fbaaf29638cb536a88558813734",
+    "mode": "100644",
+    "size": 2271010
+  },
+  {
+    "pr": 18,
+    "head": "40714dcc084b663d846c1dd2064f1986a4e431d3",
+    "source": "research/reports/R11/source-to-feature-map.csv",
+    "destination": "research/reports/R11/source-to-feature-map.csv",
+    "sha": "d3c95e7b0d6fa1e45ae32ba7e13b6e225029d47c",
+    "mode": "100644",
+    "size": 11556
+  },
+  {
+    "pr": 18,
+    "head": "40714dcc084b663d846c1dd2064f1986a4e431d3",
+    "source": "research/reports/R11/state-ownership.md",
+    "destination": "research/reports/R11/state-ownership.md",
+    "sha": "d60cc2b6e781c4bed14afb2a835318154c03709a",
+    "mode": "100644",
+    "size": 825
+  },
+  {
+    "pr": 18,
+    "head": "40714dcc084b663d846c1dd2064f1986a4e431d3",
+    "source": "research/reports/R11/upstream-strategy.md",
+    "destination": "research/reports/R11/upstream-strategy.md",
+    "sha": "8ff58ec0fc586cfa2d676410cc77871fce8f0ea8",
+    "mode": "100644",
+    "size": 678
+  },
+  {
+    "pr": 18,
+    "head": "40714dcc084b663d846c1dd2064f1986a4e431d3",
+    "source": "research/reports/R11/upstream-sync-contract.md",
+    "destination": "research/reports/R11/upstream-sync-contract.md",
+    "sha": "0100e232ee7b2cc7897ab15ce851fab49a6aca8c",
+    "mode": "100644",
+    "size": 2228
+  },
+  {
+    "pr": 18,
+    "head": "40714dcc084b663d846c1dd2064f1986a4e431d3",
+    "source": "research/reports/R11/validate_r11.mjs",
+    "destination": "research/reports/R11/validate_r11.mjs",
+    "sha": "f8d6dd9595cc1118495fa3cce4cc7a67d2a7db44",
+    "mode": "100644",
+    "size": 77804
+  },
+  {
+    "pr": 18,
+    "head": "40714dcc084b663d846c1dd2064f1986a4e431d3",
+    "source": "research/reports/R11/validate_r11.py",
+    "destination": "research/reports/R11/validate_r11.py",
+    "sha": "2fb206e75bf4724b813c9af356b0fcae6b5f7ebc",
+    "mode": "100644",
+    "size": 253
+  },
+  {
+    "pr": 18,
+    "head": "40714dcc084b663d846c1dd2064f1986a4e431d3",
+    "source": "research/reports/R11/validation-evidence.md",
+    "destination": "research/reports/R11/validation-evidence.md",
+    "sha": "38e863dd6adc580ce512a45106623f4fe14ae860",
+    "mode": "100644",
+    "size": 1869
+  },
+  {
+    "pr": 18,
+    "head": "40714dcc084b663d846c1dd2064f1986a4e431d3",
+    "source": "research/reports/R11/validation-results.json",
+    "destination": "research/reports/R11/validation-results.json",
+    "sha": "fe9c85a00177ac6d350eba290b516f3a248968df",
+    "mode": "100644",
+    "size": 2096
+  },
+  {
+    "pr": 18,
+    "head": "40714dcc084b663d846c1dd2064f1986a4e431d3",
+    "source": "research/reports/R11/worker-architecture.md",
+    "destination": "research/reports/R11/worker-architecture.md",
+    "sha": "6573858768b3d068d2e99f4ee5711f837e9a5fca",
+    "mode": "100644",
+    "size": 697
+  },
+  {
+    "pr": 18,
+    "head": "40714dcc084b663d846c1dd2064f1986a4e431d3",
+    "source": "research/reports/R11/workspace-layout.md",
+    "destination": "research/reports/R11/workspace-layout.md",
+    "sha": "f3ae256cef04c9bdc69c15a3653394e33a04f32a",
+    "mode": "100644",
+    "size": 879
+  },
+  {
+    "pr": 19,
+    "head": "2e1ea17431a3d7818f801f7910b5fca6ddddf04b",
+    "source": ".github/workflows/r12c-reaudit.yml",
+    "destination": "research/archive/workflows/r12c-reaudit.yml",
+    "sha": "e139af9d9b99c5c385c44bd54ae96ab3736e97a2",
+    "mode": "100644",
+    "size": 2889
+  },
+  {
+    "pr": 19,
+    "head": "2e1ea17431a3d7818f801f7910b5fca6ddddf04b",
+    "source": ".github/workflows/r12d-recheck.yml",
+    "destination": "research/archive/workflows/r12d-recheck.yml",
+    "sha": "f986649e7c4831b1004e4dc5572a7879c564bbd6",
+    "mode": "100644",
+    "size": 1983
+  },
+  {
+    "pr": 19,
+    "head": "2e1ea17431a3d7818f801f7910b5fca6ddddf04b",
+    "source": ".github/workflows/r12e-recheck.yml",
+    "destination": "research/archive/workflows/r12e-recheck.yml",
+    "sha": "795a12a47bd00b850d223bc0a54f59c564a7b6d8",
+    "mode": "100644",
+    "size": 2020
+  },
+  {
+    "pr": 19,
+    "head": "2e1ea17431a3d7818f801f7910b5fca6ddddf04b",
+    "source": ".github/workflows/r12f-recheck.yml",
+    "destination": "research/archive/workflows/r12f-recheck.yml",
+    "sha": "720509ab11be466b9561827c08e5fb3397e29d41",
+    "mode": "100644",
+    "size": 2016
+  },
+  {
+    "pr": 19,
+    "head": "2e1ea17431a3d7818f801f7910b5fca6ddddf04b",
+    "source": ".github/workflows/r12g-closure.yml",
+    "destination": "research/archive/workflows/r12g-closure.yml",
+    "sha": "2e6bc59c2c5d7f1a2e268ed45d31386966522458",
+    "mode": "100644",
+    "size": 1942
+  },
+  {
+    "pr": 19,
+    "head": "2e1ea17431a3d7818f801f7910b5fca6ddddf04b",
+    "source": "research/reports/R12-review.md",
+    "destination": "research/reports/R12-review.md",
+    "sha": "7b7527a3121c0720db9a7972f2b571265c530769",
+    "mode": "100644",
+    "size": 4400
+  },
+  {
+    "pr": 19,
+    "head": "2e1ea17431a3d7818f801f7910b5fca6ddddf04b",
+    "source": "research/reports/R12/R11-minimum-remediation-request.md",
+    "destination": "research/reports/R12/R11-minimum-remediation-request.md",
+    "sha": "f4c1e7ce428cd5effd8fc368cac8a4409e93f5be",
+    "mode": "100644",
+    "size": 3199
+  },
+  {
+    "pr": 19,
+    "head": "2e1ea17431a3d7818f801f7910b5fca6ddddf04b",
+    "source": "research/reports/R12/actions-metadata.json",
+    "destination": "research/reports/R12/actions-metadata.json",
+    "sha": "7b489f82e7e79258788018a04cc253e2ddf9a972",
+    "mode": "100644",
+    "size": 4159
+  },
+  {
+    "pr": 19,
+    "head": "2e1ea17431a3d7818f801f7910b5fca6ddddf04b",
+    "source": "research/reports/R12/adr-review.csv",
+    "destination": "research/reports/R12/adr-review.csv",
+    "sha": "14577956896c8540d32f38d036426a525bcea279",
+    "mode": "100644",
+    "size": 1334
+  },
+  {
+    "pr": 19,
+    "head": "2e1ea17431a3d7818f801f7910b5fca6ddddf04b",
+    "source": "research/reports/R12/architecture-critique.md",
+    "destination": "research/reports/R12/architecture-critique.md",
+    "sha": "83ab86be2b9b40bac98d1b6343a531e8d048b95f",
+    "mode": "100644",
+    "size": 2469
+  },
+  {
+    "pr": 19,
+    "head": "2e1ea17431a3d7818f801f7910b5fca6ddddf04b",
+    "source": "research/reports/R12/bootstrap-gate-audit.md",
+    "destination": "research/reports/R12/bootstrap-gate-audit.md",
+    "sha": "a572cddc9ea656981eb1b3062cfacd02b67fa952",
+    "mode": "100644",
+    "size": 1698
+  },
+  {
+    "pr": 19,
+    "head": "2e1ea17431a3d7818f801f7910b5fca6ddddf04b",
+    "source": "research/reports/R12/canonical-plan-audit.md",
+    "destination": "research/reports/R12/canonical-plan-audit.md",
+    "sha": "88e002a42d6ccc6ce908e8ae688347c60fa70a09",
+    "mode": "100644",
+    "size": 1300
+  },
+  {
+    "pr": 19,
+    "head": "2e1ea17431a3d7818f801f7910b5fca6ddddf04b",
+    "source": "research/reports/R12/ci-isolation-audit.md",
+    "destination": "research/reports/R12/ci-isolation-audit.md",
+    "sha": "bc3b5fd0231525e374f16a0f141f0fd95c501c56",
+    "mode": "100644",
+    "size": 1648
+  },
+  {
+    "pr": 19,
+    "head": "2e1ea17431a3d7818f801f7910b5fca6ddddf04b",
+    "source": "research/reports/R12/complexity-review.md",
+    "destination": "research/reports/R12/complexity-review.md",
+    "sha": "9c8754904a6f0885b14d5b4ec9ca67dd013c067e",
+    "mode": "100644",
+    "size": 1943
+  },
+  {
+    "pr": 19,
+    "head": "2e1ea17431a3d7818f801f7910b5fca6ddddf04b",
+    "source": "research/reports/R12/dependency-graph-audit.md",
+    "destination": "research/reports/R12/dependency-graph-audit.md",
+    "sha": "dc5e17b31703221d186125ae9b13fb255522f110",
+    "mode": "100644",
+    "size": 1426
+  },
+  {
+    "pr": 19,
+    "head": "2e1ea17431a3d7818f801f7910b5fca6ddddf04b",
+    "source": "research/reports/R12/evidence-index.csv",
+    "destination": "research/reports/R12/evidence-index.csv",
+    "sha": "4f5509738d5e26a706947e46d521b79606166172",
+    "mode": "100644",
+    "size": 1342
+  },
+  {
+    "pr": 19,
+    "head": "2e1ea17431a3d7818f801f7910b5fca6ddddf04b",
+    "source": "research/reports/R12/feature-coverage-audit.md",
+    "destination": "research/reports/R12/feature-coverage-audit.md",
+    "sha": "07cbad095dd147826978c1bd05dc0697306188b5",
+    "mode": "100644",
+    "size": 1927
+  },
+  {
+    "pr": 19,
+    "head": "2e1ea17431a3d7818f801f7910b5fca6ddddf04b",
+    "source": "research/reports/R12/findings.csv",
+    "destination": "research/reports/R12/findings.csv",
+    "sha": "df02b485f78fa227de9cd45988735176849b5c77",
+    "mode": "100644",
+    "size": 9026
+  },
+  {
+    "pr": 19,
+    "head": "2e1ea17431a3d7818f801f7910b5fca6ddddf04b",
+    "source": "research/reports/R12/input-manifest.json",
+    "destination": "research/reports/R12/input-manifest.json",
+    "sha": "ac851ecc7a27e65a02d42dccf679c466c4c8d8ac",
+    "mode": "100644",
+    "size": 9552
+  },
+  {
+    "pr": 19,
+    "head": "2e1ea17431a3d7818f801f7910b5fca6ddddf04b",
+    "source": "research/reports/R12/license-review.md",
+    "destination": "research/reports/R12/license-review.md",
+    "sha": "a954bfc102a3bf7ea7b41c5d2de69321bc93810b",
+    "mode": "100644",
+    "size": 1527
+  },
+  {
+    "pr": 19,
+    "head": "2e1ea17431a3d7818f801f7910b5fca6ddddf04b",
+    "source": "research/reports/R12/parallel-development-audit.md",
+    "destination": "research/reports/R12/parallel-development-audit.md",
+    "sha": "ed79d77db103c7129db71d6fb9018cf98db3f434",
+    "mode": "100644",
+    "size": 1268
+  },
+  {
+    "pr": 19,
+    "head": "2e1ea17431a3d7818f801f7910b5fca6ddddf04b",
+    "source": "research/reports/R12/patch-budget-review.md",
+    "destination": "research/reports/R12/patch-budget-review.md",
+    "sha": "167c7ba348c527f2fc72c98aa3d3b3f52d3ad910",
+    "mode": "100644",
+    "size": 790
+  },
+  {
+    "pr": 19,
+    "head": "2e1ea17431a3d7818f801f7910b5fca6ddddf04b",
+    "source": "research/reports/R12/performance-critique.md",
+    "destination": "research/reports/R12/performance-critique.md",
+    "sha": "3af4c1aad0f9ef495573ab16f513bc39e5dcbe32",
+    "mode": "100644",
+    "size": 1409
+  },
+  {
+    "pr": 19,
+    "head": "2e1ea17431a3d7818f801f7910b5fca6ddddf04b",
+    "source": "research/reports/R12/phase0-closure.md",
+    "destination": "research/reports/R12/phase0-closure.md",
+    "sha": "d1e02d683b1d138d6c7e8fcd6324907c84ab3a05",
+    "mode": "100644",
+    "size": 1223
+  },
+  {
+    "pr": 19,
+    "head": "2e1ea17431a3d7818f801f7910b5fca6ddddf04b",
+    "source": "research/reports/R12/phase1-prompt-review.md",
+    "destination": "research/reports/R12/phase1-prompt-review.md",
+    "sha": "70e528b1955d45b8040180b1e6dd060ab18de6c4",
+    "mode": "100644",
+    "size": 864
+  },
+  {
+    "pr": 19,
+    "head": "2e1ea17431a3d7818f801f7910b5fca6ddddf04b",
+    "source": "research/reports/R12/phase1-readiness.md",
+    "destination": "research/reports/R12/phase1-readiness.md",
+    "sha": "cf45d9a066b11769956a9acc37de8fa1189944f8",
+    "mode": "100644",
+    "size": 503
+  },
+  {
+    "pr": 19,
+    "head": "2e1ea17431a3d7818f801f7910b5fca6ddddf04b",
+    "source": "research/reports/R12/proposed-dependency-graph.json",
+    "destination": "research/reports/R12/proposed-dependency-graph.json",
+    "sha": "ddf03a5e0475909b383c0b51295cd4d01d8608bc",
+    "mode": "100644",
+    "size": 6450
+  },
+  {
+    "pr": 19,
+    "head": "2e1ea17431a3d7818f801f7910b5fca6ddddf04b",
+    "source": "research/reports/R12/proposed-pr-plan.csv",
+    "destination": "research/reports/R12/proposed-pr-plan.csv",
+    "sha": "87e5df566f389b70df30b6edcf4b734533168152",
+    "mode": "100644",
+    "size": 3082
+  },
+  {
+    "pr": 19,
+    "head": "2e1ea17431a3d7818f801f7910b5fca6ddddf04b",
+    "source": "research/reports/R12/r11-revision-prompt.md",
+    "destination": "research/reports/R12/r11-revision-prompt.md",
+    "sha": "e95356d1f0d81109980b3b7f976cd06e308298d2",
+    "mode": "100644",
+    "size": 904
+  },
+  {
+    "pr": 19,
+    "head": "2e1ea17431a3d7818f801f7910b5fca6ddddf04b",
+    "source": "research/reports/R12/r12d-findings.csv",
+    "destination": "research/reports/R12/r12d-findings.csv",
+    "sha": "86e526bc68ca916e5c6428e243e1436b2facd05d",
+    "mode": "100644",
+    "size": 6735
+  },
+  {
+    "pr": 19,
+    "head": "2e1ea17431a3d7818f801f7910b5fca6ddddf04b",
+    "source": "research/reports/R12/r12d-minimum-remediation.md",
+    "destination": "research/reports/R12/r12d-minimum-remediation.md",
+    "sha": "db532696f79135c2abb9446fe0ed8cd4a9f31f87",
+    "mode": "100644",
+    "size": 2478
+  },
+  {
+    "pr": 19,
+    "head": "2e1ea17431a3d7818f801f7910b5fca6ddddf04b",
+    "source": "research/reports/R12/r12d-remediation-verification.csv",
+    "destination": "research/reports/R12/r12d-remediation-verification.csv",
+    "sha": "b197f68a3f182c47f482e8acf6ba68c2976f30c5",
+    "mode": "100644",
+    "size": 2488
+  },
+  {
+    "pr": 19,
+    "head": "2e1ea17431a3d7818f801f7910b5fca6ddddf04b",
+    "source": "research/reports/R12/r12d-review.md",
+    "destination": "research/reports/R12/r12d-review.md",
+    "sha": "6f9905445c7c5255bffe826f098c94f06379cbf4",
+    "mode": "100644",
+    "size": 3254
+  },
+  {
+    "pr": 19,
+    "head": "2e1ea17431a3d7818f801f7910b5fca6ddddf04b",
+    "source": "research/reports/R12/r12d-verification-results.json",
+    "destination": "research/reports/R12/r12d-verification-results.json",
+    "sha": "e258bcaf4a89302dae5b329514e12d58c86d7ffc",
+    "mode": "100644",
+    "size": 34930
+  },
+  {
+    "pr": 19,
+    "head": "2e1ea17431a3d7818f801f7910b5fca6ddddf04b",
+    "source": "research/reports/R12/r12e-findings.csv",
+    "destination": "research/reports/R12/r12e-findings.csv",
+    "sha": "ddcb6d6dc318e56e14dcc162b47c8df21961efca",
+    "mode": "100644",
+    "size": 3447
+  },
+  {
+    "pr": 19,
+    "head": "2e1ea17431a3d7818f801f7910b5fca6ddddf04b",
+    "source": "research/reports/R12/r12e-minimum-remediation.md",
+    "destination": "research/reports/R12/r12e-minimum-remediation.md",
+    "sha": "741769289fc2434a71c0e533aa5f051ce1683762",
+    "mode": "100644",
+    "size": 1704
+  },
+  {
+    "pr": 19,
+    "head": "2e1ea17431a3d7818f801f7910b5fca6ddddf04b",
+    "source": "research/reports/R12/r12e-remediation-verification.csv",
+    "destination": "research/reports/R12/r12e-remediation-verification.csv",
+    "sha": "09719f7f56ce5f8474ea2c7b37c302d9714badb2",
+    "mode": "100644",
+    "size": 2712
+  },
+  {
+    "pr": 19,
+    "head": "2e1ea17431a3d7818f801f7910b5fca6ddddf04b",
+    "source": "research/reports/R12/r12e-review.md",
+    "destination": "research/reports/R12/r12e-review.md",
+    "sha": "60240182b78bc7748279d14abe9f0c52e772ee36",
+    "mode": "100644",
+    "size": 3100
+  },
+  {
+    "pr": 19,
+    "head": "2e1ea17431a3d7818f801f7910b5fca6ddddf04b",
+    "source": "research/reports/R12/r12e-verification-results.json",
+    "destination": "research/reports/R12/r12e-verification-results.json",
+    "sha": "b8cf5a8bfda7fd97c9038491ea33b8546d2e7628",
+    "mode": "100644",
+    "size": 27253
+  },
+  {
+    "pr": 19,
+    "head": "2e1ea17431a3d7818f801f7910b5fca6ddddf04b",
+    "source": "research/reports/R12/r12f-findings.csv",
+    "destination": "research/reports/R12/r12f-findings.csv",
+    "sha": "37d49fec28bad2daa4eb2909032dadac74acb06d",
+    "mode": "100644",
+    "size": 2615
+  },
+  {
+    "pr": 19,
+    "head": "2e1ea17431a3d7818f801f7910b5fca6ddddf04b",
+    "source": "research/reports/R12/r12f-minimum-remediation.md",
+    "destination": "research/reports/R12/r12f-minimum-remediation.md",
+    "sha": "0793a4b370871379da3664dc10266c6953cdfd89",
+    "mode": "100644",
+    "size": 1268
+  },
+  {
+    "pr": 19,
+    "head": "2e1ea17431a3d7818f801f7910b5fca6ddddf04b",
+    "source": "research/reports/R12/r12f-remediation-verification.csv",
+    "destination": "research/reports/R12/r12f-remediation-verification.csv",
+    "sha": "24e5df783f78931ecce1311faf80e4b492e7e2eb",
+    "mode": "100644",
+    "size": 1666
+  },
+  {
+    "pr": 19,
+    "head": "2e1ea17431a3d7818f801f7910b5fca6ddddf04b",
+    "source": "research/reports/R12/r12f-review.md",
+    "destination": "research/reports/R12/r12f-review.md",
+    "sha": "c6289d535413296048946cdb211addd0e0a23e7c",
+    "mode": "100644",
+    "size": 2869
+  },
+  {
+    "pr": 19,
+    "head": "2e1ea17431a3d7818f801f7910b5fca6ddddf04b",
+    "source": "research/reports/R12/r12f-verification-results.json",
+    "destination": "research/reports/R12/r12f-verification-results.json",
+    "sha": "bf09416b4befdf276060b08a1913fe2b824213ba",
+    "mode": "100644",
+    "size": 29649
+  },
+  {
+    "pr": 19,
+    "head": "2e1ea17431a3d7818f801f7910b5fca6ddddf04b",
+    "source": "research/reports/R12/r12g-human-approval.md",
+    "destination": "research/reports/R12/r12g-human-approval.md",
+    "sha": "b2781233b77a7efa9ec037b235e1b23500527cdd",
+    "mode": "100644",
+    "size": 1983
+  },
+  {
+    "pr": 19,
+    "head": "2e1ea17431a3d7818f801f7910b5fca6ddddf04b",
+    "source": "research/reports/R12/r12g-remediation-verification.csv",
+    "destination": "research/reports/R12/r12g-remediation-verification.csv",
+    "sha": "882bf0def709f56d528e90fcbdc4af8609bb1ce0",
+    "mode": "100644",
+    "size": 394
+  },
+  {
+    "pr": 19,
+    "head": "2e1ea17431a3d7818f801f7910b5fca6ddddf04b",
+    "source": "research/reports/R12/r12g-review.md",
+    "destination": "research/reports/R12/r12g-review.md",
+    "sha": "a2f2d7412c67d6f35a0dad77f0be99b7da641cf9",
+    "mode": "100644",
+    "size": 3126
+  },
+  {
+    "pr": 19,
+    "head": "2e1ea17431a3d7818f801f7910b5fca6ddddf04b",
+    "source": "research/reports/R12/r12g-verification-results.json",
+    "destination": "research/reports/R12/r12g-verification-results.json",
+    "sha": "3f06ca5dc3ba3e23f3772cbbe3c64557a66a6965",
+    "mode": "100644",
+    "size": 29292
+  },
+  {
+    "pr": 19,
+    "head": "2e1ea17431a3d7818f801f7910b5fca6ddddf04b",
+    "source": "research/reports/R12/reaudit-findings.csv",
+    "destination": "research/reports/R12/reaudit-findings.csv",
+    "sha": "61d76c3fdaf36d63342f0a5d3816bc3b76c6a136",
+    "mode": "100644",
+    "size": 8143
+  },
+  {
+    "pr": 19,
+    "head": "2e1ea17431a3d7818f801f7910b5fca6ddddf04b",
+    "source": "research/reports/R12/reaudit-input-manifest.json",
+    "destination": "research/reports/R12/reaudit-input-manifest.json",
+    "sha": "e3190094323a5b69225b85eab07b00a16dcabffd",
+    "mode": "100644",
+    "size": 21939
+  },
+  {
+    "pr": 19,
+    "head": "2e1ea17431a3d7818f801f7910b5fca6ddddf04b",
+    "source": "research/reports/R12/reaudit-verification-results.json",
+    "destination": "research/reports/R12/reaudit-verification-results.json",
+    "sha": "a6c239f319c5ffcca8000b386517d1a0cf7a00f5",
+    "mode": "100644",
+    "size": 25683
+  },
+  {
+    "pr": 19,
+    "head": "2e1ea17431a3d7818f801f7910b5fca6ddddf04b",
+    "source": "research/reports/R12/receipt-security-audit.md",
+    "destination": "research/reports/R12/receipt-security-audit.md",
+    "sha": "bfdbc23825caf51f8b9c684ce809d1e24a0f221b",
+    "mode": "100644",
+    "size": 1818
+  },
+  {
+    "pr": 19,
+    "head": "2e1ea17431a3d7818f801f7910b5fca6ddddf04b",
+    "source": "research/reports/R12/remaining-gates.csv",
+    "destination": "research/reports/R12/remaining-gates.csv",
+    "sha": "48a79818b8095e007fb1b0a5420c0044358b0d52",
+    "mode": "100644",
+    "size": 3205
+  },
+  {
+    "pr": 19,
+    "head": "2e1ea17431a3d7818f801f7910b5fca6ddddf04b",
+    "source": "research/reports/R12/remediation-verification.csv",
+    "destination": "research/reports/R12/remediation-verification.csv",
+    "sha": "f2089b11486dd27d77900fdf83a5ad50992a47dc",
+    "mode": "100644",
+    "size": 10741
+  },
+  {
+    "pr": 19,
+    "head": "2e1ea17431a3d7818f801f7910b5fca6ddddf04b",
+    "source": "research/reports/R12/reproduction-guide.md",
+    "destination": "research/reports/R12/reproduction-guide.md",
+    "sha": "e6776999d01ab1efaed5a534d27077a5e1cc5f0f",
+    "mode": "100644",
+    "size": 1359
+  },
+  {
+    "pr": 19,
+    "head": "2e1ea17431a3d7818f801f7910b5fca6ddddf04b",
+    "source": "research/reports/R12/review-scope.md",
+    "destination": "research/reports/R12/review-scope.md",
+    "sha": "47ae523856cef647dc4975b1ced4bc434b676a7a",
+    "mode": "100644",
+    "size": 706
+  },
+  {
+    "pr": 19,
+    "head": "2e1ea17431a3d7818f801f7910b5fca6ddddf04b",
+    "source": "research/reports/R12/revised-phase1-prompts/P1-01-repo-baseline-ci.md",
+    "destination": "research/reports/R12/revised-phase1-prompts/P1-01-repo-baseline-ci.md",
+    "sha": "18e84d95ec1ba8ac92e10fdbd8228b19110b7464",
+    "mode": "100644",
+    "size": 1739
+  },
+  {
+    "pr": 19,
+    "head": "2e1ea17431a3d7818f801f7910b5fca6ddddf04b",
+    "source": "research/reports/R12/revised-phase1-prompts/P1-02-upstream-sync-harness.md",
+    "destination": "research/reports/R12/revised-phase1-prompts/P1-02-upstream-sync-harness.md",
+    "sha": "bf4bf0034b5c2965518ff3cfb89c4c193530b634",
+    "mode": "100644",
+    "size": 1702
+  },
+  {
+    "pr": 19,
+    "head": "2e1ea17431a3d7818f801f7910b5fca6ddddf04b",
+    "source": "research/reports/R12/revised-phase1-prompts/P1-03-crypto-security-audit-gate.md",
+    "destination": "research/reports/R12/revised-phase1-prompts/P1-03-crypto-security-audit-gate.md",
+    "sha": "db0fcad0b7b045ecc272205578bac878bf7ae43f",
+    "mode": "100644",
+    "size": 1675
+  },
+  {
+    "pr": 19,
+    "head": "2e1ea17431a3d7818f801f7910b5fca6ddddf04b",
+    "source": "research/reports/R12/revised-phase1-prompts/P1-04-perf-harness-baseline.md",
+    "destination": "research/reports/R12/revised-phase1-prompts/P1-04-perf-harness-baseline.md",
+    "sha": "c99c83533f8b9b512879f4f87b28ec968e998068",
+    "mode": "100644",
+    "size": 1600
+  },
+  {
+    "pr": 19,
+    "head": "2e1ea17431a3d7818f801f7910b5fca6ddddf04b",
+    "source": "research/reports/R12/revised-phase1-prompts/P1-05-japanese-ftl-asset-compliance.md",
+    "destination": "research/reports/R12/revised-phase1-prompts/P1-05-japanese-ftl-asset-compliance.md",
+    "sha": "2ada7c4c230405fd089dddd9d8bce7c0b2393d52",
+    "mode": "100644",
+    "size": 1530
+  },
+  {
+    "pr": 19,
+    "head": "2e1ea17431a3d7818f801f7910b5fca6ddddf04b",
+    "source": "research/reports/R12/revised-recommendations.md",
+    "destination": "research/reports/R12/revised-recommendations.md",
+    "sha": "6433f2ea6eb61e1b06f800212dd5a141bd781850",
+    "mode": "100644",
+    "size": 2253
+  },
+  {
+    "pr": 19,
+    "head": "2e1ea17431a3d7818f801f7910b5fca6ddddf04b",
+    "source": "research/reports/R12/security-review.md",
+    "destination": "research/reports/R12/security-review.md",
+    "sha": "7b8dcce0e6ea8372d8219be593933b9f8b01d2ff",
+    "mode": "100644",
+    "size": 2135
+  },
+  {
+    "pr": 19,
+    "head": "2e1ea17431a3d7818f801f7910b5fca6ddddf04b",
+    "source": "research/reports/R12/selection-closure-audit.md",
+    "destination": "research/reports/R12/selection-closure-audit.md",
+    "sha": "67542105b65cbc7e7d0321a97d4e0562024827f9",
+    "mode": "100644",
+    "size": 1984
+  },
+  {
+    "pr": 19,
+    "head": "2e1ea17431a3d7818f801f7910b5fca6ddddf04b",
+    "source": "research/reports/R12/source-coverage-verification.csv",
+    "destination": "research/reports/R12/source-coverage-verification.csv",
+    "sha": "aaa6af78dca893ea209dfa7ea6b59fced78ada13",
+    "mode": "100644",
+    "size": 3314
+  },
+  {
+    "pr": 19,
+    "head": "2e1ea17431a3d7818f801f7910b5fca6ddddf04b",
+    "source": "research/reports/R12/state-machine-audit.md",
+    "destination": "research/reports/R12/state-machine-audit.md",
+    "sha": "e253f19ece653c8e0dd40d1e2f19509ceb7f5f6d",
+    "mode": "100644",
+    "size": 1460
+  },
+  {
+    "pr": 19,
+    "head": "2e1ea17431a3d7818f801f7910b5fca6ddddf04b",
+    "source": "research/reports/R12/upstream-promotion-audit.md",
+    "destination": "research/reports/R12/upstream-promotion-audit.md",
+    "sha": "7415aff835002e7423554e43d3cd43795a791f56",
+    "mode": "100644",
+    "size": 2718
+  },
+  {
+    "pr": 19,
+    "head": "2e1ea17431a3d7818f801f7910b5fca6ddddf04b",
+    "source": "research/reports/R12/upstream-sync-audit.md",
+    "destination": "research/reports/R12/upstream-sync-audit.md",
+    "sha": "5c5d272a0db66c3e29c8e9221dfa8c314a953daa",
+    "mode": "100644",
+    "size": 1968
+  },
+  {
+    "pr": 19,
+    "head": "2e1ea17431a3d7818f801f7910b5fca6ddddf04b",
+    "source": "research/reports/R12/validators/check_graph.py",
+    "destination": "research/reports/R12/validators/check_graph.py",
+    "sha": "e20ef91ab3fc4482782631a2e7bd938664191c46",
+    "mode": "100644",
+    "size": 2899
+  },
+  {
+    "pr": 19,
+    "head": "2e1ea17431a3d7818f801f7910b5fca6ddddf04b",
+    "source": "research/reports/R12/validators/git_test.py",
+    "destination": "research/reports/R12/validators/git_test.py",
+    "sha": "10d008d4528b9852e291dcc6708043f2dc21d372",
+    "mode": "100644",
+    "size": 2083
+  },
+  {
+    "pr": 19,
+    "head": "2e1ea17431a3d7818f801f7910b5fca6ddddf04b",
+    "source": "research/reports/R12/validators/r12c-adversarial.mjs",
+    "destination": "research/reports/R12/validators/r12c-adversarial.mjs",
+    "sha": "59f74037feddc0c9cafc004e4cd37ab9341b060b",
+    "mode": "100644",
+    "size": 5428
+  },
+  {
+    "pr": 19,
+    "head": "2e1ea17431a3d7818f801f7910b5fca6ddddf04b",
+    "source": "research/reports/R12/validators/r12c-independent.py",
+    "destination": "research/reports/R12/validators/r12c-independent.py",
+    "sha": "ff39359c7b5c900fea730bead89c05b66044e780",
+    "mode": "100644",
+    "size": 5743
+  },
+  {
+    "pr": 19,
+    "head": "2e1ea17431a3d7818f801f7910b5fca6ddddf04b",
+    "source": "research/reports/R12/validators/r12c-reference.py",
+    "destination": "research/reports/R12/validators/r12c-reference.py",
+    "sha": "d5899f3adfeeba3e6b84a7b5b25da96ed85b98dc",
+    "mode": "100644",
+    "size": 7089
+  },
+  {
+    "pr": 19,
+    "head": "2e1ea17431a3d7818f801f7910b5fca6ddddf04b",
+    "source": "research/reports/R12/validators/r12c-replay.py",
+    "destination": "research/reports/R12/validators/r12c-replay.py",
+    "sha": "d80ca28589a98e9b26f9e6cd70cc8509481f11f0",
+    "mode": "100644",
+    "size": 1792
+  },
+  {
+    "pr": 19,
+    "head": "2e1ea17431a3d7818f801f7910b5fca6ddddf04b",
+    "source": "research/reports/R12/validators/r12d-recheck.mjs",
+    "destination": "research/reports/R12/validators/r12d-recheck.mjs",
+    "sha": "60d5a2407781ba42fbaf75415360ebd5e4012d88",
+    "mode": "100644",
+    "size": 15524
+  },
+  {
+    "pr": 19,
+    "head": "2e1ea17431a3d7818f801f7910b5fca6ddddf04b",
+    "source": "research/reports/R12/validators/r12e-recheck.mjs",
+    "destination": "research/reports/R12/validators/r12e-recheck.mjs",
+    "sha": "a6645632dbd5edad51cad150392f79e568299094",
+    "mode": "100644",
+    "size": 20014
+  },
+  {
+    "pr": 19,
+    "head": "2e1ea17431a3d7818f801f7910b5fca6ddddf04b",
+    "source": "research/reports/R12/validators/r12f-recheck.mjs",
+    "destination": "research/reports/R12/validators/r12f-recheck.mjs",
+    "sha": "a022fbeaf8021fa3e25b03b21387d406520233e0",
+    "mode": "100644",
+    "size": 23854
+  },
+  {
+    "pr": 19,
+    "head": "2e1ea17431a3d7818f801f7910b5fca6ddddf04b",
+    "source": "research/reports/R12/verification-results.json",
+    "destination": "research/reports/R12/verification-results.json",
+    "sha": "fc198a2ee381e3435c02df6e8ff63feacf2b0591",
+    "mode": "100644",
+    "size": 3259
+  }
+]

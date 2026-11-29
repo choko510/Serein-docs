@@ -1,0 +1,40 @@
+name: R07-B focused contract and historical backtrace
+on:
+  push:
+    branches: [research/r07-upstream-architecture]
+    paths:
+      - 'research/reports/R07/verification/focused.py'
+      - '.github/workflows/r07b-focused.yml'
+permissions:
+  contents: read
+concurrency:
+  group: r07b-focused-${{ github.ref_name }}
+  cancel-in-progress: false
+jobs:
+  focused:
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, windows-11-arm, macos-latest]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Reproduce original stack trace and test corrected contracts
+        run: python research/reports/R07/verification/focused.py
+      - name: Results
+        if: always()
+        shell: bash
+        run: |
+          if test -f r07-evidence/results.json; then
+            cat r07-evidence/results.json
+            { echo '## R07-B focused evidence'; echo '~~~json'; cat r07-evidence/results.json; echo '~~~'; } >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r07b-focused-${{ matrix.os }}
+          path: r07-evidence/

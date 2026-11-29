@@ -1,0 +1,273 @@
+{
+  "database": "3eebb903ba6c43f60c57dc0e15fa61eef06231d1",
+  "start": 180,
+  "end": 197,
+  "records": [
+    {
+      "path": "crates/bumpalo/RUSTSEC-2022-0078.md",
+      "title": "Use-after-free due to a lifetime error in `Vec::into_iter()`",
+      "patched": [
+        ">= 3.11.1"
+      ],
+      "unaffected": [
+        "< 1.1.0"
+      ],
+      "informational": "unsound",
+      "withdrawn": null,
+      "cvss": null,
+      "aliases": [
+        "GHSA-f85w-wvc7-crwc"
+      ]
+    },
+    {
+      "path": "crates/crossbeam-channel/RUSTSEC-2022-0019.md",
+      "title": "Channel creates zero value of any type",
+      "patched": [
+        ">= 0.4.3"
+      ],
+      "unaffected": null,
+      "informational": "unsound",
+      "withdrawn": null,
+      "cvss": null,
+      "aliases": [
+        "GHSA-9g55-pg62-m8hh"
+      ]
+    },
+    {
+      "path": "crates/crossbeam-queue/RUSTSEC-2022-0021.md",
+      "title": "`SegQueue` creates zero value of any type",
+      "patched": [
+        ">= 0.2.3"
+      ],
+      "unaffected": null,
+      "informational": "unsound",
+      "withdrawn": null,
+      "cvss": null,
+      "aliases": [
+        "GHSA-6888-wf7j-34jq"
+      ]
+    },
+    {
+      "path": "crates/crossbeam-utils/RUSTSEC-2022-0041.md",
+      "title": "Unsoundness of AtomicCell<*64> arithmetics on 32-bit targets that support Atomic*64",
+      "patched": [
+        ">= 0.8.7"
+      ],
+      "unaffected": null,
+      "informational": "unsound",
+      "withdrawn": null,
+      "cvss": null,
+      "aliases": [
+        "GHSA-qc84-gqf4-9926",
+        "CVE-2022-23639"
+      ]
+    },
+    {
+      "path": "crates/ed25519-dalek/RUSTSEC-2022-0093.md",
+      "title": "Double Public Key Signing Function Oracle Attack on `ed25519-dalek`",
+      "patched": [
+        ">= 2"
+      ],
+      "unaffected": null,
+      "informational": null,
+      "withdrawn": null,
+      "cvss": null,
+      "aliases": [
+        "CVE-2022-50237",
+        "GHSA-w5vr-6qhr-36cc"
+      ]
+    },
+    {
+      "path": "crates/hyper/RUSTSEC-2022-0022.md",
+      "title": "Parser creates invalid uninitialized value",
+      "patched": [
+        ">= 0.14.12"
+      ],
+      "unaffected": null,
+      "informational": "unsound",
+      "withdrawn": null,
+      "cvss": null,
+      "aliases": [
+        "GHSA-f67m-9j94-qv9j"
+      ]
+    },
+    {
+      "path": "crates/iana-time-zone/RUSTSEC-2022-0049.md",
+      "title": "Use after free in MacOS / iOS implementation",
+      "patched": [
+        ">= 0.1.45"
+      ],
+      "unaffected": [
+        "< 0.1.43"
+      ],
+      "informational": "unsound",
+      "withdrawn": null,
+      "cvss": null,
+      "aliases": [
+        "GHSA-3fg9-hcq5-vxrc"
+      ]
+    },
+    {
+      "path": "crates/libsqlite3-sys/RUSTSEC-2022-0090.md",
+      "title": "`libsqlite3-sys` via C SQLite CVE-2022-35737",
+      "patched": [
+        ">= 0.25.1"
+      ],
+      "unaffected": null,
+      "informational": null,
+      "withdrawn": null,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "aliases": [
+        "CVE-2022-35737",
+        "GHSA-jw36-hf63-69r9"
+      ]
+    },
+    {
+      "path": "crates/matrix-sdk-crypto/RUSTSEC-2022-0085.md",
+      "title": "matrix-sdk Impersonation of room keys",
+      "patched": [
+        ">= 0.6.0"
+      ],
+      "unaffected": null,
+      "informational": null,
+      "withdrawn": null,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N",
+      "aliases": [
+        "CVE-2022-39252",
+        "GHSA-vp68-2wrm-69qm"
+      ]
+    },
+    {
+      "path": "crates/matrix-sdk/RUSTSEC-2022-0062.md",
+      "title": "matrix-sdk 0.6.0 logs access tokens",
+      "patched": [
+        ">= 0.6.2"
+      ],
+      "unaffected": [
+        "< 0.6.0"
+      ],
+      "informational": null,
+      "withdrawn": null,
+      "cvss": null,
+      "aliases": [
+        "GHSA-fc4h-xcf3-qj5f"
+      ]
+    },
+    {
+      "path": "crates/regex/RUSTSEC-2022-0013.md",
+      "title": "Regexes with large repetitions on empty sub-expressions take a very long time to parse",
+      "patched": [
+        ">= 1.5.5"
+      ],
+      "unaffected": null,
+      "informational": null,
+      "withdrawn": null,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "aliases": [
+        "CVE-2022-24713",
+        "GHSA-m5pq-gvj9-9vr8"
+      ]
+    },
+    {
+      "path": "crates/rmp-serde/RUSTSEC-2022-0092.md",
+      "title": "`rmp-serde` `Raw` and `RawRef` unsound",
+      "patched": [
+        ">= 1.1.1"
+      ],
+      "unaffected": null,
+      "informational": "unsound",
+      "withdrawn": null,
+      "cvss": null,
+      "aliases": [
+        "GHSA-255r-3prx-mf99"
+      ]
+    },
+    {
+      "path": "crates/thread_local/RUSTSEC-2022-0006.md",
+      "title": "Data race in `Iter` and `IterMut`",
+      "patched": [
+        ">= 1.1.4"
+      ],
+      "unaffected": null,
+      "informational": null,
+      "withdrawn": null,
+      "cvss": null,
+      "aliases": [
+        "GHSA-9hpw-r23r-xgm5"
+      ]
+    },
+    {
+      "path": "crates/tower-http/RUSTSEC-2022-0043.md",
+      "title": "Improper validation of Windows paths could lead to directory traversal attack",
+      "patched": [
+        ">= 0.2.1",
+        ">= 0.1.3, < 0.2.0"
+      ],
+      "unaffected": null,
+      "informational": null,
+      "withdrawn": null,
+      "cvss": null,
+      "aliases": [
+        "GHSA-qrqq-9c63-xfrg"
+      ]
+    },
+    {
+      "path": "crates/windows/RUSTSEC-2022-0008.md",
+      "title": "Delegate functions are missing `Send` bound",
+      "patched": [
+        ">= 0.32.0"
+      ],
+      "unaffected": [
+        "< 0.1.2"
+      ],
+      "informational": "unsound",
+      "withdrawn": null,
+      "cvss": null,
+      "aliases": [
+        "GHSA-x4mq-m75f-mx8m"
+      ]
+    },
+    {
+      "path": "crates/xml-rs/RUSTSEC-2022-0048.md",
+      "title": "xml-rs is Unmaintained",
+      "patched": [],
+      "unaffected": null,
+      "informational": "unmaintained",
+      "withdrawn": "\"2023-05-04\"",
+      "cvss": null,
+      "aliases": []
+    },
+    {
+      "path": "crates/ash/RUSTSEC-2021-0090.md",
+      "title": "Reading on uninitialized memory may cause UB ( `util::read_spv()` )",
+      "patched": [
+        ">= 0.33.1"
+      ],
+      "unaffected": null,
+      "informational": "unsound",
+      "withdrawn": null,
+      "cvss": null,
+      "aliases": [
+        "CVE-2021-45688",
+        "GHSA-64wv-8vwp-xgw2",
+        "GHSA-qj69-c89v-jwq2"
+      ]
+    },
+    {
+      "path": "crates/crossbeam-deque/RUSTSEC-2021-0093.md",
+      "title": "Data race in crossbeam-deque",
+      "patched": [
+        ">= 0.7.4, < 0.8.0",
+        ">= 0.8.1"
+      ],
+      "unaffected": null,
+      "informational": null,
+      "withdrawn": null,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "aliases": [
+        "GHSA-pqqp-xmhj-wgcw",
+        "CVE-2021-32810"
+      ]
+    }
+  ]
+}

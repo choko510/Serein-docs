@@ -16,3 +16,7 @@
 ## 完了時
 対象 HEAD、成果物パス、確認済み/未確認、候補の採否案、競合・リスク、次の担当への引継ぎを PR 本文に記載。実行していないテストは not run とする。
 
+
+## Phase 0統合後の運用
+- 現行の入口は docs/00-current-plan.md。残件は docs/05-remaining-gates.md。過去研究は固定snapshotとして保存し、重複PRを作らず必要箇所だけ追補する。
+- 研究workflowは archive に保存し、常設CIは phase0-regression.yml。研究成果の統合は採用/実装承認ではない。R13 #11のみ継続例外。製品repo/ADR承認を推定しない。

@@ -1,0 +1,260 @@
+{
+  "database": "3eebb903ba6c43f60c57dc0e15fa61eef06231d1",
+  "start": 108,
+  "end": 125,
+  "records": [
+    {
+      "path": "crates/zstd-safe/RUSTSEC-2026-0395.md",
+      "title": "Use-after-free with `CParameter::StableInBuffer`",
+      "patched": [
+        "^7.4.0",
+        ">= 8.2.0"
+      ],
+      "unaffected": [
+        "< 4.1.0"
+      ],
+      "informational": "unsound",
+      "withdrawn": null,
+      "cvss": null,
+      "aliases": []
+    },
+    {
+      "path": "crates/zstd-safe/RUSTSEC-2026-0396.md",
+      "title": "`Seekable` reads a NULL or out-of-bounds seek table",
+      "patched": [
+        "^7.4.0",
+        ">= 8.2.0"
+      ],
+      "unaffected": [
+        "< 7.2.2"
+      ],
+      "informational": "unsound",
+      "withdrawn": null,
+      "cvss": null,
+      "aliases": []
+    },
+    {
+      "path": "crates/zstd-safe/RUSTSEC-2026-0397.md",
+      "title": "`OutBuffer::around_pos` exposes uninitialized memory",
+      "patched": [
+        "^7.4.0",
+        ">= 8.2.0"
+      ],
+      "unaffected": [
+        "< 4.0.0"
+      ],
+      "informational": "unsound",
+      "withdrawn": null,
+      "cvss": null,
+      "aliases": []
+    },
+    {
+      "path": "crates/zstd-safe/RUSTSEC-2026-0398.md",
+      "title": "`Seekable::decompress` sets a `Vec` length beyond its capacity for offsets past the end",
+      "patched": [
+        "^7.4.0",
+        ">= 8.2.0"
+      ],
+      "unaffected": [
+        "< 7.2.2"
+      ],
+      "informational": null,
+      "withdrawn": null,
+      "cvss": null,
+      "aliases": []
+    },
+    {
+      "path": "crates/zstd-safe/RUSTSEC-2026-0399.md",
+      "title": "Use-after-free through `init_using_cdict` and `init_using_ddict`",
+      "patched": [
+        "^7.4.0",
+        ">= 8.2.0"
+      ],
+      "unaffected": [
+        "< 3.0.0"
+      ],
+      "informational": "unsound",
+      "withdrawn": null,
+      "cvss": null,
+      "aliases": []
+    },
+    {
+      "path": "crates/zstd-safe/RUSTSEC-2026-0400.md",
+      "title": "Use-after-free of a dictionary after a one-shot call on a context with an open stream",
+      "patched": [
+        "^7.4.0",
+        ">= 8.2.0"
+      ],
+      "unaffected": [
+        "< 3.0.1"
+      ],
+      "informational": "unsound",
+      "withdrawn": null,
+      "cvss": null,
+      "aliases": []
+    },
+    {
+      "path": "crates/zstd-safe/RUSTSEC-2026-0401.md",
+      "title": "Out-of-bounds read in `train_from_buffer` when sample sizes overflow",
+      "patched": [
+        "^7.4.0",
+        ">= 8.2.0"
+      ],
+      "unaffected": null,
+      "informational": "unsound",
+      "withdrawn": null,
+      "cvss": null,
+      "aliases": []
+    },
+    {
+      "path": "crates/zstd-safe/RUSTSEC-2026-0402.md",
+      "title": "Heap buffer overflow in `CCtx::try_clone` on a multithreaded context",
+      "patched": [
+        "^7.4.0",
+        ">= 8.2.0"
+      ],
+      "unaffected": [
+        "< 4.1.4"
+      ],
+      "informational": "unsound",
+      "withdrawn": null,
+      "cvss": null,
+      "aliases": []
+    },
+    {
+      "path": "crates/zstd-safe/RUSTSEC-2026-0403.md",
+      "title": "Uninitialized memory exposed when streaming decompression of a legacy frame fails",
+      "patched": [
+        "^7.4.0",
+        ">= 8.2.0"
+      ],
+      "unaffected": [
+        "< 4.0.0"
+      ],
+      "informational": null,
+      "withdrawn": null,
+      "cvss": null,
+      "aliases": []
+    },
+    {
+      "path": "crates/zstd-safe/RUSTSEC-2026-0404.md",
+      "title": "Double free in `DCtx::try_clone`",
+      "patched": [
+        "^7.4.0",
+        ">= 8.2.0"
+      ],
+      "unaffected": [
+        "< 4.1.4"
+      ],
+      "informational": "unsound",
+      "withdrawn": null,
+      "cvss": null,
+      "aliases": []
+    },
+    {
+      "path": "crates/zstd-safe/RUSTSEC-2026-0405.md",
+      "title": "Out-of-bounds read with an out-of-range `InBuffer::pos`",
+      "patched": [
+        "^7.4.0",
+        ">= 8.2.0"
+      ],
+      "unaffected": [
+        "< 7.2.2"
+      ],
+      "informational": "unsound",
+      "withdrawn": null,
+      "cvss": null,
+      "aliases": []
+    },
+    {
+      "path": "crates/zstd-safe/RUSTSEC-2026-0406.md",
+      "title": "Use-after-free when changing a multithreaded context with an unfinished frame",
+      "patched": [
+        "^7.4.0",
+        ">= 8.2.0"
+      ],
+      "unaffected": null,
+      "informational": "unsound",
+      "withdrawn": null,
+      "cvss": null,
+      "aliases": []
+    },
+    {
+      "path": "crates/zstd-sys/RUSTSEC-2026-0410.md",
+      "title": "WebAssembly allocator shim corrupts memory on allocation failure",
+      "patched": [
+        ">= 2.1.2"
+      ],
+      "unaffected": [
+        "< 2.0.9"
+      ],
+      "informational": null,
+      "withdrawn": null,
+      "cvss": null,
+      "aliases": []
+    },
+    {
+      "path": "crates/zstd/RUSTSEC-2026-0391.md",
+      "title": "Data from an abandoned stream leaks into the next stream on a reused context",
+      "patched": [
+        "^0.13.4",
+        ">= 0.14.3"
+      ],
+      "unaffected": [
+        "< 0.13.2"
+      ],
+      "informational": null,
+      "withdrawn": null,
+      "cvss": null,
+      "aliases": []
+    },
+    {
+      "path": "crates/zstd/RUSTSEC-2026-0392.md",
+      "title": "Uninitialized memory exposed by `write::Decoder` on a corrupt legacy frame",
+      "patched": [
+        ">= 0.8.0"
+      ],
+      "unaffected": [
+        "< 0.4.22"
+      ],
+      "informational": null,
+      "withdrawn": null,
+      "cvss": null,
+      "aliases": []
+    },
+    {
+      "path": "crates/zstd/RUSTSEC-2026-0393.md",
+      "title": "Out-of-bounds read when training a dictionary from inconsistent sample sizes",
+      "patched": [
+        ">= 0.4.10"
+      ],
+      "unaffected": [
+        "< 0.1.1"
+      ],
+      "informational": "unsound",
+      "withdrawn": null,
+      "cvss": null,
+      "aliases": []
+    },
+    {
+      "path": "crates/zvariant_derive/RUSTSEC-2026-0372.md",
+      "title": "`zvariant_derive` is unmaintained",
+      "patched": [],
+      "unaffected": null,
+      "informational": "unmaintained",
+      "withdrawn": null,
+      "cvss": null,
+      "aliases": []
+    },
+    {
+      "path": "crates/zvariant/RUSTSEC-2026-0370.md",
+      "title": "`zvariant` is unmaintained",
+      "patched": [],
+      "unaffected": null,
+      "informational": "unmaintained",
+      "withdrawn": null,
+      "cvss": null,
+      "aliases": []
+    }
+  ]
+}

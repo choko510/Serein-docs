@@ -1,0 +1,56 @@
+name: R17 neutral fixture generation
+on:
+  push:
+    branches: [research/r17-memory-measurement]
+    paths:
+      - '.github/workflows/r17-fixtures.yml'
+      - 'research/reports/R17/fixture_f1.py'
+permissions:
+  contents: read
+jobs:
+  fixture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: small
+            args: small
+          - name: large
+            args: large
+          - name: image
+            args: image
+          - name: gif
+            args: gif
+          - name: audio
+            args: audio --seconds 330
+          - name: video1080-0
+            args: video --width 1920 --stream 0 --seconds 150
+          - name: video1080-1
+            args: video --width 1920 --stream 1 --seconds 150
+          - name: video1080-2
+            args: video --width 1920 --stream 2 --seconds 150
+          - name: video4k-0
+            args: video --width 3840 --stream 0 --seconds 150
+    env:
+      FIXTURE_ARGS: ${{ matrix.args }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ffmpeg fonts-dejavu-core
+          python -m pip install Pillow==12.3.0
+      - run: |
+          set -euo pipefail
+          read -r -a args <<< "$FIXTURE_ARGS"
+          python research/reports/R17/fixture_f1.py "${args[@]}" --out fixture
+          python research/reports/R17/fixture_f1.py verify --out fixture
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r17-fixture-${{ matrix.name }}
+          path: fixture/
+          retention-days: 7

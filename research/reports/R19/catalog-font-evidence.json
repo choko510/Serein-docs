@@ -1,0 +1,153 @@
+{
+  "run_id": 46169480119,
+  "job_id": 141054401631,
+  "docs_head": "1bc2393f30e760959827144dc913936ef9bb860e",
+  "conclusion": "success",
+  "artifact_id": 15273406572,
+  "zip_sha256": "624ab2614009cb55325156dbe324a54bad6bb07ddaa1dea65463aef32fab8250",
+  "zip_verified": true,
+  "packages": {
+    "fluent.syntax": "0.19.0",
+    "fonttools": "4.55.3",
+    "zstandard": "0.23.0"
+  },
+  "catalogs": [
+    {
+      "client": "Serein",
+      "en": 2819,
+      "ja": 2568,
+      "common": 2567,
+      "junk_en": 0,
+      "junk_ja": 0,
+      "duplicates_en": 0,
+      "duplicates_ja": 0,
+      "signature_differences": 0
+    },
+    {
+      "client": "NuSerein",
+      "en": 3633,
+      "ja": 3201,
+      "common": 3200,
+      "junk_en": 0,
+      "junk_ja": 0,
+      "duplicates_en": 0,
+      "duplicates_ja": 0,
+      "signature_differences": 0
+    },
+    {
+      "client": "dsrp",
+      "en": 2396,
+      "ja": 2321,
+      "common": 2320,
+      "junk_en": 0,
+      "junk_ja": 0,
+      "duplicates_en": 0,
+      "duplicates_ja": 0,
+      "signature_differences": 0
+    }
+  ],
+  "font": {
+    "blob": "cce09b1f79423c810522fdebe6ad9dcac70d438e",
+    "compressed_bytes": 12171653,
+    "decoded_bytes": 19484784,
+    "decoded_sha256": "b76b0433203017ca80401b2ee0dd69350349871c4b19d504c34dbdd80541690a",
+    "faces": [
+      {
+        "index": 0,
+        "family": "Noto Sans CJK JP",
+        "subfamily": "Regular",
+        "cmap_count": 44810
+      },
+      {
+        "index": 1,
+        "family": "Noto Sans CJK KR",
+        "subfamily": "Regular",
+        "cmap_count": 44810
+      },
+      {
+        "index": 2,
+        "family": "Noto Sans CJK SC",
+        "subfamily": "Regular",
+        "cmap_count": 44810
+      },
+      {
+        "index": 3,
+        "family": "Noto Sans CJK TC",
+        "subfamily": "Regular",
+        "cmap_count": 44810
+      },
+      {
+        "index": 4,
+        "family": "Noto Sans CJK HK",
+        "subfamily": "Regular",
+        "cmap_count": 44810
+      },
+      {
+        "index": 5,
+        "family": "Noto Sans Mono CJK JP",
+        "subfamily": "Regular",
+        "cmap_count": 44810
+      },
+      {
+        "index": 6,
+        "family": "Noto Sans Mono CJK KR",
+        "subfamily": "Regular",
+        "cmap_count": 44810
+      },
+      {
+        "index": 7,
+        "family": "Noto Sans Mono CJK SC",
+        "subfamily": "Regular",
+        "cmap_count": 44810
+      },
+      {
+        "index": 8,
+        "family": "Noto Sans Mono CJK TC",
+        "subfamily": "Regular",
+        "cmap_count": 44810
+      },
+      {
+        "index": 9,
+        "family": "Noto Sans Mono CJK HK",
+        "subfamily": "Regular",
+        "cmap_count": 44810
+      }
+    ],
+    "tables": [
+      "BASE",
+      "CFF ",
+      "GDEF",
+      "GPOS",
+      "GSUB",
+      "GlyphOrder",
+      "OS/2",
+      "VORG",
+      "cmap",
+      "head",
+      "hhea",
+      "hmtx",
+      "maxp",
+      "name",
+      "post",
+      "vhea",
+      "vmtx"
+    ],
+    "coverage_present": [
+      "U+3042",
+      "U+30A2",
+      "U+65E5",
+      "U+672C",
+      "U+8A9E",
+      "U+3099",
+      "U+FF76",
+      "U+FF9E",
+      "U+3001",
+      "U+FF21",
+      "U+20BB7"
+    ],
+    "coverage_absent": [
+      "U+1F363"
+    ]
+  },
+  "scope": "summary of downloaded and verified result.json; source catalogs and missing IDs in localization-coverage.csv; no native client execution"
+}

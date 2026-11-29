@@ -1,3 +1,5 @@
+> 初期ロードマップ（歴史資料）。最新の実装順序・Phase 1〜11のゲートは [現行設計](00-current-plan.md) と [R11-D/1 canonical plan](../research/reports/R11/canonical-plan.json) が優先。Phase 1は人間承認待ち。
+
 # ロードマップ・品質ゲート
 
 現状は Phase 0。未承認の設計を実装開始許可と解釈しない。

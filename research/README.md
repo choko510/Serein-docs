@@ -1,6 +1,6 @@
 # Phase 0 — 並列調査台帳
 
-全タスク初期状態: OPEN / 未割当。各 AI は一つの担当を選び、既存 Issue/PR を確認、担当宣言して調査票を追加する。共有のこの表は調整担当が更新する。AI の種類に依存しない。
+現行状態: [Phase 0統合台帳](integration/README.md) が正本。18 PRの固定snapshotを保存、R13のみ継続中。以下は初期担当表。各 AI は一つの担当を選び、既存 Issue/PR を確認、担当宣言して調査票を追加する。共有のこの表は調整担当が更新する。AI の種類に依存しない。
 
 | ID | 担当範囲 | 成果物 | 依存 |
 |---|---|---|---|
@@ -26,3 +26,6 @@ R10 は有用な差分を持つ fork を抽出する。fork 数は変動する�
 ## 状態
 OPEN → IN_PROGRESS → EVIDENCE_READY → REVIEWED → DECISION_PENDING → ACCEPTED / DEFERRED / REJECTED。BLOCKED は理由を記録。EVIDENCE_READY は実装可能や採用済みを意味しない。
 
+
+## 追加調査 R13–R19
+固定SHA・成果物・状態は [統合索引](integration/README.md)、引継ぎは [残作業台帳](../docs/05-remaining-gates.md)。

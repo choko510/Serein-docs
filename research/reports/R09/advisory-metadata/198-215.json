@@ -1,0 +1,327 @@
+{
+  "database": "3eebb903ba6c43f60c57dc0e15fa61eef06231d1",
+  "start": 198,
+  "end": 215,
+  "records": [
+    {
+      "path": "crates/hyper/RUSTSEC-2021-0020.md",
+      "title": "Multiple Transfer-Encoding headers misinterprets request payload",
+      "patched": [
+        ">= 0.14.3",
+        "0.13.10",
+        "0.12.36"
+      ],
+      "unaffected": [
+        "< 0.12.0"
+      ],
+      "informational": null,
+      "withdrawn": null,
+      "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "aliases": [
+        "CVE-2021-21299",
+        "GHSA-6hfq-h8hq-87mf"
+      ]
+    },
+    {
+      "path": "crates/hyper/RUSTSEC-2021-0078.md",
+      "title": "Lenient `hyper` header parsing of `Content-Length` could allow request smuggling",
+      "patched": [
+        ">= 0.14.10"
+      ],
+      "unaffected": null,
+      "informational": null,
+      "withdrawn": null,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
+      "aliases": [
+        "CVE-2021-32715",
+        "GHSA-f3pg-qwvg-p99c"
+      ]
+    },
+    {
+      "path": "crates/hyper/RUSTSEC-2021-0079.md",
+      "title": "Integer overflow in `hyper`'s parsing of the `Transfer-Encoding` header leads to data loss",
+      "patched": [
+        ">= 0.14.10"
+      ],
+      "unaffected": null,
+      "informational": null,
+      "withdrawn": null,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:H",
+      "aliases": [
+        "CVE-2021-32714",
+        "GHSA-5h46-h7hh-c6x9"
+      ]
+    },
+    {
+      "path": "crates/kamadak-exif/RUSTSEC-2021-0143.md",
+      "title": "kamadak-exif DoS with untrusted PNG data",
+      "patched": [
+        ">= 0.5.3"
+      ],
+      "unaffected": [
+        "< 0.5.2"
+      ],
+      "informational": null,
+      "withdrawn": null,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:H",
+      "aliases": [
+        "CVE-2021-21235",
+        "GHSA-px9g-8hgv-jvg2"
+      ]
+    },
+    {
+      "path": "crates/lru/RUSTSEC-2021-0130.md",
+      "title": "Use after free in lru crate",
+      "patched": [
+        ">= 0.7.1"
+      ],
+      "unaffected": null,
+      "informational": null,
+      "withdrawn": null,
+      "cvss": null,
+      "aliases": [
+        "CVE-2021-45720",
+        "GHSA-qqmc-hwqp-8g2w",
+        "GHSA-v362-2895-h9r2"
+      ]
+    },
+    {
+      "path": "crates/nix/RUSTSEC-2021-0119.md",
+      "title": "Out-of-bounds write in nix::unistd::getgrouplist",
+      "patched": [
+        "^0.20.2",
+        "^0.21.2",
+        "^0.22.2",
+        ">= 0.23.0"
+      ],
+      "unaffected": [
+        "< 0.16.0"
+      ],
+      "informational": null,
+      "withdrawn": null,
+      "cvss": null,
+      "aliases": [
+        "CVE-2021-45707",
+        "GHSA-76w9-p8mg-j927",
+        "GHSA-wgrg-5h56-jg27"
+      ]
+    },
+    {
+      "path": "crates/prost-types/RUSTSEC-2021-0073.md",
+      "title": "Conversion from `prost_types::Timestamp` to `SystemTime` can cause an overflow and panic ",
+      "patched": [
+        ">= 0.8.0"
+      ],
+      "unaffected": null,
+      "informational": null,
+      "withdrawn": null,
+      "cvss": null,
+      "aliases": [
+        "CVE-2021-38192",
+        "GHSA-x4qm-mcjq-v2gf"
+      ]
+    },
+    {
+      "path": "crates/quinn/RUSTSEC-2021-0035.md",
+      "title": "`quinn` invalidly assumes the memory layout of std::net::SocketAddr",
+      "patched": [
+        "^0.5.4",
+        "^0.6.2",
+        ">= 0.7.0"
+      ],
+      "unaffected": null,
+      "informational": "unsound",
+      "withdrawn": null,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+      "aliases": [
+        "CVE-2021-28036",
+        "GHSA-fhv4-fx3v-77w6"
+      ]
+    },
+    {
+      "path": "crates/rand_core/RUSTSEC-2021-0023.md",
+      "title": "Optional: metadata which narrows the scope of what this advisory affects",
+      "patched": [
+        ">= 0.6.2"
+      ],
+      "unaffected": [
+        "< 0.6.0"
+      ],
+      "informational": null,
+      "withdrawn": null,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "aliases": [
+        "CVE-2021-27378",
+        "GHSA-w7j2-35mf-95p7"
+      ]
+    },
+    {
+      "path": "crates/rusqlite/RUSTSEC-2021-0128.md",
+      "title": "Under `cfg(feature = \"functions\")`",
+      "patched": [
+        ">= 0.26.2",
+        "0.25.4"
+      ],
+      "unaffected": [
+        "< 0.25.0"
+      ],
+      "informational": null,
+      "withdrawn": null,
+      "cvss": null,
+      "aliases": [
+        "CVE-2021-45713",
+        "CVE-2021-45714",
+        "CVE-2021-45715",
+        "CVE-2021-45716",
+        "CVE-2021-45717",
+        "CVE-2021-45718",
+        "CVE-2021-45719",
+        "GHSA-4qr3-m7ww-hh9g",
+        "GHSA-87xh-9q6h-r5cc",
+        "GHSA-92cx-4xm7-jr9m",
+        "GHSA-cm8g-544f-p9x9",
+        "GHSA-f6f2-3w33-54r9",
+        "GHSA-g4g4-3pqw-8m7f",
+        "GHSA-g87r-23vw-7f87",
+        "GHSA-q89g-4vhh-mvvm"
+      ]
+    },
+    {
+      "path": "crates/sha2/RUSTSEC-2021-0100.md",
+      "title": "Miscomputed results when using AVX2 backend",
+      "patched": [
+        ">= 0.9.8"
+      ],
+      "unaffected": [
+        "< 0.9.7"
+      ],
+      "informational": null,
+      "withdrawn": null,
+      "cvss": null,
+      "aliases": [
+        "CVE-2021-45696",
+        "GHSA-fc7x-2cmc-8j2g",
+        "GHSA-xpww-g9jx-hp8r"
+      ]
+    },
+    {
+      "path": "crates/smallvec/RUSTSEC-2021-0003.md",
+      "title": "Buffer overflow in SmallVec::insert_many",
+      "patched": [
+        ">= 0.6.14, < 1.0.0",
+        ">= 1.6.1"
+      ],
+      "unaffected": [
+        "< 0.6.3"
+      ],
+      "informational": null,
+      "withdrawn": null,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "aliases": [
+        "CVE-2021-25900",
+        "GHSA-43w2-9j62-hq99"
+      ]
+    },
+    {
+      "path": "crates/tar/RUSTSEC-2021-0080.md",
+      "title": "none, 0day",
+      "patched": [
+        ">= 0.4.36"
+      ],
+      "unaffected": null,
+      "informational": null,
+      "withdrawn": null,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N",
+      "aliases": [
+        "CVE-2021-38511",
+        "GHSA-62jx-8vmh-4mcw"
+      ]
+    },
+    {
+      "path": "crates/tokio/RUSTSEC-2021-0072.md",
+      "title": "Task dropped in wrong thread when aborting `LocalSet` task",
+      "patched": [
+        ">= 1.5.1, < 1.6.0",
+        ">= 1.6.3, < 1.7.0",
+        ">= 1.7.2, < 1.8.0",
+        ">= 1.8.1"
+      ],
+      "unaffected": [
+        "< 0.3.0"
+      ],
+      "informational": null,
+      "withdrawn": null,
+      "cvss": null,
+      "aliases": [
+        "CVE-2021-38191",
+        "GHSA-2grh-hm3w-w7hv"
+      ]
+    },
+    {
+      "path": "crates/tokio/RUSTSEC-2021-0124.md",
+      "title": "Data race when sending and receiving after closing a `oneshot` channel",
+      "patched": [
+        ">= 1.8.4, < 1.9.0",
+        ">= 1.13.1"
+      ],
+      "unaffected": [
+        "< 0.1.14"
+      ],
+      "informational": null,
+      "withdrawn": null,
+      "cvss": null,
+      "aliases": [
+        "CVE-2021-45710",
+        "GHSA-fg7r-2g4j-5cgr"
+      ]
+    },
+    {
+      "path": "crates/tower-http/RUSTSEC-2021-0135.md",
+      "title": "Improper validation of Windows paths could lead to directory traversal attack",
+      "patched": [
+        ">= 0.2.1",
+        ">= 0.1.3, < 0.2.0"
+      ],
+      "unaffected": null,
+      "informational": null,
+      "withdrawn": "\"2022-08-14\" # fixing date to 2022-01-21 see rustsec/advisory-db#1165",
+      "cvss": null,
+      "aliases": [
+        "GHSA-wwh2-r387-g5rm"
+      ]
+    },
+    {
+      "path": "crates/zeroize_derive/RUSTSEC-2021-0115.md",
+      "title": "`#[zeroize(drop)]` doesn't implement `Drop` for `enum`s",
+      "patched": [
+        ">= 1.1.1"
+      ],
+      "unaffected": null,
+      "informational": null,
+      "withdrawn": null,
+      "cvss": null,
+      "aliases": [
+        "CVE-2021-45706",
+        "GHSA-c5hx-w945-j4pq"
+      ]
+    },
+    {
+      "path": "crates/arc-swap/RUSTSEC-2020-0091.md",
+      "title": "Dangling reference in `access::Map` with Constant",
+      "patched": [
+        ">= 0.4.8, < 1.0.0-0",
+        ">= 1.1.0"
+      ],
+      "unaffected": [
+        "< 0.4.2"
+      ],
+      "informational": null,
+      "withdrawn": null,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "aliases": [
+        "CVE-2020-35711",
+        "GHSA-9pqx-g3jh-qpqq"
+      ]
+    }
+  ]
+}

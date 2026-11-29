@@ -1,0 +1,909 @@
+{
+  "audit_target": "bad806fd23af31be924081712f048201a9d4a4d0",
+  "audit_test_sha": "00c2eddae61a475c98ac54140e29722f07656de5",
+  "first_run": {
+    "id": 46242435175,
+    "job": 141282041760,
+    "artifact_id": 15302188721,
+    "artifact_digest": "sha256:f8b4afa92b788a31715f8ac32c69fc3002e522445e73f087d6d59753cc3bf0b2"
+  },
+  "second_run": {
+    "id": 46242729538,
+    "job": 141282960455,
+    "artifacts": [
+      {
+        "id": 15302706744,
+        "digest": "sha256:17eb794b28e23c439a84c093a2c6ddc5716ee50bc485e16ddf8449086ab7557d",
+        "size": 35363,
+        "name": "r12c-evidence"
+      }
+    ],
+    "raw_job_log_read": true,
+    "artifact_digest_source": "Actual downloaded ZIP rehashed; SHA-256 matches GitHub metadata; CRC and internal result JSON checked."
+  },
+  "toolchain": {
+    "git": "2.56.1",
+    "python": "3.14.4",
+    "node": "24.22.3",
+    "sqlite": "3.46.1"
+  },
+  "commands": [
+    {
+      "argv": "git -C target fetch --no-tags origin f209330ec51216fea7e2471a213cbbacccf5c38d",
+      "exit_code": 0
+    },
+    {
+      "argv": "git -C target worktree add --detach ../original f209330ec51216fea7e2471a213cbbacccf5c38d",
+      "exit_code": 0
+    },
+    {
+      "argv": "python3 original/research/reports/R11/validate_r11.py",
+      "exit_code": 0
+    },
+    {
+      "argv": "python3 target/research/reports/R11/validate_r11.py",
+      "exit_code": 0
+    },
+    {
+      "argv": "python3 audit/research/reports/R12/validators/check_graph.py target/research/reports/R11",
+      "exit_code": 0
+    },
+    {
+      "argv": "python3 target/research/reports/R11/git_contract.py",
+      "exit_code": 0
+    },
+    {
+      "argv": "node audit/research/reports/R12/validators/r12c-adversarial.mjs target/research/reports/R11 evidence/adversarial.json",
+      "exit_code": 0
+    },
+    {
+      "argv": "python3 audit/research/reports/R12/validators/r12c-reference.py evidence/reference.json",
+      "exit_code": 0
+    },
+    {
+      "argv": "git -C target fetch --no-tags origin 1d750578e5980d16ef7686bf0a49431e9d9f55a8",
+      "exit_code": 0
+    },
+    {
+      "argv": "git -C target fetch --no-tags origin 2801dc8153706c615a04025783e824aa747e0801",
+      "exit_code": 0
+    },
+    {
+      "argv": "git -C target fetch --no-tags origin 3c6f8a3166b94af908df9ca56d4dec3871c7cf81",
+      "exit_code": 0
+    },
+    {
+      "argv": "git -C target fetch --no-tags origin 5392ce5de3bfa296f1cf4d1e8827207841e586cb",
+      "exit_code": 0
+    },
+    {
+      "argv": "git -C target fetch --no-tags origin 5bfca847190c41749d284a7eecd6455ce9f30c16",
+      "exit_code": 0
+    },
+    {
+      "argv": "git -C target fetch --no-tags origin 7b6a6f68caeb23e6acf9e82915e9fed9965f7649",
+      "exit_code": 0
+    },
+    {
+      "argv": "git -C target fetch --no-tags origin 93424630598c96ff921568ae4a686c95e5cbe039",
+      "exit_code": 0
+    },
+    {
+      "argv": "git -C target fetch --no-tags origin acecc7422b8456d87ca9e3d87d1180f6f7e22a25",
+      "exit_code": 0
+    },
+    {
+      "argv": "git -C target fetch --no-tags origin cfbecf32497eff92f19820decf0036af79ea2066",
+      "exit_code": 0
+    },
+    {
+      "argv": "git -C target fetch --no-tags origin f1f247615ec224c5a16594dcc055eb208b474145",
+      "exit_code": 0
+    },
+    {
+      "argv": "python3 audit/research/reports/R12/validators/r12c-independent.py target/research/reports/R11 target evidence/independent.json",
+      "exit_code": 0
+    },
+    {
+      "argv": "git -C target fetch --no-tags origin 5a2eafb50956cc5b6124498f9431feffb283ea3f",
+      "exit_code": 0
+    },
+    {
+      "argv": "python3 audit/research/reports/R12/validators/r12c-replay.py evidence/r07-pinned.py evidence/replay.json",
+      "exit_code": 0
+    }
+  ],
+  "adversarial": {
+    "scope": "Actual pinned R11 model executed in Node vm; synthetic inputs only; ACCEPT for expected REJECT is a counterexample, not product exploit",
+    "tests": [
+      {
+        "id": "valid-fixture",
+        "expected": "ACCEPT",
+        "observed": "ACCEPT",
+        "matched": true
+      },
+      {
+        "id": "empty-context",
+        "expected": "REJECT",
+        "observed": "ACCEPT",
+        "matched": false
+      },
+      {
+        "id": "missing:upstream_sha",
+        "expected": "REJECT",
+        "observed": "ACCEPT",
+        "matched": false
+      },
+      {
+        "id": "missing:previous_main_sha",
+        "expected": "REJECT",
+        "observed": "ACCEPT",
+        "matched": false
+      },
+      {
+        "id": "missing:patch_stack_digest",
+        "expected": "REJECT",
+        "observed": "ACCEPT",
+        "matched": false
+      },
+      {
+        "id": "missing:manifest_digest",
+        "expected": "REJECT",
+        "observed": "ACCEPT",
+        "matched": false
+      },
+      {
+        "id": "missing:selection_digest",
+        "expected": "REJECT",
+        "observed": "ACCEPT",
+        "matched": false
+      },
+      {
+        "id": "missing:candidate_commit_sha",
+        "expected": "REJECT",
+        "observed": "ACCEPT",
+        "matched": false
+      },
+      {
+        "id": "missing:candidate_tree_oid",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "matched": true,
+        "detail": "tree mismatch"
+      },
+      {
+        "id": "missing:final_integration_commit_sha",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "matched": true,
+        "detail": "approval target differs"
+      },
+      {
+        "id": "missing:final_integration_tree_oid",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "matched": true,
+        "detail": "tree mismatch"
+      },
+      {
+        "id": "missing:approval_target_sha",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "matched": true,
+        "detail": "approval target differs"
+      },
+      {
+        "id": "missing:policy_version",
+        "expected": "REJECT",
+        "observed": "ACCEPT",
+        "matched": false
+      },
+      {
+        "id": "missing:target",
+        "expected": "REJECT",
+        "observed": "ACCEPT",
+        "matched": false
+      },
+      {
+        "id": "missing:profile",
+        "expected": "REJECT",
+        "observed": "ACCEPT",
+        "matched": false
+      },
+      {
+        "id": "missing:toolchain",
+        "expected": "REJECT",
+        "observed": "ACCEPT",
+        "matched": false
+      },
+      {
+        "id": "missing:fixture_digest",
+        "expected": "REJECT",
+        "observed": "ACCEPT",
+        "matched": false
+      },
+      {
+        "id": "missing:advisory_db_sha",
+        "expected": "REJECT",
+        "observed": "ACCEPT",
+        "matched": false
+      },
+      {
+        "id": "missing:artifact_set_digest",
+        "expected": "REJECT",
+        "observed": "ACCEPT",
+        "matched": false
+      },
+      {
+        "id": "missing:evidence_set_digest",
+        "expected": "REJECT",
+        "observed": "ACCEPT",
+        "matched": false
+      },
+      {
+        "id": "null",
+        "expected": "REJECT",
+        "observed": "ACCEPT",
+        "matched": false
+      },
+      {
+        "id": "undefined",
+        "expected": "REJECT",
+        "observed": "ACCEPT",
+        "matched": false
+      },
+      {
+        "id": "empty",
+        "expected": "REJECT",
+        "observed": "ACCEPT",
+        "matched": false
+      },
+      {
+        "id": "type",
+        "expected": "REJECT",
+        "observed": "ACCEPT",
+        "matched": false
+      },
+      {
+        "id": "policy",
+        "expected": "REJECT",
+        "observed": "ACCEPT",
+        "matched": false
+      },
+      {
+        "id": "target",
+        "expected": "REJECT",
+        "observed": "ACCEPT",
+        "matched": false
+      },
+      {
+        "id": "profile",
+        "expected": "REJECT",
+        "observed": "ACCEPT",
+        "matched": false
+      },
+      {
+        "id": "scope",
+        "expected": "REJECT",
+        "observed": "ACCEPT",
+        "matched": false
+      },
+      {
+        "id": "unknown-field",
+        "expected": "REJECT",
+        "observed": "ACCEPT",
+        "matched": false
+      },
+      {
+        "id": "issuer",
+        "expected": "REJECT",
+        "observed": "ACCEPT",
+        "matched": false
+      },
+      {
+        "id": "unauthorized-signer",
+        "expected": "REJECT",
+        "observed": "ACCEPT",
+        "matched": false
+      },
+      {
+        "id": "gate-scope",
+        "expected": "REJECT",
+        "observed": "ACCEPT",
+        "matched": false
+      },
+      {
+        "id": "nonzero-command",
+        "expected": "REJECT",
+        "observed": "ACCEPT",
+        "matched": false
+      },
+      {
+        "id": "malformed-command",
+        "expected": "REJECT",
+        "observed": "ACCEPT",
+        "matched": false
+      },
+      {
+        "id": "artifact-digest",
+        "expected": "REJECT",
+        "observed": "ACCEPT",
+        "matched": false
+      },
+      {
+        "id": "expired",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "matched": true,
+        "detail": "stale receipt"
+      },
+      {
+        "id": "replayed",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "matched": true,
+        "detail": "receipt replay"
+      },
+      {
+        "id": "context-null",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "matched": true,
+        "detail": "Cannot convert undefined or null to object"
+      },
+      {
+        "id": "different-approval",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "matched": true,
+        "detail": "approval target differs"
+      },
+      {
+        "id": "same-tree-different-commit",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "matched": true,
+        "detail": "receipt context mismatch"
+      },
+      {
+        "id": "caller-supplied-empty-selection",
+        "expected": "REJECT",
+        "observed": "ACCEPT",
+        "matched": false
+      },
+      {
+        "id": "stateless-transition-from-claimed-state",
+        "expected": "REJECT",
+        "observed": "ACCEPT",
+        "matched": false
+      },
+      {
+        "id": "missing-milestone-gates-at-M03",
+        "expected": "REJECT",
+        "observed": "ACCEPT",
+        "matched": false
+      },
+      {
+        "id": "required-withdrawal",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "matched": true,
+        "detail": "mandatory security/required withdrawal"
+      }
+    ],
+    "unexpected_accepts": 33,
+    "chain": [
+      {
+        "from": "UPSTREAM_PINNED",
+        "to": "ISOLATED_BOOTSTRAP",
+        "result": "ACCEPT"
+      },
+      {
+        "from": "ISOLATED_BOOTSTRAP",
+        "to": "SECURITY_REMEDIATION",
+        "result": "ACCEPT"
+      },
+      {
+        "from": "SECURITY_REMEDIATION",
+        "to": "SECURE_CANDIDATE",
+        "result": "ACCEPT"
+      },
+      {
+        "from": "SECURE_CANDIDATE",
+        "to": "APPROVED_PRODUCT_BASELINE",
+        "result": "REJECT",
+        "detail": "receipt replay"
+      }
+    ],
+    "reissued_chain": [
+      "ACCEPT",
+      "ACCEPT",
+      "ACCEPT",
+      "ACCEPT",
+      "ACCEPT",
+      "ACCEPT",
+      "ACCEPT"
+    ],
+    "combination_count": 1024,
+    "distinct_selections": 1024,
+    "combination_failures": []
+  },
+  "independent": {
+    "counts": {
+      "features": 48,
+      "prs": 23,
+      "milestones": 6,
+      "gates": 32,
+      "resources": 13,
+      "phases": 11,
+      "blockers": 15
+    },
+    "orders": {
+      "feature": [
+        "F01",
+        "F15.2",
+        "F17.2",
+        "F01.2",
+        "F02",
+        "F03",
+        "F03.2",
+        "F04",
+        "F09.1",
+        "F10",
+        "F11",
+        "F12.1",
+        "F13",
+        "F13.1",
+        "F14",
+        "F16.4",
+        "F20",
+        "F21.3",
+        "F22",
+        "F02.1",
+        "F03.1",
+        "F15.1",
+        "F04.1",
+        "F04.2",
+        "F09",
+        "F10.1",
+        "F05",
+        "F20.1",
+        "F01.1",
+        "F15",
+        "F21.1",
+        "F23",
+        "F16.1",
+        "F16.2",
+        "F21.2",
+        "F06.1",
+        "F07",
+        "F17",
+        "F18",
+        "F19",
+        "F19.1",
+        "F12",
+        "F07.1",
+        "F17.1",
+        "F06",
+        "F08",
+        "F16.3",
+        "F14.1"
+      ],
+      "integration": [
+        "PR-101",
+        "PR-102",
+        "PR-104",
+        "PR-103",
+        "PR-105",
+        "M-01",
+        "PR-201",
+        "M-02",
+        "PR-106",
+        "PR-107",
+        "PR-402",
+        "M-03",
+        "PR-401",
+        "M-04",
+        "PR-501",
+        "PR-502",
+        "PR-601",
+        "PR-602",
+        "PR-701",
+        "PR-702",
+        "PR-703",
+        "PR-801",
+        "PR-802",
+        "PR-803",
+        "PR-901",
+        "PR-1101",
+        "M-10",
+        "PR-1102",
+        "M-11"
+      ],
+      "phase": [
+        "PH-01",
+        "PH-02",
+        "PH-03",
+        "PH-04",
+        "PH-05",
+        "PH-06",
+        "PH-07",
+        "PH-08",
+        "PH-09",
+        "PH-10",
+        "PH-11"
+      ]
+    },
+    "selection_combinations": 1024,
+    "required_prs": [
+      "PR-101",
+      "PR-102",
+      "PR-103",
+      "PR-104",
+      "PR-105",
+      "PR-106",
+      "PR-107",
+      "PR-1101",
+      "PR-1102",
+      "PR-201",
+      "PR-401",
+      "PR-402",
+      "PR-901"
+    ],
+    "source_verified": [
+      {
+        "research": "R02",
+        "file": "commits.csv",
+        "head": "2801dc8153706c615a04025783e824aa747e0801",
+        "blob": "bc6df5f85023ccb900b7df311bb3508a87df9227",
+        "count": 636,
+        "missing": 0,
+        "extra": 0
+      },
+      {
+        "research": "R03",
+        "file": "commits.csv",
+        "head": "f1f247615ec224c5a16594dcc055eb208b474145",
+        "blob": "3ca4ad9e0d94cb6e701928d4658b72cabf4f12ce",
+        "count": 477,
+        "missing": 0,
+        "extra": 0
+      },
+      {
+        "research": "R04",
+        "file": "commits.csv",
+        "head": "3c6f8a3166b94af908df9ca56d4dec3871c7cf81",
+        "blob": "dd568b4beb83b8cdff8575bebaca3309473c1ba3",
+        "count": 83,
+        "missing": 0,
+        "extra": 0
+      },
+      {
+        "research": "R04",
+        "file": "mod-catalog.csv",
+        "head": "3c6f8a3166b94af908df9ca56d4dec3871c7cf81",
+        "blob": "475e634705065aba99f57277eb0212709199046b",
+        "count": 937,
+        "missing": 0,
+        "extra": 0
+      },
+      {
+        "research": "R05",
+        "file": "optimization-candidates.csv",
+        "head": "acecc7422b8456d87ca9e3d87d1180f6f7e22a25",
+        "blob": "cf75d0fbc6f61e7dd790b69786c02012360461f6",
+        "count": 22,
+        "missing": 0,
+        "extra": 0
+      },
+      {
+        "research": "R14",
+        "file": "unmerged-candidates.csv",
+        "head": "1d750578e5980d16ef7686bf0a49431e9d9f55a8",
+        "blob": "4c1fbd7161ba3f86f21092718f7be31615784b34",
+        "count": 647,
+        "missing": 0,
+        "extra": 0
+      },
+      {
+        "research": "R15",
+        "file": "change-groups.csv",
+        "head": "cfbecf32497eff92f19820decf0036af79ea2066",
+        "blob": "9713ec361e950072e862301c75444f8aca0868f6",
+        "count": 34,
+        "missing": 0,
+        "extra": 0
+      },
+      {
+        "research": "R15",
+        "file": "equivalence-matrix.csv",
+        "head": "cfbecf32497eff92f19820decf0036af79ea2066",
+        "blob": "207c82dee3d21f3b9c75fc99782afd395b7e977f",
+        "count": 76,
+        "missing": 0,
+        "extra": 0
+      },
+      {
+        "research": "R15",
+        "file": "commit-to-feature.csv",
+        "head": "cfbecf32497eff92f19820decf0036af79ea2066",
+        "blob": "432202443aeaaf947d01df3e6a8f4d80d2440794",
+        "count": 1196,
+        "missing": 0,
+        "extra": 0
+      },
+      {
+        "research": "R16",
+        "file": "adoption-blockers.md",
+        "head": "7b6a6f68caeb23e6acf9e82915e9fed9965f7649",
+        "blob": "e09b50b280fc0deae89d1b5e6de8b393225ebfd5",
+        "count": 24,
+        "missing": 0,
+        "extra": 0
+      },
+      {
+        "research": "R09",
+        "file": "findings.csv",
+        "head": "93424630598c96ff921568ae4a686c95e5cbe039",
+        "blob": "e56167124455536590cb55b8e8ba8ddd6000814d",
+        "count": 38,
+        "missing": 0,
+        "extra": 0
+      },
+      {
+        "research": "R19",
+        "file": "ime-matrix.csv",
+        "head": "5bfca847190c41749d284a7eecd6455ce9f30c16",
+        "blob": "9cc635f77b3b28c2b79e5acba38dbe13e3cdc5c6",
+        "count": 420,
+        "missing": 0,
+        "extra": 0
+      },
+      {
+        "research": "R18",
+        "file": "deduplicated-mods.csv",
+        "head": "5392ce5de3bfa296f1cf4d1e8827207841e586cb",
+        "blob": "6497a4421103bf9d35bb611189fbd1c02f37b1b4",
+        "count": 937,
+        "missing": 0,
+        "extra": 0
+      },
+      {
+        "research": "R19",
+        "file": "localization-coverage.csv",
+        "head": "5bfca847190c41749d284a7eecd6455ce9f30c16",
+        "blob": "05b8471d2c8fbb7f7a1b1839c570998412c61157",
+        "count": 2587,
+        "missing": 0,
+        "extra": 0
+      }
+    ],
+    "coverage_counts": {
+      "MAPPED": 5546,
+      "UNVERIFIED": 2533,
+      "REJECTED": 32,
+      "DEFERRED": 3
+    },
+    "design_witnesses": {
+      "updater_not_M03": true,
+      "updater_phase": 9,
+      "F13.1_phase": 9,
+      "M03_WASM_revocation_gate": false,
+      "M03_EV_HUMAN_scope": "Human scope/ADR authorization before work and independent exact-commit approval before each promotion; separate receipt types",
+      "M10_gate_table_diff_requires_manual_check": true
+    }
+  },
+  "reference": {
+    "scope": "Reference fixture only; not R11-B implementation, real signature, GitHub enforcement, or production transaction",
+    "results": {
+      "jump_denied": true,
+      "missing_human_denied": true,
+      "wrong_scope_denied": true,
+      "crash_rolls_back_state_and_nonce": true,
+      "restart_restores_state": true,
+      "concurrent_transition_single_winner": true,
+      "complete_chain": true,
+      "final_persisted": true,
+      "only_approval_nonces_consumed": true,
+      "downgrade_denied": true,
+      "lease_first": true,
+      "lease_overlap_denied": true,
+      "lease_timeout_takeover": true,
+      "old_owner_fenced": true,
+      "new_owner_valid": true,
+      "expired_lease_denied": true,
+      "stale_base_denied": true,
+      "manifest_drift_fences": true,
+      "ordinary_ff_accepts_stale_ancestor": true,
+      "exact_cas_rejects_stale_base": true
+    },
+    "passed": 20,
+    "total": 20,
+    "sqlite": "3.46.1",
+    "git": "git version 2.56.1"
+  },
+  "replay": {
+    "intervals": [
+      [
+        "16b235feb309d6cf6071d19dfd939ea9af18b73f",
+        "e5fe9f0b58a53237a338aca36351d6325420199e"
+      ],
+      [
+        "e5fe9f0b58a53237a338aca36351d6325420199e",
+        "6d1fa13f776545492a0250ca3973c54890d8a286"
+      ]
+    ],
+    "replay_count": 6,
+    "candidate": "3839c3745df741490345b0941d76d348499762ad",
+    "emergency": "de3962d6c211c0eb40e4c292c43598697566034f",
+    "conflict_path": "apps/desktop/build.rs",
+    "conflict_exit": 1,
+    "upstream_ancestor": true,
+    "scope": "Actual upstream Git history with R07 synthetic patches and separate deliberate conflict; not actual product security fix or runtime test",
+    "records": [
+      {
+        "gate": "clone",
+        "status": "PASS",
+        "head": "6d1fa13f776545492a0250ca3973c54890d8a286",
+        "shallow": "false",
+        "git": "git version 2.56.1"
+      },
+      {
+        "gate": "replay",
+        "base": "16b235feb309d6cf6071d19dfd939ea9af18b73f",
+        "target": "e5fe9f0b58a53237a338aca36351d6325420199e",
+        "patch": "A",
+        "source": "2b9686e4e84477f853324fb7dfc276a4c154b0a9",
+        "applied": "fd896720060c4a6a7fab852817522f0abb3e22c5",
+        "status": "PASS",
+        "elapsed_s": 0.0156,
+        "conflicts": 0,
+        "repair_minutes": 0
+      },
+      {
+        "gate": "replay",
+        "base": "16b235feb309d6cf6071d19dfd939ea9af18b73f",
+        "target": "e5fe9f0b58a53237a338aca36351d6325420199e",
+        "patch": "B",
+        "source": "d2677ab0f327b0057b9e50ca82274eea4fdcd3e0",
+        "applied": "566c807d324e430e74838ab8222021190a30fa39",
+        "status": "PASS",
+        "elapsed_s": 0.0156,
+        "conflicts": 0,
+        "repair_minutes": 0
+      },
+      {
+        "gate": "replay",
+        "base": "16b235feb309d6cf6071d19dfd939ea9af18b73f",
+        "target": "e5fe9f0b58a53237a338aca36351d6325420199e",
+        "patch": "C",
+        "source": "ce829830fe5f62821e5d3e715617c5ff5ae9f25a",
+        "applied": "685c8512d7761d152a28bfa64b060d146f364929",
+        "status": "PASS",
+        "elapsed_s": 0.0155,
+        "conflicts": 0,
+        "repair_minutes": 0
+      },
+      {
+        "gate": "candidate",
+        "status": "PASS",
+        "base": "e5fe9f0b58a53237a338aca36351d6325420199e",
+        "head": "685c8512d7761d152a28bfa64b060d146f364929",
+        "tree": "e2f4189bfde6615d0701840746ef0e6db2f656bb",
+        "files": [
+          "crates/diagnostics/Cargo.toml",
+          "crates/diagnostics/src/lib.rs",
+          "crates/session-cache/Cargo.toml",
+          "crates/session-cache/src/lib.rs",
+          "r07-probes/author.rs",
+          "tools/replay-bench/src/main.rs",
+          "tools/replay-bench/src/soak.rs"
+        ]
+      },
+      {
+        "gate": "replay",
+        "base": "e5fe9f0b58a53237a338aca36351d6325420199e",
+        "target": "6d1fa13f776545492a0250ca3973c54890d8a286",
+        "patch": "A",
+        "source": "fd896720060c4a6a7fab852817522f0abb3e22c5",
+        "applied": "931d9a297f7189d44286aca780a1b9c4a9b5d5e8",
+        "status": "PASS",
+        "elapsed_s": 0.0638,
+        "conflicts": 0,
+        "repair_minutes": 0
+      },
+      {
+        "gate": "replay",
+        "base": "e5fe9f0b58a53237a338aca36351d6325420199e",
+        "target": "6d1fa13f776545492a0250ca3973c54890d8a286",
+        "patch": "B",
+        "source": "566c807d324e430e74838ab8222021190a30fa39",
+        "applied": "26742da2311caed331604154c431a09fc4f5ca7f",
+        "status": "PASS",
+        "elapsed_s": 0.0637,
+        "conflicts": 0,
+        "repair_minutes": 0
+      },
+      {
+        "gate": "replay",
+        "base": "e5fe9f0b58a53237a338aca36351d6325420199e",
+        "target": "6d1fa13f776545492a0250ca3973c54890d8a286",
+        "patch": "C",
+        "source": "685c8512d7761d152a28bfa64b060d146f364929",
+        "applied": "3839c3745df741490345b0941d76d348499762ad",
+        "status": "PASS",
+        "elapsed_s": 0.0637,
+        "conflicts": 0,
+        "repair_minutes": 0
+      },
+      {
+        "gate": "candidate",
+        "status": "PASS",
+        "base": "6d1fa13f776545492a0250ca3973c54890d8a286",
+        "head": "3839c3745df741490345b0941d76d348499762ad",
+        "tree": "6c4fdf1c414d91b87b3227ac98188bafa5836455",
+        "files": [
+          "crates/diagnostics/Cargo.toml",
+          "crates/diagnostics/src/lib.rs",
+          "crates/session-cache/Cargo.toml",
+          "crates/session-cache/src/lib.rs",
+          "r07-probes/author.rs",
+          "tools/replay-bench/src/main.rs",
+          "tools/replay-bench/src/soak.rs"
+        ]
+      }
+    ]
+  },
+  "limits": [
+    "Research run success means counterexamples reproduced, not target security PASS.",
+    "Reference SQLite/HMAC is a proposed local fixture, not production trust roots or real GitHub enforcement; injected rollback not actual power-loss test, no distributed lease, state optional feature withdrawal implementation absent.",
+    "Actual upstream replay uses R07 synthetic stack, separate synthetic mandatory marker; not product security fix or runtime proof.",
+    "Full 80-file checkout acquired;重点 review all ADRs/prompts and core design, no claim every source/old line semantically reviewed.",
+    "Selected-feature semantic source/rights/hook validation and historical R13/R16/R17/R18/R19 full raw artifact verification remain incomplete; current audit run artifact bytes verified."
+  ],
+  "artifact_byte_verification": {
+    "method": "Downloaded actual ZIP via GitHub artifact connector, local sha256sum/hashlib.sha256 and zipfile.testzip, parsed internal JSON and commands.log",
+    "first": {
+      "id": 15302188721,
+      "size": 34474,
+      "sha256": "f8b4afa92b788a31715f8ac32c69fc3002e522445e73f087d6d59753cc3bf0b2",
+      "metadata_match": true,
+      "crc_ok": true,
+      "exit_zero_count": 20,
+      "internal_sha256": {
+        "evidence/adversarial.json": "bb89fbc62d2da961b4d23b2ad4ff810e257669605aae3ce9a5c3fdb52a2ed15f",
+        "evidence/independent.json": "f8d4b034a21ac5efbc721a15b87054449351b105b8a26e85ff00018ffc50e1a0",
+        "evidence/replay.json": "7bbab2e3abb1f4043b7c0eef8e4a289085b55ef4cf1011bd75c378f3b02656e0"
+      }
+    },
+    "second": {
+      "id": 15302706744,
+      "size": 35363,
+      "sha256": "17eb794b28e23c439a84c093a2c6ddc5716ee50bc485e16ddf8449086ab7557d",
+      "metadata_match": true,
+      "crc_ok": true,
+      "exit_zero_count": 21,
+      "internal_sha256": {
+        "evidence/adversarial.json": "bb89fbc62d2da961b4d23b2ad4ff810e257669605aae3ce9a5c3fdb52a2ed15f",
+        "evidence/independent.json": "f8d4b034a21ac5efbc721a15b87054449351b105b8a26e85ff00018ffc50e1a0",
+        "evidence/reference.json": "8ed1be92027909a308f0dcafbc01fb98f24bb14438bebfc5dc8f78c5c1bc0783",
+        "evidence/replay.json": "797ff3d4d62adccabacc1fbe98f580a80ecb314763a4336562bec36ec5843f8c"
+      }
+    }
+  },
+  "source_cross_sets": {
+    "method": "Independent connector reads of fixed original R02/R03/R04, R15 and R04/R18 CSVs; normalized fork:SHA and source:source_id set comparison",
+    "commits": {
+      "original": 1196,
+      "r15": 1196,
+      "missing": 0,
+      "extra": 0
+    },
+    "mods": {
+      "r04": 937,
+      "r18": 937,
+      "missing": 0,
+      "extra": 0
+    }
+  }
+}

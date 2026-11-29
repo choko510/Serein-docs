@@ -1,0 +1,97 @@
+[
+  {
+    "repo": "shareui/serein-pr",
+    "count": 0,
+    "items": []
+  },
+  {
+    "repo": "ShinoNia/Serein",
+    "count": 0,
+    "items": []
+  },
+  {
+    "repo": "KiKaraage/Serein",
+    "count": 0,
+    "items": []
+  },
+  {
+    "repo": "kimoo99123/serein",
+    "count": 1,
+    "items": [
+      {
+        "number": 1,
+        "title": "ci(windows): provide installable setup artifact",
+        "state": "open",
+        "merged_at": null,
+        "head": "f0532d00c9f4f341759cf2da671f32caa8c40d79",
+        "head_repo": "kimoo99123/serein",
+        "url": "https://github.com/kimoo99123/serein/pull/1"
+      }
+    ]
+  },
+  {
+    "repo": "koloved/Serein",
+    "count": 0,
+    "items": []
+  },
+  {
+    "repo": "Stefanfra/Serein",
+    "count": 0,
+    "items": []
+  },
+  {
+    "repo": "1lifedo1thing/Serein",
+    "count": 0,
+    "items": []
+  },
+  {
+    "repo": "KrishKoria/Serein",
+    "count": 0,
+    "items": []
+  },
+  {
+    "repo": "myamusashi/Serein",
+    "count": 0,
+    "items": []
+  },
+  {
+    "repo": "Clazuri/Serein",
+    "count": 0,
+    "items": []
+  },
+  {
+    "repo": "LordMerc/Serein",
+    "count": 0,
+    "items": []
+  },
+  {
+    "repo": "stefan1495/Serein",
+    "count": 0,
+    "items": []
+  },
+  {
+    "repo": "hunllef/Serein",
+    "count": 0,
+    "items": []
+  },
+  {
+    "repo": "SergioJuniorCE/Serein",
+    "count": 0,
+    "items": []
+  },
+  {
+    "repo": "M7mdJs/Serein",
+    "count": 0,
+    "items": []
+  },
+  {
+    "repo": "Shidori5417/Serein",
+    "count": 0,
+    "items": []
+  },
+  {
+    "repo": "gurtgg/Serein",
+    "count": 0,
+    "items": []
+  }
+]

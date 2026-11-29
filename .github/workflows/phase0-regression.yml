@@ -1,0 +1,44 @@
+name: Phase 0 integrated design regression
+on:
+  push:
+    branches: [integration/phase0]
+  pull_request:
+    branches: [main]
+    paths:
+      - 'research/**'
+      - 'docs/**'
+      - '.github/workflows/phase0-regression.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  snapshot-and-contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - name: Validate snapshot, idempotency and research contracts
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/phase0-evidence"
+          exec > >(tee "$RUNNER_TEMP/phase0-evidence/commands.log") 2>&1
+          git rev-parse HEAD
+          python3 research/integration/verify_phase0.py
+          python3 research/reports/R11/generate_projections.py
+          python3 research/reports/R11/generate_projections.py
+          git diff --exit-code
+          python3 research/reports/R11/validate_r11.py
+          python3 research/reports/R11/git_contract.py
+          node research/reports/R12/validators/r12f-recheck.mjs research/reports/R11 "$RUNNER_TEMP/phase0-evidence/targeted.json"
+          python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); assert d["total"]==111 and d["unexpected_accepts"]==0 and d["unexpected_rejects"]==0 and all(t["matched"] for t in d["tests"]); assert d["enumeration"]["count"]==4096 and not d["enumeration"]["failed"]; print("111/111 independent regression, 4096 selection inputs")' "$RUNNER_TEMP/phase0-evidence/targeted.json"
+      - uses: actions/upload-artifact@65c4c4a1ddee5b72f698fdd19549f0f0fb45cf08
+        if: always()
+        with:
+          name: phase0-integrated-evidence
+          path: ${{ runner.temp }}/phase0-evidence/

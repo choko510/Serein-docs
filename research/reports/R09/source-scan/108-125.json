@@ -1,0 +1,1727 @@
+{
+  "method": "heuristic lexical indicators; not findings or whole-file semantic audit; first 12 matching line numbers and total counts; comments/test code included; no secret values captured",
+  "start": 108,
+  "end": 125,
+  "records": [
+    {
+      "repo": "NuSerein",
+      "head": "d63ec3b7055b6a122ea4df469e6c6be82c7fa4e3",
+      "path": "crates/discord-api/src/proxy_tests.rs",
+      "blob_sha": "f0ae1574ac94ab09f3552fa34d2d0ba3b6e69d95",
+      "line_count": 238,
+      "character_count": 7160,
+      "indicators": {
+        "proxy_route": {
+          "count": 16,
+          "lines": [
+            2,
+            40,
+            70,
+            104,
+            114,
+            117,
+            138,
+            167,
+            169,
+            174,
+            179,
+            201
+          ]
+        },
+        "auth_secret": {
+          "count": 5,
+          "lines": [
+            125,
+            138,
+            177,
+            205,
+            216
+          ]
+        },
+        "redaction_zeroize": {
+          "count": 2,
+          "lines": [
+            204,
+            205
+          ]
+        },
+        "retry": {
+          "count": 3,
+          "lines": [
+            57,
+            74,
+            80
+          ]
+        },
+        "worker": {
+          "count": 5,
+          "lines": [
+            76,
+            116,
+            145,
+            173,
+            209
+          ]
+        },
+        "retirement": {
+          "count": 1,
+          "lines": [
+            43
+          ]
+        },
+        "timeouts": {
+          "count": 14,
+          "lines": [
+            7,
+            35,
+            46,
+            50,
+            65,
+            73,
+            74,
+            79,
+            93,
+            109,
+            182,
+            192
+          ]
+        },
+        "panic": {
+          "count": 64,
+          "lines": [
+            13,
+            14,
+            16,
+            20,
+            23,
+            28,
+            31,
+            34,
+            39,
+            46,
+            49,
+            58
+          ]
+        },
+        "files": {
+          "count": 5,
+          "lines": [
+            88,
+            128,
+            153,
+            179,
+            220
+          ]
+        },
+        "tests": {
+          "count": 5,
+          "lines": [
+            26,
+            56,
+            102,
+            164,
+            198
+          ]
+        }
+      }
+    },
+    {
+      "repo": "NuSerein",
+      "head": "d63ec3b7055b6a122ea4df469e6c6be82c7fa4e3",
+      "path": "crates/discord-api/src/server_audit_log.rs",
+      "blob_sha": "2f9fc8fa045f494a3b992c3e96ac1239ddf09f2d",
+      "line_count": 68,
+      "character_count": 3250,
+      "indicators": {
+        "retry": {
+          "count": 1,
+          "lines": [
+            41
+          ]
+        },
+        "resource_limits": {
+          "count": 1,
+          "lines": [
+            24
+          ]
+        },
+        "worker": {
+          "count": 1,
+          "lines": [
+            46
+          ]
+        },
+        "timeouts": {
+          "count": 2,
+          "lines": [
+            42,
+            57
+          ]
+        },
+        "panic": {
+          "count": 14,
+          "lines": [
+            43,
+            44,
+            45,
+            52,
+            53,
+            54,
+            55,
+            57,
+            60,
+            61,
+            62,
+            63
+          ]
+        },
+        "files": {
+          "count": 1,
+          "lines": [
+            55
+          ]
+        },
+        "logs": {
+          "count": 1,
+          "lines": [
+            5
+          ]
+        },
+        "tests": {
+          "count": 2,
+          "lines": [
+            31,
+            40
+          ]
+        }
+      }
+    },
+    {
+      "repo": "NuSerein",
+      "head": "d63ec3b7055b6a122ea4df469e6c6be82c7fa4e3",
+      "path": "crates/discord-gateway/Cargo.toml",
+      "blob_sha": "d656518369e20d710a43065646ec5af17fe74f7b",
+      "line_count": 25,
+      "character_count": 522,
+      "indicators": {
+        "redaction_zeroize": {
+          "count": 1,
+          "lines": [
+            18
+          ]
+        }
+      }
+    },
+    {
+      "repo": "NuSerein",
+      "head": "d63ec3b7055b6a122ea4df469e6c6be82c7fa4e3",
+      "path": "crates/discord-gateway/src/activity.rs",
+      "blob_sha": "df3d33f4939a12ca24e752fa53a518d6cdddcd5f",
+      "line_count": 490,
+      "character_count": 17781,
+      "indicators": {
+        "epoch": {
+          "count": 2,
+          "lines": [
+            5,
+            45
+          ]
+        },
+        "resource_limits": {
+          "count": 1,
+          "lines": [
+            197
+          ]
+        },
+        "timeouts": {
+          "count": 7,
+          "lines": [
+            103,
+            110,
+            303,
+            353,
+            449,
+            457,
+            478
+          ]
+        },
+        "panic": {
+          "count": 83,
+          "lines": [
+            136,
+            173,
+            178,
+            179,
+            180,
+            192,
+            193,
+            195,
+            206,
+            207,
+            212,
+            213
+          ]
+        },
+        "logs": {
+          "count": 1,
+          "lines": [
+            246
+          ]
+        },
+        "tests": {
+          "count": 6,
+          "lines": [
+            251,
+            275,
+            306,
+            369,
+            389,
+            433
+          ]
+        }
+      }
+    },
+    {
+      "repo": "NuSerein",
+      "head": "d63ec3b7055b6a122ea4df469e6c6be82c7fa4e3",
+      "path": "crates/discord-gateway/src/channel_events.rs",
+      "blob_sha": "5627cf7ebba1d4fbec645970d716e6e649be4b1b",
+      "line_count": 309,
+      "character_count": 9530,
+      "indicators": {
+        "permissions": {
+          "count": 5,
+          "lines": [
+            150,
+            151,
+            152,
+            154,
+            254
+          ]
+        },
+        "resource_limits": {
+          "count": 5,
+          "lines": [
+            12,
+            67,
+            85,
+            87,
+            130
+          ]
+        },
+        "panic": {
+          "count": 26,
+          "lines": [
+            216,
+            218,
+            219,
+            222,
+            224,
+            232,
+            234,
+            238,
+            240,
+            243,
+            245,
+            247
+          ]
+        },
+        "tests": {
+          "count": 3,
+          "lines": [
+            209,
+            214,
+            253
+          ]
+        }
+      }
+    },
+    {
+      "repo": "NuSerein",
+      "head": "d63ec3b7055b6a122ea4df469e6c6be82c7fa4e3",
+      "path": "crates/discord-gateway/src/connection_diagnostics.rs",
+      "blob_sha": "3045b64714582ed91269ce98722964a8508c1d28",
+      "line_count": 187,
+      "character_count": 5659,
+      "indicators": {
+        "permissions": {
+          "count": 2,
+          "lines": [
+            32,
+            55
+          ]
+        },
+        "retry": {
+          "count": 4,
+          "lines": [
+            19,
+            44,
+            162,
+            167
+          ]
+        },
+        "resource_limits": {
+          "count": 6,
+          "lines": [
+            30,
+            57,
+            86,
+            93,
+            112,
+            173
+          ]
+        },
+        "retirement": {
+          "count": 1,
+          "lines": [
+            75
+          ]
+        },
+        "timeouts": {
+          "count": 12,
+          "lines": [
+            22,
+            24,
+            25,
+            26,
+            27,
+            28,
+            47,
+            49,
+            50,
+            51,
+            52,
+            53
+          ]
+        },
+        "panic": {
+          "count": 2,
+          "lines": [
+            164,
+            184
+          ]
+        },
+        "logs": {
+          "count": 15,
+          "lines": [
+            75,
+            76,
+            82,
+            92,
+            159,
+            160,
+            162,
+            165,
+            169,
+            174,
+            175,
+            177
+          ]
+        },
+        "tests": {
+          "count": 3,
+          "lines": [
+            154,
+            157,
+            172
+          ]
+        }
+      }
+    },
+    {
+      "repo": "NuSerein",
+      "head": "d63ec3b7055b6a122ea4df469e6c6be82c7fa4e3",
+      "path": "crates/discord-gateway/src/interactions.rs",
+      "blob_sha": "3ec7ca247ef7f4b42b9b2706748fd908a3c0709f",
+      "line_count": 91,
+      "character_count": 2310,
+      "indicators": {}
+    },
+    {
+      "repo": "NuSerein",
+      "head": "d63ec3b7055b6a122ea4df469e6c6be82c7fa4e3",
+      "path": "crates/discord-gateway/src/lib.rs",
+      "blob_sha": "38b37ee7ce85ff09bbfd12cc2594f3a794647dfd",
+      "line_count": 5458,
+      "character_count": 239933,
+      "indicators": {
+        "auth_secret": {
+          "count": 31,
+          "lines": [
+            92,
+            1241,
+            1247,
+            1260,
+            1267,
+            1282,
+            1296,
+            1319,
+            1334,
+            1361,
+            1378,
+            1395
+          ]
+        },
+        "redaction_zeroize": {
+          "count": 6,
+          "lines": [
+            42,
+            44,
+            164,
+            1885,
+            2402,
+            4672
+          ]
+        },
+        "permissions": {
+          "count": 50,
+          "lines": [
+            7,
+            659,
+            799,
+            976,
+            1355,
+            1428,
+            1565,
+            1566,
+            1571,
+            1572,
+            1582,
+            2393
+          ]
+        },
+        "epoch": {
+          "count": 82,
+          "lines": [
+            32,
+            63,
+            68,
+            105,
+            108,
+            142,
+            166,
+            326,
+            509,
+            510,
+            513,
+            976
+          ]
+        },
+        "retry": {
+          "count": 32,
+          "lines": [
+            247,
+            571,
+            656,
+            1543,
+            1639,
+            1716,
+            1743,
+            1745,
+            1757,
+            1785,
+            1821,
+            1833
+          ]
+        },
+        "resource_limits": {
+          "count": 98,
+          "lines": [
+            1,
+            22,
+            56,
+            57,
+            63,
+            216,
+            251,
+            313,
+            354,
+            355,
+            386,
+            475
+          ]
+        },
+        "unbounded": {
+          "count": 3,
+          "lines": [
+            802,
+            1928,
+            2439
+          ]
+        },
+        "worker": {
+          "count": 12,
+          "lines": [
+            298,
+            1689,
+            1732,
+            2137,
+            2231,
+            2233,
+            2234,
+            2237,
+            2239,
+            2243,
+            2506,
+            2511
+          ]
+        },
+        "retirement": {
+          "count": 6,
+          "lines": [
+            260,
+            313,
+            609,
+            2201,
+            2299,
+            2304
+          ]
+        },
+        "timeouts": {
+          "count": 105,
+          "lines": [
+            36,
+            196,
+            197,
+            199,
+            233,
+            237,
+            284,
+            303,
+            472,
+            647,
+            1099,
+            1223
+          ]
+        },
+        "panic": {
+          "count": 463,
+          "lines": [
+            277,
+            283,
+            289,
+            302,
+            308,
+            311,
+            315,
+            479,
+            481,
+            498,
+            500,
+            501
+          ]
+        },
+        "files": {
+          "count": 2,
+          "lines": [
+            2393,
+            2675
+          ]
+        },
+        "integrity": {
+          "count": 2,
+          "lines": [
+            2700,
+            2768
+          ]
+        },
+        "logs": {
+          "count": 54,
+          "lines": [
+            5,
+            8,
+            334,
+            339,
+            1358,
+            1360,
+            1373,
+            1377,
+            1386,
+            1392,
+            1394,
+            1408
+          ]
+        },
+        "tests": {
+          "count": 49,
+          "lines": [
+            10,
+            14,
+            198,
+            205,
+            1101,
+            1253,
+            1273,
+            1310,
+            1349,
+            1467,
+            1489,
+            1499
+          ]
+        }
+      }
+    },
+    {
+      "repo": "NuSerein",
+      "head": "d63ec3b7055b6a122ea4df469e6c6be82c7fa4e3",
+      "path": "crates/discord-gateway/src/login_tests.rs",
+      "blob_sha": "b9d5084146b749c36e54a8591a6307247b4430d7",
+      "line_count": 374,
+      "character_count": 10734,
+      "indicators": {
+        "auth_secret": {
+          "count": 2,
+          "lines": [
+            96,
+            285
+          ]
+        },
+        "permissions": {
+          "count": 3,
+          "lines": [
+            148,
+            151,
+            158
+          ]
+        },
+        "epoch": {
+          "count": 5,
+          "lines": [
+            66,
+            77,
+            82,
+            111,
+            112
+          ]
+        },
+        "resource_limits": {
+          "count": 6,
+          "lines": [
+            140,
+            255,
+            278,
+            280,
+            306,
+            313
+          ]
+        },
+        "retirement": {
+          "count": 1,
+          "lines": [
+            171
+          ]
+        },
+        "timeouts": {
+          "count": 5,
+          "lines": [
+            36,
+            140,
+            262,
+            313,
+            325
+          ]
+        },
+        "panic": {
+          "count": 31,
+          "lines": [
+            15,
+            19,
+            20,
+            22,
+            37,
+            38,
+            47,
+            48,
+            63,
+            64,
+            92,
+            96
+          ]
+        },
+        "files": {
+          "count": 1,
+          "lines": [
+            158
+          ]
+        },
+        "logs": {
+          "count": 1,
+          "lines": [
+            162
+          ]
+        },
+        "tests": {
+          "count": 8,
+          "lines": [
+            157,
+            170,
+            208,
+            216,
+            225,
+            245,
+            259,
+            317
+          ]
+        }
+      }
+    },
+    {
+      "repo": "NuSerein",
+      "head": "d63ec3b7055b6a122ea4df469e6c6be82c7fa4e3",
+      "path": "crates/discord-gateway/src/member_search.rs",
+      "blob_sha": "986941276d7659c9b65d0b1edd37831ef30a9480",
+      "line_count": 1041,
+      "character_count": 31772,
+      "indicators": {
+        "permissions": {
+          "count": 2,
+          "lines": [
+            612,
+            613
+          ]
+        },
+        "epoch": {
+          "count": 18,
+          "lines": [
+            579,
+            636,
+            649,
+            667,
+            685,
+            707,
+            717,
+            731,
+            732,
+            739,
+            751,
+            752
+          ]
+        },
+        "retry": {
+          "count": 30,
+          "lines": [
+            43,
+            58,
+            200,
+            209,
+            216,
+            228,
+            249,
+            270,
+            290,
+            301,
+            302,
+            303
+          ]
+        },
+        "resource_limits": {
+          "count": 13,
+          "lines": [
+            5,
+            128,
+            224,
+            276,
+            297,
+            302,
+            380,
+            400,
+            405,
+            424,
+            425,
+            427
+          ]
+        },
+        "unbounded": {
+          "count": 1,
+          "lines": [
+            405
+          ]
+        },
+        "retirement": {
+          "count": 7,
+          "lines": [
+            92,
+            102,
+            109,
+            118,
+            191,
+            784,
+            944
+          ]
+        },
+        "timeouts": {
+          "count": 8,
+          "lines": [
+            236,
+            240,
+            270,
+            274,
+            349,
+            350,
+            351,
+            884
+          ]
+        },
+        "panic": {
+          "count": 96,
+          "lines": [
+            276,
+            297,
+            380,
+            458,
+            459,
+            474,
+            479,
+            481,
+            482,
+            485,
+            489,
+            491
+          ]
+        },
+        "tests": {
+          "count": 13,
+          "lines": [
+            498,
+            511,
+            573,
+            783,
+            810,
+            824,
+            869,
+            893,
+            919,
+            949,
+            972,
+            999
+          ]
+        }
+      }
+    },
+    {
+      "repo": "NuSerein",
+      "head": "d63ec3b7055b6a122ea4df469e6c6be82c7fa4e3",
+      "path": "crates/discord-gateway/src/outgoing.rs",
+      "blob_sha": "ca86056878f5dead74f0c39815060868df8dc2b6",
+      "line_count": 1360,
+      "character_count": 39791,
+      "indicators": {
+        "retry": {
+          "count": 7,
+          "lines": [
+            113,
+            165,
+            219,
+            221,
+            572,
+            1188,
+            1324
+          ]
+        },
+        "resource_limits": {
+          "count": 25,
+          "lines": [
+            1,
+            137,
+            144,
+            155,
+            183,
+            191,
+            201,
+            336,
+            342,
+            346,
+            436,
+            440
+          ]
+        },
+        "worker": {
+          "count": 14,
+          "lines": [
+            13,
+            168,
+            229,
+            230,
+            231,
+            232,
+            233,
+            234,
+            240,
+            243,
+            247,
+            316
+          ]
+        },
+        "retirement": {
+          "count": 11,
+          "lines": [
+            27,
+            97,
+            158,
+            170,
+            172,
+            522,
+            898,
+            1004,
+            1007,
+            1121,
+            1324
+          ]
+        },
+        "timeouts": {
+          "count": 37,
+          "lines": [
+            14,
+            115,
+            250,
+            252,
+            262,
+            266,
+            267,
+            290,
+            297,
+            327,
+            360,
+            361
+          ]
+        },
+        "panic": {
+          "count": 133,
+          "lines": [
+            295,
+            614,
+            619,
+            667,
+            672,
+            689,
+            690,
+            692,
+            698,
+            730,
+            734,
+            745
+          ]
+        },
+        "tests": {
+          "count": 18,
+          "lines": [
+            213,
+            593,
+            736,
+            762,
+            796,
+            825,
+            855,
+            897,
+            933,
+            951,
+            987,
+            1012
+          ]
+        }
+      }
+    },
+    {
+      "repo": "NuSerein",
+      "head": "d63ec3b7055b6a122ea4df469e6c6be82c7fa4e3",
+      "path": "crates/discord-gateway/src/presence.rs",
+      "blob_sha": "fa9ee59c65e9d29cb10fe49979fea01eab453a31",
+      "line_count": 374,
+      "character_count": 11259,
+      "indicators": {
+        "permissions": {
+          "count": 1,
+          "lines": [
+            82
+          ]
+        },
+        "resource_limits": {
+          "count": 24,
+          "lines": [
+            2,
+            51,
+            53,
+            60,
+            84,
+            97,
+            129,
+            151,
+            171,
+            181,
+            209,
+            226
+          ]
+        },
+        "timeouts": {
+          "count": 4,
+          "lines": [
+            22,
+            65,
+            70,
+            296
+          ]
+        },
+        "panic": {
+          "count": 50,
+          "lines": [
+            151,
+            153,
+            155,
+            165,
+            169,
+            171,
+            181,
+            183,
+            198,
+            199,
+            203,
+            205
+          ]
+        },
+        "tests": {
+          "count": 7,
+          "lines": [
+            75,
+            140,
+            145,
+            175,
+            232,
+            282,
+            343
+          ]
+        }
+      }
+    },
+    {
+      "repo": "NuSerein",
+      "head": "d63ec3b7055b6a122ea4df469e6c6be82c7fa4e3",
+      "path": "crates/discord-gateway/src/recovery_tests.rs",
+      "blob_sha": "8d7a07b7a2369ebba18e74c0f3e87ec0af25bfe4",
+      "line_count": 982,
+      "character_count": 30382,
+      "indicators": {
+        "auth_secret": {
+          "count": 4,
+          "lines": [
+            47,
+            584,
+            727,
+            814
+          ]
+        },
+        "permissions": {
+          "count": 3,
+          "lines": [
+            160,
+            190,
+            390
+          ]
+        },
+        "epoch": {
+          "count": 14,
+          "lines": [
+            100,
+            173,
+            174,
+            250,
+            257,
+            265,
+            267,
+            274,
+            291,
+            297,
+            302,
+            316
+          ]
+        },
+        "retry": {
+          "count": 19,
+          "lines": [
+            525,
+            539,
+            572,
+            584,
+            603,
+            622,
+            626,
+            628,
+            630,
+            632,
+            634,
+            636
+          ]
+        },
+        "resource_limits": {
+          "count": 4,
+          "lines": [
+            1,
+            73,
+            137,
+            689
+          ]
+        },
+        "retirement": {
+          "count": 13,
+          "lines": [
+            116,
+            345,
+            366,
+            384,
+            406,
+            425,
+            436,
+            451,
+            519,
+            541,
+            900,
+            928
+          ]
+        },
+        "timeouts": {
+          "count": 19,
+          "lines": [
+            33,
+            36,
+            41,
+            73,
+            200,
+            234,
+            327,
+            375,
+            471,
+            517,
+            537,
+            547
+          ]
+        },
+        "panic": {
+          "count": 102,
+          "lines": [
+            23,
+            24,
+            42,
+            43,
+            48,
+            73,
+            78,
+            79,
+            82,
+            83,
+            98,
+            120
+          ]
+        },
+        "logs": {
+          "count": 13,
+          "lines": [
+            143,
+            153,
+            241,
+            264,
+            725,
+            734,
+            767,
+            803,
+            809,
+            812,
+            814,
+            821
+          ]
+        },
+        "tests": {
+          "count": 19,
+          "lines": [
+            136,
+            249,
+            335,
+            350,
+            371,
+            389,
+            411,
+            430,
+            441,
+            456,
+            524,
+            571
+          ]
+        }
+      }
+    },
+    {
+      "repo": "NuSerein",
+      "head": "d63ec3b7055b6a122ea4df469e6c6be82c7fa4e3",
+      "path": "crates/discord-gateway/src/roster.rs",
+      "blob_sha": "47039b618b463786437575692512cfbc912eb332",
+      "line_count": 785,
+      "character_count": 22595,
+      "indicators": {
+        "auth_secret": {
+          "count": 1,
+          "lines": [
+            697
+          ]
+        },
+        "permissions": {
+          "count": 2,
+          "lines": [
+            1,
+            107
+          ]
+        },
+        "epoch": {
+          "count": 1,
+          "lines": [
+            568
+          ]
+        },
+        "retry": {
+          "count": 4,
+          "lines": [
+            301,
+            317,
+            373,
+            480
+          ]
+        },
+        "resource_limits": {
+          "count": 28,
+          "lines": [
+            1,
+            21,
+            22,
+            65,
+            66,
+            67,
+            70,
+            73,
+            139,
+            142,
+            144,
+            167
+          ]
+        },
+        "unbounded": {
+          "count": 1,
+          "lines": [
+            363
+          ]
+        },
+        "worker": {
+          "count": 38,
+          "lines": [
+            245,
+            249,
+            456,
+            463,
+            464,
+            465,
+            473,
+            476,
+            484,
+            485,
+            487,
+            492
+          ]
+        },
+        "retirement": {
+          "count": 5,
+          "lines": [
+            130,
+            150,
+            152,
+            568,
+            580
+          ]
+        },
+        "timeouts": {
+          "count": 14,
+          "lines": [
+            23,
+            24,
+            239,
+            264,
+            288,
+            291,
+            293,
+            297,
+            298,
+            421,
+            617,
+            618
+          ]
+        },
+        "panic": {
+          "count": 57,
+          "lines": [
+            443,
+            462,
+            476,
+            477,
+            484,
+            487,
+            488,
+            491,
+            494,
+            495,
+            498,
+            508
+          ]
+        },
+        "tests": {
+          "count": 9,
+          "lines": [
+            452,
+            471,
+            500,
+            527,
+            567,
+            585,
+            603,
+            640,
+            675
+          ]
+        }
+      }
+    },
+    {
+      "repo": "NuSerein",
+      "head": "d63ec3b7055b6a122ea4df469e6c6be82c7fa4e3",
+      "path": "crates/discord-gateway/src/thread_events.rs",
+      "blob_sha": "f4b707f4f739b67258e0b2ebf0f6dc2d062d6325",
+      "line_count": 230,
+      "character_count": 6791,
+      "indicators": {
+        "permissions": {
+          "count": 1,
+          "lines": [
+            87
+          ]
+        },
+        "epoch": {
+          "count": 2,
+          "lines": [
+            149,
+            159
+          ]
+        },
+        "resource_limits": {
+          "count": 2,
+          "lines": [
+            145,
+            147
+          ]
+        },
+        "panic": {
+          "count": 24,
+          "lines": [
+            89,
+            94,
+            115,
+            116,
+            129,
+            130,
+            138,
+            140,
+            141,
+            142,
+            147,
+            152
+          ]
+        },
+        "tests": {
+          "count": 3,
+          "lines": [
+            83,
+            86,
+            170
+          ]
+        }
+      }
+    },
+    {
+      "repo": "NuSerein",
+      "head": "d63ec3b7055b6a122ea4df469e6c6be82c7fa4e3",
+      "path": "crates/discord-gateway/src/voice.rs",
+      "blob_sha": "3ead0a2920a6633de786c406fc07682f32b35398",
+      "line_count": 2920,
+      "character_count": 80045,
+      "indicators": {
+        "auth_secret": {
+          "count": 51,
+          "lines": [
+            6,
+            46,
+            50,
+            61,
+            738,
+            749,
+            750,
+            758,
+            857,
+            868,
+            869,
+            877
+          ]
+        },
+        "redaction_zeroize": {
+          "count": 10,
+          "lines": [
+            17,
+            45,
+            196,
+            207,
+            749,
+            868,
+            910,
+            1084,
+            1155,
+            2119
+          ]
+        },
+        "permissions": {
+          "count": 4,
+          "lines": [
+            1243,
+            1677,
+            2593,
+            2625
+          ]
+        },
+        "epoch": {
+          "count": 5,
+          "lines": [
+            588,
+            1677,
+            2040,
+            2077,
+            2913
+          ]
+        },
+        "retry": {
+          "count": 7,
+          "lines": [
+            674,
+            1250,
+            1252,
+            2696,
+            2699,
+            2700,
+            2701
+          ]
+        },
+        "resource_limits": {
+          "count": 46,
+          "lines": [
+            133,
+            141,
+            151,
+            161,
+            175,
+            191,
+            192,
+            195,
+            199,
+            207,
+            214,
+            215
+          ]
+        },
+        "unbounded": {
+          "count": 1,
+          "lines": [
+            1109
+          ]
+        },
+        "retirement": {
+          "count": 13,
+          "lines": [
+            527,
+            1785,
+            1981,
+            2040,
+            2074,
+            2093,
+            2164,
+            2305,
+            2351,
+            2705,
+            2740,
+            2750
+          ]
+        },
+        "timeouts": {
+          "count": 23,
+          "lines": [
+            58,
+            62,
+            75,
+            94,
+            97,
+            120,
+            385,
+            410,
+            414,
+            448,
+            455,
+            459
+          ]
+        },
+        "panic": {
+          "count": 362,
+          "lines": [
+            720,
+            839,
+            891,
+            925,
+            971,
+            1047,
+            1256,
+            1265,
+            1268,
+            1276,
+            1279,
+            1282
+          ]
+        },
+        "logs": {
+          "count": 3,
+          "lines": [
+            1230,
+            1236,
+            1237
+          ]
+        },
+        "tests": {
+          "count": 16,
+          "lines": [
+            1295,
+            1297,
+            1318,
+            1401,
+            1490,
+            1676,
+            1758,
+            1835,
+            1965,
+            2076,
+            2193,
+            2275
+          ]
+        }
+      }
+    },
+    {
+      "repo": "NuSerein",
+      "head": "d63ec3b7055b6a122ea4df469e6c6be82c7fa4e3",
+      "path": "crates/discord-protocol/src/command_permissions.rs",
+      "blob_sha": "703fabfc08d6f448f1abe0bce3a6421cb81cb6dc",
+      "line_count": 58,
+      "character_count": 1848,
+      "indicators": {
+        "permissions": {
+          "count": 12,
+          "lines": [
+            1,
+            2,
+            3,
+            10,
+            13,
+            14,
+            16,
+            24,
+            40,
+            51,
+            52,
+            55
+          ]
+        },
+        "resource_limits": {
+          "count": 2,
+          "lines": [
+            10,
+            25
+          ]
+        },
+        "panic": {
+          "count": 3,
+          "lines": [
+            53,
+            54,
+            55
+          ]
+        },
+        "tests": {
+          "count": 2,
+          "lines": [
+            47,
+            50
+          ]
+        }
+      }
+    },
+    {
+      "repo": "NuSerein",
+      "head": "d63ec3b7055b6a122ea4df469e6c6be82c7fa4e3",
+      "path": "crates/discord-protocol/src/messaging_permissions.rs",
+      "blob_sha": "455c69a43b324d053104942862cad9e319cc0a31",
+      "line_count": 496,
+      "character_count": 14495,
+      "indicators": {
+        "redaction_zeroize": {
+          "count": 5,
+          "lines": [
+            12,
+            96,
+            400,
+            418,
+            473
+          ]
+        },
+        "permissions": {
+          "count": 1,
+          "lines": [
+            11
+          ]
+        },
+        "resource_limits": {
+          "count": 8,
+          "lines": [
+            3,
+            11,
+            15,
+            29,
+            67,
+            135,
+            293,
+            349
+          ]
+        },
+        "panic": {
+          "count": 18,
+          "lines": [
+            366,
+            393,
+            429,
+            430,
+            431,
+            435,
+            436,
+            438,
+            445,
+            448,
+            449,
+            450
+          ]
+        },
+        "tests": {
+          "count": 3,
+          "lines": [
+            357,
+            368,
+            479
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+name: R16 research dependency closure
+on:
+  push:
+    branches: [research/r16-compliance-closure]
+    paths:
+      - '.github/workflows/r16-research.yml'
+      - 'research/reports/R16/verification/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  graph:
+    if: github.ref == 'refs/heads/research/r16-compliance-closure'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {name: Serein, repo: ViceVerse-cz/Serein, sha: 6d1fa13f776545492a0250ca3973c54890d8a286}
+          - {name: NuSerein, repo: MCShotty/NuSerein, sha: d63ec3b7055b6a122ea4df469e6c6be82c7fa4e3}
+          - {name: Nivra, repo: vitorhubdev/Nivra, sha: 53f89bf4f7e2a64f3d57093ab505716ac163ae37}
+          - {name: dsrp, repo: projecthorizon993/dsrp, sha: f5a8dfec0dfbfd345ad94dac980251783d90ac61}
+          - {name: YapFast, repo: yapfast/yapfast, sha: cfa11e7cad4849dd4b29307ef862ac4216deb6c7}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Collect dependency graphs (no product build)
+        env:
+          PROJECT: ${{ matrix.name }}
+          REPOSITORY: ${{ matrix.repo }}
+          SOURCE_SHA: ${{ matrix.sha }}
+        run: python3 research/reports/R16/verification/collect.py graph
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r16-graph-${{ matrix.name }}
+          path: r16-evidence/
+          if-no-files-found: error
+  audit:
+    if: github.ref == 'refs/heads/research/r16-compliance-closure'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Audit all fixed lockfiles; keep exception and strict results distinct
+        run: python3 research/reports/R16/verification/collect.py audit
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r16-audit
+          path: r16-evidence/
+          if-no-files-found: error

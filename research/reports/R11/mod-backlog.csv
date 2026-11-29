@@ -1,0 +1,23 @@
+mod_id,mod_name_or_group,classification,feature_id,adoption_class,reference,license_status,notes
+MOD-001,alwaysExpandRoles,UPSTREAM_AVAILABLE,F16.4,A,Serein profiles.rs:2395,MIT OR Apache-2.0,上流ExpandedRolesをそのまま利用
+MOD-002,noTypingAnimation,UPSTREAM_AVAILABLE,F16.4,A,Serein ui typing,MIT OR Apache-2.0,上流実装・テスト済み
+MOD-003,clearURLs,PRIORITY_IMPL,F16.1,B,Clean-room (R18 spec),MIT OR Apache-2.0,純粋Rust関数・allowlist・署名URL保護・無通信
+MOD-004,pinDMs,PRIORITY_IMPL,F16.2,B,Clean-room (R18 spec),MIT OR Apache-2.0,アカウント別DM順序永続化・SDK不可のため最小hook
+MOD-005,quickReply,PRIORITY_IMPL,F16.2,B,Clean-room (R18 spec),MIT OR Apache-2.0,IME/focus保全・自動送信禁止
+MOD-006,imageZoom,PRIORITY_IMPL,F16.2,B,Clean-room (R18 spec),MIT OR Apache-2.0,既存decoded pixel再利用・有界メモリ・キーボード操作
+MOD-007,memberCount,NEEDS_RESEARCH,F16.2,B,Clean-room (R18 spec),MIT OR Apache-2.0,SDK 100件上限のためhost提供のサーバー可視数のみ表示 [R12D-08: scoped separately from PR-801 initial bundle; requires own candidate receipt]
+MOD-008,serverInfo,NEEDS_RESEARCH,F16.2,A/B,Clean-room (R18 spec),MIT OR Apache-2.0,可視メタデータのみ表示・不明項目はunknown維持 [R12D-08: scoped separately from PR-801 initial bundle; requires own candidate receipt]
+MOD-009,translate,NEXT_IMPL,F16.3,A,WASM SDK + external broker,MIT OR Apache-2.0,明示選択のみ・loopback優先・自動送信禁止
+MOD-010,shikiCodeblocks,NEXT_IMPL,F16.2,B,Clean-room native syntax,MIT OR Apache-2.0,JSランタイム不要・生コピー維持・grammarライセンス確認
+MOD-011,voiceDownload,NEXT_IMPL,F14,B,Clean-room attachment save,MIT OR Apache-2.0,許可済みボイスメッセージ添付保存のみ・通話録音禁止
+MOD-012,betterFolders,NEXT_IMPL,F16.2,C,Clean-room local hook,MIT OR Apache-2.0,上流folder状態を再利用し不足affordanceのみ最小hook
+MOD-013,vcNarrator,NEXT_IMPL,F16.3,A,External OS TTS adapter,MIT OR Apache-2.0,同意必須・可視voiceイベントのみ・録音禁止
+MOD-014,copyEmojiMarkdown,NEXT_IMPL,F16.2,B,R18 verified static_candidate,MIT OR Apache-2.0,R18 SQLite/UIオフライン検証済み。独立仕様で再実装
+MOD-015,callTimer_characterCounter_overlap10,NEEDS_RESEARCH,F16.4,A/B,R18 10 upstream_overlap_review,MIT OR Apache-2.0,固定上流SHAとの精密仕様比較後に残差のみ判断
+MOD-016,typingIndicator_whoReacted_revealAllSpoilers_8,NEEDS_RESEARCH,F16.2,B/C,R18 8 partial_or_mismatch,MIT OR Apache-2.0,仕様不一致8件は要求定義から再設計が必要
+MOD-017,messageLinkEmbeds,DEFERRED_MAINTAINABILITY,F16.2,C,Clean-room scoped hook,MIT OR Apache-2.0,fetch増幅防止・権限失効キャッシュ管理が複雑
+MOD-018,spotifyControls,DEFERRED_MAINTAINABILITY,F16.3,A,External OAuth broker,MIT OR Apache-2.0,外部OAuth・Discord token非共有・優先度低
+MOD-019,domWebpackThemePlugins_341,TECH_DIFFICULT,F15.1,D,R04/R18 560 dedup groups,GPL-3.0-or-later由来,DOM/Webpack依存プラグインはRustネイティブ非適合。再現しない
+MOD-020,betterDiscordAddons_221,BLOCKED_SEC_LICENSE,F15.1,A,R18 BD source inventory,GPLv2/BDFDB/未確認,個別addonのソース・ライセンス未閉包(176未マッピング)
+MOD-021,dsrpGeneratedCatalog,BLOCKED_SEC_LICENSE,F15.1,D,dsrp catalog.rs,Vencord GPL由来(B09),GPL説明文の無断組込のため採用不可
+MOD-022,fakeNitro_showHiddenChannels_bypass,REJECTED,F15.2,D,R04/R18 policy reject,N/A,憲章非目標・B10により永久非採用

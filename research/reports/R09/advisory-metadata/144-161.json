@@ -1,0 +1,279 @@
+{
+  "database": "3eebb903ba6c43f60c57dc0e15fa61eef06231d1",
+  "start": 144,
+  "end": 161,
+  "records": [
+    {
+      "path": "crates/h2/RUSTSEC-2024-0332.md",
+      "title": "Degradation of service in h2 servers with CONTINUATION Flood",
+      "patched": [
+        "^0.3.26",
+        ">= 0.4.4"
+      ],
+      "unaffected": null,
+      "informational": null,
+      "withdrawn": null,
+      "cvss": null,
+      "aliases": [
+        "GHSA-q6cp-qfwq-4gcv"
+      ]
+    },
+    {
+      "path": "crates/hashbrown/RUSTSEC-2024-0402.md",
+      "title": "Borsh serialization of HashMap is non-canonical",
+      "patched": [
+        ">= 0.15.1"
+      ],
+      "unaffected": [
+        "< 0.15.0"
+      ],
+      "informational": null,
+      "withdrawn": null,
+      "cvss": null,
+      "aliases": [
+        "GHSA-wwq9-3cpr-mm53"
+      ]
+    },
+    {
+      "path": "crates/idna/RUSTSEC-2024-0421.md",
+      "title": "`idna` accepts Punycode labels that do not produce any non-ASCII when decoded",
+      "patched": [
+        ">= 1.0.0"
+      ],
+      "unaffected": null,
+      "informational": null,
+      "withdrawn": null,
+      "cvss": null,
+      "aliases": [
+        "CVE-2024-12224",
+        "GHSA-h97m-ww89-6jmq"
+      ]
+    },
+    {
+      "path": "crates/instant/RUSTSEC-2024-0384.md",
+      "title": "`instant` is unmaintained",
+      "patched": [],
+      "unaffected": null,
+      "informational": "unmaintained",
+      "withdrawn": null,
+      "cvss": null,
+      "aliases": []
+    },
+    {
+      "path": "crates/matrix-sdk-crypto/RUSTSEC-2024-0356.md",
+      "title": "`UserIdentity::is_verified` not checking verification status of own user identity while performing the check ",
+      "patched": [
+        ">= 0.7.2"
+      ],
+      "unaffected": null,
+      "informational": null,
+      "withdrawn": null,
+      "cvss": null,
+      "aliases": [
+        "CVE-2024-40648",
+        "GHSA-4qg4-cvh2-crgg"
+      ]
+    },
+    {
+      "path": "crates/matrix-sdk-crypto/RUSTSEC-2024-0434.md",
+      "title": " Missing facility to signal rotation of a verified cryptographic identity",
+      "patched": [
+        ">= 0.8.0"
+      ],
+      "unaffected": null,
+      "informational": "notice",
+      "withdrawn": null,
+      "cvss": null,
+      "aliases": [
+        "CVE-2024-52813",
+        "GHSA-r5vf-wf4h-82gg"
+      ]
+    },
+    {
+      "path": "crates/mio/RUSTSEC-2024-0019.md",
+      "title": "Tokens for named pipes may be delivered after deregistration",
+      "patched": [
+        ">= 0.8.11"
+      ],
+      "unaffected": [
+        "< 0.7.2"
+      ],
+      "informational": null,
+      "withdrawn": null,
+      "cvss": null,
+      "aliases": [
+        "CVE-2024-27308",
+        "GHSA-r8w9-5wcg-vfj7"
+      ]
+    },
+    {
+      "path": "crates/paste/RUSTSEC-2024-0436.md",
+      "title": "paste - no longer maintained",
+      "patched": [],
+      "unaffected": null,
+      "informational": "unmaintained",
+      "withdrawn": null,
+      "cvss": null,
+      "aliases": []
+    },
+    {
+      "path": "crates/quinn-proto/RUSTSEC-2024-0373.md",
+      "title": "`Endpoint::retry()` calls can lead to panicking",
+      "patched": [
+        ">= 0.11.7"
+      ],
+      "unaffected": [
+        "< 0.11.0"
+      ],
+      "informational": null,
+      "withdrawn": null,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "aliases": [
+        "GHSA-vr26-jcq5-fjj8",
+        "CVE-2024-45311"
+      ]
+    },
+    {
+      "path": "crates/rustls/RUSTSEC-2024-0336.md",
+      "title": "`rustls::ConnectionCommon::complete_io` could fall into an infinite loop based on network input",
+      "patched": [
+        ">= 0.23.5",
+        ">= 0.22.4, < 0.23.0",
+        ">= 0.21.11, < 0.22.0"
+      ],
+      "unaffected": null,
+      "informational": null,
+      "withdrawn": null,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "aliases": [
+        "CVE-2024-32650",
+        "GHSA-6g7w-8wpp-frhj"
+      ]
+    },
+    {
+      "path": "crates/rustls/RUSTSEC-2024-0399.md",
+      "title": "rustls network-reachable panic in `Acceptor::accept`",
+      "patched": [
+        ">= 0.23.18"
+      ],
+      "unaffected": [
+        ">= 0.23, < 0.23.13",
+        "< 0.23"
+      ],
+      "informational": null,
+      "withdrawn": null,
+      "cvss": null,
+      "aliases": [
+        "CVE-2024-11738",
+        "GHSA-qg5g-gv98-5ffh"
+      ]
+    },
+    {
+      "path": "crates/ruzstd/RUSTSEC-2024-0400.md",
+      "title": "`ruzstd` uninit and out-of-bounds memory reads",
+      "patched": [
+        ">= 0.7.3"
+      ],
+      "unaffected": [
+        "< 0.7.0"
+      ],
+      "informational": null,
+      "withdrawn": null,
+      "cvss": null,
+      "aliases": [
+        "GHSA-x3f4-45xf-rjm7"
+      ]
+    },
+    {
+      "path": "crates/shlex/RUSTSEC-2024-0006.md",
+      "title": "Multiple issues involving quote API",
+      "patched": [
+        ">= 1.3.0"
+      ],
+      "unaffected": null,
+      "informational": null,
+      "withdrawn": null,
+      "cvss": null,
+      "aliases": [
+        "CVE-2024-58266",
+        "GHSA-r7qv-8r2h-pg27"
+      ]
+    },
+    {
+      "path": "crates/vodozemac/RUSTSEC-2024-0342.md",
+      "title": "Degraded secret zeroization capabilities ",
+      "patched": [
+        ">= 0.6.0"
+      ],
+      "unaffected": [
+        "< 0.5.0"
+      ],
+      "informational": null,
+      "withdrawn": null,
+      "cvss": null,
+      "aliases": [
+        "CVE-2024-34063",
+        "GHSA-c3hm-hxwf-g5c6"
+      ]
+    },
+    {
+      "path": "crates/vodozemac/RUSTSEC-2024-0354.md",
+      "title": " Usage of non-constant time base64 decoder could lead to leakage of secret key material ",
+      "patched": [
+        ">= 0.7.0"
+      ],
+      "unaffected": null,
+      "informational": null,
+      "withdrawn": null,
+      "cvss": null,
+      "aliases": [
+        "CVE-2024-40640",
+        "GHSA-j8cm-g7r6-hfpq"
+      ]
+    },
+    {
+      "path": "crates/zerovec-derive/RUSTSEC-2024-0346.md",
+      "title": "Incorrect usage of `#[repr(packed)]`",
+      "patched": [
+        ">= 0.10.3",
+        ">= 0.9.7, <0.10.0"
+      ],
+      "unaffected": null,
+      "informational": null,
+      "withdrawn": null,
+      "cvss": null,
+      "aliases": [
+        "GHSA-74r5-g7vc-j2v2"
+      ]
+    },
+    {
+      "path": "crates/zerovec/RUSTSEC-2024-0347.md",
+      "title": "Incorrect usage of `#[repr(packed)]`",
+      "patched": [
+        ">= 0.10.4",
+        ">= 0.9.7, <0.10.0"
+      ],
+      "unaffected": null,
+      "informational": null,
+      "withdrawn": null,
+      "cvss": null,
+      "aliases": [
+        "GHSA-xrv3-jmcp-374j"
+      ]
+    },
+    {
+      "path": "crates/zlib-rs/RUSTSEC-2024-0401.md",
+      "title": "Denial of service because of stack overflow with malicious decompression input",
+      "patched": [
+        ">= 0.4.0"
+      ],
+      "unaffected": null,
+      "informational": null,
+      "withdrawn": null,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
+      "aliases": [
+        "GHSA-j3px-q95c-9683"
+      ]
+    }
+  ]
+}

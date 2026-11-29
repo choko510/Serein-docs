@@ -1,0 +1,281 @@
+{
+  "database": "3eebb903ba6c43f60c57dc0e15fa61eef06231d1",
+  "start": 126,
+  "end": 143,
+  "records": [
+    {
+      "path": "crates/crossbeam-channel/RUSTSEC-2025-0024.md",
+      "title": "crossbeam-channel: double free on Drop",
+      "patched": [
+        ">= 0.5.15"
+      ],
+      "unaffected": [
+        "<= 0.5.11"
+      ],
+      "informational": null,
+      "withdrawn": null,
+      "cvss": null,
+      "aliases": [
+        "CVE-2025-4574",
+        "GHSA-pg9f-39pc-qf8g",
+        "TROVE-2025-013"
+      ]
+    },
+    {
+      "path": "crates/libcrux-intrinsics/RUSTSEC-2025-0133.md",
+      "title": "Incorrect calculation on aarch64",
+      "patched": [
+        ">= 0.0.4"
+      ],
+      "unaffected": [
+        "<= 0.0.3"
+      ],
+      "informational": null,
+      "withdrawn": null,
+      "cvss": null,
+      "aliases": [
+        "GHSA-2cgv-28vr-rv6j"
+      ]
+    },
+    {
+      "path": "crates/matrix-sdk-base/RUSTSEC-2025-0065.md",
+      "title": "matrix-sdk-base: Panic in the `RoomMember::normalized_power_level()` method",
+      "patched": [
+        ">= 0.14.1"
+      ],
+      "unaffected": null,
+      "informational": null,
+      "withdrawn": null,
+      "cvss": null,
+      "aliases": [
+        "CVE-2025-59047",
+        "GHSA-qhj8-q5r6-8q6j"
+      ]
+    },
+    {
+      "path": "crates/matrix-sdk-base/RUSTSEC-2025-0135.md",
+      "title": "matrix-sdk-base: Denial of service due to custom `m.room.join_rules` events ",
+      "patched": [
+        ">= 0.16.0"
+      ],
+      "unaffected": null,
+      "informational": null,
+      "withdrawn": null,
+      "cvss": null,
+      "aliases": [
+        "CVE-2025-66622",
+        "GHSA-jj6p-3m75-g2p3"
+      ]
+    },
+    {
+      "path": "crates/matrix-sdk-crypto/RUSTSEC-2025-0041.md",
+      "title": "matrix-sdk-crypto vulnerable to encrypted event sender spoofing by homeserver administrator",
+      "patched": [
+        ">= 0.11.1"
+      ],
+      "unaffected": [
+        "< 0.8.0"
+      ],
+      "informational": null,
+      "withdrawn": null,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:N/I:H/A:N",
+      "aliases": [
+        "CVE-2025-48937",
+        "GHSA-x958-rvg6-956w"
+      ]
+    },
+    {
+      "path": "crates/matrix-sdk-sqlite/RUSTSEC-2025-0043.md",
+      "title": "matrix-sdk-sqlite: SQL injection vulnerability in `SqliteEventCacheStore::find_event_with_relations`",
+      "patched": [
+        ">= 0.13.0"
+      ],
+      "unaffected": [
+        "< 0.11.0"
+      ],
+      "informational": null,
+      "withdrawn": null,
+      "cvss": null,
+      "aliases": [
+        "CVE-2025-53549",
+        "GHSA-275g-g844-73jh"
+      ]
+    },
+    {
+      "path": "crates/openh264-sys2/RUSTSEC-2025-0008.md",
+      "title": "Openh264 Decoding Functions Heap Overflow Vulnerability",
+      "patched": [
+        ">=0.8.0"
+      ],
+      "unaffected": null,
+      "informational": null,
+      "withdrawn": null,
+      "cvss": null,
+      "aliases": [
+        "GHSA-5pmw-9j92-3c4c"
+      ]
+    },
+    {
+      "path": "crates/ring/RUSTSEC-2025-0007.md",
+      "title": "*ring* is unmaintained",
+      "patched": [],
+      "unaffected": [],
+      "informational": "unmaintained",
+      "withdrawn": "\"2025-02-22\"",
+      "cvss": null,
+      "aliases": []
+    },
+    {
+      "path": "crates/ring/RUSTSEC-2025-0009.md",
+      "title": "Some AES functions may panic when overflow checking is enabled.",
+      "patched": [
+        ">= 0.17.12"
+      ],
+      "unaffected": [],
+      "informational": null,
+      "withdrawn": null,
+      "cvss": null,
+      "aliases": [
+        "CVE-2025-4432",
+        "GHSA-4p46-pwfr-66x6",
+        "GHSA-c86p-w88r-qvqr"
+      ]
+    },
+    {
+      "path": "crates/ring/RUSTSEC-2025-0010.md",
+      "title": "Versions of *ring* prior to 0.17 are unmaintained.",
+      "patched": [],
+      "unaffected": [
+        ">= 0.17"
+      ],
+      "informational": "unmaintained",
+      "withdrawn": null,
+      "cvss": null,
+      "aliases": []
+    },
+    {
+      "path": "crates/slab/RUSTSEC-2025-0047.md",
+      "title": "Out-of-bounds access in `get_disjoint_mut` due to incorrect bounds check",
+      "patched": [
+        ">= 0.4.11"
+      ],
+      "unaffected": [
+        "< 0.4.10"
+      ],
+      "informational": null,
+      "withdrawn": null,
+      "cvss": null,
+      "aliases": [
+        "CVE-2025-55159",
+        "GHSA-qx2v-8332-m4fv"
+      ]
+    },
+    {
+      "path": "crates/tokio/RUSTSEC-2025-0023.md",
+      "title": "Broadcast channel calls clone in parallel, but does not require `Sync`",
+      "patched": [
+        ">= 1.38.2, < 1.39.0",
+        ">= 1.42.1, < 1.43.0",
+        ">= 1.43.1, < 1.44.0",
+        ">= 1.44.2"
+      ],
+      "unaffected": [
+        "< 0.2.5"
+      ],
+      "informational": "unsound",
+      "withdrawn": null,
+      "cvss": null,
+      "aliases": [
+        "GHSA-rr8g-9fpq-6wmg"
+      ]
+    },
+    {
+      "path": "crates/tracing-subscriber/RUSTSEC-2025-0055.md",
+      "title": "Logging user input may result in poisoning logs with ANSI escape sequences",
+      "patched": [
+        ">=0.3.20"
+      ],
+      "unaffected": null,
+      "informational": null,
+      "withdrawn": null,
+      "cvss": null,
+      "aliases": [
+        "CVE-2025-58160",
+        "GHSA-xwfj-jgwm-7wp5"
+      ]
+    },
+    {
+      "path": "crates/zip/RUSTSEC-2025-0168.md",
+      "title": "Incorrect path canonicalization during Archive Extraction Leading to Arbitrary File Write",
+      "patched": [
+        ">= 2.3.0"
+      ],
+      "unaffected": [
+        "< 1.3.0"
+      ],
+      "informational": null,
+      "withdrawn": null,
+      "cvss": "CVSS:4.0/AV:N/AC:H/AT:N/PR:L/UI:N/VC:L/VI:H/VA:N/SC:H/SI:H/SA:H",
+      "aliases": [
+        "CVE-2025-29787",
+        "GHSA-94vh-gphv-8pm8"
+      ]
+    },
+    {
+      "path": "crates/curve25519-dalek/RUSTSEC-2024-0344.md",
+      "title": "Timing variability in `curve25519-dalek`'s `Scalar29::sub`/`Scalar52::sub`",
+      "patched": [
+        ">= 4.1.3"
+      ],
+      "unaffected": null,
+      "informational": null,
+      "withdrawn": null,
+      "cvss": null,
+      "aliases": [
+        "CVE-2024-58262",
+        "GHSA-x4gp-pqpj-f43q"
+      ]
+    },
+    {
+      "path": "crates/derivative/RUSTSEC-2024-0388.md",
+      "title": "`derivative` is unmaintained; consider using an alternative",
+      "patched": [],
+      "unaffected": null,
+      "informational": "unmaintained",
+      "withdrawn": null,
+      "cvss": null,
+      "aliases": []
+    },
+    {
+      "path": "crates/glib/RUSTSEC-2024-0429.md",
+      "title": "Unsoundness in `Iterator` and `DoubleEndedIterator` impls for `glib::VariantStrIter`",
+      "patched": [
+        ">=0.20.0"
+      ],
+      "unaffected": [
+        "<0.15.0"
+      ],
+      "informational": "unsound",
+      "withdrawn": null,
+      "cvss": null,
+      "aliases": [
+        "GHSA-wrw7-89jp-8q8g"
+      ]
+    },
+    {
+      "path": "crates/h2/RUSTSEC-2024-0003.md",
+      "title": "Resource exhaustion vulnerability in h2 may lead to Denial of Service (DoS)",
+      "patched": [
+        "^0.3.24",
+        ">= 0.4.2"
+      ],
+      "unaffected": null,
+      "informational": null,
+      "withdrawn": null,
+      "cvss": null,
+      "aliases": [
+        "GHSA-8r5v-vm4m-4g25"
+      ]
+    }
+  ]
+}

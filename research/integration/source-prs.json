@@ -1,0 +1,192 @@
+[
+  {
+    "pr": 1,
+    "research_id": "R03",
+    "head": "f1f247615ec224c5a16594dcc055eb208b474145",
+    "branch": "research/r03-nivra",
+    "disposition": "ARCHIVED_INTEGRATED_SNAPSHOT",
+    "report": "research/reports/R03-nivra.md",
+    "url": "https://github.com/choko510/Serein-docs/pull/1",
+    "title": "R03 — Nivra full diff inventory and source-level portability audit"
+  },
+  {
+    "pr": 2,
+    "research_id": "R01",
+    "head": "0cee2b3a950d6ac353b8157caf160b2a2e6c3d1e",
+    "branch": "research/r01-upstream",
+    "disposition": "ARCHIVED_INTEGRATED_SNAPSHOT",
+    "report": "research/reports/R01-upstream.md",
+    "url": "https://github.com/choko510/Serein-docs/pull/2",
+    "title": "[Phase 0 / R01] Serein upstream architecture audit"
+  },
+  {
+    "pr": 3,
+    "research_id": "R02",
+    "head": "2801dc8153706c615a04025783e824aa747e0801",
+    "branch": "research/r02-nuserein",
+    "disposition": "ARCHIVED_INTEGRATED_SNAPSHOT",
+    "report": "research/reports/R02-nuserein.md",
+    "url": "https://github.com/choko510/Serein-docs/pull/3",
+    "title": "R02: NuSerein full inventory, patch/merge/CI audit and selective adoption proposals"
+  },
+  {
+    "pr": 4,
+    "research_id": "R05",
+    "head": "acecc7422b8456d87ca9e3d87d1180f6f7e22a25",
+    "branch": "research/r05-yapfast-performance",
+    "disposition": "ARCHIVED_INTEGRATED_SNAPSHOT",
+    "report": "research/reports/R05-yapfast.md",
+    "url": "https://github.com/choko510/Serein-docs/pull/4",
+    "title": "R05 — YapFast memory and performance architecture audit"
+  },
+  {
+    "pr": 5,
+    "research_id": "R04",
+    "head": "3c6f8a3166b94af908df9ca56d4dec3871c7cf81",
+    "branch": "research/r04-mod-ecosystem",
+    "disposition": "ARCHIVED_INTEGRATED_SNAPSHOT",
+    "report": "research/reports/R04-dsrp.md",
+    "url": "https://github.com/choko510/Serein-docs/pull/5",
+    "title": "Phase 0 / R04 — Native Mod Ecosystem Audit (expanded evidence)"
+  },
+  {
+    "pr": 6,
+    "research_id": "R08",
+    "head": "2111436dfaaf24090ed30f6ad4e7adcc45a63657",
+    "branch": "research/r08-benchmark-design",
+    "disposition": "ARCHIVED_INTEGRATED_SNAPSHOT",
+    "report": "research/reports/R08-benchmarks.md",
+    "url": "https://github.com/choko510/Serein-docs/pull/6",
+    "title": "Phase 0 / R08 — Reproducible Performance Benchmark Design"
+  },
+  {
+    "pr": 7,
+    "research_id": "R09",
+    "head": "93424630598c96ff921568ae4a686c95e5cbe039",
+    "branch": "research/r09-security",
+    "disposition": "ARCHIVED_INTEGRATED_SNAPSHOT",
+    "report": "research/reports/R09-security.md",
+    "url": "https://github.com/choko510/Serein-docs/pull/7",
+    "title": "[R09] Security, privacy and reliability audit (expanded static evidence)"
+  },
+  {
+    "pr": 8,
+    "research_id": "R07",
+    "head": "5a2eafb50956cc5b6124498f9431feffb283ea3f",
+    "branch": "research/r07-upstream-architecture",
+    "disposition": "ARCHIVED_INTEGRATED_SNAPSHOT",
+    "report": "research/reports/R07-upstream-sync.md",
+    "url": "https://github.com/choko510/Serein-docs/pull/8",
+    "title": "R07 — Upstream-first maintainability architecture"
+  },
+  {
+    "pr": 9,
+    "research_id": "R06",
+    "head": "749f71874b06f79365f8b6cf149f6613d488ddd9",
+    "branch": "research/r06-compliance",
+    "disposition": "ARCHIVED_INTEGRATED_SNAPSHOT",
+    "report": "research/reports/R06-licenses.md",
+    "url": "https://github.com/choko510/Serein-docs/pull/9",
+    "title": "R06 — License and Dependency Compliance Audit"
+  },
+  {
+    "pr": 10,
+    "research_id": "R10",
+    "head": "dc9baefda3e62f186c89b9ebeb909015e507d342",
+    "branch": "research/r10-discovery",
+    "disposition": "ARCHIVED_INTEGRATED_SNAPSHOT",
+    "report": "research/reports/R10-discovery.md",
+    "url": "https://github.com/choko510/Serein-docs/pull/10",
+    "title": "Phase 0 / R10 — Fork Ecosystem and Technology Discovery (partial)"
+  },
+  {
+    "pr": 11,
+    "research_id": "R13",
+    "head": "0ce803004518a231c573930267ee4256ae4a37c9",
+    "branch": "research/r13-build-verification",
+    "disposition": "ACTIVE_RESEARCH_EXCEPTION",
+    "report": "research/reports/R13-build-verification.md",
+    "url": "https://github.com/choko510/Serein-docs/pull/11",
+    "title": "Phase 0 / R13 — Cross-project build verification (partial)"
+  },
+  {
+    "pr": 12,
+    "research_id": "R18",
+    "head": "5392ce5de3bfa296f1cf4d1e8827207841e586cb",
+    "branch": "research/r18-mod-verification",
+    "disposition": "ARCHIVED_INTEGRATED_SNAPSHOT",
+    "report": "research/reports/R18-mod-verification.md",
+    "url": "https://github.com/choko510/Serein-docs/pull/12",
+    "title": "Phase 0 / R18 — Native Mod Verification and Harness Hardening"
+  },
+  {
+    "pr": 13,
+    "research_id": "R17",
+    "head": "79ba790e9d93fba8b6941997e109c06293ddb510",
+    "branch": "research/r17-memory-measurement",
+    "disposition": "ARCHIVED_INTEGRATED_SNAPSHOT",
+    "report": "research/reports/R17-memory-measurement.md",
+    "url": "https://github.com/choko510/Serein-docs/pull/13",
+    "title": "Phase 0 / R17 — Empirical Memory and Performance Investigation"
+  },
+  {
+    "pr": 14,
+    "research_id": "R14",
+    "head": "1d750578e5980d16ef7686bf0a49431e9d9f55a8",
+    "branch": "research/r14-fork-closure",
+    "disposition": "ARCHIVED_INTEGRATED_SNAPSHOT",
+    "report": "research/reports/R14-fork-closure.md",
+    "url": "https://github.com/choko510/Serein-docs/pull/14",
+    "title": "Phase 0 / R14 — Fork Census and Discovery Closure (observed scope verified; 2 inaccessible IDs)"
+  },
+  {
+    "pr": 15,
+    "research_id": "R15",
+    "head": "cfbecf32497eff92f19820decf0036af79ea2066",
+    "branch": "research/r15-semantic-diff",
+    "disposition": "ARCHIVED_INTEGRATED_SNAPSHOT",
+    "report": "research/reports/R15-semantic-diff.md",
+    "url": "https://github.com/choko510/Serein-docs/pull/15",
+    "title": "R15 — Semantic diff and cross-fork deduplication / full Git and AST evidence (partial)"
+  },
+  {
+    "pr": 16,
+    "research_id": "R16",
+    "head": "7b6a6f68caeb23e6acf9e82915e9fed9965f7649",
+    "branch": "research/r16-compliance-closure",
+    "disposition": "ARCHIVED_INTEGRATED_SNAPSHOT",
+    "report": "research/reports/R16-compliance-closure.md",
+    "url": "https://github.com/choko510/Serein-docs/pull/16",
+    "title": "Phase 0 / R16 — Security and License Closure (evidence pending)"
+  },
+  {
+    "pr": 17,
+    "research_id": "R19",
+    "head": "5bfca847190c41749d284a7eecd6455ce9f30c16",
+    "branch": "research/r19-japanese-support",
+    "disposition": "ARCHIVED_INTEGRATED_SNAPSHOT",
+    "report": "research/reports/R19-japanese-support.md",
+    "url": "https://github.com/choko510/Serein-docs/pull/17",
+    "title": "R19: Japanese localization, IME and font architecture audit"
+  },
+  {
+    "pr": 18,
+    "research_id": "R11",
+    "head": "40714dcc084b663d846c1dd2064f1986a4e431d3",
+    "branch": "research/r11-synthesis",
+    "disposition": "ARCHIVED_INTEGRATED_SNAPSHOT",
+    "report": "research/reports/R11-synthesis.md",
+    "url": "https://github.com/choko510/Serein-docs/pull/18",
+    "title": "R11: Comprehensive Research Synthesis & Architecture Plan (R11-D/1 — R12-F Final Minimal Correction, Draft / NOT_READY)"
+  },
+  {
+    "pr": 19,
+    "research_id": "R12",
+    "head": "2e1ea17431a3d7818f801f7910b5fca6ddddf04b",
+    "branch": "research/r12-independent-review",
+    "disposition": "ARCHIVED_INTEGRATED_SNAPSHOT",
+    "report": "research/reports/R12-review.md",
+    "url": "https://github.com/choko510/Serein-docs/pull/19",
+    "title": "[R12/R12-G] Bounded design closure — awaiting human approval (Draft)"
+  }
+]

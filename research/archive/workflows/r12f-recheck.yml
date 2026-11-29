@@ -1,0 +1,49 @@
+name: R12-F final bounded independent recheck
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'research/reports/R12/validators/r12f-recheck.mjs'
+      - '.github/workflows/r12f-recheck.yml'
+permissions:
+  contents: read
+jobs:
+  targeted:
+    if: github.event.pull_request.number == 19 && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+          path: audit
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 1f8ae428affed1199d8c250b32096c9489d11225
+          persist-credentials: false
+          path: target
+      - name: Run independent tests and preserve all outcomes
+        shell: bash
+        run: |
+          set -uo pipefail
+          mkdir -p evidence
+          exec > >(tee evidence/commands.log) 2>&1
+          git --version; python3 --version; node --version
+          git -C target rev-parse HEAD; git -C audit rev-parse HEAD
+          run() { printf 'ARGV: '; printf '%q ' "$@"; printf '\n'; if "$@"; then code=0; else code=$?; fi; echo "EXIT_CODE=$code"; }
+          root=target/research/reports/R11
+          scripts=audit/research/reports/R12/validators
+          run python3 "$root/validate_r11.py"
+          run python3 "$root/git_contract.py"
+          run node "$scripts/r12f-recheck.mjs" "$root" evidence/targeted.json
+          run python3 "$root/generate_projections.py"
+          run git -C target diff --exit-code research/reports/R11
+          run python3 "$root/generate_projections.py"
+          run git -C target diff --exit-code research/reports/R11
+          test -s evidence/targeted.json
+      - uses: actions/upload-artifact@65c4c4a1ddee5b72f698fdd19549f0f0fb45cf08
+        if: always()
+        with:
+          name: r12f-evidence
+          path: evidence/

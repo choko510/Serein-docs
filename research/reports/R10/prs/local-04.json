@@ -1,0 +1,126 @@
+[
+  {
+    "repo": "wojko6/Serein",
+    "count": 0,
+    "items": []
+  },
+  {
+    "repo": "ShamanicArts/Serein",
+    "count": 0,
+    "items": []
+  },
+  {
+    "repo": "l3qua/Serein",
+    "count": 0,
+    "items": []
+  },
+  {
+    "repo": "pincetgore/Serein",
+    "count": 2,
+    "items": [
+      {
+        "number": 2,
+        "title": "fix(i18n): translate hardcoded interface labels",
+        "state": "closed",
+        "merged_at": null,
+        "head": "833679eb4477fc57b7fea51f67597138689b2fcd",
+        "head_repo": "pincetgore/Serein",
+        "url": "https://github.com/pincetgore/Serein/pull/2"
+      },
+      {
+        "number": 1,
+        "title": "fix(i18n): complete and correct the Russian translation",
+        "state": "closed",
+        "merged_at": null,
+        "head": "f8ca59e9cae7aeb8529d0d07f04f1a699c0e2146",
+        "head_repo": "pincetgore/Serein",
+        "url": "https://github.com/pincetgore/Serein/pull/1"
+      }
+    ]
+  },
+  {
+    "repo": "euxarist/Serein",
+    "count": 1,
+    "items": [
+      {
+        "number": 1,
+        "title": "feat(desktop): Use the native Windows window frame",
+        "state": "closed",
+        "merged_at": null,
+        "head": "5988f831ea0266f7c4f87fad9f1b5c0bac732f60",
+        "head_repo": "euxarist/Serein",
+        "url": "https://github.com/euxarist/Serein/pull/1"
+      }
+    ]
+  },
+  {
+    "repo": "Jess4da/Serein",
+    "count": 0,
+    "items": []
+  },
+  {
+    "repo": "yuv41/Serein",
+    "count": 0,
+    "items": []
+  },
+  {
+    "repo": "asepkh/Serein",
+    "count": 0,
+    "items": []
+  },
+  {
+    "repo": "bradhallett/Serein",
+    "count": 0,
+    "items": []
+  },
+  {
+    "repo": "hrishike-sh/Serein",
+    "count": 0,
+    "items": []
+  },
+  {
+    "repo": "aloneangel45/Serein",
+    "count": 0,
+    "items": []
+  },
+  {
+    "repo": "catalystrip/Serein",
+    "count": 0,
+    "items": []
+  },
+  {
+    "repo": "rnqg/Serein",
+    "count": 0,
+    "items": []
+  },
+  {
+    "repo": "ebaaay/Serein",
+    "count": 0,
+    "items": []
+  },
+  {
+    "repo": "ReyHatsat/Serein",
+    "count": 0,
+    "items": []
+  },
+  {
+    "repo": "gf0zzzsg-cpu/Serein",
+    "count": 0,
+    "items": []
+  },
+  {
+    "repo": "FMDigitech/Wiredusk",
+    "count": 1,
+    "items": [
+      {
+        "number": 1,
+        "title": "feat(ui): introduce Posta navigation on macOS",
+        "state": "open",
+        "merged_at": null,
+        "head": "1095297f6526a3930acdf29966f8c973d7ce367f",
+        "head_repo": "FMDigitech/Wiredusk",
+        "url": "https://github.com/FMDigitech/Wiredusk/pull/1"
+      }
+    ]
+  }
+]
