@@ -19,7 +19,7 @@
       }
     ],
     "raw_job_log_read": true,
-    "artifact_digest_source": "GitHub metadata; ZIP bytes not independently downloaded/rehash verified"
+    "artifact_digest_source": "Actual downloaded ZIP rehashed; SHA-256 matches GitHub metadata; CRC and internal result JSON checked."
   },
   "toolchain": {
     "git": "2.56.1",
@@ -859,6 +859,51 @@
     "Reference SQLite/HMAC is a proposed local fixture, not production trust roots or real GitHub enforcement; injected rollback not actual power-loss test, no distributed lease, state optional feature withdrawal implementation absent.",
     "Actual upstream replay uses R07 synthetic stack, separate synthetic mandatory marker; not product security fix or runtime proof.",
     "Full 80-file checkout acquired;重点 review all ADRs/prompts and core design, no claim every source/old line semantically reviewed.",
-    "Actual artifact ZIP not independently rehashed; no full source semantic validation or product hardware tests."
-  ]
+    "Selected-feature semantic source/rights/hook validation and historical R13/R16/R17/R18/R19 full raw artifact verification remain incomplete; current audit run artifact bytes verified."
+  ],
+  "artifact_byte_verification": {
+    "method": "Downloaded actual ZIP via GitHub artifact connector, local sha256sum/hashlib.sha256 and zipfile.testzip, parsed internal JSON and commands.log",
+    "first": {
+      "id": 15302188721,
+      "size": 34474,
+      "sha256": "f8b4afa92b788a31715f8ac32c69fc3002e522445e73f087d6d59753cc3bf0b2",
+      "metadata_match": true,
+      "crc_ok": true,
+      "exit_zero_count": 20,
+      "internal_sha256": {
+        "evidence/adversarial.json": "bb89fbc62d2da961b4d23b2ad4ff810e257669605aae3ce9a5c3fdb52a2ed15f",
+        "evidence/independent.json": "f8d4b034a21ac5efbc721a15b87054449351b105b8a26e85ff00018ffc50e1a0",
+        "evidence/replay.json": "7bbab2e3abb1f4043b7c0eef8e4a289085b55ef4cf1011bd75c378f3b02656e0"
+      }
+    },
+    "second": {
+      "id": 15302706744,
+      "size": 35363,
+      "sha256": "17eb794b28e23c439a84c093a2c6ddc5716ee50bc485e16ddf8449086ab7557d",
+      "metadata_match": true,
+      "crc_ok": true,
+      "exit_zero_count": 21,
+      "internal_sha256": {
+        "evidence/adversarial.json": "bb89fbc62d2da961b4d23b2ad4ff810e257669605aae3ce9a5c3fdb52a2ed15f",
+        "evidence/independent.json": "f8d4b034a21ac5efbc721a15b87054449351b105b8a26e85ff00018ffc50e1a0",
+        "evidence/reference.json": "8ed1be92027909a308f0dcafbc01fb98f24bb14438bebfc5dc8f78c5c1bc0783",
+        "evidence/replay.json": "797ff3d4d62adccabacc1fbe98f580a80ecb314763a4336562bec36ec5843f8c"
+      }
+    }
+  },
+  "source_cross_sets": {
+    "method": "Independent connector reads of fixed original R02/R03/R04, R15 and R04/R18 CSVs; normalized fork:SHA and source:source_id set comparison",
+    "commits": {
+      "original": 1196,
+      "r15": 1196,
+      "missing": 0,
+      "extra": 0
+    },
+    "mods": {
+      "r04": 937,
+      "r18": 937,
+      "missing": 0,
+      "extra": 0
+    }
+  }
 }
