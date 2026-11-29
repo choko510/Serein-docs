@@ -23,3 +23,6 @@
 
 ## 現行ホスティング改訂
 - docs/adr/ADR-002-H-personal-hosting.md を旧Organization/private repo要件より優先。choko510/Sereinを製品repoとする。人間承認と隔離・昇格ゲートは維持。全AIは docs/phase1-prompt-common.md を読む。
+
+## Phase 1作業承認（2026-11-29）
+- 現行承認: docs/phase1-approval.md と docs/phase1-work-authorization.json。製品repoでPR-101〜105のscope内作業を許可。実装は [担当別フルプロンプト](docs/phase1-prompts/README.md) に従い、main昇格は別承認。旧研究原本は固定監査資料として維持。

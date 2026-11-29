@@ -1,12 +1,12 @@
 # Phase 0 残作業台帳 — 統合時点
 
-これは未完了証拠の移管であり、合格判定・採用承認ではない。R11-D/1 [canonical plan](../research/reports/R11/canonical-plan.json) がゲートの正本。R12-G [独立監査](../research/reports/R12/r12g-review.md) の技術開始ブロッカーは0。**残る人間承認未実施（BLK-01）**。製品repo選択済み、Organization要件撤廃。 [現行承認](phase1-approval.md)。実行結果の回収が必要な R13 は [PR #11](https://github.com/choko510/Serein-docs/pull/11) を継続。新しい包括調査は追加しない。
+これは未完了証拠の移管であり、合格判定・採用承認ではない。R11-D/1 [canonical plan](../research/reports/R11/canonical-plan.json) がゲートの正本。R12-G [独立監査](../research/reports/R12/r12g-review.md) の技術開始ブロッカーは0。**人間承認済み（BLK-01の人間条件解消）**。機械receipt発行・消費と隔離実証は実装時に実施。製品repo選択済み、Organization要件撤廃。 [現行承認](phase1-approval.md)。実行結果の回収が必要な R13 は [PR #11](https://github.com/choko510/Serein-docs/pull/11) を継続。新しい包括調査は追加しない。
 
 ## 正本のゲート
 
 | ID | 適用段階 | 残件 | 状態 |
 |---|---|---|---|
-| BLK-01 | PHASE1_START_BLOCKER | R12独立監査完了と人間によるADR承認 | 技術完了／人間承認待ち |
+| BLK-01 | PHASE1_START_BLOCKER | R12独立監査完了と人間によるADR承認 | 旧設計監査完了／人間承認済み（機械receiptは実装時） |
 | BLK-02 | SECURE_PROMOTION_BLOCKER | crypto-bigint >=0.7.6連動更新＋DAVE/MLS T01試験＋strict cargo-audit/deny PASS | 未実証／段階ゲート |
 | BLK-03 | RELEASE_BLOCKER | CC0/MIT素材差替＋自動SBOM/NOTICE生成＋artifact全件スキャンPASS | 未実証／段階ゲート |
 | BLK-04 | FEATURE_IMPL_BLOCKER | tri-state起動＋route lease/socket retire ACK＋T02–T04パケット漏れ否定試験 | 未実証／段階ゲート |
@@ -36,8 +36,8 @@
 | R08 | native共通fixture、noise資格、17 scenario測定 | R17; PR-104; BLK-10 |
 | R09 | 実行到達性、資格情報/cache/redaction/crypto/worker負試験 | R16; BLK-02/04/07/08/09 |
 | R10 | 全数census不足はR14で補完、候補だけ意味確認 | R14/R15; BLK-14 |
-| R11 | 残る人間ADR/作業承認、後工程の実証 | BLK-01; canonical gates |
-| R12 | R12-G技術開始条件0、承認未記録、実環境未検証 | BLK-01; PR-102/201 |
+| R11 | 人間ADR/作業承認済み、後工程の実証 | BLK-01; canonical gates |
+| R12 | R12-G技術開始条件0、人間承認記録済み、実環境未検証 | BLK-01; PR-102/201 |
 | R13 | 継続実行中: native isolation、full build、FFmpeg、fuzz、ログ・artifact回収 | PR #11; R13 automation; BLK-09 |
 | R14 | 2 inaccessible ID、未知branch数、候補限定精査 | BLK-14; 選択機能PR |
 | R15 | 238 parse error、全hunk意味/merge/supersession未確定 | BLK-14; 選択機能PR |

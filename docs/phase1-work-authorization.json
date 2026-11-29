@@ -1,0 +1,90 @@
+{
+  "id": "P1-WORK-2026-11-29",
+  "date": "2026-11-29",
+  "timezone": "Asia/Tokyo",
+  "source": "Explicit user authorization in the conversation; recorded by assistant at user request",
+  "verbatim": "ADR-001、ADR-002（個人リポジトリ対応改訂を含む）、ADR-005を承認します。choko510/SereinでのPhase 1の作業開始を正式に承認します。承認をdocsに記録し、各AI用の完全な独立実装プロンプトをすべて作成してください。",
+  "status": "HUMAN_APPROVED",
+  "product": {
+    "repository": "choko510/Serein",
+    "repo_id": "1476553643",
+    "owner_type": "User",
+    "visibility": "public",
+    "initial_main_sha": "6d1fa13f776545492a0250ca3973c54890d8a286",
+    "upstream": "ViceVerse-cz/Serein",
+    "upstream_sha": "6d1fa13f776545492a0250ca3973c54890d8a286"
+  },
+  "policy": {
+    "version": "R11-D/1",
+    "canonical_plan_blob": "261ef077f6f8031c9789ef62f50832d1ffc573d8",
+    "hosting_amendment": "ADR-002-H",
+    "hosting_amendment_blob_at_approval": "be32c4c3f91285ee91c7bed089489a51efea2db4",
+    "docs_preapproval_sha": "c8d710a2d951e283cd035aa8ba7a62d24d5a30e0",
+    "audited_r11_sha": "40714dcc084b663d846c1dd2064f1986a4e431d3",
+    "r12g_sha": "2e1ea17431a3d7818f801f7910b5fca6ddddf04b"
+  },
+  "approvals": [
+    {
+      "id": "ADR-001",
+      "status": "APPROVED",
+      "source_blob": "cd80eee31d5c0a7545a825b223156a5292c15705"
+    },
+    {
+      "id": "ADR-002",
+      "status": "APPROVED_WITH_ADR_002_H",
+      "source_blob": "6cef506766b35ee60cfcbd4d011ad04c8572020b"
+    },
+    {
+      "id": "ADR-005",
+      "status": "APPROVED_CONDITIONAL_RIGHTS",
+      "source_blob": "d6d14160686fb44446af4343b3805430bf241bc2"
+    },
+    {
+      "id": "EV-HUMAN-WORK",
+      "operation": "WORK_AUTH",
+      "status": "HUMAN_AUTHORIZATION_RECORDED",
+      "machine_receipt": "NOT_ISSUED_OR_CONSUMED",
+      "one_time": true
+    }
+  ],
+  "scope": {
+    "phase": 1,
+    "prs": [
+      "PR-101",
+      "PR-102",
+      "PR-103",
+      "PR-104",
+      "PR-105"
+    ],
+    "roles": [
+      "topic",
+      "single_integrator",
+      "independent_reviewer"
+    ],
+    "allowed": [
+      "approved path scoped implementation",
+      "safe source-only public topic Draft PRs",
+      "isolated execution after canary",
+      "local or dedicated isolation",
+      "non-promoted integration candidate",
+      "independent review"
+    ],
+    "forbidden": [
+      "product main promotion or direct push",
+      "real Discord account or credentials",
+      "public executable or release",
+      "organization migration requirement",
+      "unapproved third-party rights",
+      "phase2+ feature implementation",
+      "fake signed evidence"
+    ]
+  },
+  "constraints": [
+    "R11-D/1 canonical plan plus ADR-002-H overlay",
+    "Human consent is not a cryptographically signed machine receipt; trusted verifier must bind actual context and consume once before state advance; never invent keys, nonce, signature or receipt",
+    "PR-101 can begin preparation now; PR-102/103/104/105 implement only after actual EV-ISOLATION and trusted work transition",
+    "No further human approval required for ordinary in-scope topic preparation; later secure promotion and publication require distinct approval",
+    "No claim of verified new hosting server controls"
+  ],
+  "working_name": "Serein (repository name; release branding not decided)"
+}
