@@ -22,3 +22,8 @@ Audit Completion PARTIAL / Research Evidence Integrity PARTIAL / Architecture Ma
 - [complexity-review.md](R12/complexity-review.md)
 - [phase1-readiness.md](R12/phase1-readiness.md)
 - [phase0-closure.md](R12/phase0-closure.md)
+
+
+## R12-D targeted recheck (R11-C)
+
+Latest independent decision is [R12/r12d-review.md](R12/r12d-review.md): bounded review complete; Phase1 NOT_READY. Prior R12-C report above is historical. Target 609e7f3a8bff9a9954b5d436a5c65859ed1bbee8.
