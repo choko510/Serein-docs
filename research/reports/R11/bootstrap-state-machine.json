@@ -261,6 +261,7 @@
       "current_state",
       "epoch",
       "candidate_generation",
+      "generation_start_epoch",
       "candidate_base_main_sha",
       "approved_baseline_sha",
       "approved_baseline_receipt",
@@ -278,8 +279,8 @@
       "next_lease_token",
       "leases"
     ],
-    "crash_recovery": "Pre-commit crash rolls back state and approval nonce atomically; post-pending crash advances epoch and blocks all mutations (transitions, withdrawal, restore, next candidate, lease acquisition) until remote ref reconciliation completes. Unknown remote ref remains fail-closed.",
-    "reusable_evidence_vs_approvals": "Immutable execution evidence (kind=EVIDENCE) is bound to candidate_generation and trusted per-gate manifest/commands/artifacts (reusable across transitions ONLY for identical trusted context and re-validated on reuse); human approvals (kind=APPROVAL) are typed by operation, bound to exact tx revision (epoch), and atomically consumed once.",
-    "candidate_generation_vs_tx_revision": "M-03 promotion records approved_baseline_sha and advances trusted previous_main_sha; prepareNextCandidate explicitly binds a new candidate_generation to that approved base with a distinct final_integration_commit_sha, invalidating prior leases and requiring fresh scoped evidence while preserving immutable M-10->M-11 artifacts."
+    "crash_recovery": "Pre-commit crash rolls back state and approval nonce atomically; post-pending crash advances epoch and blocks all mutations AND existing lease use (checkLease returns false) until remote ref reconciliation completes. Unknown remote ref remains fail-closed.",
+    "reusable_evidence_vs_approvals": "Immutable execution evidence (kind=EVIDENCE) is bound to candidate_generation via generation_start_epoch lower bound and trusted per-gate manifest/commands/artifacts (reusable within one generation for identical trusted context; prior-generation evidence rejected after same-scope restore/withdraw/prepareNextCandidate); human approvals (kind=APPROVAL) bind to exact tx revision (epoch) and unique nonce and are atomically consumed once.",
+    "candidate_generation_vs_tx_revision": "Every mutating operation including acquireLease advances epoch under CAS. M-03 records approved_baseline_sha and advances trusted previous_main_sha; prepareNextCandidate binds a new candidate_generation (with fresh generation_start_epoch) and validates optional updated upstream/patch/manifest/target/toolchain identity (rejecting unsupported inputs), while actual upstream sync/PKI/server verification remains a PR-102/PR-201 secure-promotion gate."
   }
 }

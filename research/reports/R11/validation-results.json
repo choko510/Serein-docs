@@ -111,7 +111,7 @@
   "fixtures": {
     "positive": "PASS",
     "unexpected_accepts": 0,
-    "total": 28,
-    "passed": 28
+    "total": 32,
+    "passed": 32
   }
 }

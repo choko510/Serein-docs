@@ -404,6 +404,7 @@ export function model(){
       current_state: STATES[0],
       epoch: 0,
       candidate_generation: 0,
+      generation_start_epoch: 0,
       candidate_base_main_sha: trustedCtx.previous_main_sha,
       approved_baseline_sha: null,
       approved_baseline_receipt: null,
@@ -489,7 +490,8 @@ export function model(){
       const expectedOp = (gateDef && gateDef.kind==="APPROVAL") ? gateDef.operation : "VERIFY";
       // Evidence binds to candidate_generation (reusable across transitions for identical context);
       // one-time Approvals bind strictly to exact transaction revision (st.epoch).
-      const isReusedEv = expectedKind==="EVIDENCE" && r.context && Number.isInteger(r.context.epoch) && r.context.epoch >= st.candidate_generation && r.context.epoch <= st.epoch;
+      const genStartEpoch = Number.isInteger(st.generation_start_epoch) ? st.generation_start_epoch : 0;
+      const isReusedEv = expectedKind==="EVIDENCE" && r.context && Number.isInteger(r.context.epoch) && r.context.epoch >= genStartEpoch && r.context.epoch <= st.epoch;
       const expectedEpoch = isReusedEv ? r.context.epoch : st.epoch;
       // If M-03 advanced trusted_context.previous_main_sha within the same candidate_generation,
       // reused evidence from earlier in that same candidate_generation matches candidate_base_main_sha.
@@ -645,6 +647,7 @@ export function model(){
         request: nextRequest,
         epoch: nextEpoch,
         candidate_generation: st.candidate_generation + 1,
+        generation_start_epoch: nextEpoch,
         candidate_base_main_sha: st.trusted_context.previous_main_sha,
         trusted_context: {
           ...st.trusted_context,
@@ -679,6 +682,7 @@ export function model(){
       conditional: [...conditional],
       epoch: nextEpoch,
       candidate_generation: st.candidate_generation + 1,
+      generation_start_epoch: nextEpoch,
       candidate_base_main_sha: preservedMain,
       current_state: "APPROVED_PRODUCT_BASELINE",
       m10_artifact_set_digest: null,
@@ -703,12 +707,35 @@ export function model(){
     assert(st.approved_baseline_sha && st.approved_baseline_receipt, "approved baseline required before preparing next candidate");
     assert(st.current_state==="APPROVED_PRODUCT_BASELINE" || st.current_state==="RELEASE_APPROVED", "prepareNextCandidate requires APPROVED_PRODUCT_BASELINE or RELEASE_APPROVED");
     assert(nextSpec && typeof nextSpec==="object", "next candidate specification required");
+    const ALLOWED_NEXT_SPEC_KEYS = new Set([
+      "candidate_commit_sha","final_integration_commit_sha","candidate_tree_oid",
+      "artifact_set_digest","external_evidence_manifest_digest","trustedGateManifests",
+      "profile","request","conditional","upstream_sha","patch_stack_digest",
+      "manifest_digest","target","toolchain","fixture_digest","advisory_db_sha"
+    ]);
+    for(const k of Object.keys(nextSpec)) assert(ALLOWED_NEXT_SPEC_KEYS.has(k), "unsupported next candidate input: "+k);
     const baseMain = st.approved_release_sha || st.approved_baseline_sha;
     assert(typeof nextSpec.candidate_commit_sha==="string" && /^[0-9a-f]{40}$/.test(nextSpec.candidate_commit_sha), "invalid candidate_commit_sha");
     assert(typeof nextSpec.final_integration_commit_sha==="string" && /^[0-9a-f]{40}$/.test(nextSpec.final_integration_commit_sha), "invalid final_integration_commit_sha");
     assert(nextSpec.final_integration_commit_sha !== baseMain, "next candidate final_integration_commit_sha must be distinct from approved base");
     const treeOid = nextSpec.candidate_tree_oid || st.trusted_context.candidate_tree_oid;
     assert(typeof treeOid==="string" && /^[0-9a-f]{40}$/.test(treeOid), "invalid candidate_tree_oid");
+    const nextUpstream = nextSpec.upstream_sha !== undefined ? nextSpec.upstream_sha : st.trusted_context.upstream_sha;
+    assert(typeof nextUpstream==="string" && /^[0-9a-f]{40}$/.test(nextUpstream), "invalid upstream_sha");
+    const nextAdvisory = nextSpec.advisory_db_sha !== undefined ? nextSpec.advisory_db_sha : st.trusted_context.advisory_db_sha;
+    assert(typeof nextAdvisory==="string" && /^[0-9a-f]{40}$/.test(nextAdvisory), "invalid advisory_db_sha");
+    const nextPatch = nextSpec.patch_stack_digest !== undefined ? nextSpec.patch_stack_digest : st.trusted_context.patch_stack_digest;
+    assert(typeof nextPatch==="string" && /^[0-9a-f]{64}$/.test(nextPatch), "invalid patch_stack_digest");
+    const nextManifest = nextSpec.manifest_digest !== undefined ? nextSpec.manifest_digest : st.trusted_context.manifest_digest;
+    assert(typeof nextManifest==="string" && /^[0-9a-f]{64}$/.test(nextManifest), "invalid manifest_digest");
+    const nextFixture = nextSpec.fixture_digest !== undefined ? nextSpec.fixture_digest : st.trusted_context.fixture_digest;
+    assert(typeof nextFixture==="string" && /^[0-9a-f]{64}$/.test(nextFixture), "invalid fixture_digest");
+    const nextArtifactSet = nextSpec.artifact_set_digest !== undefined ? nextSpec.artifact_set_digest : st.trusted_context.artifact_set_digest;
+    assert(typeof nextArtifactSet==="string" && /^[0-9a-f]{64}$/.test(nextArtifactSet), "invalid artifact_set_digest");
+    const nextTarget = nextSpec.target !== undefined ? nextSpec.target : st.trusted_context.target;
+    assert(VALID_TARGETS.has(nextTarget), "invalid target "+nextTarget);
+    const nextToolchain = nextSpec.toolchain !== undefined ? nextSpec.toolchain : st.trusted_context.toolchain;
+    assert(typeof nextToolchain==="string" && nextToolchain.length>0, "invalid toolchain");
     const nextProfile = nextSpec.profile || st.profile;
     const nextRequest = nextSpec.request !== undefined ? [...nextSpec.request] : [...st.request];
     const nextConditional = nextSpec.conditional !== undefined ? [...nextSpec.conditional] : [...st.conditional];
@@ -726,6 +753,7 @@ export function model(){
       conditional: nextConditional,
       epoch: nextEpoch,
       candidate_generation: st.candidate_generation + 1,
+      generation_start_epoch: nextEpoch,
       candidate_base_main_sha: baseMain,
       current_state: "APPROVED_PRODUCT_BASELINE",
       trusted_gate_manifests: gateManifests,
@@ -733,13 +761,20 @@ export function model(){
       m10_commit_sha: null,
       trusted_context: {
         ...st.trusted_context,
+        upstream_sha: nextUpstream,
         previous_main_sha: baseMain,
+        patch_stack_digest: nextPatch,
+        manifest_digest: nextManifest,
         candidate_commit_sha: nextSpec.candidate_commit_sha,
         candidate_tree_oid: treeOid,
         final_integration_commit_sha: nextSpec.final_integration_commit_sha,
         final_integration_tree_oid: treeOid,
         approval_target_sha: nextSpec.final_integration_commit_sha,
-        artifact_set_digest: nextSpec.artifact_set_digest || st.trusted_context.artifact_set_digest,
+        target: nextTarget,
+        toolchain: nextToolchain,
+        fixture_digest: nextFixture,
+        advisory_db_sha: nextAdvisory,
+        artifact_set_digest: nextArtifactSet,
         external_evidence_manifest_digest: manifestRoot,
         profile: nextProfile,
         selection_digest: newSel.selection_digest,
@@ -762,9 +797,15 @@ export function model(){
     const cur = st.leases[resource];
     assert(!cur || cur.expiry <= now, "overlapping active lease denied for "+resource);
     const oldEpoch = st.epoch;
+    const nextEpoch = oldEpoch + 1;
     const token = (st.next_lease_token || 1);
     const nextState = {
       ...st,
+      epoch: nextEpoch,
+      trusted_context: {
+        ...st.trusted_context,
+        epoch: nextEpoch
+      },
       next_lease_token: token + 1,
       leases: {
         ...st.leases,
@@ -786,6 +827,7 @@ export function model(){
 
   function checkLease(store, resource, owner, now, token){
     const st = store.load();
+    if(st.pending_tx) return false;
     const cur = st.leases[resource];
     if(!cur) return false;
     if(token===undefined || cur.token!==token) return false;
@@ -1050,7 +1092,7 @@ function runFixtures(a, args){
   checkCase("issuer-role-mismatch","REJECT",()=>{const bad=makeEvidence("EV-ISOLATION", ctx0, now, {issuer_id:"ci-status-app-1", key_id:"kid-ci-1"}); a.receipt(bad.evCtx, bad.ev, now, new Set(), {expectedIssuerRole:"isolated_runner"});});
 
   function makeSameEvidenceBag(stObj){
-    const evBase = {...stObj.trusted_context, epoch: stObj.candidate_generation};
+    const evBase = {...stObj.trusted_context, epoch: stObj.generation_start_epoch};
     const bag = {};
     for(const subj of subjects) bag[subj] = makeEvidence(subj, evBase, now).ev;
     return bag;
@@ -1196,6 +1238,42 @@ function runFixtures(a, args){
     ss.states[0].operations.push("publish_exact_approved_artifact");
     a.validate(p, ss, ...args.slice(2));
   });
+
+  // Group 6 (R12F-01/02/03): Lease revision CAS, pending blocks lease use, same-scope restore invalidates prior-generation evidence, prepareNextCandidate validates updated identity
+  const stL2 = a.createStore(path.join(tmpDir,"l2.json"), p, ctx0, "S1", [], [], {trustedGateManifests: trustedManifests});
+  const preLeaseEpoch = stL2.load().epoch;
+  const lt1 = a.acquireLease(stL2,"LOCK","wA",ctx0.previous_main_sha,p.policy_version,ctx0.manifest_digest,0,100);
+  a.assert(stL2.load().epoch > preLeaseEpoch, "acquireLease did not advance revision");
+  // Reentrant stale snapshot lease acquisition fails CAS
+  let nestedLease = false, outerLease = false;
+  const leaseRace = {load(){const snap=stL2.load(); a.acquireLease(stL2,"UI","wB",ctx0.previous_main_sha,p.policy_version,ctx0.manifest_digest,0,100); nestedLease=true; return snap;}, save:stL2.save, casSave:stL2.casSave};
+  try { a.acquireLease(leaseRace,"UI","wC",ctx0.previous_main_sha,p.policy_version,ctx0.manifest_digest,0,100); outerLease=true; } catch {}
+  a.assert(nestedLease && !outerLease, "reentrant lease acquisition allowed both writers");
+  tests.push({id:"r12f01-lease-revision-and-reentrant-cas","expected":"ACCEPT","observed":"ACCEPT","pass":true,"detail":"lease advances epoch and rejects stale snapshot"});
+  // Pending blocks existing lease use
+  const l2Ev = makeSameEvidenceBag(stL2.load());
+  checkCase("r12f01-pending-blocks-lease-use","ACCEPT",()=>{
+    try { a.authorizeTransition(p,s,stL2,"UPSTREAM_PINNED","ISOLATED_BOOTSTRAP",addApprovals(l2Ev,stL2.load(),"lp0"),now,{simulatePendingCrash:true}); } catch {}
+    a.assert(stL2.load().pending_tx && !a.checkLease(stL2,"LOCK","wA",1,lt1), "existing lease remained usable during pending_tx");
+  });
+  // R12F-02: Same-scope restore invalidates prior-generation evidence
+  const stGen = a.createStore(path.join(tmpDir,"gen.json"), p, ctx0, "S1", [], [], {trustedGateManifests: trustedManifests});
+  const gen0Ev = makeSameEvidenceBag(stGen.load());
+  for(let i=0;i<4;i++) a.authorizeTransition(p,s,stGen,s.transitions[i].from,s.transitions[i].to,addApprovals(gen0Ev,stGen.load(),"g0-"+i),now);
+  const oldAtEpoch4 = {};
+  for(const subj of subjects) oldAtEpoch4[subj] = makeEvidence(subj, stGen.load().trusted_context, now).ev;
+  a.restoreNormalProfile(p, stGen, "S1");
+  checkCase("r12f02-old-generation-evidence-rejected-after-same-scope-restore","REJECT",()=>{
+    a.authorizeTransition(p,s,stGen,"APPROVED_PRODUCT_BASELINE","EXTENDED_CANDIDATE",addApprovals(oldAtEpoch4,stGen.load(),"g1-4"),now);
+    a.authorizeTransition(p,s,stGen,"EXTENDED_CANDIDATE","RELEASE_CANDIDATE",addApprovals(oldAtEpoch4,stGen.load(),"g1-5"),now);
+  });
+  // R12F-03: prepareNextCandidate accepts validated updated upstream/patch/manifest and rejects unsupported keys
+  const stUp = a.createStore(path.join(tmpDir,"up.json"), p, ctx0, "S1", [], [], {trustedGateManifests: trustedManifests});
+  const upEv = makeSameEvidenceBag(stUp.load());
+  for(let i=0;i<4;i++) a.authorizeTransition(p,s,stUp,s.transitions[i].from,s.transitions[i].to,addApprovals(upEv,stUp.load(),"u-"+i),now);
+  checkCase("r12f03-reject-unsupported-candidate-input","REJECT",()=>a.prepareNextCandidate(p, stUp, {candidate_commit_sha:"9".repeat(40), final_integration_commit_sha:"f".repeat(40), unsupported_field:"bad"}));
+  a.prepareNextCandidate(p, stUp, {candidate_commit_sha:"9".repeat(40), final_integration_commit_sha:"f".repeat(40), upstream_sha:"a".repeat(40), patch_stack_digest:"e".repeat(64), manifest_digest:"d".repeat(64), trustedGateManifests: trustedManifests});
+  a.assert(stUp.load().trusted_context.upstream_sha==="a".repeat(40) && stUp.load().trusted_context.patch_stack_digest==="e".repeat(64) && stUp.load().trusted_context.manifest_digest==="d".repeat(64), "prepareNextCandidate did not persist updated upstream/patch/manifest");
 
   fs.rmSync(tmpDir, {recursive:true, force:true});
   const unexpectedAccepts = tests.filter(t=>t.expected==="REJECT" && t.observed==="ACCEPT").length;
