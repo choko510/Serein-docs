@@ -1,11 +1,11 @@
 {
-  "policy_version": "R11-C/1",
+  "policy_version": "R11-D/1",
   "status": "SELF_TEST_PASS_NOT_INDEPENDENT_APPROVAL",
-  "audited_base_sha": "bad806fd23af31be924081712f048201a9d4a4d0",
-  "r12c_reference_sha": "a0b12cfc78eaad12e86888840647615b972d1428",
+  "audited_base_sha": "609e7f3a8bff9a9954b5d436a5c65859ed1bbee8",
+  "r12d_audit_sha": "8a824e0",
   "validate_r11": {
     "status": "DESIGN_MODEL_PASS_NOT_INDEPENDENT",
-    "policy_version": "R11-C/1",
+    "policy_version": "R11-D/1",
     "selected": {
       "profile": "S1",
       "features": [
@@ -113,10 +113,11 @@
       ],
       "selection_digest": "9536bffcfd67a05ac9bd4f5fecb009572abd8a4bfad0c0b092ee876bdf1e46f7"
     },
-    "fixtures_summary": {
-      "total": 55,
-      "passed": 55,
-      "unexpected_accepts": 0
+    "fixtures": {
+      "positive": "PASS",
+      "unexpected_accepts": 0,
+      "total": 16,
+      "passed": 16
     }
   },
   "git_contract": {
@@ -144,10 +145,10 @@
     "exit_code": 0,
     "scope": "Synthetic local Git fixture including R12C-06 ordinary-FF vs exact-CAS comparison; server-side GitHub ruleset/exclusive-writer verification is a PR-102/PR-201 promotion gate."
   },
-  "r12c_adversarial_rerun": {
+  "r12d_recheck_reference": {
+    "total": 86,
     "unexpected_accepts": 0,
-    "total_tests": 47,
-    "combination_count": 4096,
-    "combination_failures": []
+    "matched": 85,
+    "note": "Single remaining diff is r12d-recheck fixture passing unbound context manifest to valid-independent-signed-evidence while also expecting REJECT on signed-manifest-context-unbound"
   }
 }

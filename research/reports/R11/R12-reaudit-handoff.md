@@ -1,13 +1,11 @@
-# R11-C → R12 Targeted Recheck Handoff (Draft / NOT_READY)
+# R11-D/1 → R12 Bounded Recheck Handoff (Draft / NOT_READY)
 
-- **監査対象元SHA**: `bad806fd23af31be924081712f048201a9d4a4d0`
-- **参照したR12-C指摘SHA**: `a0b12cfc78eaad12e86888840647615b972d1428`（[PR #19](https://github.com/choko510/Serein-docs/pull/19)）
-- **レビュー範囲**: 変更された契約・モデル・回帰のみ（新規fork調査・全2,533無関係レコードの再監査なし）
+- **監査対象元 SHA**: `609e7f3a8bff9a9954b5d436a5c65859ed1bbee8`
+- **参照した R12-D 指摘 SHA**: `8a824e0` ([PR #19](https://github.com/choko510/Serein-docs/pull/19))
+- **対象範囲**: 変更モデル・投影・是正済み契約のみ（追加fork調査・製品コード実装なし）
 
-## 是正済み項目一覧 (`R12C-01` 〜 `R12C-10`)
-- **A. Authorization & Lifecycle (`R12C-01/02/03/07`)**: `canonical-plan.json` (v3, `R11-C/1`), `bootstrap-state-machine.json`, `validate_r11.mjs`, `release-receipt-contract.md` — 21キー厳格型コンテキスト、信頼済み発行者鍵検証、外部マニフェストハッシュ（自己参照禁止）、再利用可能証跡と4種1回限り承認 (`EV-HUMAN-WORK/BASELINE/EXTEND/PUBLISH`) の分離、永続状態＋再帰マイルストーン閉包＋crash/pending復旧＋M10→M11不変性。R12-C実敵対的フィクスチャで `unexpected_accepts: 0`。
-- **B. S0 & Emergency Scope (`R12C-04/05`)**: `canonical-plan.json`, `baseline-profiles.md`, `milestone-contracts.md` — `M-03` (`S0`) で `SEC-UPDATER-OFF` (`PR-106`), `SEC-WASM-OFF` (`PR-107`), `SEC-DLL` (`PR-108` Phase 3) を必須化。`PR-901` (IME S1) と `PR-902` (Busy/search OPTIONAL) を分離、`PR-401` を拡張選択時のみへ変更、緊急プロファイル `E`（セキュリティ/ライセンス免除0）を定義。
-- **C. Exact Ref & Resource Policy (`R12C-06/08`)**: `upstream-sync-contract.md`, `git_contract.py`, `parallel-development-plan.md`, `shared-resource-ownership.csv` — Orgリポジトリ＋排他昇格App＋厳密expected-old CAS＋非スキップ検証Appを指定。`topic_allowed_paths` と `integrator_owned_paths` から `shared_resources` を機械導出し、短時間lease＋fencingを実証。
-- **D. Non-Start Blockers (`R12C-09/10`)**: `generate_projections.py`, `validate_r11.mjs`, `source-to-feature-map.csv`, `mod-backlog.csv` — 決定論的投影生成でM-10表・F09.1の陳腐化を解消、ハードコード総数検証を独立セキュリティ不変条件へ置換、`match_type` を型付け。
-
-> 自己検証のみであり独立承認ではない。R12の差分再検証と人間承認まで Draft / `NOT_READY` を維持する。
+## 4受入グループ是正結果 (`R12D-01` 〜 `R12D-09`)
+1. **Strict signed evidence (`R12D-01`)**: 標準 `node:crypto` + UTF-8へ置換（手書きSHA/HMAC完全撤去）。21キー固定スキーマ＋40/64-hex正規表現＋厳格envelope/command binary/argv/artifact/role/external manifest結合検証を実装。
+2. **Profile/stage & lifecycle (`R12D-02/03/04/05`)**: `U`（0 PR・昇格不可）、`S0`（`F21.2` `stage_providers` 使用でPhase 1–3/M-03止まり・公開不可）、`S1`/`E`（任意要求拒否）、`PH-05..09` の `PH-03` 依存化、`E→S1/X` `restoreNormalProfile`。`candidate_generation`（不変証跡再利用）と `epoch`（1回限り承認CAS）を分離。`createStore` 再オープン保全、ディスクCASによる競合writer単一勝者、完全snapshot `pending_tx` 復旧＋未知remote遮断、withdrawalでのM-10失効、全遷移/Phase/緊急ゲート/投影等価性の独立不変条件を復元。
+3. **Ownership/Git (`R12D-06/09`)**: 既知リソース・正のTTL・単調増加fencing token（ABA解消）・component-awareパス照合（`apps/desktop-malicious` 非一致）・`PR-103` `deny.toml` の `integrator_owned_paths` 移管。Org/expected-old/check issuer契約を維持（サーバー試験は `PR-102/201` ゲート）。
+4. **Reproducible docs (`R12D-07/08`)**: `generate_projections.py` の2回実行0差分冪等化、`implementation-plan.md`/`acceptance-gates.md`/ADR/Phase 1プロンプトのR11-D/1同期、旧無効フィクスチャ主張の削除、`source-to-feature-map.csv` の既定 `COARSE_RELATED` 化および `mod-backlog.csv` (`memberCount`/`serverInfo` → `NEEDS_RESEARCH`)。

@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "policy_version": "R11-C/1",
+  "policy_version": "R11-D/1",
   "initial": "UPSTREAM_PINNED",
   "states": [
     {
@@ -268,6 +268,7 @@
       "m10_artifact_set_digest"
     ],
     "crash_recovery": "Pre-commit crash rolls back state and approval nonce atomically; post-pending crash blocks further promotion/publication until remote ref reconciliation completes",
-    "reusable_evidence_vs_approvals": "Immutable execution evidence (kind=EVIDENCE) is reusable across transitions ONLY for identical trusted context and re-validated on reuse; human approvals (kind=APPROVAL) are typed by operation and atomically consumed once"
+    "reusable_evidence_vs_approvals": "Immutable execution evidence (kind=EVIDENCE) is reusable across transitions ONLY for identical trusted context and re-validated on reuse; human approvals (kind=APPROVAL) are typed by operation and atomically consumed once",
+    "candidate_generation_vs_tx_revision": "Immutable execution evidence binds to candidate_generation (reusable across transitions for identical context); one-time human approvals bind to tx_revision (epoch) and unique nonce and are atomically consumed once."
   }
 }

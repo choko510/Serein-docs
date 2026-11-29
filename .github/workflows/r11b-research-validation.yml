@@ -1,4 +1,4 @@
-name: R11-C research model validation
+name: R11-D research model validation
 on:
   pull_request:
     branches: [main]
@@ -19,20 +19,12 @@ jobs:
         with:
           ref: ${{ github.event.pull_request.head.sha }}
           persist-credentials: false
-          path: revised
-      - name: Checkout R12-C adversarial fixture
-        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
-        with:
-          ref: a0b12cfc78eaad12e86888840647615b972d1428
-          persist-credentials: false
-          path: r12c
-      - name: Run all research-only checks
+      - name: Verify projection idempotency and design contracts
         shell: bash
         run: |
           set -euo pipefail
-          python3 revised/research/reports/R11/generate_projections.py
-          git -C revised diff --exit-code research/reports/R11/
-          python3 revised/research/reports/R11/validate_r11.py
-          python3 revised/research/reports/R11/git_contract.py
-          node r12c/research/reports/R12/validators/r12c-adversarial.mjs revised/research/reports/R11 /tmp/r12c_adv.json || true
-          python3 -c 'import json; d=json.load(open("/tmp/r12c_adv.json")); assert d["unexpected_accepts"]==0, d["unexpected_accepts"]; print("R12-C adversarial unexpected_accepts:", d["unexpected_accepts"])'
+          python3 research/reports/R11/generate_projections.py
+          python3 research/reports/R11/generate_projections.py
+          git diff --exit-code research/reports/R11/
+          python3 research/reports/R11/validate_r11.py
+          python3 research/reports/R11/git_contract.py

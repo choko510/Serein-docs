@@ -5,8 +5,8 @@ MOD-003,clearURLs,PRIORITY_IMPL,F16.1,B,Clean-room (R18 spec),MIT OR Apache-2.0,
 MOD-004,pinDMs,PRIORITY_IMPL,F16.2,B,Clean-room (R18 spec),MIT OR Apache-2.0,アカウント別DM順序永続化・SDK不可のため最小hook
 MOD-005,quickReply,PRIORITY_IMPL,F16.2,B,Clean-room (R18 spec),MIT OR Apache-2.0,IME/focus保全・自動送信禁止
 MOD-006,imageZoom,PRIORITY_IMPL,F16.2,B,Clean-room (R18 spec),MIT OR Apache-2.0,既存decoded pixel再利用・有界メモリ・キーボード操作
-MOD-007,memberCount,PRIORITY_IMPL,F16.2,B,Clean-room (R18 spec),MIT OR Apache-2.0,SDK 100件上限のためhost提供のサーバー可視数のみ表示 [R12C-10: scoped separately from PR-801 initial bundle; requires own candidate receipt] [R12C-10: scoped separately from PR-801 initial bundle; requires own candidate receipt]
-MOD-008,serverInfo,PRIORITY_IMPL,F16.2,A/B,Clean-room (R18 spec),MIT OR Apache-2.0,可視メタデータのみ表示・不明項目はunknown維持 [R12C-10: scoped separately from PR-801 initial bundle; requires own candidate receipt] [R12C-10: scoped separately from PR-801 initial bundle; requires own candidate receipt]
+MOD-007,memberCount,NEEDS_RESEARCH,F16.2,B,Clean-room (R18 spec),MIT OR Apache-2.0,SDK 100件上限のためhost提供のサーバー可視数のみ表示 [R12D-08: scoped separately from PR-801 initial bundle; requires own candidate receipt]
+MOD-008,serverInfo,NEEDS_RESEARCH,F16.2,A/B,Clean-room (R18 spec),MIT OR Apache-2.0,可視メタデータのみ表示・不明項目はunknown維持 [R12D-08: scoped separately from PR-801 initial bundle; requires own candidate receipt]
 MOD-009,translate,NEXT_IMPL,F16.3,A,WASM SDK + external broker,MIT OR Apache-2.0,明示選択のみ・loopback優先・自動送信禁止
 MOD-010,shikiCodeblocks,NEXT_IMPL,F16.2,B,Clean-room native syntax,MIT OR Apache-2.0,JSランタイム不要・生コピー維持・grammarライセンス確認
 MOD-011,voiceDownload,NEXT_IMPL,F14,B,Clean-room attachment save,MIT OR Apache-2.0,許可済みボイスメッセージ添付保存のみ・通話録音禁止
