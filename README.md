@@ -1,6 +1,8 @@
 # Serein-derived client — Research & Design
 
-状態: Phase 0 統合版 / PHASE1_AUTHORIZED（PR-101準備開始可能・製品実装未着手）。R13は継続検証。更新日: 2026-11-29
+状態: Phase 0 統合版 / PHASE1_AUTHORIZED（全7担当が実装開始可能・実機フィードバック方式）。R13は継続検証。更新日: 2026-11-29
+
+[実装優先の現行方針](docs/adr/ADR-DEV-001-practical-development.md)。
 
 **現行の入口:** [統合設計・承認・実装計画](docs/00-current-plan.md) · [残作業台帳](docs/05-remaining-gates.md) · [固定SHA・研究索引](research/integration/README.md)。下記の初期文書は背景資料。
 

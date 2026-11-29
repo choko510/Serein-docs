@@ -1,3 +1,5 @@
+> **現行運用:** [ADR-DEV-001](adr/ADR-DEV-001-practical-development.md) により以下は歴史的研究ゲート・将来の参考課題。全6OS隔離/receipt/形式監査は通常開発の開始・統合条件ではない。既知の重大セキュリティ・権利問題は優先修正。実機未確認の範囲は明記し、正式公開は別判断。
+
 # Phase 0 残作業台帳 — 統合時点
 
 これは未完了証拠の移管であり、合格判定・採用承認ではない。R11-D/1 [canonical plan](../research/reports/R11/canonical-plan.json) がゲートの正本。R12-G [独立監査](../research/reports/R12/r12g-review.md) の技術開始ブロッカーは0。**人間承認済み（BLK-01の人間条件解消）**。機械receipt発行・消費と隔離実証は実装時に実施。製品repo選択済み、Organization要件撤廃。 [現行承認](phase1-approval.md)。実行結果の回収が必要な R13 は [PR #11](https://github.com/choko510/Serein-docs/pull/11) を継続。新しい包括調査は追加しない。
