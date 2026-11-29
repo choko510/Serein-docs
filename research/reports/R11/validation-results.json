@@ -1,5 +1,5 @@
 {
-  "status": "DESIGN_MODEL_PASS_NOT_INDEPENDENT",
+  "status": "DESIGN_MODEL_AND_RESEARCH_CI_PASS_NOT_INDEPENDENT_APPROVAL",
   "input_snapshot": "dd6e7abfb57c7faede313894ffeb16bfe2f97616",
   "command": "Code Mode: model().validate(canonical-plan, bootstrap-state-machine, feature/pr projections, dependency graph, remediation ledger, source coverage summary); model fixture tests",
   "execution_environment": "JavaScript Code Mode",
@@ -318,9 +318,10 @@
   "negative_rejected": 28,
   "limitations": [
     "Synthetic fixture receipt authenticated flag is not actual cryptographic signature verification; no production promotion authorized.",
-    "Old Python validator, revised CLI validator and R12 independent Python validator not yet run in checkout.",
     "Actual Serein replay, protected GitHub ref enforcement and runtime gates not executed.",
-    "Source coverage expanded in subsequent commit; actual committed CLI run pending."
+    "Latest evidence-only commit records prior tested SHA; no claim that an untested SHA is identical without inspection.",
+    "R12 validator pass is a reused independent implementation, not independent R12 re-audit approval.",
+    "No uploaded artifact in research CI; evidence is exact job log and command-level exits."
   ],
   "input_sha_note": "Input files read from parent; model also checks explicit in-memory fixes included in this commit. Result not proof of future HEAD.",
   "local_git": {
@@ -361,5 +362,48 @@
     "commit_set_difference": 0,
     "mod_set_difference": 0,
     "method": "connector fetch and RFC-style CSV parse, source ID sets; not semantic certification"
+  },
+  "research_ci": {
+    "run_id": 46241119824,
+    "job_id": 141277905319,
+    "url": "https://github.com/choko510/Serein-docs/actions/runs/46241119824/job/141277905319",
+    "head_sha": "9af0f2b6a029ab159eccffdc46df31f33b7c7950",
+    "status": "completed",
+    "conclusion": "success",
+    "toolchain": {
+      "git": "2.56.1",
+      "python": "3.14.4",
+      "node": "24.22.3"
+    },
+    "checkouts": {
+      "original": "f209330ec51216fea7e2471a213cbbacccf5c38d",
+      "revised": "9af0f2b6a029ab159eccffdc46df31f33b7c7950",
+      "independent": "b92ddc4950bd2da01876ff070314362a89055cb9"
+    },
+    "commands": [
+      {
+        "argv": "python3 original/research/reports/R11/validate_r11.py",
+        "exit_code": 0,
+        "result": "Original validator PASS (17 surveys, 48 features, 18 PRs, 16 ADRs, 56 Markdown, zero reported cycles/broken links; known F21 skip not evidence of correctness)"
+      },
+      {
+        "argv": "python3 revised/research/reports/R11/validate_r11.py",
+        "exit_code": 0,
+        "result": "Actual committed model, source ledger checks and 28 negative fixtures PASS"
+      },
+      {
+        "argv": "python3 independent/research/reports/R12/validators/check_graph.py revised/research/reports/R11",
+        "exit_code": 0,
+        "result": "errors: [] (R12 validator executed against revised plan; not independent human review)"
+      },
+      {
+        "argv": "python3 revised/research/reports/R11/git_contract.py",
+        "exit_code": 0,
+        "result": "12/12 synthetic observations"
+      }
+    ],
+    "raw_log_observed": true,
+    "artifact_id": null,
+    "scope": "Documentation/model validation only; no actual Serein build/runtime, isolated product network, signature or GitHub protected ref test."
   }
 }
