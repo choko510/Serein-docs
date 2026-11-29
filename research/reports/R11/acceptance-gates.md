@@ -3,7 +3,7 @@
 正本: [canonical-plan.json](canonical-plan.json)。R12 #19 固定監査 SHA: `b92ddc4950bd2da01876ff070314362a89055cb9`。この文書は設計契約であり、実装・試験の合格・ADR承認を意味しない。
 
 ## 状態別ゲート
-[bootstrap-state-machine.json](bootstrap-state-machine.json) は8状態・7遷移。UPSTREAM_PINNEDでpinとcanary準備のみ。隔離canary合格後ISOLATED_BOOTSTRAP。PR-101には後続PR成功やaudit合格を要求しない。既知脆弱性は記録し、未修正binaryは非配布・実アカウント禁止。SECURITY_REMEDIATIONでは必須パッチを登録し試験する。SECURE_CANDIDATEには暗号・資格情報・cache・redaction・audit・asset gateが必要。APPROVED_PRODUCT_BASELINEはM-03と人間承認、exact commitが必要。EXTENDED_CANDIDATEは選択閉包に従う。RELEASE_CANDIDATEはM-10、RELEASE_APPROVEDはM-11と署名承認。全段階で実サービス・実アカウントは別の明示承認がない限り禁止。
+[bootstrap-state-machine.json](bootstrap-state-machine.json) は8状態・7遷移。UPSTREAM_PINNEDでpinとcanary準備のみ。隔離canary合格後ISOLATED_BOOTSTRAP。PR-101には後続PR成功やaudit合格を要求しない。既知脆弱性は記録し、未修正binaryは非配布・実アカウント禁止。SECURITY_REMEDIATIONでは必須パッチを登録し試験する。SECURE_CANDIDATEには暗号・資格情報・cache・redaction・audit・asset gateが必要。APPROVED_PRODUCT_BASELINEはM-03と人間承認、exact commitが必要。EXTENDED_CANDIDATEは選択閉包に従う。RELEASE_CANDIDATEはM-10、RELEASE_APPROVEDはM-11と署名承認。同一final commitの保護mainへの昇格・同一artifactのreleaseのみ。全段階で実サービス・実アカウントは別の明示承認がない限り禁止。
 | Gate | 種類 | 証拠担当/契約 |
 | --- | --- | --- |
 | SEC-CRYPTO | SECURITY | T01; resolved target graph; fixed/current DB; KAT, MLS/rekey/replay, nonce/zeroization, interoperability |

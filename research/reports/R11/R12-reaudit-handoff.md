@@ -1,0 +1,7 @@
+# R12 independent re-audit handoff (R11-B)
+
+State: NOT_READY. Audit input #19 @ b92ddc4950bd2da01876ff070314362a89055cb9; old #18 @ f209330ec51216fea7e2471a213cbbacccf5c38d. Freeze the actual latest #18 SHA before independent work. Do not treat the self-model as independent verification.
+
+Review all 20 entries in [remediation-ledger.csv](remediation-ledger.csv). Independently verify canonical/projection equality, 23 PRs, 11 phases, 6 milestones, 32 gates, 8 states, 17 input SHA pins, required security floor and selected feature closure. Run both old and revised validators and the R12 validator, inspect actual source ledger, reproduce negative fixtures and local Git contract with an independent harness. The design chooses protected exact-commit FF promotion, not unchecked PR head approval. Require actual GitHub rule/issuer/lease/queue evidence and real upstream replay before promotion. Validate runtime/security/license/hardware/IME evidence only on actual exact target and SHA; no production account test without explicit authorization.
+
+Residual: 2533 unverified source rows; source ledger identity is not adoption evidence. Source/asset rights, live runner isolation, actual crypto/credentials/cache/redaction/GUI, final release provenance and human decisions remain open. No product repo created, no R12/main/external write. Request independent audit in existing R12 workflow, not self-approval.

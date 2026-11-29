@@ -3,10 +3,10 @@
 実行禁止: R12再監査・人間ADR/製品repo/scope承認完了まで。固定upstream SHA 6d1fa13f776545492a0250ca3973c54890d8a286、R11-B canonical planを再取得してpin。担当branchのみ。外部repo/main変更、実account、公開binary禁止。
 
 ## 前提
-準備: PR-101。統合: PR-101。shared resources CI;PATCH はIntegrator lease。独立topic準備と統合を区別。
+準備: PR-101。統合: PR-101;PR-102。shared resources CI;PATCH はIntegrator lease。独立topic準備と統合を区別。
 
 ## 実装要件
-PR-101後。252歴史値を再計算、Fluent AST/attribute/variable/term/select、翻訳review。通知音等rightsとmanifest、正確package provenance。IMEロジックはPR-901。許諾不明assetを配布しない。
+PR-101後に準備し、PR-102 schema完成後にpatch登録・統合。252歴史値を再計算、Fluent AST/attribute/variable/term/select、翻訳review。通知音等rightsとmanifest、正確package provenance。IMEロジックはPR-901。許諾不明assetを配布しない。
 
 ## 変更許可
 - crates/ui/locales/ja/main.ftl
