@@ -1,0 +1,166 @@
+{
+  "total": 5527,
+  "counts": {
+    "MAPPED": 703,
+    "UNVERIFIED": 4798,
+    "REJECTED": 26
+  },
+  "inventories": [
+    {
+      "research_id": "R02",
+      "file": "commits.csv",
+      "head": "2801dc8153706c615a04025783e824aa747e0801",
+      "blob": "bc6df5f85023ccb900b7df311bb3508a87df9227",
+      "source_rows": 636,
+      "coverage_rows": 636,
+      "unique_ids": 636,
+      "duplicate_ids": 0,
+      "error": null
+    },
+    {
+      "research_id": "R03",
+      "file": "commits.csv",
+      "head": "f1f247615ec224c5a16594dcc055eb208b474145",
+      "blob": "3ca4ad9e0d94cb6e701928d4658b72cabf4f12ce",
+      "source_rows": 477,
+      "coverage_rows": 477,
+      "unique_ids": 477,
+      "duplicate_ids": 0,
+      "error": null
+    },
+    {
+      "research_id": "R04",
+      "file": "commits.csv",
+      "head": "3c6f8a3166b94af908df9ca56d4dec3871c7cf81",
+      "blob": "dd568b4beb83b8cdff8575bebaca3309473c1ba3",
+      "source_rows": 83,
+      "coverage_rows": 83,
+      "unique_ids": 83,
+      "duplicate_ids": 0,
+      "error": null
+    },
+    {
+      "research_id": "R04",
+      "file": "mod-catalog.csv",
+      "head": "3c6f8a3166b94af908df9ca56d4dec3871c7cf81",
+      "blob": "475e634705065aba99f57277eb0212709199046b",
+      "source_rows": 937,
+      "coverage_rows": 937,
+      "unique_ids": 937,
+      "duplicate_ids": 0,
+      "error": null
+    },
+    {
+      "research_id": "R05",
+      "file": "optimization-candidates.csv",
+      "head": "acecc7422b8456d87ca9e3d87d1180f6f7e22a25",
+      "blob": "cf75d0fbc6f61e7dd790b69786c02012360461f6",
+      "source_rows": 22,
+      "coverage_rows": 22,
+      "unique_ids": 22,
+      "duplicate_ids": 0,
+      "error": null
+    },
+    {
+      "research_id": "R14",
+      "file": "unmerged-candidates.csv",
+      "head": "1d750578e5980d16ef7686bf0a49431e9d9f55a8",
+      "blob": "4c1fbd7161ba3f86f21092718f7be31615784b34",
+      "source_rows": 647,
+      "coverage_rows": 647,
+      "unique_ids": 647,
+      "duplicate_ids": 0,
+      "error": null
+    },
+    {
+      "research_id": "R15",
+      "file": "change-groups.csv",
+      "head": "cfbecf32497eff92f19820decf0036af79ea2066",
+      "blob": "9713ec361e950072e862301c75444f8aca0868f6",
+      "source_rows": 34,
+      "coverage_rows": 34,
+      "unique_ids": 34,
+      "duplicate_ids": 0,
+      "error": null
+    },
+    {
+      "research_id": "R15",
+      "file": "equivalence-matrix.csv",
+      "head": "cfbecf32497eff92f19820decf0036af79ea2066",
+      "blob": "207c82dee3d21f3b9c75fc99782afd395b7e977f",
+      "source_rows": 76,
+      "coverage_rows": 76,
+      "unique_ids": 76,
+      "duplicate_ids": 0,
+      "error": null
+    },
+    {
+      "research_id": "R15",
+      "file": "commit-to-feature.csv",
+      "head": "cfbecf32497eff92f19820decf0036af79ea2066",
+      "blob": "432202443aeaaf947d01df3e6a8f4d80d2440794",
+      "source_rows": 1196,
+      "coverage_rows": 1196,
+      "unique_ids": 1196,
+      "duplicate_ids": 0,
+      "error": null
+    },
+    {
+      "research_id": "R16",
+      "file": "adoption-blockers.md",
+      "head": "7b6a6f68caeb23e6acf9e82915e9fed9965f7649",
+      "blob": "e09b50b280fc0deae89d1b5e6de8b393225ebfd5",
+      "source_rows": 24,
+      "coverage_rows": 24,
+      "unique_ids": 24,
+      "duplicate_ids": 0,
+      "error": null
+    },
+    {
+      "research_id": "R09",
+      "file": "findings.csv",
+      "head": "93424630598c96ff921568ae4a686c95e5cbe039",
+      "blob": "e56167124455536590cb55b8e8ba8ddd6000814d",
+      "source_rows": 38,
+      "coverage_rows": 38,
+      "unique_ids": 38,
+      "duplicate_ids": 0,
+      "error": null
+    },
+    {
+      "research_id": "R19",
+      "file": "ime-matrix.csv",
+      "head": "5bfca847190c41749d284a7eecd6455ce9f30c16",
+      "blob": "9cc635f77b3b28c2b79e5acba38dbe13e3cdc5c6",
+      "source_rows": 420,
+      "coverage_rows": 420,
+      "unique_ids": 420,
+      "duplicate_ids": 0,
+      "error": null
+    },
+    {
+      "research_id": "R18",
+      "file": "deduplicated-mods.csv",
+      "head": "5392ce5de3bfa296f1cf4d1e8827207841e586cb",
+      "blob": "6497a4421103bf9d35bb611189fbd1c02f37b1b4",
+      "source_rows": 937,
+      "coverage_rows": 937,
+      "unique_ids": 937,
+      "duplicate_ids": 0,
+      "error": null
+    }
+  ],
+  "commit_crosscheck": {
+    "original": 1196,
+    "r15": 1196,
+    "missing_in_r15": [],
+    "extra_in_r15": []
+  },
+  "mod_crosscheck": {
+    "r04": 937,
+    "r18": 937,
+    "missing_in_r18": [],
+    "extra_in_r18": []
+  },
+  "scope": "ID coverage not semantic closure; UNVERIFIED stays unresolved; no unverified candidate may be implicitly selected. source row ordinals are data records (not physical line numbers)."
+}
