@@ -1,6 +1,3 @@
-# R11-B — 改訂設計（未承認）
+# R11-B source coverage (not adoption approval)
 
-正本: [canonical-plan.json](canonical-plan.json)。R12 #19 固定監査 SHA: `b92ddc4950bd2da01876ff070314362a89055cb9`。この文書は設計契約であり、実装・試験の合格・ADR承認を意味しない。
-
-## 台帳対応
-[source-coverage.csv](source-coverage.csv) と [source-coverage-summary.json](source-coverage-summary.json) は13 source inventory、5,527 recordsを保存。R02/R03/R04の1,196 commitとR15 commit-to-featureの集合差0、R04/R18 Modの937 source ID集合差0。R15の34 group/76 comparisons、R05 22、R14 647 heads、R16 24 gates、R09 38、R19 420を保存。重複する台帳のrowを合算しており5,527独立機能ではない。MAPPED 703、REJECTED 26、UNVERIFIED 4,798（初回生成時）。未確認を採用済と扱わない。原source SHA/blob/row/IDを保持し、選択候補は追加semantic/security/license evidenceを必須とする。
+[source-coverage.csv](source-coverage.csv) and [source-coverage-summary.json](source-coverage-summary.json) are the source-ID ledger. 14 inventories, 8114 rows: MAPPED 5546, UNVERIFIED 2533, REJECTED 32, DEFERRED 3. Repeated cross-ledger rows are not unique features. R02/R03/R04 1,196 commit IDs equal R15; R04/R18 937 mod IDs equal; both set differences empty. R15 34 groups/76 comparisons, R05 P00–P21, R14 647 heads, R16 24 gates, R09 38 findings, R19 420 IME rows and 2587 localization rows retained. Group link does not prove semantic equivalence. UNVERIFIED is not accepted implementation or safety evidence. Every selected feature still requires exact candidate provenance, semantic evidence, license and gate closure. Source SHA/blob/row/ID is retained. No candidate is implicitly selected merely because MAPPED.

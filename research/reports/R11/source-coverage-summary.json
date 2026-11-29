@@ -1,9 +1,10 @@
 {
-  "total": 5527,
+  "total": 8114,
   "counts": {
-    "MAPPED": 703,
-    "UNVERIFIED": 4798,
-    "REJECTED": 26
+    "MAPPED": 5546,
+    "UNVERIFIED": 2533,
+    "REJECTED": 32,
+    "DEFERRED": 3
   },
   "inventories": [
     {
@@ -148,6 +149,17 @@
       "unique_ids": 937,
       "duplicate_ids": 0,
       "error": null
+    },
+    {
+      "research_id": "R19",
+      "file": "localization-coverage.csv",
+      "head": "5bfca847190c41749d284a7eecd6455ce9f30c16",
+      "blob": "05b8471d2c8fbb7f7a1b1839c570998412c61157",
+      "source_rows": 2587,
+      "coverage_rows": 2587,
+      "unique_ids": 2587,
+      "duplicate_ids": 0,
+      "error": null
     }
   ],
   "commit_crosscheck": {
@@ -162,5 +174,5 @@
     "missing_in_r18": [],
     "extra_in_r18": []
   },
-  "scope": "ID coverage not semantic closure; UNVERIFIED stays unresolved; no unverified candidate may be implicitly selected. source row ordinals are data records (not physical line numbers)."
+  "scope": "Source ID/row linkage; MAPPED is not adoption evidence; UNVERIFIED remains open. Candidate ledger has multiple source inventories referring to same original item."
 }
