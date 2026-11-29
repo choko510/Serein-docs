@@ -1,0 +1,256 @@
+{
+  "r11": {
+    "pr": 18,
+    "sha": "f209330ec51216fea7e2471a213cbbacccf5c38d",
+    "changed_paths": 65
+  },
+  "main": "c321cce7e4d43b47a4ad2f8b11134ea1d1dadfec",
+  "observed_date": "2026-11-29 JST",
+  "inputs": [
+    {
+      "id": "R01",
+      "pr": 2,
+      "expected": "0cee2b3a950d6ac353b8157caf160b2a2e6c3d1e",
+      "observed": "0cee2b3a950d6ac353b8157caf160b2a2e6c3d1e",
+      "match": true,
+      "source_pins": {
+        "Serein": "6d1fa13f776545492a0250ca3973c54890d8a286"
+      }
+    },
+    {
+      "id": "R02",
+      "pr": 3,
+      "expected": "2801dc8153706c615a04025783e824aa747e0801",
+      "observed": "2801dc8153706c615a04025783e824aa747e0801",
+      "match": true,
+      "source_pins": {
+        "NuSerein": "d63ec3b7055b6a122ea4df469e6c6be82c7fa4e3",
+        "Serein": "6d1fa13f776545492a0250ca3973c54890d8a286",
+        "merge_base": "d9d87471f0ea2190da3f90db815e115045461703"
+      }
+    },
+    {
+      "id": "R03",
+      "pr": 1,
+      "expected": "f1f247615ec224c5a16594dcc055eb208b474145",
+      "observed": "f1f247615ec224c5a16594dcc055eb208b474145",
+      "match": true,
+      "source_pins": {
+        "Nivra": "53f89bf4f7e2a64f3d57093ab505716ac163ae37",
+        "Serein": "6d1fa13f776545492a0250ca3973c54890d8a286",
+        "merge_base": "56ad4471ab81fd2003f19e1feb5880b18da89a0c"
+      }
+    },
+    {
+      "id": "R04",
+      "pr": 5,
+      "expected": "3c6f8a3166b94af908df9ca56d4dec3871c7cf81",
+      "observed": "3c6f8a3166b94af908df9ca56d4dec3871c7cf81",
+      "match": true,
+      "source_pins": {
+        "dsrp": "f5a8dfec0dfbfd345ad94dac980251783d90ac61",
+        "Serein": "6d1fa13f776545492a0250ca3973c54890d8a286",
+        "merge_base": "0d9c677229d525b22d56af4cdbd765da5708d8e0",
+        "Vencord": "ff5810de5ac334c912321d7528d6d923d28c2db5",
+        "Equicord": "8d63e9694b2ef5195806b3f8b2e03135a4b4ea2c",
+        "BetterDiscord": "033d4cb1f6bb411130fa6f6271cd360d780e9624"
+      }
+    },
+    {
+      "id": "R05",
+      "pr": 4,
+      "expected": "acecc7422b8456d87ca9e3d87d1180f6f7e22a25",
+      "observed": "acecc7422b8456d87ca9e3d87d1180f6f7e22a25",
+      "match": true,
+      "source_pins": {
+        "YapFast": "cfa11e7cad4849dd4b29307ef862ac4216deb6c7",
+        "Serein": "6d1fa13f776545492a0250ca3973c54890d8a286",
+        "NuSerein": "d63ec3b7055b6a122ea4df469e6c6be82c7fa4e3",
+        "Nivra": "53f89bf4f7e2a64f3d57093ab505716ac163ae37"
+      }
+    },
+    {
+      "id": "R06",
+      "pr": 9,
+      "expected": "749f71874b06f79365f8b6cf149f6613d488ddd9",
+      "observed": "749f71874b06f79365f8b6cf149f6613d488ddd9",
+      "match": true,
+      "source_pins": {
+        "Serein": "6d1fa13f776545492a0250ca3973c54890d8a286",
+        "NuSerein": "d63ec3b7055b6a122ea4df469e6c6be82c7fa4e3",
+        "Nivra": "53f89bf4f7e2a64f3d57093ab505716ac163ae37",
+        "dsrp": "f5a8dfec0dfbfd345ad94dac980251783d90ac61",
+        "YapFast": "cfa11e7cad4849dd4b29307ef862ac4216deb6c7",
+        "Vencord": "ff5810de5ac334c912321d7528d6d923d28c2db5",
+        "Equicord": "8d63e9694b2ef5195806b3f8b2e03135a4b4ea2c",
+        "BetterDiscord": "033d4cb1f6bb411130fa6f6271cd360d780e9624"
+      }
+    },
+    {
+      "id": "R07",
+      "pr": 8,
+      "expected": "5a2eafb50956cc5b6124498f9431feffb283ea3f",
+      "observed": "5a2eafb50956cc5b6124498f9431feffb283ea3f",
+      "match": true,
+      "source_pins": {
+        "Serein": "6d1fa13f776545492a0250ca3973c54890d8a286",
+        "base_B": "16b235feb309d6cf6071d19dfd939ea9af18b73f",
+        "base_A": "e5fe9f0b58a53237a338aca36351d6325420199e"
+      }
+    },
+    {
+      "id": "R08",
+      "pr": 6,
+      "expected": "2111436dfaaf24090ed30f6ad4e7adcc45a63657",
+      "observed": "2111436dfaaf24090ed30f6ad4e7adcc45a63657",
+      "match": true,
+      "source_pins": {
+        "Serein": "6d1fa13f776545492a0250ca3973c54890d8a286",
+        "NuSerein": "d63ec3b7055b6a122ea4df469e6c6be82c7fa4e3",
+        "Nivra": "53f89bf4f7e2a64f3d57093ab505716ac163ae37",
+        "dsrp": "f5a8dfec0dfbfd345ad94dac980251783d90ac61",
+        "YapFast": "cfa11e7cad4849dd4b29307ef862ac4216deb6c7",
+        "Vesktop": "8852d202a23f7eb0b977e0644f728113362ce655"
+      }
+    },
+    {
+      "id": "R09",
+      "pr": 7,
+      "expected": "93424630598c96ff921568ae4a686c95e5cbe039",
+      "observed": "93424630598c96ff921568ae4a686c95e5cbe039",
+      "match": true,
+      "source_pins": {
+        "Serein": "6d1fa13f776545492a0250ca3973c54890d8a286",
+        "NuSerein": "d63ec3b7055b6a122ea4df469e6c6be82c7fa4e3",
+        "Nivra": "53f89bf4f7e2a64f3d57093ab505716ac163ae37",
+        "dsrp": "f5a8dfec0dfbfd345ad94dac980251783d90ac61",
+        "YapFast": "cfa11e7cad4849dd4b29307ef862ac4216deb6c7",
+        "RustSec_DB": "3eebb903ba6c43f60c57dc0e15fa61eef06231d1"
+      }
+    },
+    {
+      "id": "R10",
+      "pr": 10,
+      "expected": "dc9baefda3e62f186c89b9ebeb909015e507d342",
+      "observed": "dc9baefda3e62f186c89b9ebeb909015e507d342",
+      "match": true,
+      "source_pins": {
+        "Serein": "6d1fa13f776545492a0250ca3973c54890d8a286"
+      }
+    },
+    {
+      "id": "R13",
+      "pr": 11,
+      "expected": "0ce803004518a231c573930267ee4256ae4a37c9",
+      "observed": "0ce803004518a231c573930267ee4256ae4a37c9",
+      "match": true,
+      "source_pins": {
+        "Serein": "6d1fa13f776545492a0250ca3973c54890d8a286",
+        "NuSerein": "d63ec3b7055b6a122ea4df469e6c6be82c7fa4e3",
+        "Nivra": "53f89bf4f7e2a64f3d57093ab505716ac163ae37",
+        "dsrp": "f5a8dfec0dfbfd345ad94dac980251783d90ac61",
+        "YapFast": "cfa11e7cad4849dd4b29307ef862ac4216deb6c7",
+        "RustSec_DB": "3eebb903ba6c43f60c57dc0e15fa61eef06231d1"
+      }
+    },
+    {
+      "id": "R14",
+      "pr": 14,
+      "expected": "1d750578e5980d16ef7686bf0a49431e9d9f55a8",
+      "observed": "1d750578e5980d16ef7686bf0a49431e9d9f55a8",
+      "match": true,
+      "source_pins": {
+        "Serein": "6d1fa13f776545492a0250ca3973c54890d8a286",
+        "R10_HEAD": "dc9baefda3e62f186c89b9ebeb909015e507d342"
+      }
+    },
+    {
+      "id": "R15",
+      "pr": 15,
+      "expected": "cfbecf32497eff92f19820decf0036af79ea2066",
+      "observed": "cfbecf32497eff92f19820decf0036af79ea2066",
+      "match": true,
+      "source_pins": {
+        "Serein": "6d1fa13f776545492a0250ca3973c54890d8a286",
+        "NuSerein": "d63ec3b7055b6a122ea4df469e6c6be82c7fa4e3",
+        "Nivra": "53f89bf4f7e2a64f3d57093ab505716ac163ae37",
+        "dsrp": "f5a8dfec0dfbfd345ad94dac980251783d90ac61"
+      }
+    },
+    {
+      "id": "R16",
+      "pr": 16,
+      "expected": "7b6a6f68caeb23e6acf9e82915e9fed9965f7649",
+      "observed": "7b6a6f68caeb23e6acf9e82915e9fed9965f7649",
+      "match": true,
+      "source_pins": {
+        "Serein": "6d1fa13f776545492a0250ca3973c54890d8a286",
+        "NuSerein": "d63ec3b7055b6a122ea4df469e6c6be82c7fa4e3",
+        "Nivra": "53f89bf4f7e2a64f3d57093ab505716ac163ae37",
+        "dsrp": "f5a8dfec0dfbfd345ad94dac980251783d90ac61",
+        "YapFast": "cfa11e7cad4849dd4b29307ef862ac4216deb6c7",
+        "RustSec_DB": "3eebb903ba6c43f60c57dc0e15fa61eef06231d1"
+      }
+    },
+    {
+      "id": "R17",
+      "pr": 13,
+      "expected": "79ba790e9d93fba8b6941997e109c06293ddb510",
+      "observed": "79ba790e9d93fba8b6941997e109c06293ddb510",
+      "match": true,
+      "source_pins": {
+        "Serein": "6d1fa13f776545492a0250ca3973c54890d8a286",
+        "NuSerein": "d63ec3b7055b6a122ea4df469e6c6be82c7fa4e3",
+        "Nivra": "53f89bf4f7e2a64f3d57093ab505716ac163ae37",
+        "dsrp": "f5a8dfec0dfbfd345ad94dac980251783d90ac61",
+        "YapFast": "cfa11e7cad4849dd4b29307ef862ac4216deb6c7"
+      }
+    },
+    {
+      "id": "R18",
+      "pr": 12,
+      "expected": "5392ce5de3bfa296f1cf4d1e8827207841e586cb",
+      "observed": "5392ce5de3bfa296f1cf4d1e8827207841e586cb",
+      "match": true,
+      "source_pins": {
+        "dsrp": "f5a8dfec0dfbfd345ad94dac980251783d90ac61",
+        "Serein": "6d1fa13f776545492a0250ca3973c54890d8a286",
+        "Vencord": "ff5810de5ac334c912321d7528d6d923d28c2db5",
+        "Equicord": "8d63e9694b2ef5195806b3f8b2e03135a4b4ea2c",
+        "BetterDiscord_plugins": "b4e30ecb59a8a95ba81fe6d53ae1ae908bfbc214"
+      }
+    },
+    {
+      "id": "R19",
+      "pr": 17,
+      "expected": "5bfca847190c41749d284a7eecd6455ce9f30c16",
+      "observed": "5bfca847190c41749d284a7eecd6455ce9f30c16",
+      "match": true,
+      "source_pins": {
+        "Serein": "6d1fa13f776545492a0250ca3973c54890d8a286",
+        "NuSerein": "d63ec3b7055b6a122ea4df469e6c6be82c7fa4e3",
+        "Nivra": "53f89bf4f7e2a64f3d57093ab505716ac163ae37",
+        "dsrp": "f5a8dfec0dfbfd345ad94dac980251783d90ac61",
+        "YapFast": "cfa11e7cad4849dd4b29307ef862ac4216deb6c7"
+      }
+    }
+  ],
+  "source_manifest": {
+    "Serein-docs_main": "c321cce7e4d43b47a4ad2f8b11134ea1d1dadfec",
+    "Serein": "6d1fa13f776545492a0250ca3973c54890d8a286",
+    "NuSerein": "d63ec3b7055b6a122ea4df469e6c6be82c7fa4e3",
+    "Nivra": "53f89bf4f7e2a64f3d57093ab505716ac163ae37",
+    "dsrp": "f5a8dfec0dfbfd345ad94dac980251783d90ac61",
+    "YapFast": "cfa11e7cad4849dd4b29307ef862ac4216deb6c7",
+    "Vencord": "ff5810de5ac334c912321d7528d6d923d28c2db5",
+    "Equicord": "8d63e9694b2ef5195806b3f8b2e03135a4b4ea2c",
+    "BetterDiscord": "033d4cb1f6bb411130fa6f6271cd360d780e9624",
+    "RustSec_DB": "3eebb903ba6c43f60c57dc0e15fa61eef06231d1"
+  },
+  "upstream_pr1190": {
+    "observed_head": "c363a04d3ea7540c82a997345984f84262ea8ad2",
+    "state": "open",
+    "merged": false
+  },
+  "scope": "Input PR head comparison performed through GitHub connector; evidence artifacts not independently downloaded/rehashed."
+}
