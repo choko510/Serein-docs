@@ -8,7 +8,7 @@ const read=n=>fs.readFileSync(path.join(dir,n),'utf8');
 const p=JSON.parse(read('canonical-plan.json')), s=JSON.parse(read('bootstrap-state-machine.json'));
 const source=read('validate_r11.mjs');
 const sandbox={fs,process};vm.createContext(sandbox);
-vm.runInContext(source.slice(source.indexOf('function model()'),source.indexOf('function runFixtures('))+';globalThis.api=model();',sandbox);
+vm.runInContext(source.slice(source.indexOf('function model()'),source.indexOf('function runFixtures(')).replace('return {validate,selection,receipt,','return {deriveResources,validate,selection,receipt,')+';globalThis.api=model();',sandbox);
 const a=sandbox.api, tmp=fs.mkdtempSync(path.join(os.tmpdir(),'r12d-')), now=1000;
 const clone=x=>JSON.parse(JSON.stringify(x));
 const canonical=x=>x===null||typeof x!=='object'?JSON.stringify(x):Array.isArray(x)?'['+x.map(canonical).join(',')+']':'{'+Object.keys(x).sort().map(k=>JSON.stringify(k)+':'+canonical(x[k])).join(',')+'}';
@@ -77,6 +77,18 @@ test('lease-same-owner-ABA-fence','ACCEPT',()=>{const st=store();a.acquireLease(
 test('lease-unknown-resource','REJECT',()=>{const st=store();a.acquireLease(st,'UNKNOWN','worker',ctx.previous_main_sha,p.policy_version,ctx.manifest_digest,0,10)});
 test('lease-expiry-invalid','REJECT',()=>{const st=store();a.acquireLease(st,'LOCK','worker',ctx.previous_main_sha,p.policy_version,ctx.manifest_digest,10,0)});
 test('resource-prefix-false-match','ACCEPT',()=>require(!a.deriveResources(p,['apps/desktop-malicious/file.rs'],[]).includes('DESKTOP'),'prefix collision'));
+// Inspect actual validator with valid committed projections and adversarial transition changes.
+function parseCSV(t){const rows=[];let row=[],field='',quoted=false;for(let i=0;i<t.length;i++){const c=t[i];if(quoted){if(c==='"'&&t[i+1]==='"'){field+='"';i++}else if(c==='"')quoted=false;else field+=c}else if(c==='"')quoted=true;else if(c===','){row.push(field);field=''}else if(c==='\n'){row.push(field.replace(/\r$/,''));rows.push(row);row=[];field=''}else field+=c}if(row.length||field)rows.push([...row,field]);const ks=rows.shift();return rows.map(x=>Object.fromEntries(ks.map((k,i)=>[k,x[i]])))}
+const projections=[parseCSV(read('feature-adoption-matrix.csv')),parseCSV(read('pr-plan.csv')),JSON.parse(read('dependency-graph.json')),parseCSV(read('remediation-ledger.csv')),JSON.parse(read('source-coverage-summary.json'))];
+test('validator-original-projections','ACCEPT',()=>a.validate(p,s,...projections));
+test('validator-transition-security-gate-omission','REJECT',()=>{const ss=clone(s);ss.transitions[2].requires=[];a.validate(p,ss,...projections)});
+test('validator-transition-publish-approval-omission','REJECT',()=>{const ss=clone(s);ss.transitions[6].requires=[];a.validate(p,ss,...projections)});
+test('validator-transition-skip','REJECT',()=>{const ss=clone(s);ss.transitions[0].to='RELEASE_APPROVED';a.validate(p,ss,...projections)});
+test('validator-phase-dependency-unknown','REJECT',()=>{const pp=clone(p);pp.phases[1].depends_on=['PH-NOT-FOUND'];a.validate(pp,s,...projections)});
+test('validator-projection-feature-dependency-drift','REJECT',()=>{const v=clone(projections);v[0][0].depends_on='F99';a.validate(p,s,...v)});
+test('validator-projection-pr-integration-drift','REJECT',()=>{const v=clone(projections);v[1][0].depends_on_prs='PR-999';a.validate(p,s,...v)});
+test('validator-emergency-gate-unknown','REJECT',()=>{const pp=clone(p);pp.milestones.find(m=>m.id==='M-10').emergency_gates.push('UNKNOWN-GATE');a.validate(pp,s,...projections)});
+test('model-sha256-non-bmp-interoperability','ACCEPT',()=>require(a.sha256Hex('日本語🍣')===sha('日本語🍣'),'custom UTF-8 disagrees with Node crypto'));
 const bundles=p.prs.filter(q=>['OPTIONAL','CONDITIONAL'].includes(q.mode)), approved=p.features.filter(f=>f.mode==='CONDITIONAL').map(f=>f.id);
 let count=0,distinct=new Set(),duplicates=0,failed=[];for(let mask=0;mask<(1<<bundles.length);mask++){let wanted=bundles.filter((q,i)=>mask&(1<<i)).flatMap(q=>q.features);try{const sel=a.selection(p,wanted,approved,[],'X');count++;const key=sel.prs.join(',');if(distinct.has(key))duplicates++;distinct.add(key)}catch(e){failed.push({mask,error:e.message})}}
 const result={target:'609e7f3a8bff9a9954b5d436a5c65859ed1bbee8',scope:'Actual pinned R11-C model. Independent Node crypto signer, public fixture keys only; no product runtime or real GitHub enforcement. Reentrant race is deterministic interleaving, not an OS process test.',tests,total:tests.length,unexpected_accepts:tests.filter(t=>t.expected==='REJECT'&&t.observed==='ACCEPT').length,unexpected_rejects:tests.filter(t=>t.expected==='ACCEPT'&&t.observed==='REJECT').length,profiles:{S0:s0,U:u,E:a.selection(p,[],[],[],'E')},enumeration:{bundles:bundles.length,count,distinct:distinct.size,duplicates,failed}};
