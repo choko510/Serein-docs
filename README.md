@@ -1,10 +1,10 @@
 # Serein-derived client — Research & Design
 
-状態: Phase 0 統合版 / AWAITING_HUMAN_APPROVAL（製品実装未着手）。R13は継続検証。更新日: 2026-11-29
+状態: Phase 0 統合版 / PHASE1_AUTHORIZED（PR-101準備開始可能・製品実装未着手）。R13は継続検証。更新日: 2026-11-29
 
 **現行の入口:** [統合設計・承認・実装計画](docs/00-current-plan.md) · [残作業台帳](docs/05-remaining-gates.md) · [固定SHA・研究索引](research/integration/README.md)。下記の初期文書は背景資料。
 
-Serein の進化に追従できる軽量な Rust ネイティブ Discord クライアントを構想する。NuSerein、Nivra、dsrp、YapFast の有用な機能・設計を比較し、必要なものを選択的に取り入れる。製品実装先は [choko510/Serein](https://github.com/choko510/Serein)（個人/Public）。[Organization不要の改訂](docs/adr/ADR-002-H-personal-hosting.md)。残るADR/作業承認待ち。
+Serein の進化に追従できる軽量な Rust ネイティブ Discord クライアントを構想する。NuSerein、Nivra、dsrp、YapFast の有用な機能・設計を比較し、必要なものを選択的に取り入れる。製品実装先は [choko510/Serein](https://github.com/choko510/Serein)（個人/Public）。[Organization不要の改訂](docs/adr/ADR-002-H-personal-hosting.md)。ADR-001/002/005・Phase 1作業承認済み。[並列実装用7プロンプト](docs/phase1-prompts/README.md)。
 
 最優先は長期保守性。上流追従を犠牲にした高機能化や軽量化は採用しない。既存機能を壊さず、同一条件の測定で性能を検証する。非公式クライアントに伴うアカウント制限リスクを明示し、認証・権限・サービス制限の回避は対象外とする。
 
