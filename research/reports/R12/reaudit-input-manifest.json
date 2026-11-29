@@ -1,0 +1,773 @@
+{
+  "target": "bad806fd23af31be924081712f048201a9d4a4d0",
+  "original": "f209330ec51216fea7e2471a213cbbacccf5c38d",
+  "original_audit": "b92ddc4950bd2da01876ff070314362a89055cb9",
+  "prior_ci": "9af0f2b6a029ab159eccffdc46df31f33b7c7950",
+  "target_pr": 18,
+  "audit_pr": 19,
+  "changed_files": [
+    ".github/workflows/r11b-research-validation.yml",
+    "research/reports/R11-synthesis.md",
+    "research/reports/R11/R12-handoff.md",
+    "research/reports/R11/R12-reaudit-handoff.md",
+    "research/reports/R11/acceptance-gates.md",
+    "research/reports/R11/adoption-blockers.csv",
+    "research/reports/R11/adr-proposals/ADR-001.md",
+    "research/reports/R11/adr-proposals/ADR-002.md",
+    "research/reports/R11/adr-proposals/ADR-003.md",
+    "research/reports/R11/adr-proposals/ADR-004.md",
+    "research/reports/R11/adr-proposals/ADR-005.md",
+    "research/reports/R11/adr-proposals/ADR-006.md",
+    "research/reports/R11/adr-proposals/ADR-007.md",
+    "research/reports/R11/adr-proposals/ADR-008.md",
+    "research/reports/R11/adr-proposals/ADR-009.md",
+    "research/reports/R11/adr-proposals/ADR-010.md",
+    "research/reports/R11/adr-proposals/ADR-011.md",
+    "research/reports/R11/adr-proposals/ADR-012.md",
+    "research/reports/R11/adr-proposals/ADR-013.md",
+    "research/reports/R11/adr-proposals/ADR-014.md",
+    "research/reports/R11/adr-proposals/ADR-015.md",
+    "research/reports/R11/adr-proposals/ADR-016.md",
+    "research/reports/R11/architecture.md",
+    "research/reports/R11/audio-video-architecture.md",
+    "research/reports/R11/baseline-profiles.md",
+    "research/reports/R11/bootstrap-state-machine.json",
+    "research/reports/R11/cache-strategy.md",
+    "research/reports/R11/canonical-plan.json",
+    "research/reports/R11/deferred-features.md",
+    "research/reports/R11/dependency-graph.json",
+    "research/reports/R11/dependency-graph.md",
+    "research/reports/R11/evidence-conflicts.md",
+    "research/reports/R11/evidence-index.csv",
+    "research/reports/R11/extension-architecture.md",
+    "research/reports/R11/feature-adoption-matrix.csv",
+    "research/reports/R11/feature-taxonomy.md",
+    "research/reports/R11/followup-prompts/R13-isolated-native-followup.md",
+    "research/reports/R11/followup-prompts/R16-crypto-license-followup.md",
+    "research/reports/R11/followup-prompts/R17-windows-hardware-followup.md",
+    "research/reports/R11/followup-prompts/R19-japanese-ime-runtime-followup.md",
+    "research/reports/R11/git_contract.py",
+    "research/reports/R11/implementation-plan.md",
+    "research/reports/R11/input-manifest.json",
+    "research/reports/R11/license-strategy.md",
+    "research/reports/R11/localization-strategy.md",
+    "research/reports/R11/memory-architecture.md",
+    "research/reports/R11/milestone-contracts.md",
+    "research/reports/R11/mod-backlog.csv",
+    "research/reports/R11/module-boundaries.md",
+    "research/reports/R11/open-questions.md",
+    "research/reports/R11/parallel-development-plan.md",
+    "research/reports/R11/patch-budget.md",
+    "research/reports/R11/phase1-plan.md",
+    "research/reports/R11/phase1-prompts/P1-01-repo-baseline-ci.md",
+    "research/reports/R11/phase1-prompts/P1-02-upstream-sync-harness.md",
+    "research/reports/R11/phase1-prompts/P1-03-crypto-security-audit-gate.md",
+    "research/reports/R11/phase1-prompts/P1-04-perf-harness-baseline.md",
+    "research/reports/R11/phase1-prompts/P1-05-japanese-ftl-asset-compliance.md",
+    "research/reports/R11/phase1-readiness.md",
+    "research/reports/R11/pr-plan.csv",
+    "research/reports/R11/rejected-features.md",
+    "research/reports/R11/release-receipt-contract.md",
+    "research/reports/R11/remaining-verification.md",
+    "research/reports/R11/remediation-ledger.csv",
+    "research/reports/R11/renderer-strategy.md",
+    "research/reports/R11/research-coverage.md",
+    "research/reports/R11/security-architecture.md",
+    "research/reports/R11/shared-resource-ownership.csv",
+    "research/reports/R11/source-coverage-summary.json",
+    "research/reports/R11/source-coverage.csv",
+    "research/reports/R11/source-to-feature-map.csv",
+    "research/reports/R11/state-ownership.md",
+    "research/reports/R11/upstream-strategy.md",
+    "research/reports/R11/upstream-sync-contract.md",
+    "research/reports/R11/validate_r11.mjs",
+    "research/reports/R11/validate_r11.py",
+    "research/reports/R11/validation-evidence.md",
+    "research/reports/R11/validation-results.json",
+    "research/reports/R11/worker-architecture.md",
+    "research/reports/R11/workspace-layout.md"
+  ],
+  "old_to_revised_delta": [
+    {
+      "filename": ".github/workflows/r11b-research-validation.yml",
+      "status": "added",
+      "additions": 60,
+      "deletions": 0,
+      "changes": 60,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/reports/R11-synthesis.md",
+      "status": "modified",
+      "additions": 16,
+      "deletions": 31,
+      "changes": 47,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/reports/R11/R12-handoff.md",
+      "status": "modified",
+      "additions": 4,
+      "deletions": 40,
+      "changes": 44,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/reports/R11/R12-reaudit-handoff.md",
+      "status": "added",
+      "additions": 7,
+      "deletions": 0,
+      "changes": 7,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/reports/R11/acceptance-gates.md",
+      "status": "modified",
+      "additions": 39,
+      "deletions": 21,
+      "changes": 60,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/reports/R11/adoption-blockers.csv",
+      "status": "modified",
+      "additions": 16,
+      "deletions": 16,
+      "changes": 32,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/reports/R11/adr-proposals/ADR-001.md",
+      "status": "modified",
+      "additions": 6,
+      "deletions": 25,
+      "changes": 31,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/reports/R11/adr-proposals/ADR-002.md",
+      "status": "modified",
+      "additions": 6,
+      "deletions": 25,
+      "changes": 31,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/reports/R11/adr-proposals/ADR-003.md",
+      "status": "modified",
+      "additions": 6,
+      "deletions": 24,
+      "changes": 30,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/reports/R11/adr-proposals/ADR-004.md",
+      "status": "modified",
+      "additions": 6,
+      "deletions": 25,
+      "changes": 31,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/reports/R11/adr-proposals/ADR-005.md",
+      "status": "modified",
+      "additions": 7,
+      "deletions": 25,
+      "changes": 32,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/reports/R11/adr-proposals/ADR-006.md",
+      "status": "modified",
+      "additions": 6,
+      "deletions": 25,
+      "changes": 31,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/reports/R11/adr-proposals/ADR-007.md",
+      "status": "modified",
+      "additions": 6,
+      "deletions": 25,
+      "changes": 31,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/reports/R11/adr-proposals/ADR-008.md",
+      "status": "modified",
+      "additions": 7,
+      "deletions": 25,
+      "changes": 32,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/reports/R11/adr-proposals/ADR-009.md",
+      "status": "modified",
+      "additions": 6,
+      "deletions": 24,
+      "changes": 30,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/reports/R11/adr-proposals/ADR-010.md",
+      "status": "modified",
+      "additions": 7,
+      "deletions": 26,
+      "changes": 33,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/reports/R11/adr-proposals/ADR-011.md",
+      "status": "modified",
+      "additions": 7,
+      "deletions": 25,
+      "changes": 32,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/reports/R11/adr-proposals/ADR-012.md",
+      "status": "modified",
+      "additions": 6,
+      "deletions": 24,
+      "changes": 30,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/reports/R11/adr-proposals/ADR-013.md",
+      "status": "modified",
+      "additions": 6,
+      "deletions": 24,
+      "changes": 30,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/reports/R11/adr-proposals/ADR-014.md",
+      "status": "modified",
+      "additions": 6,
+      "deletions": 24,
+      "changes": 30,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/reports/R11/adr-proposals/ADR-015.md",
+      "status": "modified",
+      "additions": 6,
+      "deletions": 24,
+      "changes": 30,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/reports/R11/adr-proposals/ADR-016.md",
+      "status": "modified",
+      "additions": 7,
+      "deletions": 25,
+      "changes": 32,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/reports/R11/architecture.md",
+      "status": "modified",
+      "additions": 5,
+      "deletions": 34,
+      "changes": 39,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/reports/R11/audio-video-architecture.md",
+      "status": "modified",
+      "additions": 4,
+      "deletions": 17,
+      "changes": 21,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/reports/R11/baseline-profiles.md",
+      "status": "added",
+      "additions": 8,
+      "deletions": 0,
+      "changes": 8,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/reports/R11/bootstrap-state-machine.json",
+      "status": "added",
+      "additions": 241,
+      "deletions": 0,
+      "changes": 241,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/reports/R11/cache-strategy.md",
+      "status": "modified",
+      "additions": 5,
+      "deletions": 17,
+      "changes": 22,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/reports/R11/canonical-plan.json",
+      "status": "added",
+      "additions": 2466,
+      "deletions": 0,
+      "changes": 2466,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/reports/R11/deferred-features.md",
+      "status": "modified",
+      "additions": 17,
+      "deletions": 15,
+      "changes": 32,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/reports/R11/dependency-graph.json",
+      "status": "modified",
+      "additions": 171,
+      "deletions": 263,
+      "changes": 434,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/reports/R11/dependency-graph.md",
+      "status": "modified",
+      "additions": 5,
+      "deletions": 60,
+      "changes": 65,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/reports/R11/extension-architecture.md",
+      "status": "modified",
+      "additions": 4,
+      "deletions": 21,
+      "changes": 25,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/reports/R11/feature-adoption-matrix.csv",
+      "status": "modified",
+      "additions": 49,
+      "deletions": 49,
+      "changes": 98,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/reports/R11/feature-taxonomy.md",
+      "status": "modified",
+      "additions": 4,
+      "deletions": 40,
+      "changes": 44,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/reports/R11/git_contract.py",
+      "status": "added",
+      "additions": 34,
+      "deletions": 0,
+      "changes": 34,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/reports/R11/implementation-plan.md",
+      "status": "modified",
+      "additions": 47,
+      "deletions": 15,
+      "changes": 62,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/reports/R11/input-manifest.json",
+      "status": "modified",
+      "additions": 8,
+      "deletions": 2,
+      "changes": 10,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/reports/R11/license-strategy.md",
+      "status": "modified",
+      "additions": 6,
+      "deletions": 16,
+      "changes": 22,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/reports/R11/localization-strategy.md",
+      "status": "modified",
+      "additions": 4,
+      "deletions": 21,
+      "changes": 25,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/reports/R11/memory-architecture.md",
+      "status": "modified",
+      "additions": 4,
+      "deletions": 32,
+      "changes": 36,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/reports/R11/milestone-contracts.md",
+      "status": "added",
+      "additions": 16,
+      "deletions": 0,
+      "changes": 16,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/reports/R11/module-boundaries.md",
+      "status": "modified",
+      "additions": 4,
+      "deletions": 33,
+      "changes": 37,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/reports/R11/open-questions.md",
+      "status": "modified",
+      "additions": 5,
+      "deletions": 8,
+      "changes": 13,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/reports/R11/parallel-development-plan.md",
+      "status": "modified",
+      "additions": 30,
+      "deletions": 17,
+      "changes": 47,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/reports/R11/patch-budget.md",
+      "status": "modified",
+      "additions": 4,
+      "deletions": 20,
+      "changes": 24,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/reports/R11/phase1-plan.md",
+      "status": "modified",
+      "additions": 9,
+      "deletions": 13,
+      "changes": 22,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/reports/R11/phase1-prompts/P1-01-repo-baseline-ci.md",
+      "status": "modified",
+      "additions": 14,
+      "deletions": 38,
+      "changes": 52,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/reports/R11/phase1-prompts/P1-02-upstream-sync-harness.md",
+      "status": "modified",
+      "additions": 13,
+      "deletions": 38,
+      "changes": 51,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/reports/R11/phase1-prompts/P1-03-crypto-security-audit-gate.md",
+      "status": "modified",
+      "additions": 30,
+      "deletions": 45,
+      "changes": 75,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/reports/R11/phase1-prompts/P1-04-perf-harness-baseline.md",
+      "status": "modified",
+      "additions": 14,
+      "deletions": 37,
+      "changes": 51,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/reports/R11/phase1-prompts/P1-05-japanese-ftl-asset-compliance.md",
+      "status": "modified",
+      "additions": 16,
+      "deletions": 37,
+      "changes": 53,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/reports/R11/phase1-readiness.md",
+      "status": "modified",
+      "additions": 8,
+      "deletions": 10,
+      "changes": 18,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/reports/R11/pr-plan.csv",
+      "status": "modified",
+      "additions": 24,
+      "deletions": 19,
+      "changes": 43,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/reports/R11/rejected-features.md",
+      "status": "modified",
+      "additions": 10,
+      "deletions": 14,
+      "changes": 24,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/reports/R11/release-receipt-contract.md",
+      "status": "added",
+      "additions": 7,
+      "deletions": 0,
+      "changes": 7,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/reports/R11/remaining-verification.md",
+      "status": "modified",
+      "additions": 4,
+      "deletions": 19,
+      "changes": 23,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/reports/R11/remediation-ledger.csv",
+      "status": "added",
+      "additions": 21,
+      "deletions": 0,
+      "changes": 21,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/reports/R11/renderer-strategy.md",
+      "status": "modified",
+      "additions": 4,
+      "deletions": 12,
+      "changes": 16,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/reports/R11/research-coverage.md",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 33,
+      "changes": 35,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/reports/R11/security-architecture.md",
+      "status": "modified",
+      "additions": 8,
+      "deletions": 21,
+      "changes": 29,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/reports/R11/shared-resource-ownership.csv",
+      "status": "added",
+      "additions": 14,
+      "deletions": 0,
+      "changes": 14,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/reports/R11/source-coverage-summary.json",
+      "status": "added",
+      "additions": 178,
+      "deletions": 0,
+      "changes": 178,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/reports/R11/source-coverage.csv",
+      "status": "added",
+      "additions": 8115,
+      "deletions": 0,
+      "changes": 8115,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/reports/R11/state-ownership.md",
+      "status": "modified",
+      "additions": 4,
+      "deletions": 13,
+      "changes": 17,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/reports/R11/upstream-strategy.md",
+      "status": "modified",
+      "additions": 4,
+      "deletions": 36,
+      "changes": 40,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/reports/R11/upstream-sync-contract.md",
+      "status": "modified",
+      "additions": 13,
+      "deletions": 22,
+      "changes": 35,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/reports/R11/validate_r11.mjs",
+      "status": "added",
+      "additions": 77,
+      "deletions": 0,
+      "changes": 77,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/reports/R11/validate_r11.py",
+      "status": "modified",
+      "additions": 4,
+      "deletions": 162,
+      "changes": 166,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/reports/R11/validation-evidence.md",
+      "status": "added",
+      "additions": 3,
+      "deletions": 0,
+      "changes": 3,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/reports/R11/validation-results.json",
+      "status": "added",
+      "additions": 409,
+      "deletions": 0,
+      "changes": 409,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/reports/R11/worker-architecture.md",
+      "status": "modified",
+      "additions": 4,
+      "deletions": 16,
+      "changes": 20,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/reports/R11/workspace-layout.md",
+      "status": "modified",
+      "additions": 4,
+      "deletions": 43,
+      "changes": 47,
+      "previous_filename": null
+    }
+  ],
+  "input_prs": [
+    {
+      "research_id": "R01",
+      "pr": 2,
+      "head": "0cee2b3a950d6ac353b8157caf160b2a2e6c3d1e",
+      "latest_match": true
+    },
+    {
+      "research_id": "R02",
+      "pr": 3,
+      "head": "2801dc8153706c615a04025783e824aa747e0801",
+      "latest_match": true
+    },
+    {
+      "research_id": "R03",
+      "pr": 1,
+      "head": "f1f247615ec224c5a16594dcc055eb208b474145",
+      "latest_match": true
+    },
+    {
+      "research_id": "R04",
+      "pr": 5,
+      "head": "3c6f8a3166b94af908df9ca56d4dec3871c7cf81",
+      "latest_match": true
+    },
+    {
+      "research_id": "R05",
+      "pr": 4,
+      "head": "acecc7422b8456d87ca9e3d87d1180f6f7e22a25",
+      "latest_match": true
+    },
+    {
+      "research_id": "R06",
+      "pr": 9,
+      "head": "749f71874b06f79365f8b6cf149f6613d488ddd9",
+      "latest_match": true
+    },
+    {
+      "research_id": "R07",
+      "pr": 8,
+      "head": "5a2eafb50956cc5b6124498f9431feffb283ea3f",
+      "latest_match": true
+    },
+    {
+      "research_id": "R08",
+      "pr": 6,
+      "head": "2111436dfaaf24090ed30f6ad4e7adcc45a63657",
+      "latest_match": true
+    },
+    {
+      "research_id": "R09",
+      "pr": 7,
+      "head": "93424630598c96ff921568ae4a686c95e5cbe039",
+      "latest_match": true
+    },
+    {
+      "research_id": "R10",
+      "pr": 10,
+      "head": "dc9baefda3e62f186c89b9ebeb909015e507d342",
+      "latest_match": true
+    },
+    {
+      "research_id": "R13",
+      "pr": 11,
+      "head": "0ce803004518a231c573930267ee4256ae4a37c9",
+      "latest_match": true
+    },
+    {
+      "research_id": "R14",
+      "pr": 14,
+      "head": "1d750578e5980d16ef7686bf0a49431e9d9f55a8",
+      "latest_match": true
+    },
+    {
+      "research_id": "R15",
+      "pr": 15,
+      "head": "cfbecf32497eff92f19820decf0036af79ea2066",
+      "latest_match": true
+    },
+    {
+      "research_id": "R16",
+      "pr": 16,
+      "head": "7b6a6f68caeb23e6acf9e82915e9fed9965f7649",
+      "latest_match": true
+    },
+    {
+      "research_id": "R17",
+      "pr": 13,
+      "head": "79ba790e9d93fba8b6941997e109c06293ddb510",
+      "latest_match": true
+    },
+    {
+      "research_id": "R18",
+      "pr": 12,
+      "head": "5392ce5de3bfa296f1cf4d1e8827207841e586cb",
+      "latest_match": true
+    },
+    {
+      "research_id": "R19",
+      "pr": 17,
+      "head": "5bfca847190c41749d284a7eecd6455ce9f30c16",
+      "latest_match": true
+    }
+  ],
+  "full_checkout": "Actual research CI checkout fixed target; all 80 paths available; detailed review focused on specified core files, all 16 ADRs and 5 prompts."
+}
