@@ -26,3 +26,6 @@
 
 ## Phase 1作業承認（2026-11-29）
 - 現行承認: docs/phase1-approval.md と docs/phase1-work-authorization.json。製品repoでPR-101〜105のscope内作業を許可。実装は [担当別フルプロンプト](docs/phase1-prompts/README.md) に従い、main昇格は別承認。旧研究原本は固定監査資料として維持。
+
+## 最新の実装優先方針（旧開始/試験条件より優先）
+- docs/adr/ADR-DEV-001-practical-development.md と最新担当プロンプトを使用。全担当即時着手可。6OS隔離、機械receipt、独立監査完了を日常開発に要求しない。通常build/実機確認を優先し、問題は修正。共有ファイルと正式公開の境界は維持。
