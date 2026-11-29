@@ -37,3 +37,8 @@ Latest independent decision is [R12/r12d-review.md](R12/r12d-review.md): bounded
 ## R12-F bounded recheck (current)
 
 [Current result](R12/r12f-review.md): prior 104/104 adapted regression; 2 narrow start blockers, 1 later secure-promotion gate. NOT_READY. Target 1f8ae428affed1199d8c250b32096c9489d11225. Earlier reports historical.
+
+
+## R12-G bounded closure (current)
+
+[Current result](R12/r12g-review.md): unchanged 111/111 regression, 0 remaining technical design start blockers, AWAITING_HUMAN_APPROVAL (NOT_READY pending decisions). Target 40714dcc084b663d846c1dd2064f1986a4e431d3. [Approval packet](R12/r12g-human-approval.md). Earlier reports historical.

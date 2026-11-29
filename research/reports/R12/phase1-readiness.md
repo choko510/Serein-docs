@@ -1,3 +1,3 @@
-# Current Phase 1 readiness — R12-F
+# Current Phase 1 readiness — R12-G
 
-NOT_READY. Target 1f8ae428affed1199d8c250b32096c9489d11225. Prior 104/104 adapted regression passes; two remaining narrow design blockers R12F-01/02. R12F-03 deferred to actual sync/promotion gate. [Review](r12f-review.md), [minimal correction](r12f-minimum-remediation.md). Human approval remains. No further fork research or real product runtime tests before isolated Phase1.
+AWAITING_HUMAN_APPROVAL (NOT_READY until human decisions recorded). Target 40714dcc084b663d846c1dd2064f1986a4e431d3. Zero remaining R12-F technical design start blockers. Unchanged 111/111 independent regression, self 32/32, Git15/15, projection generation twice zero diff. [Review](r12g-review.md) · [Human approval packet](r12g-human-approval.md). No production promotion, server/runtime or rights claim. R12F-03 actual secure promotion remains PR102/201 gate.
