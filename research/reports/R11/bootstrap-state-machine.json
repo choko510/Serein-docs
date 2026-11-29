@@ -255,20 +255,31 @@
   ],
   "rollback": "forward security-preserving commit, new evidence and approval; never restore vulnerable U",
   "persistence_contract": {
-    "storage": "Durable atomic transactional state (SQLite BEGIN IMMEDIATE reference model; production server DB/protected control plane in PR-102/201)",
+    "storage": "Intentionally single-writer executable specification (serialized mutations with revision CAS check, repo_id reopen validation, pending-tx lock, and atomic temp-file rename). Does NOT claim multi-process OS disk CAS concurrency; production multi-writer transactional storage (SQLite BEGIN IMMEDIATE or server DB) is a PR-102/PR-201 promotion gate.",
     "state_keys": [
       "repo_id",
       "current_state",
       "epoch",
+      "candidate_generation",
+      "candidate_base_main_sha",
+      "approved_baseline_sha",
+      "approved_baseline_receipt",
+      "approved_release_sha",
       "trusted_context",
-      "selected_profile",
-      "selected_scope_digest",
-      "pending_promotion_tx",
+      "trusted_gate_manifests",
+      "profile",
+      "request",
+      "conditional",
+      "pending_tx",
       "spent_approval_nonces",
-      "m10_artifact_set_digest"
+      "verified_evidence_keys",
+      "m10_artifact_set_digest",
+      "m10_commit_sha",
+      "next_lease_token",
+      "leases"
     ],
-    "crash_recovery": "Pre-commit crash rolls back state and approval nonce atomically; post-pending crash blocks further promotion/publication until remote ref reconciliation completes",
-    "reusable_evidence_vs_approvals": "Immutable execution evidence (kind=EVIDENCE) is reusable across transitions ONLY for identical trusted context and re-validated on reuse; human approvals (kind=APPROVAL) are typed by operation and atomically consumed once",
-    "candidate_generation_vs_tx_revision": "Immutable execution evidence binds to candidate_generation (reusable across transitions for identical context); one-time human approvals bind to tx_revision (epoch) and unique nonce and are atomically consumed once."
+    "crash_recovery": "Pre-commit crash rolls back state and approval nonce atomically; post-pending crash advances epoch and blocks all mutations (transitions, withdrawal, restore, next candidate, lease acquisition) until remote ref reconciliation completes. Unknown remote ref remains fail-closed.",
+    "reusable_evidence_vs_approvals": "Immutable execution evidence (kind=EVIDENCE) is bound to candidate_generation and trusted per-gate manifest/commands/artifacts (reusable across transitions ONLY for identical trusted context and re-validated on reuse); human approvals (kind=APPROVAL) are typed by operation, bound to exact tx revision (epoch), and atomically consumed once.",
+    "candidate_generation_vs_tx_revision": "M-03 promotion records approved_baseline_sha and advances trusted previous_main_sha; prepareNextCandidate explicitly binds a new candidate_generation to that approved base with a distinct final_integration_commit_sha, invalidating prior leases and requiring fresh scoped evidence while preserving immutable M-10->M-11 artifacts."
   }
 }

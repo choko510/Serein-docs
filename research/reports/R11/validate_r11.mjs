@@ -29,7 +29,19 @@ export function model(){
   const DIGEST64_KEYS = new Set(["patch_stack_digest","manifest_digest","selection_digest","fixture_digest","artifact_set_digest","external_evidence_manifest_digest"]);
   const EVIDENCE_ENVELOPE_KEYS = new Set(["kind","subject","gate_id","status","issuer_id","key_id","issued_at","expires_at","command_results","artifact_digests","external_evidence_manifest_digest","context","signature"]);
   const APPROVAL_ENVELOPE_KEYS = new Set(["kind","subject","gate_id","status","issuer_id","key_id","nonce","issued_at","expires_at","context","signature"]);
-  const ALLOWED_CMD_BINARIES = new Set(["cargo","python3","node","git","gh"]);
+
+  // Gate-specific verification command allowlist (rejects unrelated binaries like 'true' or 'git --version')
+  const ALLOWED_VERIFICATION_COMMANDS = [
+    ["cargo","test"],
+    ["cargo","clippy"],
+    ["cargo","audit"],
+    ["cargo","deny"],
+    ["cargo","check"],
+    ["cargo","build"],
+    ["python3"],
+    ["node"]
+  ];
+  const DEFAULT_ALLOWED_ARTIFACT_NAMES = new Set(["bundle.bin","audit-report.json","sbom.spdx.json","receipt.json","checksums.sha256"]);
 
   // Reference fixture key registry ONLY (production PKI/HSM is PR-102/PR-201 acceptance)
   const TRUSTED_ISSUERS = {
@@ -54,6 +66,46 @@ export function model(){
     ["M-10","EV-FINAL","LIC-PACKAGE","SEC-UPDATER"],
     ["M-11","EV-RELEASE","EV-HUMAN-PUBLISH"]
   ];
+  const INVARIANT_APPROVAL_GATES = {
+    "EV-HUMAN-WORK": { kind: "APPROVAL", issuer_role: "human_approver", operation: "WORK_AUTH" },
+    "EV-HUMAN-BASELINE": { kind: "APPROVAL", issuer_role: "human_approver", operation: "BASELINE_PROMOTE" },
+    "EV-HUMAN-EXTEND": { kind: "APPROVAL", issuer_role: "human_approver", operation: "EXTEND_APPROVE" },
+    "EV-HUMAN-PUBLISH": { kind: "APPROVAL", issuer_role: "human_approver", operation: "RELEASE_PUBLISH" }
+  };
+  const INVARIANT_STATE_POLICY = {
+    UPSTREAM_PINNED: {
+      roles: ["authorized_researcher", "integrator"],
+      operations: ["synthetic_fixture", "isolation_positive_negative_canaries", "pin_source_and_dependencies"]
+    },
+    ISOLATED_BOOTSTRAP: {
+      roles: ["authorized_researcher", "integrator"],
+      operations: ["synthetic_fixture", "isolated_build", "private_evidence"]
+    },
+    SECURITY_REMEDIATION: {
+      roles: ["authorized_researcher", "integrator"],
+      operations: ["synthetic_fixture", "isolated_build", "private_evidence"]
+    },
+    SECURE_CANDIDATE: {
+      roles: ["authorized_researcher", "integrator"],
+      operations: ["synthetic_fixture", "isolated_build", "private_evidence"]
+    },
+    APPROVED_PRODUCT_BASELINE: {
+      roles: ["integrator", "independent_reviewer", "human_approver"],
+      operations: ["approved_scope_test", "private_candidate", "review"]
+    },
+    EXTENDED_CANDIDATE: {
+      roles: ["integrator", "independent_reviewer", "human_approver"],
+      operations: ["approved_scope_test", "private_candidate", "review"]
+    },
+    RELEASE_CANDIDATE: {
+      roles: ["integrator", "independent_reviewer", "human_approver"],
+      operations: ["approved_scope_test", "private_candidate", "review"]
+    },
+    RELEASE_APPROVED: {
+      roles: ["integrator", "independent_reviewer", "human_approver"],
+      operations: ["promote_exact_final_commit", "publish_exact_approved_artifact"]
+    }
+  };
 
   function canonicalJson(obj){
     if(obj===null||typeof obj!=="object")return JSON.stringify(obj);
@@ -72,6 +124,10 @@ export function model(){
     const clean = {...unsignedReceipt};
     delete clean.signature;
     return crypto.createHmac("sha256", iss.secret).update(canonicalJson(clean), "utf8").digest("hex");
+  }
+
+  function matchesCommandPrefix(argv, allowedPrefixes){
+    return allowedPrefixes.some(pref => argv.length >= pref.length && pref.every((tok, idx) => argv[idx] === tok));
   }
 
   function validateContext(expectedCtx, candidateCtx, policyVersion=POLICY_VERSION){
@@ -108,6 +164,8 @@ export function model(){
     const expectedSubject = opts.expectedSubject || null;
     const expectedIssuerRole = opts.expectedIssuerRole || null;
     const expectedArtifactDigests = opts.expectedArtifactDigests || null;
+    const expectedCommandPrefixes = opts.expectedCommandPrefixes || ALLOWED_VERIFICATION_COMMANDS;
+    const expectedManifestDigest = opts.expectedManifestDigest || null;
 
     assert(r && typeof r==="object" && !Array.isArray(r), "malformed receipt");
     assert(r.status==="PASS", "receipt status not PASS");
@@ -136,7 +194,7 @@ export function model(){
       for(const c of r.command_results){
         assert(c && typeof c==="object" && !Array.isArray(c), "malformed command_result");
         assert(Array.isArray(c.argv) && c.argv.length>0 && c.argv.every(x=>typeof x==="string" && x.length>0), "invalid argv element type");
-        assert(ALLOWED_CMD_BINARIES.has(c.argv[0]), "unrelated or disallowed command binary "+c.argv[0]);
+        assert(matchesCommandPrefix(c.argv, expectedCommandPrefixes), "unrelated or disallowed verification command: "+c.argv.join(" "));
         assert(c.exit===0 && c.status==="PASS", "nonzero exit or non-PASS command_result");
       }
       assert(Array.isArray(r.artifact_digests) && r.artifact_digests.length>0, "missing artifact_digests");
@@ -150,6 +208,8 @@ export function model(){
         if(expectedArtifactDigests){
           assert(Object.prototype.hasOwnProperty.call(expectedArtifactDigests, ad.name), "unexpected artifact name "+ad.name);
           assert(ad.sha256===expectedArtifactDigests[ad.name], "artifact digest mismatch "+ad.name);
+        } else {
+          assert(DEFAULT_ALLOWED_ARTIFACT_NAMES.has(ad.name), "unexpected artifact name "+ad.name);
         }
       }
       if(expectedArtifactDigests){
@@ -157,10 +217,14 @@ export function model(){
           assert(seenNames.has(reqName), "missing expected artifact "+reqName);
         }
       }
-      // External manifest digest excludes envelope & signature AND must bind to expected context!
+      // External manifest digest excludes envelope & signature AND MUST bind to trusted context or trusted per-gate manifest (no bypass!)
       const extManifestHash = sha256Hex(canonicalJson({subject:r.subject, command_results:r.command_results, artifact_digests:r.artifact_digests}));
       assert(r.external_evidence_manifest_digest===extManifestHash, "external evidence manifest digest mismatch");
-      if(!opts.allowPerGateManifest) assert(expectedCtx && r.external_evidence_manifest_digest===expectedCtx.external_evidence_manifest_digest, "external manifest unbound to trusted context");
+      if(expectedManifestDigest){
+        assert(r.external_evidence_manifest_digest===expectedManifestDigest, "external manifest does not match trusted per-gate manifest");
+      } else {
+        assert(expectedCtx && r.external_evidence_manifest_digest===expectedCtx.external_evidence_manifest_digest, "external manifest unbound to trusted context");
+      }
     }
 
     assert(Number.isFinite(r.issued_at) && Number.isFinite(r.expires_at) && r.issued_at<=now && now<r.expires_at, "stale or expired receipt");
@@ -186,16 +250,15 @@ export function model(){
       assert(request.length===0, profile+" profile forbids explicit optional feature request (use profile X)");
     }
 
-    const fs=new Set(), ps=new Set(), ms=new Set(), gs=new Set();
+    const fsSet=new Set(), ps=new Set(), ms=new Set(), gs=new Set();
 
     function addF(id){
       const f=F.get(id);
       assert(f && VALID_MODES.slice(0,3).includes(f.mode), "feature not selectable "+id);
-      if(fs.has(id))return;
+      if(fsSet.has(id))return;
       if(f.mode==="CONDITIONAL") assert(conditional.includes(id), "conditional approval missing "+id);
-      fs.add(id);
+      fsSet.add(id);
       assert(f.providers.length>0, "unassigned feature "+id);
-      // Stage-aware provider closure for F21.2 in S0! (R12D-02)
       let provs = f.providers;
       if(profile==="S0" && f.stage_providers){
         provs = [...(f.stage_providers.phase1_audit||[]), ...(f.stage_providers.phase3_s0_security||[])];
@@ -247,13 +310,13 @@ export function model(){
     for(const id of gs) assert(G.get(id) && G.get(id).scope!=="DEFERRED", "deferred/unknown gate "+id);
     for(const c of p.couplings){
       if(["conflict","exclusive_alternative","mutually_exclusive"].includes(c.type)){
-        assert(!(fs.has(c.from) && fs.has(c.to)), "selected conflict "+c.from+" "+c.to);
+        assert(!(fsSet.has(c.from) && fsSet.has(c.to)), "selected conflict "+c.from+" "+c.to);
       }
     }
     const finalGates=[...gs].filter(x=>x!=="EV-RELEASE" && !x.startsWith("EV-HUMAN-")).sort();
     const finalPRs=[...ps].filter(x=>P.get(x).phase<=9).sort();
-    const selDigest = sha256Hex(canonicalJson({profile, features:[...fs].sort(), prs:[...ps].sort(), milestones:[...ms].sort(), final_gates:finalGates}));
-    return {profile, features:[...fs].sort(), prs:[...ps].sort(), milestones:[...ms].sort(), gates:[...gs].sort(), final_prs:finalPRs, final_gates:finalGates, selection_digest:selDigest};
+    const selDigest = sha256Hex(canonicalJson({profile, features:[...fsSet].sort(), prs:[...ps].sort(), milestones:[...ms].sort(), final_gates:finalGates}));
+    return {profile, features:[...fsSet].sort(), prs:[...ps].sort(), milestones:[...ms].sort(), gates:[...gs].sort(), final_prs:finalPRs, final_gates:finalGates, selection_digest:selDigest};
   }
 
   function expandMilestoneRequirements(p, mid, profile="S1"){
@@ -273,39 +336,83 @@ export function model(){
     return [...out].sort();
   }
 
-  // Durable transactional state store: createStore preserves existing file on reopen (never resets!), atomic revision CAS on save
-  function createStore(filePath, p, initialCtx, profile="S1", request=[], conditional=[]){
+  // Helper to normalize and validate a trusted per-subject gate manifest map
+  function buildTrustedGateManifests(rawMap){
+    if(!rawMap) return null;
+    assert(typeof rawMap==="object" && !Array.isArray(rawMap), "invalid trusted_gate_manifests");
+    const out = {};
+    for(const [subj, spec] of Object.entries(rawMap)){
+      assert(spec && typeof spec==="object", "invalid manifest spec for "+subj);
+      assert(typeof spec.manifest_digest==="string" && /^[0-9a-f]{64}$/.test(spec.manifest_digest), "invalid manifest_digest for "+subj);
+      if(spec.expected_commands){
+        assert(Array.isArray(spec.expected_commands) && spec.expected_commands.length>0, "invalid expected_commands for "+subj);
+      }
+      if(spec.expected_artifacts){
+        assert(typeof spec.expected_artifacts==="object" && !Array.isArray(spec.expected_artifacts), "invalid expected_artifacts for "+subj);
+        for(const [k,v] of Object.entries(spec.expected_artifacts)){
+          assert(typeof k==="string" && k.length>0 && typeof v==="string" && /^[0-9a-f]{64}$/.test(v), "invalid expected_artifacts entry for "+subj);
+        }
+      }
+      out[subj] = {
+        manifest_digest: spec.manifest_digest,
+        expected_commands: spec.expected_commands || ALLOWED_VERIFICATION_COMMANDS,
+        expected_artifacts: spec.expected_artifacts || null
+      };
+    }
+    return out;
+  }
+
+  // Intentionally single-writer transactional executable specification (R12E-03):
+  // Serializes mutations in-process with revision CAS check, repo_id reopen validation,
+  // pending-tx lock, and atomic temp-file rename. Production multi-process storage is PR-102/201.
+  function createStore(filePath, p, initialCtx, profile="S1", request=[], conditional=[], opts={}){
+    let writeInProgress = false;
     function load(){
       return JSON.parse(fs.readFileSync(filePath, "utf8"));
     }
     function save(obj, expectedEpoch){
-      if(expectedEpoch!==undefined && fs.existsSync(filePath)){
-        const onDisk = load();
-        assert(onDisk.epoch === expectedEpoch, "concurrent modification detected: disk epoch "+onDisk.epoch+" != "+expectedEpoch);
+      assert(!writeInProgress, "single-writer reentrant write blocked");
+      writeInProgress = true;
+      try {
+        if(expectedEpoch!==undefined && fs.existsSync(filePath)){
+          const onDisk = load();
+          assert(onDisk.epoch === expectedEpoch, "concurrent modification detected: disk epoch "+onDisk.epoch+" != "+expectedEpoch);
+        }
+        const tmp = filePath + ".tmp." + process.pid + "." + Math.random().toString(16).slice(2);
+        fs.writeFileSync(tmp, JSON.stringify(obj, null, 2));
+        fs.renameSync(tmp, filePath);
+      } finally {
+        writeInProgress = false;
       }
-      const tmp = filePath + ".tmp." + process.pid + "." + Math.random().toString(16).slice(2);
-      fs.writeFileSync(tmp, JSON.stringify(obj, null, 2));
-      fs.renameSync(tmp, filePath);
     }
     function casSave(expectedEpoch, obj){
       const onDisk = load();
       assert(onDisk.epoch === expectedEpoch, "concurrent modification detected: disk epoch "+onDisk.epoch+" != "+expectedEpoch);
-      save(obj);
+      save(obj, expectedEpoch);
     }
     if(fs.existsSync(filePath)){
+      const existing = load();
+      assert(initialCtx && existing.repo_id === initialCtx.repo_id, "reopen repo_id mismatch: stored "+existing.repo_id+" != "+(initialCtx && initialCtx.repo_id));
       return {load, save, casSave, filePath};
     }
     const sel = selection(p, request, conditional, [], profile);
-    const trustedCtx = {...initialCtx, selection_digest: sel.selection_digest, profile, epoch: 0};
+    const gateManifests = buildTrustedGateManifests(opts.trustedGateManifests || null);
+    const manifestRoot = gateManifests ? sha256Hex(canonicalJson(gateManifests)) : initialCtx.external_evidence_manifest_digest;
+    const trustedCtx = {...initialCtx, selection_digest: sel.selection_digest, profile, epoch: 0, external_evidence_manifest_digest: manifestRoot};
     const stateObj = {
       repo_id: trustedCtx.repo_id,
       current_state: STATES[0],
       epoch: 0,
       candidate_generation: 0,
+      candidate_base_main_sha: trustedCtx.previous_main_sha,
+      approved_baseline_sha: null,
+      approved_baseline_receipt: null,
+      approved_release_sha: null,
       profile,
-      request,
-      conditional,
+      request: [...request],
+      conditional: [...conditional],
       trusted_context: trustedCtx,
+      trusted_gate_manifests: gateManifests,
       pending_tx: null,
       spent_approval_nonces: [],
       verified_evidence_keys: [],
@@ -316,6 +423,18 @@ export function model(){
     };
     save(stateObj);
     return {load, save, casSave, filePath};
+  }
+
+  function openStore(filePath, expectedRepoId){
+    assert(fs.existsSync(filePath), "store does not exist: "+filePath);
+    const existing = JSON.parse(fs.readFileSync(filePath, "utf8"));
+    assert(typeof expectedRepoId==="string" && existing.repo_id === expectedRepoId, "openStore repo_id mismatch");
+    return createStore(filePath, null, {repo_id: expectedRepoId});
+  }
+
+  function commitMutation(store, expectedEpoch, nextObj){
+    if(typeof store.casSave==="function") store.casSave(expectedEpoch, nextObj);
+    else store.save(nextObj, expectedEpoch);
   }
 
   function authorizeTransition(p, s, store, expectedFrom, to, receipts, now, opts={}){
@@ -360,6 +479,7 @@ export function model(){
     const spent = new Set(st.spent_approval_nonces);
     const newlySpent = [];
     const verifiedEv = new Set(st.verified_evidence_keys);
+    let baselineApprovalRecord = st.approved_baseline_receipt;
 
     for(const subj of requiredSubjects){
       const r = receipts && receipts[subj];
@@ -367,35 +487,73 @@ export function model(){
       const gateDef = G.get(subj);
       const expectedKind = (gateDef && gateDef.kind==="APPROVAL") ? "APPROVAL" : "EVIDENCE";
       const expectedOp = (gateDef && gateDef.kind==="APPROVAL") ? gateDef.operation : "VERIFY";
-      // Evidence binds to candidate_generation (reusable across transitions for identical context!),
-      // whereas one-time Approvals bind to exact transaction revision (st.epoch)! (R12D-03)
-      const expectedEpoch = (expectedKind==="EVIDENCE" && r.context && Number.isInteger(r.context.epoch) && r.context.epoch >= st.candidate_generation && r.context.epoch <= st.epoch) ? r.context.epoch : st.epoch;
+      // Evidence binds to candidate_generation (reusable across transitions for identical context);
+      // one-time Approvals bind strictly to exact transaction revision (st.epoch).
+      const isReusedEv = expectedKind==="EVIDENCE" && r.context && Number.isInteger(r.context.epoch) && r.context.epoch >= st.candidate_generation && r.context.epoch <= st.epoch;
+      const expectedEpoch = isReusedEv ? r.context.epoch : st.epoch;
+      // If M-03 advanced trusted_context.previous_main_sha within the same candidate_generation,
+      // reused evidence from earlier in that same candidate_generation matches candidate_base_main_sha.
+      const expectedPrevMain = (expectedKind==="EVIDENCE" && isReusedEv && r.context.epoch < st.epoch && st.candidate_base_main_sha)
+        ? st.candidate_base_main_sha
+        : st.trusted_context.previous_main_sha;
       const expectedCtx = {
         ...st.trusted_context,
+        previous_main_sha: expectedPrevMain,
         epoch: expectedEpoch,
         operation: expectedOp,
         external_evidence_manifest_digest: st.trusted_context.external_evidence_manifest_digest
       };
+      const gateSpec = (expectedKind==="EVIDENCE" && st.trusted_gate_manifests && Object.prototype.hasOwnProperty.call(st.trusted_gate_manifests, subj))
+        ? st.trusted_gate_manifests[subj]
+        : null;
       receipt(expectedCtx, r, now, spent, {
         policyVersion: p.policy_version,
         expectedKind,
         expectedSubject: subj,
         expectedIssuerRole: gateDef ? gateDef.issuer_role : "isolated_runner",
-        allowPerGateManifest: true
+        expectedManifestDigest: gateSpec ? gateSpec.manifest_digest : null,
+        expectedCommandPrefixes: gateSpec ? gateSpec.expected_commands : ALLOWED_VERIFICATION_COMMANDS,
+        expectedArtifactDigests: gateSpec ? gateSpec.expected_artifacts : null
       });
       if(expectedKind==="APPROVAL"){
         assert(!newlySpent.includes(r.nonce), "duplicate approval nonce in batch");
         newlySpent.push(r.nonce);
+        if(subj==="EV-HUMAN-BASELINE"){
+          baselineApprovalRecord = {
+            nonce: r.nonce,
+            approval_target_sha: r.context.approval_target_sha,
+            epoch: st.epoch,
+            profile: st.profile
+          };
+        }
       } else {
         verifiedEv.add(subj + ":" + r.external_evidence_manifest_digest);
       }
     }
 
+    const nextPrevMain = (to==="APPROVED_PRODUCT_BASELINE" || to==="RELEASE_APPROVED")
+      ? st.trusted_context.final_integration_commit_sha
+      : st.trusted_context.previous_main_sha;
+    const nextApprovedBaselineSha = to==="APPROVED_PRODUCT_BASELINE"
+      ? st.trusted_context.final_integration_commit_sha
+      : st.approved_baseline_sha;
+    const nextApprovedReleaseSha = to==="RELEASE_APPROVED"
+      ? st.trusted_context.final_integration_commit_sha
+      : st.approved_release_sha;
+
+    const committedEpoch = opts.simulatePendingCrash ? (st.epoch + 2) : (st.epoch + 1);
     const nextState = {
       ...st,
       current_state: to,
-      epoch: st.epoch + 1,
-      trusted_context: {...st.trusted_context, epoch: st.epoch + 1},
+      epoch: committedEpoch,
+      approved_baseline_sha: nextApprovedBaselineSha,
+      approved_baseline_receipt: baselineApprovalRecord,
+      approved_release_sha: nextApprovedReleaseSha,
+      trusted_context: {
+        ...st.trusted_context,
+        previous_main_sha: nextPrevMain,
+        epoch: committedEpoch
+      },
       spent_approval_nonces: [...spent, ...newlySpent],
       verified_evidence_keys: [...verifiedEv],
       m10_artifact_set_digest: to==="RELEASE_CANDIDATE" ? st.trusted_context.artifact_set_digest : st.m10_artifact_set_digest,
@@ -405,11 +563,8 @@ export function model(){
     if(opts.simulatePreCommitCrash){
       throw Error("simulated pre-commit crash (state and approval nonce rolled back)");
     }
-    const doSave = (obj) => {
-      if(typeof store.casSave==="function") store.casSave(st.epoch, obj);
-      else store.save(obj, st.epoch);
-    };
     if(opts.simulatePendingCrash){
+      const pendingEpoch = st.epoch + 1;
       const pendingRecord = {
         from: st.current_state,
         to,
@@ -417,10 +572,16 @@ export function model(){
         target_sha: st.trusted_context.final_integration_commit_sha,
         next_state_snapshot: nextState
       };
-      doSave({...st, pending_tx: pendingRecord, spent_approval_nonces: nextState.spent_approval_nonces});
+      commitMutation(store, st.epoch, {
+        ...st,
+        epoch: pendingEpoch,
+        trusted_context: {...st.trusted_context, epoch: pendingEpoch},
+        pending_tx: pendingRecord,
+        spent_approval_nonces: nextState.spent_approval_nonces
+      });
       throw Error("simulated post-pending crash (blocked until reconciliation)");
     }
-    doSave(nextState);
+    commitMutation(store, st.epoch, nextState);
     return nextState;
   }
 
@@ -429,15 +590,20 @@ export function model(){
     if(!st.pending_tx) return st;
     if(remoteRefSha === st.pending_tx.target_sha){
       const committed = {...st.pending_tx.next_state_snapshot, pending_tx: null};
-      store.save(committed);
+      commitMutation(store, st.epoch, committed);
       return committed;
     }
     if(remoteRefSha === st.pending_tx.expected_old_sha){
-      st.pending_tx = null;
-      store.save(st);
-      return st;
+      const rolledBack = {
+        ...st,
+        epoch: st.epoch + 1,
+        trusted_context: {...st.trusted_context, epoch: st.epoch + 1},
+        pending_tx: null
+      };
+      commitMutation(store, st.epoch, rolledBack);
+      return rolledBack;
     }
-    // Unexpected remote ref: MUST STAY BLOCKED (fail closed, R12D-04!)
+    // Unexpected remote ref: MUST STAY BLOCKED (fail closed, R12D-04/R12E-03)
     return st;
   }
 
@@ -469,19 +635,27 @@ export function model(){
     assert(![...removed].some(x=>p.selection.s0_security_floor_prs.includes(x)), "withdrawal hits S0 security floor");
     if(store){
       const st = store.load();
-      st.request = st.request.filter(f=>!removedFeatures.has(f));
-      st.epoch += 1;
-      st.candidate_generation += 1;
-      const newSel = selection(p, st.request, st.conditional, [], st.profile);
-      st.trusted_context.epoch = st.epoch;
-      st.trusted_context.selection_digest = newSel.selection_digest;
-      // Invalidate M-10 release lock and reset finalized state (R12D-04!)
-      st.m10_artifact_set_digest = null;
-      st.m10_commit_sha = null;
-      if(st.current_state==="RELEASE_CANDIDATE" || st.current_state==="RELEASE_APPROVED"){
-        st.current_state = "EXTENDED_CANDIDATE";
-      }
-      store.save(st);
+      assert(!st.pending_tx, "cannot withdraw while pending_tx active — fail closed");
+      const oldEpoch = st.epoch;
+      const nextRequest = st.request.filter(f=>!removedFeatures.has(f));
+      const newSel = selection(p, nextRequest, st.conditional, [], st.profile);
+      const nextEpoch = oldEpoch + 1;
+      const nextState = {
+        ...st,
+        request: nextRequest,
+        epoch: nextEpoch,
+        candidate_generation: st.candidate_generation + 1,
+        candidate_base_main_sha: st.trusted_context.previous_main_sha,
+        trusted_context: {
+          ...st.trusted_context,
+          epoch: nextEpoch,
+          selection_digest: newSel.selection_digest
+        },
+        m10_artifact_set_digest: null,
+        m10_commit_sha: null,
+        current_state: (st.current_state==="RELEASE_CANDIDATE" || st.current_state==="RELEASE_APPROVED") ? "EXTENDED_CANDIDATE" : st.current_state
+      };
+      commitMutation(store, oldEpoch, nextState);
     }
     return [...removed].sort();
   }
@@ -490,36 +664,123 @@ export function model(){
     assert(targetProfile==="S1" || targetProfile==="X", "restore target must be S1 or X");
     const st = store.load();
     assert(!st.pending_tx, "cannot restore while pending_tx active");
+    assert(st.profile!=="U", "profile U cannot restore to a product profile");
+    assert(st.approved_baseline_sha && st.approved_baseline_receipt, "restore requires a durable recorded approved baseline receipt");
+    const eligibleSourceStates = new Set(["APPROVED_PRODUCT_BASELINE","EXTENDED_CANDIDATE","RELEASE_CANDIDATE","RELEASE_APPROVED"]);
+    assert(eligibleSourceStates.has(st.current_state), "restore denied from unapproved/unstarted state "+st.current_state);
+    const oldEpoch = st.epoch;
     const newSel = selection(p, request, conditional, [], targetProfile);
-    st.profile = targetProfile;
-    st.request = request;
-    st.conditional = conditional;
-    st.epoch += 1;
-    st.candidate_generation += 1;
-    st.current_state = "APPROVED_PRODUCT_BASELINE";
-    st.m10_artifact_set_digest = null;
-    st.m10_commit_sha = null;
-    st.trusted_context.profile = targetProfile;
-    st.trusted_context.epoch = st.epoch;
-    st.trusted_context.selection_digest = newSel.selection_digest;
-    store.save(st);
-    return st;
+    const preservedMain = st.approved_release_sha || st.approved_baseline_sha;
+    const nextEpoch = oldEpoch + 1;
+    const nextState = {
+      ...st,
+      profile: targetProfile,
+      request: [...request],
+      conditional: [...conditional],
+      epoch: nextEpoch,
+      candidate_generation: st.candidate_generation + 1,
+      candidate_base_main_sha: preservedMain,
+      current_state: "APPROVED_PRODUCT_BASELINE",
+      m10_artifact_set_digest: null,
+      m10_commit_sha: null,
+      trusted_context: {
+        ...st.trusted_context,
+        previous_main_sha: preservedMain,
+        profile: targetProfile,
+        epoch: nextEpoch,
+        selection_digest: newSel.selection_digest
+      }
+    };
+    commitMutation(store, oldEpoch, nextState);
+    return nextState;
   }
 
-  // Known-resource, positive-TTL, monotonic fencing-token lease (solves ABA, R12D-06!)
+  // Explicit candidate preparation after M-03 baseline (or release) promotion (R12E-04):
+  // Binds new candidate_generation to recorded approved_main with a distinct final commit SHA and fresh manifests.
+  function prepareNextCandidate(p, store, nextSpec){
+    const st = store.load();
+    assert(!st.pending_tx, "cannot prepare next candidate while pending_tx active");
+    assert(st.approved_baseline_sha && st.approved_baseline_receipt, "approved baseline required before preparing next candidate");
+    assert(st.current_state==="APPROVED_PRODUCT_BASELINE" || st.current_state==="RELEASE_APPROVED", "prepareNextCandidate requires APPROVED_PRODUCT_BASELINE or RELEASE_APPROVED");
+    assert(nextSpec && typeof nextSpec==="object", "next candidate specification required");
+    const baseMain = st.approved_release_sha || st.approved_baseline_sha;
+    assert(typeof nextSpec.candidate_commit_sha==="string" && /^[0-9a-f]{40}$/.test(nextSpec.candidate_commit_sha), "invalid candidate_commit_sha");
+    assert(typeof nextSpec.final_integration_commit_sha==="string" && /^[0-9a-f]{40}$/.test(nextSpec.final_integration_commit_sha), "invalid final_integration_commit_sha");
+    assert(nextSpec.final_integration_commit_sha !== baseMain, "next candidate final_integration_commit_sha must be distinct from approved base");
+    const treeOid = nextSpec.candidate_tree_oid || st.trusted_context.candidate_tree_oid;
+    assert(typeof treeOid==="string" && /^[0-9a-f]{40}$/.test(treeOid), "invalid candidate_tree_oid");
+    const nextProfile = nextSpec.profile || st.profile;
+    const nextRequest = nextSpec.request !== undefined ? [...nextSpec.request] : [...st.request];
+    const nextConditional = nextSpec.conditional !== undefined ? [...nextSpec.conditional] : [...st.conditional];
+    const newSel = selection(p, nextRequest, nextConditional, [], nextProfile);
+    const gateManifests = buildTrustedGateManifests(nextSpec.trustedGateManifests || null);
+    const manifestRoot = gateManifests
+      ? sha256Hex(canonicalJson(gateManifests))
+      : (nextSpec.external_evidence_manifest_digest || st.trusted_context.external_evidence_manifest_digest);
+    const oldEpoch = st.epoch;
+    const nextEpoch = oldEpoch + 1;
+    const nextState = {
+      ...st,
+      profile: nextProfile,
+      request: nextRequest,
+      conditional: nextConditional,
+      epoch: nextEpoch,
+      candidate_generation: st.candidate_generation + 1,
+      candidate_base_main_sha: baseMain,
+      current_state: "APPROVED_PRODUCT_BASELINE",
+      trusted_gate_manifests: gateManifests,
+      m10_artifact_set_digest: null,
+      m10_commit_sha: null,
+      trusted_context: {
+        ...st.trusted_context,
+        previous_main_sha: baseMain,
+        candidate_commit_sha: nextSpec.candidate_commit_sha,
+        candidate_tree_oid: treeOid,
+        final_integration_commit_sha: nextSpec.final_integration_commit_sha,
+        final_integration_tree_oid: treeOid,
+        approval_target_sha: nextSpec.final_integration_commit_sha,
+        artifact_set_digest: nextSpec.artifact_set_digest || st.trusted_context.artifact_set_digest,
+        external_evidence_manifest_digest: manifestRoot,
+        profile: nextProfile,
+        selection_digest: newSel.selection_digest,
+        epoch: nextEpoch
+      }
+    };
+    commitMutation(store, oldEpoch, nextState);
+    return nextState;
+  }
+
+  // Known-resource, positive-TTL, monotonic fencing-token lease with generation & scope fencing (R12D-06/R12E-03)
   const KNOWN_RESOURCES = new Set(["CARGO","LOCK","AUXLOCK","PATCH","ADAPTER","FLAGS","UI","DESKTOP","SCHEMA","CI","FIXTURES","CORE","RELEASE"]);
   function acquireLease(store, resource, owner, baseSha, policyVersion, manifestDigest, now, expiry){
     assert(KNOWN_RESOURCES.has(resource), "unknown resource "+resource);
     assert(typeof owner==="string" && owner.length>0, "invalid lease owner");
     assert(Number.isFinite(now) && Number.isFinite(expiry) && expiry > now, "invalid lease expiry (must be > now)");
     const st = store.load();
+    assert(!st.pending_tx, "cannot acquire lease while pending_tx active");
     assert(st.trusted_context.previous_main_sha===baseSha && st.trusted_context.policy_version===policyVersion && st.trusted_context.manifest_digest===manifestDigest, "stale base/policy/manifest lease denied");
     const cur = st.leases[resource];
     assert(!cur || cur.expiry <= now, "overlapping active lease denied for "+resource);
+    const oldEpoch = st.epoch;
     const token = (st.next_lease_token || 1);
-    st.next_lease_token = token + 1;
-    st.leases[resource] = {owner, token, baseSha, policyVersion, manifestDigest, expiry};
-    store.save(st);
+    const nextState = {
+      ...st,
+      next_lease_token: token + 1,
+      leases: {
+        ...st.leases,
+        [resource]: {
+          owner,
+          token,
+          baseSha,
+          policyVersion,
+          manifestDigest,
+          candidateGeneration: st.candidate_generation,
+          selectionDigest: st.trusted_context.selection_digest,
+          expiry
+        }
+      }
+    };
+    commitMutation(store, oldEpoch, nextState);
     return token;
   }
 
@@ -527,15 +788,16 @@ export function model(){
     const st = store.load();
     const cur = st.leases[resource];
     if(!cur) return false;
-    // Require explicit matching fencing token (prevents same-owner ABA!)
     if(token===undefined || cur.token!==token) return false;
     return cur.owner===owner && cur.expiry > now &&
       cur.baseSha===st.trusted_context.previous_main_sha &&
       cur.policyVersion===st.trusted_context.policy_version &&
-      cur.manifestDigest===st.trusted_context.manifest_digest;
+      cur.manifestDigest===st.trusted_context.manifest_digest &&
+      cur.candidateGeneration===st.candidate_generation &&
+      cur.selectionDigest===st.trusted_context.selection_digest;
   }
 
-  // Component-aware glob matching (prevents apps/desktop-malicious/file.rs matching apps/desktop/**, R12D-06!)
+  // Component-aware glob matching (prevents apps/desktop-malicious/file.rs matching apps/desktop/**, R12D-06)
   function matchPathPattern(pth, pat){
     if(pat===pth) return true;
     if(pat.endsWith("/**")){
@@ -571,12 +833,16 @@ export function model(){
     const F=index(p.features,"feature"), P=index(p.prs,"pr"), M=index(p.milestones,"milestone"), G=index(p.gates,"gate"), R=index(p.resources,"resource"), B=index(p.blockers,"blocker"), PH=index(p.phases,"phase");
     const A=set(p.adrs); unique(p.adrs,"ADR");
 
-    // Independent security invariants (R12D-05)
+    // Independent security invariants (R12D-05/R12E-05)
     for(const pid of INVARIANT_S0_SECURITY_PRS){
       assert(P.has(pid) && P.get(pid).mode==="REQUIRED", "S0 security PR missing or optional: "+pid);
     }
     for(const gid of INVARIANT_S0_SECURITY_GATES){
       assert(G.has(gid) && M.get("M-03").gates.includes(gid), "M-03 missing mandatory S0 security gate: "+gid);
+    }
+    for(const [gid, spec] of Object.entries(INVARIANT_APPROVAL_GATES)){
+      const g = G.get(gid);
+      assert(g && g.kind===spec.kind && g.issuer_role===spec.issuer_role && g.operation===spec.operation, "approval gate invariant violated: "+gid);
     }
     assert(P.get("PR-401").mode==="OPTIONAL", "PR-401 must be OPTIONAL when no extensions selected");
     assert(P.get("PR-108").phase===3 && P.get("PR-108").mode==="REQUIRED", "PR-108 DLL protection must be Phase 3 REQUIRED");
@@ -613,7 +879,10 @@ export function model(){
     for(const a of p.milestones){
       refs(a.requires,N,a.id+" requirement");
       refs(a.gates,G,a.id+" gate");
-      if(a.emergency_requires) refs(a.emergency_requires,N,a.id+" emergency_requires");
+      if(a.emergency_requires){
+        refs(a.emergency_requires,N,a.id+" emergency_requires");
+        for(const d of a.emergency_requires) assert(N.get(d).phase<=a.phase,"emergency milestone phase order");
+      }
       if(a.emergency_gates){
         refs(a.emergency_gates,G,a.id+" emergency_gates");
         for(const sg of ["SEC-CRYPTO","SEC-CREDENTIAL","SEC-CACHE","SEC-REDACTION","SEC-UPDATER","SEC-DLL","LIC-ASSETS","LIC-PACKAGE","LIC-PROVENANCE"]){
@@ -623,6 +892,7 @@ export function model(){
       for(const d of a.requires) assert(N.get(d).phase<=a.phase,"milestone phase order");
     }
     dag(N.keys(),id=>P.has(id)?[...P.get(id).prepare_after,...P.get(id).integrate_after]:M.get(id).requires);
+    dag(N.keys(),id=>P.has(id)?[...P.get(id).prepare_after,...P.get(id).integrate_after]:(M.get(id).emergency_requires||M.get(id).requires));
 
     // Phase graph validation (R12D-05)
     for(const ph of p.phases){
@@ -639,7 +909,7 @@ export function model(){
       assert(g.producer===null||P.has(g.producer),"unknown gate producer");
     }
 
-    // Strict transition allowlist & mandatory floor validation (R12D-05)
+    // Strict transition allowlist, mandatory floor & state role/operation policy validation (R12D-05/R12E-05)
     assert(eq(s.states.map(x=>x.id),STATES) && s.initial===STATES[0] && s.transitions.length===7,"state graph invalid");
     for(let i=0;i<7;i++){
       const t=s.transitions[i];
@@ -649,7 +919,13 @@ export function model(){
       }
       assert(t.requires.every(x=>G.has(x)||M.has(x)),"unknown transition requirement at "+i);
     }
-    assert(s.states.every((x,i)=>x.real_account===false && x.public_binary===(i===7) && x.product_main===(i===4||i===7)),"unsafe state");
+    for(let i=0;i<s.states.length;i++){
+      const stObj = s.states[i];
+      const pol = INVARIANT_STATE_POLICY[stObj.id];
+      assert(stObj.real_account===false && stObj.public_binary===(i===7) && stObj.product_main===(i===4||i===7), "unsafe state "+stObj.id);
+      assert(pol && Array.isArray(stObj.roles) && eq(stObj.roles, pol.roles), "state role policy violated: "+stObj.id);
+      assert(Array.isArray(stObj.operations) && eq(stObj.operations, pol.operations), "state operation policy violated: "+stObj.id);
+    }
 
     // Full projection equality checks (R12D-05)
     const ff=index(f.map(a=>({id:a.feature_id,...a})),"matrix");
@@ -670,7 +946,7 @@ export function model(){
     return selection(p);
   }
 
-  return {deriveResources,validate,selection,receipt,authorizeTransition,reconcilePending,withdraw,restoreNormalProfile,createStore,acquireLease,checkLease,signEnvelope,sha256Hex,canonicalJson,expandMilestoneRequirements,assert};
+  return {deriveResources,validate,selection,receipt,authorizeTransition,reconcilePending,withdraw,restoreNormalProfile,prepareNextCandidate,createStore,openStore,acquireLease,checkLease,signEnvelope,sha256Hex,canonicalJson,expandMilestoneRequirements,assert};
 }
 
 function runFixtures(a, args){
@@ -706,9 +982,26 @@ function runFixtures(a, args){
     };
   }
 
+  const subjects = [...p.prs.map(x=>x.id), ...p.gates.filter(g=>g.kind!=="APPROVAL").map(g=>g.id)];
+  function defaultCmd(){ return [{argv:["cargo","test","--locked"], exit:0, status:"PASS"}]; }
+  function defaultArts(){ return [{name:"bundle.bin", sha256:"a".repeat(64), size:1024}]; }
+  function buildTrustedManifests(){
+    const m = {};
+    for(const subj of subjects){
+      const cmd = defaultCmd();
+      const arts = defaultArts();
+      m[subj] = {
+        manifest_digest: a.sha256Hex(a.canonicalJson({subject:subj, command_results:cmd, artifact_digests:arts})),
+        expected_commands: [["cargo","test"]],
+        expected_artifacts: {"bundle.bin": "a".repeat(64)}
+      };
+    }
+    return m;
+  }
+
   function makeEvidence(subj, ctx, now=1000, mods={}, bindCtxManifest=false){
-    const cmd = mods.command_results || [{argv:["cargo","test","--locked"], exit:0, status:"PASS"}];
-    const arts = mods.artifact_digests || [{name:"bundle.bin", sha256:"a".repeat(64), size:1024}];
+    const cmd = mods.command_results || defaultCmd();
+    const arts = mods.artifact_digests || defaultArts();
     const extHash = a.sha256Hex(a.canonicalJson({subject:subj, command_results:cmd, artifact_digests:arts}));
     const evCtx = {...ctx, operation:"VERIFY", ...(bindCtxManifest ? {external_evidence_manifest_digest: extHash} : {})};
     const unsigned = {
@@ -740,10 +1033,11 @@ function runFixtures(a, args){
 
   const now = 1000;
   const ctx0 = makeCtx();
+  const trustedManifests = buildTrustedManifests();
   const {ev: goodEv, evCtx: goodEvCtx} = makeEvidence("EV-ISOLATION", ctx0, now, {}, true);
   const goodAp = makeApproval("EV-HUMAN-WORK", "WORK_AUTH", "n-work-1", ctx0, now);
 
-  // Group 1 (R12D-01): Signed positives & negatives + standard crypto non-BMP
+  // Group 1 (R12D-01/R12E-02): Signed positives & negatives + standard crypto non-BMP
   checkCase("valid-signed-evidence","ACCEPT",()=>a.receipt(goodEvCtx, goodEv, now, new Set(), {expectedKind:"EVIDENCE", expectedSubject:"EV-ISOLATION", expectedIssuerRole:"isolated_runner", expectedArtifactDigests:{"bundle.bin":"a".repeat(64)}}));
   checkCase("valid-signed-approval","ACCEPT",()=>a.receipt({...ctx0, operation:"WORK_AUTH"}, goodAp, now, new Set(), {expectedKind:"APPROVAL", expectedSubject:"EV-HUMAN-WORK"}));
   checkCase("non-bmp-standard-crypto","ACCEPT",()=>a.assert(a.sha256Hex("日本語🍣")===crypto.createHash("sha256").update("日本語🍣","utf8").digest("hex"),"sha256 mismatch"));
@@ -755,8 +1049,6 @@ function runFixtures(a, args){
   checkCase("unbound-external-manifest","REJECT",()=>a.receipt(ctx0, goodEv, now, new Set()));
   checkCase("issuer-role-mismatch","REJECT",()=>{const bad=makeEvidence("EV-ISOLATION", ctx0, now, {issuer_id:"ci-status-app-1", key_id:"kid-ci-1"}); a.receipt(bad.evCtx, bad.ev, now, new Set(), {expectedIssuerRole:"isolated_runner"});});
 
-  // Group 2 (R12D-02/03/04): Profiles U/S0/S1/X/E, real same-evidence 7-transition chain, reopen, competing writers, pending recovery, withdrawal, restoration
-  const subjects = [...p.prs.map(x=>x.id), ...p.gates.filter(g=>g.kind!=="APPROVAL").map(g=>g.id)];
   function makeSameEvidenceBag(stObj){
     const evBase = {...stObj.trusted_context, epoch: stObj.candidate_generation};
     const bag = {};
@@ -774,29 +1066,74 @@ function runFixtures(a, args){
     };
   }
 
-  // Real same-evidence 7-transition chain (evidence generated ONCE at candidate_generation=0 and reused across ALL 7 transitions!)
-  const stS1 = a.createStore(path.join(tmpDir,"s1.json"), p, ctx0, "S1");
+  // Group 2 (R12E-02): Actual transition entrypoint manifest/command/artifact enforcement
+  const stUnbound = a.createStore(path.join(tmpDir,"unbound.json"), p, ctx0, "S1");
+  checkCase("transition-unbound-manifest","REJECT",()=>{
+    const cur = stUnbound.load();
+    a.authorizeTransition(p, s, stUnbound, "UPSTREAM_PINNED", "ISOLATED_BOOTSTRAP", addApprovals(makeSameEvidenceBag(cur), cur, "unb"), now);
+  });
+  const stBadCmd = a.createStore(path.join(tmpDir,"badcmd.json"), p, ctx0, "S1", [], [], {trustedGateManifests: trustedManifests});
+  checkCase("transition-unrelated-git-version","REJECT",()=>{
+    const cur = stBadCmd.load();
+    const b = addApprovals(makeSameEvidenceBag(cur), cur, "cmd");
+    b["EV-ISOLATION"] = makeEvidence("EV-ISOLATION", cur.trusted_context, now, {command_results:[{argv:["git","--version"],exit:0,status:"PASS"}]}).ev;
+    a.authorizeTransition(p, s, stBadCmd, "UPSTREAM_PINNED", "ISOLATED_BOOTSTRAP", b, now);
+  });
+  checkCase("transition-wrong-artifact","REJECT",()=>{
+    const cur = stBadCmd.load();
+    const b = addApprovals(makeSameEvidenceBag(cur), cur, "art");
+    b["EV-ISOLATION"] = makeEvidence("EV-ISOLATION", cur.trusted_context, now, {artifact_digests:[{name:"unrelated.bin",sha256:"f".repeat(64),size:1}]}).ev;
+    a.authorizeTransition(p, s, stBadCmd, "UPSTREAM_PINNED", "ISOLATED_BOOTSTRAP", b, now);
+  });
+
+  // Group 3 (R12D-02/03/04 & R12E-01/03/04): Same-evidence 7-step chain + distinct M-03 -> next candidate -> M-10/M-11 chain
+  const stS1 = a.createStore(path.join(tmpDir,"s1.json"), p, ctx0, "S1", [], [], {trustedGateManifests: trustedManifests});
   const immutableEvBag = makeSameEvidenceBag(stS1.load());
   for(let i=0;i<7;i++){
     const cur = stS1.load();
     a.authorizeTransition(p, s, stS1, s.transitions[i].from, s.transitions[i].to, addApprovals(immutableEvBag, cur, "s1-"+i), now, {expectedEpoch: cur.epoch});
   }
   a.assert(stS1.load().current_state==="RELEASE_APPROVED" && stS1.load().epoch===7 && stS1.load().spent_approval_nonces.length===4, "same-evidence 7-step chain failed");
-  tests.push({id:"same-evidence-7-step-chain","expected":"ACCEPT","observed":"ACCEPT","pass":true,"detail":"reused identical evidence across all 7 steps"});
+  tests.push({id:"same-evidence-7-step-chain","expected":"ACCEPT","observed":"ACCEPT","pass":true,"detail":"reused identical evidence across all 7 steps with trusted per-gate manifests"});
 
-  // U cannot promote; S0 stops at M-03 and cannot publish
-  const stU = a.createStore(path.join(tmpDir,"u.json"), p, ctx0, "U");
+  // Distinct baseline commit (eee...) -> prepareNextCandidate (base=eee..., final=fff...) -> M-10/M-11 release!
+  const stDistinct = a.createStore(path.join(tmpDir,"distinct.json"), p, ctx0, "S1", [], [], {trustedGateManifests: trustedManifests});
+  const baseEv = makeSameEvidenceBag(stDistinct.load());
+  for(let i=0;i<4;i++) a.authorizeTransition(p, s, stDistinct, s.transitions[i].from, s.transitions[i].to, addApprovals(baseEv, stDistinct.load(), "d-"+i), now);
+  a.assert(stDistinct.load().approved_baseline_sha===ctx0.final_integration_commit_sha && stDistinct.load().trusted_context.previous_main_sha===ctx0.final_integration_commit_sha, "M-03 did not advance trusted previous_main_sha");
+  a.prepareNextCandidate(p, stDistinct, {
+    candidate_commit_sha: "1234567890abcdef1234567890abcdef12345678",
+    final_integration_commit_sha: "ffffffffffffffffffffffffffffffffffffffff",
+    artifact_set_digest: "7".repeat(64),
+    trustedGateManifests: trustedManifests
+  });
+  const nextEv = makeSameEvidenceBag(stDistinct.load());
+  for(let i=4;i<7;i++) a.authorizeTransition(p, s, stDistinct, s.transitions[i].from, s.transitions[i].to, addApprovals(nextEv, stDistinct.load(), "d2-"+i), now);
+  a.assert(stDistinct.load().current_state==="RELEASE_APPROVED" && stDistinct.load().m10_commit_sha==="ffffffffffffffffffffffffffffffffffffffff" && stDistinct.load().m10_artifact_set_digest==="7".repeat(64), "distinct baseline->next candidate->release failed");
+  tests.push({id:"distinct-baseline-and-final-candidate-chain","expected":"ACCEPT","observed":"ACCEPT","pass":true,"detail":"M-03 advanced main, prepareNextCandidate bound new base & distinct final SHA"});
+
+  // Restore guards (R12E-01): U and unstarted E/S1 denied; legitimate E release restore accepted
+  const stU = a.createStore(path.join(tmpDir,"u.json"), p, ctx0, "U", [], [], {trustedGateManifests: trustedManifests});
   checkCase("U-cannot-promote","REJECT",()=>a.authorizeTransition(p, s, stU, "UPSTREAM_PINNED", "ISOLATED_BOOTSTRAP", addApprovals(makeSameEvidenceBag(stU.load()), stU.load(), "u0"), now));
-  const stS0 = a.createStore(path.join(tmpDir,"s0.json"), p, ctx0, "S0");
+  checkCase("restore-from-U-denied","REJECT",()=>a.restoreNormalProfile(p, stU, "S1"));
+  const stUnstartedE = a.createStore(path.join(tmpDir,"ue.json"), p, ctx0, "E", [], [], {trustedGateManifests: trustedManifests});
+  checkCase("restore-from-unstarted-E-denied","REJECT",()=>a.restoreNormalProfile(p, stUnstartedE, "S1"));
+  const stUnstartedS1 = a.createStore(path.join(tmpDir,"us1.json"), p, ctx0, "S1", [], [], {trustedGateManifests: trustedManifests});
+  checkCase("restore-from-unstarted-S1-denied","REJECT",()=>a.restoreNormalProfile(p, stUnstartedS1, "X", ["F12.1"]));
+
+  const stS0 = a.createStore(path.join(tmpDir,"s0.json"), p, ctx0, "S0", [], [], {trustedGateManifests: trustedManifests});
   const s0Ev = makeSameEvidenceBag(stS0.load());
   for(let i=0;i<4;i++) a.authorizeTransition(p, s, stS0, s.transitions[i].from, s.transitions[i].to, addApprovals(s0Ev, stS0.load(), "s0-"+i), now);
   a.assert(stS0.load().current_state==="APPROVED_PRODUCT_BASELINE", "S0 baseline failed");
   checkCase("S0-cannot-extend-or-publish","REJECT",()=>a.authorizeTransition(p, s, stS0, "APPROVED_PRODUCT_BASELINE", "EXTENDED_CANDIDATE", addApprovals(s0Ev, stS0.load(), "s0-4"), now));
 
-  // Reopen preserves state & spent nonces; competing writers only 1 winner
+  // Reopen identity & preservation (R12E-03)
   const reopened = a.createStore(stS0.filePath, p, ctx0, "S0");
   a.assert(reopened.load().epoch===4 && reopened.load().spent_approval_nonces.length===2, "reopen reset state");
-  const stRace = a.createStore(path.join(tmpDir,"race.json"), p, ctx0, "S1");
+  checkCase("reopen-wrong-repo-denied","REJECT",()=>a.createStore(stS0.filePath, p, {...ctx0, repo_id:"other/repo"}, "S0"));
+
+  // Competing writers: only 1 winner
+  const stRace = a.createStore(path.join(tmpDir,"race.json"), p, ctx0, "S1", [], [], {trustedGateManifests: trustedManifests});
   const raceEv = makeSameEvidenceBag(stRace.load());
   const b1 = addApprovals(raceEv, stRace.load(), "rA"), b2 = addApprovals(raceEv, stRace.load(), "rB");
   let w2=false, w1=false;
@@ -804,36 +1141,61 @@ function runFixtures(a, args){
   try{ a.authorizeTransition(p,s,interleave,"UPSTREAM_PINNED","ISOLATED_BOOTSTRAP",b1,now,{expectedEpoch:0}); w1=true; }catch{}
   a.assert(w2 && !w1, "competing writers both succeeded");
 
-  // Pending M10 recovery retains lock; unknown remote stays blocked; withdrawal invalidates M10; Emergency E restores to S1
-  const stM10 = a.createStore(path.join(tmpDir,"m10.json"), p, ctx0, "S1");
+  // Pending M10 advances epoch, blocks withdrawal/restore, retains lock on reconcile, stays blocked on unknown remote
+  const stM10 = a.createStore(path.join(tmpDir,"m10.json"), p, ctx0, "X", ["F12.1"], [], {trustedGateManifests: trustedManifests});
   const m10Ev = makeSameEvidenceBag(stM10.load());
   for(let i=0;i<5;i++) a.authorizeTransition(p,s,stM10,s.transitions[i].from,s.transitions[i].to,addApprovals(m10Ev,stM10.load(),"m"+i),now);
+  const prePendingEpoch = stM10.load().epoch;
   checkCase("pending-m10-crash","REJECT",()=>a.authorizeTransition(p,s,stM10,"EXTENDED_CANDIDATE","RELEASE_CANDIDATE",addApprovals(m10Ev,stM10.load(),"m5"),now,{simulatePendingCrash:true}));
+  a.assert(stM10.load().epoch > prePendingEpoch, "pending write did not advance epoch");
+  checkCase("pending-blocks-withdrawal","REJECT",()=>a.withdraw(p, a.selection(p,["F12.1"],[],[],"X"), "PR-702", stM10));
   a.reconcilePending(stM10, "f".repeat(40));
   a.assert(stM10.load().pending_tx!==null, "unknown remote cleared pending");
   a.reconcilePending(stM10, ctx0.final_integration_commit_sha);
   a.assert(stM10.load().m10_artifact_set_digest===ctx0.artifact_set_digest && stM10.load().m10_commit_sha===ctx0.final_integration_commit_sha, "M10 lock lost on reconcile");
 
-  const stW = a.createStore(path.join(tmpDir,"w.json"), p, ctx0, "X", ["F12.1"]);
+  // Withdrawal invalidates M10; Emergency E release restores to S1 and invalidates leases
+  const stW = a.createStore(path.join(tmpDir,"w.json"), p, ctx0, "X", ["F12.1"], [], {trustedGateManifests: trustedManifests});
   const wEv = makeSameEvidenceBag(stW.load());
   for(let i=0;i<6;i++) a.authorizeTransition(p,s,stW,s.transitions[i].from,s.transitions[i].to,addApprovals(wEv,stW.load(),"w"+i),now);
   a.withdraw(p, a.selection(p,["F12.1"],[],[],"X"), "PR-702", stW);
   a.assert(stW.load().current_state==="EXTENDED_CANDIDATE" && stW.load().m10_commit_sha===null, "withdrawal left stale M10");
 
-  const stE = a.createStore(path.join(tmpDir,"e.json"), p, ctx0, "E");
+  const stE = a.createStore(path.join(tmpDir,"e.json"), p, ctx0, "E", [], [], {trustedGateManifests: trustedManifests});
   const eEv = makeSameEvidenceBag(stE.load());
   for(let i=0;i<7;i++) a.authorizeTransition(p,s,stE,s.transitions[i].from,s.transitions[i].to,addApprovals(eEv,stE.load(),"e"+i),now);
+  const eTok = a.acquireLease(stE,"LOCK","worker",stE.load().trusted_context.previous_main_sha,p.policy_version,ctx0.manifest_digest,0,100);
   a.restoreNormalProfile(p, stE, "S1");
   a.assert(stE.load().profile==="S1" && stE.load().current_state==="APPROVED_PRODUCT_BASELINE" && stE.load().candidate_generation===1, "E->S1 restore failed");
+  a.assert(!a.checkLease(stE,"LOCK","worker",1,eTok), "lease survived generation/scope change");
 
-  // Group 3 (R12D-06): Lease fencing token ABA, unknown resource, invalid TTL, component-aware path matching
-  const stL = a.createStore(path.join(tmpDir,"l.json"), p, ctx0, "S1");
+  // Group 4 (R12D-06): Lease fencing token ABA, unknown resource, invalid TTL, component-aware path matching
+  const stL = a.createStore(path.join(tmpDir,"l.json"), p, ctx0, "S1", [], [], {trustedGateManifests: trustedManifests});
   const tok1 = a.acquireLease(stL,"LOCK","same",ctx0.previous_main_sha,p.policy_version,ctx0.manifest_digest,0,10);
   const tok2 = a.acquireLease(stL,"LOCK","same",ctx0.previous_main_sha,p.policy_version,ctx0.manifest_digest,10,20);
   a.assert(!a.checkLease(stL,"LOCK","same",11,tok1) && a.checkLease(stL,"LOCK","same",11,tok2), "fencing token ABA failed");
   checkCase("lease-unknown-resource","REJECT",()=>a.acquireLease(stL,"UNKNOWN","w",ctx0.previous_main_sha,p.policy_version,ctx0.manifest_digest,0,10));
   checkCase("lease-invalid-ttl","REJECT",()=>a.acquireLease(stL,"LOCK","w",ctx0.previous_main_sha,p.policy_version,ctx0.manifest_digest,10,0));
   a.assert(!a.deriveResources(p,["apps/desktop-malicious/file.rs"],[]).includes("DESKTOP"), "prefix collision");
+
+  // Group 5 (R12E-05): Validator policy mutation negatives
+  const clone = x => JSON.parse(JSON.stringify(x));
+  checkCase("validator-approval-kind-downgrade","REJECT",()=>{
+    const pp = clone(p);
+    const g = pp.gates.find(x=>x.id==="EV-HUMAN-PUBLISH");
+    g.kind="EVIDENCE"; g.issuer_role="isolated_runner"; g.operation="VERIFY";
+    a.validate(pp, s, ...args.slice(2));
+  });
+  checkCase("validator-emergency-self-loop","REJECT",()=>{
+    const pp = clone(p);
+    pp.milestones.find(x=>x.id==="M-10").emergency_requires.push("M-10");
+    a.validate(pp, s, ...args.slice(2));
+  });
+  checkCase("validator-state-operation-mutation","REJECT",()=>{
+    const ss = clone(s);
+    ss.states[0].operations.push("publish_exact_approved_artifact");
+    a.validate(p, ss, ...args.slice(2));
+  });
 
   fs.rmSync(tmpDir, {recursive:true, force:true});
   const unexpectedAccepts = tests.filter(t=>t.expected==="REJECT" && t.observed==="ACCEPT").length;
