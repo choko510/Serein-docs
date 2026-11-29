@@ -27,3 +27,8 @@ Audit Completion PARTIAL / Research Evidence Integrity PARTIAL / Architecture Ma
 ## R12-D targeted recheck (R11-C)
 
 Latest independent decision is [R12/r12d-review.md](R12/r12d-review.md): bounded review complete; Phase1 NOT_READY. Prior R12-C report above is historical. Target 609e7f3a8bff9a9954b5d436a5c65859ed1bbee8.
+
+
+## R12-E targeted R11-D recheck (current)
+
+[Current result](R12/r12e-review.md): prior 86/86 adapted regression, 18 added cases 16 mismatches, 5 residual design findings. NOT_READY. Target 0759a13864d406e700c1251b2c32aa9fd3716e5a. Earlier reports are historical.

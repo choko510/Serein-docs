@@ -1,3 +1,3 @@
-# Current Phase 1 readiness — R12-D
+# Current Phase 1 readiness — R12-E
 
-NOT_READY. R11-C target 609e7f3a8bff9a9954b5d436a5c65859ed1bbee8. Seven consolidated P1 findings in four correction groups; two P2 later gates. See [R12-D review](r12d-review.md), [bounded correction](r12d-minimum-remediation.md). Product runtime, OS/hardware, source rights, actual GitHub rules and real cryptographic trust belong to their respective later gates. Human approvals remain required. No product repository creation, real account, promotion or release authorized. Prior R12-C evidence is retained in Git history and its audit files.
+NOT_READY. Target 0759a13864d406e700c1251b2c32aa9fd3716e5a. Prior 86/86 adapted regression now passes, 5 residual design findings in [R12-E review](r12e-review.md). [Minimal bounded correction](r12e-minimum-remediation.md). Runtime, source rights, hardware and actual GitHub server tests remain stage-specific. Human approvals still required.
