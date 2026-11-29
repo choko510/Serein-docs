@@ -1,0 +1,2393 @@
+{
+  "schema_version": 2,
+  "policy_version": "R11-B/1",
+  "status": "PROPOSED_NOT_READY",
+  "inputs": {
+    "r11": "f209330ec51216fea7e2471a213cbbacccf5c38d",
+    "r12": "b92ddc4950bd2da01876ff070314362a89055cb9"
+  },
+  "aliases": {},
+  "features": [
+    {
+      "id": "F01",
+      "label": "Gateway/REST/認証/DAVE基盤維持",
+      "proposal": "KEEP_UPSTREAM",
+      "mode": "REQUIRED",
+      "providers": [
+        "PR-101"
+      ],
+      "depends_on": [],
+      "requirements": [],
+      "adrs": [
+        "ADR-001"
+      ]
+    },
+    {
+      "id": "F01.1",
+      "label": "Gateway/REST入力境界・再接続回帰試験",
+      "proposal": "UPSTREAM_CONTRIBUTION",
+      "mode": "OPTIONAL",
+      "providers": [
+        "PR-601"
+      ],
+      "depends_on": [
+        "F01",
+        "F22"
+      ],
+      "requirements": [],
+      "adrs": [
+        "ADR-001",
+        "ADR-003"
+      ]
+    },
+    {
+      "id": "F01.2",
+      "label": "メッセージ過大入力拒否の原子性修正",
+      "proposal": "UPSTREAM_CONTRIBUTION",
+      "mode": "OPTIONAL",
+      "providers": [
+        "PR-601"
+      ],
+      "depends_on": [
+        "F01"
+      ],
+      "requirements": [],
+      "adrs": [
+        "ADR-003"
+      ]
+    },
+    {
+      "id": "F02",
+      "label": "既存Wasmi拡張SDK・権限境界維持",
+      "proposal": "KEEP_UPSTREAM",
+      "mode": "REQUIRED",
+      "providers": [
+        "PR-101"
+      ],
+      "depends_on": [
+        "F01"
+      ],
+      "requirements": [],
+      "adrs": [
+        "ADR-004"
+      ]
+    },
+    {
+      "id": "F02.1",
+      "label": "拡張デコレーション有界キャッシュ",
+      "proposal": "DEFER",
+      "mode": "OUT_OF_SCOPE",
+      "providers": [],
+      "depends_on": [
+        "F02"
+      ],
+      "requirements": [],
+      "adrs": [
+        "ADR-004"
+      ]
+    },
+    {
+      "id": "F03",
+      "label": "Signal Desk全面UI置換",
+      "proposal": "REJECT",
+      "mode": "OUT_OF_SCOPE",
+      "providers": [],
+      "depends_on": [
+        "F01"
+      ],
+      "requirements": [],
+      "adrs": [
+        "ADR-001",
+        "ADR-003"
+      ]
+    },
+    {
+      "id": "F03.1",
+      "label": "Busyインジケータ・Reduced Motion改善",
+      "proposal": "REIMPLEMENT",
+      "mode": "REQUIRED",
+      "providers": [
+        "PR-901"
+      ],
+      "depends_on": [
+        "F01",
+        "F02"
+      ],
+      "requirements": [],
+      "adrs": [
+        "ADR-015"
+      ]
+    },
+    {
+      "id": "F03.2",
+      "label": "Desktop Island常駐オーバーレイ",
+      "proposal": "DEFER",
+      "mode": "OUT_OF_SCOPE",
+      "providers": [],
+      "depends_on": [
+        "F01"
+      ],
+      "requirements": [],
+      "adrs": [
+        "ADR-006"
+      ]
+    },
+    {
+      "id": "F04",
+      "label": "履歴・キャッシュ・Resync保持",
+      "proposal": "KEEP_UPSTREAM",
+      "mode": "REQUIRED",
+      "providers": [
+        "PR-107"
+      ],
+      "depends_on": [
+        "F01"
+      ],
+      "requirements": [
+        "SEC-CRYPTO",
+        "SEC-CACHE",
+        "SEC-CREDENTIAL"
+      ],
+      "adrs": [
+        "ADR-007",
+        "ADR-014"
+      ]
+    },
+    {
+      "id": "F04.1",
+      "label": "Force Sync(明示的オンデマンド同期)",
+      "proposal": "REIMPLEMENT",
+      "mode": "OPTIONAL",
+      "providers": [
+        "PR-602"
+      ],
+      "depends_on": [
+        "F04"
+      ],
+      "requirements": [
+        "SEC-CACHE",
+        "SEC-CREDENTIAL"
+      ],
+      "adrs": [
+        "ADR-007"
+      ]
+    },
+    {
+      "id": "F04.2",
+      "label": "Durable Cache Cleanup(アカウント分離削除)",
+      "proposal": "ADOPT",
+      "mode": "REQUIRED",
+      "providers": [
+        "PR-107"
+      ],
+      "depends_on": [
+        "F04"
+      ],
+      "requirements": [
+        "SEC-CREDENTIAL"
+      ],
+      "adrs": [
+        "ADR-007",
+        "ADR-014"
+      ]
+    },
+    {
+      "id": "F05",
+      "label": "メンバー・メンション検索残差改善",
+      "proposal": "REIMPLEMENT",
+      "mode": "REQUIRED",
+      "providers": [
+        "PR-901"
+      ],
+      "depends_on": [
+        "F01",
+        "F20"
+      ],
+      "requirements": [],
+      "adrs": [
+        "ADR-015"
+      ]
+    },
+    {
+      "id": "F06",
+      "label": "FFmpeg全面置換・8K配信エンコード",
+      "proposal": "DEFER",
+      "mode": "OUT_OF_SCOPE",
+      "providers": [],
+      "depends_on": [
+        "F01",
+        "F18"
+      ],
+      "requirements": [
+        "SEC-CRYPTO",
+        "LIC-CODEC"
+      ],
+      "adrs": [
+        "ADR-010",
+        "ADR-005"
+      ]
+    },
+    {
+      "id": "F06.1",
+      "label": "ハードウェアエンコード(NVENC/AMF/QSV/VT)能力交渉",
+      "proposal": "CONDITIONAL",
+      "mode": "CONDITIONAL",
+      "providers": [
+        "PR-703"
+      ],
+      "depends_on": [
+        "F01",
+        "F23"
+      ],
+      "requirements": [],
+      "adrs": [
+        "ADR-010"
+      ]
+    },
+    {
+      "id": "F07",
+      "label": "Windows GPU画面キャプチャ最適化",
+      "proposal": "CONDITIONAL",
+      "mode": "CONDITIONAL",
+      "providers": [
+        "PR-703"
+      ],
+      "depends_on": [
+        "F01",
+        "F23"
+      ],
+      "requirements": [],
+      "adrs": [
+        "ADR-010"
+      ]
+    },
+    {
+      "id": "F07.1",
+      "label": "GPUカメラノイズ除去(Camera Denoise)",
+      "proposal": "DEFER",
+      "mode": "OUT_OF_SCOPE",
+      "providers": [],
+      "depends_on": [
+        "F07"
+      ],
+      "requirements": [],
+      "adrs": [
+        "ADR-010",
+        "ADR-005"
+      ]
+    },
+    {
+      "id": "F08",
+      "label": "LavaSRv2 音質改善(AI音声処理)",
+      "proposal": "DEFER",
+      "mode": "OUT_OF_SCOPE",
+      "providers": [],
+      "depends_on": [
+        "F10",
+        "F18"
+      ],
+      "requirements": [
+        "SEC-CRYPTO",
+        "LIC-MODEL"
+      ],
+      "adrs": [
+        "ADR-009",
+        "ADR-005"
+      ]
+    },
+    {
+      "id": "F09",
+      "label": "Soundboard閲覧・送信・受信再生",
+      "proposal": "REIMPLEMENT",
+      "mode": "OPTIONAL",
+      "providers": [
+        "PR-701"
+      ],
+      "depends_on": [
+        "F01",
+        "F10"
+      ],
+      "requirements": [],
+      "adrs": [
+        "ADR-009"
+      ]
+    },
+    {
+      "id": "F09.1",
+      "label": "サーバー管理・AutoMod・Stage・イベント残差",
+      "proposal": "DEFER",
+      "mode": "OUT_OF_SCOPE",
+      "providers": [],
+      "depends_on": [
+        "F01"
+      ],
+      "requirements": [],
+      "adrs": [
+        "ADR-003"
+      ]
+    },
+    {
+      "id": "F10",
+      "label": "ノイズ除去(DeepFilterNet/RNNoise/WebRTC)",
+      "proposal": "KEEP_UPSTREAM",
+      "mode": "REQUIRED",
+      "providers": [
+        "PR-101"
+      ],
+      "depends_on": [
+        "F01"
+      ],
+      "requirements": [],
+      "adrs": [
+        "ADR-009"
+      ]
+    },
+    {
+      "id": "F10.1",
+      "label": "マイク再接続・デバイス復旧・通知出力先選択",
+      "proposal": "REIMPLEMENT",
+      "mode": "OPTIONAL",
+      "providers": [
+        "PR-701"
+      ],
+      "depends_on": [
+        "F10"
+      ],
+      "requirements": [],
+      "adrs": [
+        "ADR-009"
+      ]
+    },
+    {
+      "id": "F11",
+      "label": "PROTECT / 内蔵WireGuard / 明示経路制御",
+      "proposal": "DEFER",
+      "mode": "OUT_OF_SCOPE",
+      "providers": [],
+      "depends_on": [
+        "F01"
+      ],
+      "requirements": [
+        "SEC-CRYPTO",
+        "SEC-ROUTE"
+      ],
+      "adrs": [
+        "ADR-011",
+        "ADR-014"
+      ]
+    },
+    {
+      "id": "F12",
+      "label": "複数配信同時視聴(最大4ストリーム)",
+      "proposal": "DEFER",
+      "mode": "OUT_OF_SCOPE",
+      "providers": [],
+      "depends_on": [
+        "F01",
+        "F06.1",
+        "F23"
+      ],
+      "requirements": [],
+      "adrs": [
+        "ADR-010"
+      ]
+    },
+    {
+      "id": "F12.1",
+      "label": "Picture-in-Picture (PiP) ビューポート",
+      "proposal": "REIMPLEMENT",
+      "mode": "OPTIONAL",
+      "providers": [
+        "PR-702"
+      ],
+      "depends_on": [
+        "F01"
+      ],
+      "requirements": [],
+      "adrs": [
+        "ADR-010",
+        "ADR-006"
+      ]
+    },
+    {
+      "id": "F13",
+      "label": "構造化診断・中央Redactionエクスポート",
+      "proposal": "REIMPLEMENT",
+      "mode": "REQUIRED",
+      "providers": [
+        "PR-402"
+      ],
+      "depends_on": [
+        "F01"
+      ],
+      "requirements": [
+        "SEC-CRYPTO",
+        "SEC-CREDENTIAL"
+      ],
+      "adrs": [
+        "ADR-014"
+      ]
+    },
+    {
+      "id": "F13.1",
+      "label": "Windows DLL読み込み保護",
+      "proposal": "UPSTREAM_CONTRIBUTION",
+      "mode": "REQUIRED",
+      "providers": [
+        "PR-901"
+      ],
+      "depends_on": [
+        "F01"
+      ],
+      "requirements": [],
+      "adrs": [
+        "ADR-014"
+      ]
+    },
+    {
+      "id": "F14",
+      "label": "添付ファイル一括ダウンロード",
+      "proposal": "REIMPLEMENT",
+      "mode": "OPTIONAL",
+      "providers": [
+        "PR-803"
+      ],
+      "depends_on": [
+        "F01"
+      ],
+      "requirements": [
+        "SEC-CREDENTIAL",
+        "SEC-CACHE",
+        "SEC-DOWNLOAD"
+      ],
+      "adrs": [
+        "ADR-004"
+      ]
+    },
+    {
+      "id": "F14.1",
+      "label": "フォーラムギャラリー表示",
+      "proposal": "DEFER",
+      "mode": "OUT_OF_SCOPE",
+      "providers": [],
+      "depends_on": [
+        "F01",
+        "F19"
+      ],
+      "requirements": [],
+      "adrs": [
+        "ADR-007"
+      ]
+    },
+    {
+      "id": "F15",
+      "label": "Mod検証ハーネス(Negative Mutation & CI Gate)",
+      "proposal": "ADOPT",
+      "mode": "REQUIRED",
+      "providers": [
+        "PR-401"
+      ],
+      "depends_on": [
+        "F02",
+        "F22"
+      ],
+      "requirements": [],
+      "adrs": [
+        "ADR-012"
+      ]
+    },
+    {
+      "id": "F15.1",
+      "label": "dsrp生成カタログ・無制限動的Native Mods",
+      "proposal": "REJECT",
+      "mode": "OUT_OF_SCOPE",
+      "providers": [],
+      "depends_on": [
+        "F02"
+      ],
+      "requirements": [],
+      "adrs": [
+        "ADR-012",
+        "ADR-005"
+      ]
+    },
+    {
+      "id": "F15.2",
+      "label": "権限・有料機能・セキュリティ警告回避系Mod",
+      "proposal": "REJECT",
+      "mode": "OUT_OF_SCOPE",
+      "providers": [],
+      "depends_on": [],
+      "requirements": [],
+      "adrs": [
+        "ADR-012"
+      ]
+    },
+    {
+      "id": "F16.1",
+      "label": "ClearURLs (追跡パラメータ除去)",
+      "proposal": "REIMPLEMENT",
+      "mode": "OPTIONAL",
+      "providers": [
+        "PR-801"
+      ],
+      "depends_on": [
+        "F02",
+        "F15"
+      ],
+      "requirements": [],
+      "adrs": [
+        "ADR-012"
+      ]
+    },
+    {
+      "id": "F16.2",
+      "label": "PinDMs / QuickReply / ImageZoom (優先UI Mod群)",
+      "proposal": "REIMPLEMENT",
+      "mode": "OPTIONAL",
+      "providers": [
+        "PR-801"
+      ],
+      "depends_on": [
+        "F02",
+        "F15",
+        "F20"
+      ],
+      "requirements": [],
+      "adrs": [
+        "ADR-012"
+      ]
+    },
+    {
+      "id": "F16.3",
+      "label": "ローカル/外部翻訳連携 (明示選択のみ)",
+      "proposal": "REIMPLEMENT",
+      "mode": "OPTIONAL",
+      "providers": [
+        "PR-802"
+      ],
+      "depends_on": [
+        "F02",
+        "F18"
+      ],
+      "requirements": [
+        "SEC-CREDENTIAL",
+        "SEC-BROKER",
+        "LIC-PROVENANCE"
+      ],
+      "adrs": [
+        "ADR-004",
+        "ADR-012"
+      ]
+    },
+    {
+      "id": "F16.4",
+      "label": "上流同等Mod再利用(ExpandedRoles / NoTypingAnimation)",
+      "proposal": "KEEP_UPSTREAM",
+      "mode": "REQUIRED",
+      "providers": [
+        "PR-101"
+      ],
+      "depends_on": [
+        "F01"
+      ],
+      "requirements": [],
+      "adrs": [
+        "ADR-012"
+      ]
+    },
+    {
+      "id": "F17",
+      "label": "既存egui/wgpuレンダラー維持＋低侵襲最適化(方式A)",
+      "proposal": "ADOPT",
+      "mode": "OPTIONAL",
+      "providers": [
+        "PR-502"
+      ],
+      "depends_on": [
+        "F01",
+        "F23"
+      ],
+      "requirements": [],
+      "adrs": [
+        "ADR-006"
+      ]
+    },
+    {
+      "id": "F17.1",
+      "label": "egui software backend / GPU遅延初期化PoC(方式B/C)",
+      "proposal": "EXPERIMENT_ONLY",
+      "mode": "EXPERIMENT_ONLY",
+      "providers": [],
+      "depends_on": [
+        "F17",
+        "F23"
+      ],
+      "requirements": [],
+      "adrs": [
+        "ADR-006"
+      ]
+    },
+    {
+      "id": "F17.2",
+      "label": "iced / GPUI への全面UIフレームワーク移行(方式D)",
+      "proposal": "REJECT",
+      "mode": "OUT_OF_SCOPE",
+      "providers": [],
+      "depends_on": [],
+      "requirements": [],
+      "adrs": [
+        "ADR-006",
+        "ADR-001"
+      ]
+    },
+    {
+      "id": "F18",
+      "label": "オンデマンドWorker監督・有界IPC・完全解放設計",
+      "proposal": "CONDITIONAL",
+      "mode": "CONDITIONAL",
+      "providers": [
+        "PR-802"
+      ],
+      "depends_on": [
+        "F01",
+        "F23"
+      ],
+      "requirements": [
+        "SEC-WORKER"
+      ],
+      "adrs": [
+        "ADR-008"
+      ]
+    },
+    {
+      "id": "F19",
+      "label": "非表示画像解放・表示サイズ別デコード・不変データ共有",
+      "proposal": "REIMPLEMENT",
+      "mode": "OPTIONAL",
+      "providers": [
+        "PR-501"
+      ],
+      "depends_on": [
+        "F01",
+        "F23"
+      ],
+      "requirements": [],
+      "adrs": [
+        "ADR-007"
+      ]
+    },
+    {
+      "id": "F19.1",
+      "label": "無条件のScratch Buffer再利用",
+      "proposal": "REJECT",
+      "mode": "OUT_OF_SCOPE",
+      "providers": [],
+      "depends_on": [
+        "F23"
+      ],
+      "requirements": [],
+      "adrs": [
+        "ADR-007"
+      ]
+    },
+    {
+      "id": "F20",
+      "label": "日本語FTL不足キー補完(252件)＋翻訳一貫性ゲート",
+      "proposal": "UPSTREAM_CONTRIBUTION",
+      "mode": "REQUIRED",
+      "providers": [
+        "PR-105"
+      ],
+      "depends_on": [
+        "F01"
+      ],
+      "requirements": [],
+      "adrs": [
+        "ADR-015"
+      ]
+    },
+    {
+      "id": "F20.1",
+      "label": "日本語IME確定Enter誤送信防止・CJKフォント・Unicode検索正規化",
+      "proposal": "REIMPLEMENT",
+      "mode": "REQUIRED",
+      "providers": [
+        "PR-901"
+      ],
+      "depends_on": [
+        "F01",
+        "F20"
+      ],
+      "requirements": [],
+      "adrs": [
+        "ADR-015"
+      ]
+    },
+    {
+      "id": "F21.1",
+      "label": "暗号依存更新(crypto-bigint >=0.7.6 / hpke-rs 0.8.1 / davey連動)",
+      "proposal": "UPSTREAM_CONTRIBUTION",
+      "mode": "REQUIRED",
+      "providers": [
+        "PR-103"
+      ],
+      "depends_on": [
+        "F01",
+        "F22"
+      ],
+      "requirements": [],
+      "adrs": [
+        "ADR-014",
+        "ADR-005"
+      ]
+    },
+    {
+      "id": "F21.2",
+      "label": "厳格依存監査・SBOM・署名付きUpdater・資格情報保護",
+      "proposal": "ADOPT",
+      "mode": "REQUIRED",
+      "providers": [
+        "PR-103",
+        "PR-106",
+        "PR-1101",
+        "PR-1102"
+      ],
+      "depends_on": [
+        "F01",
+        "F21.1"
+      ],
+      "requirements": [],
+      "adrs": [
+        "ADR-014",
+        "ADR-016"
+      ]
+    },
+    {
+      "id": "F21.3",
+      "label": "Discord通知音・未許諾素材の置換",
+      "proposal": "REIMPLEMENT",
+      "mode": "REQUIRED",
+      "providers": [
+        "PR-105"
+      ],
+      "depends_on": [
+        "F01"
+      ],
+      "requirements": [],
+      "adrs": [
+        "ADR-005"
+      ]
+    },
+    {
+      "id": "F22",
+      "label": "Upstream-first自動同期・Patch Stack・Exact-Tree反映・Rollback",
+      "proposal": "ADOPT",
+      "mode": "REQUIRED",
+      "providers": [
+        "PR-102",
+        "PR-201"
+      ],
+      "depends_on": [
+        "F01"
+      ],
+      "requirements": [],
+      "adrs": [
+        "ADR-002",
+        "ADR-003"
+      ]
+    },
+    {
+      "id": "F23",
+      "label": "再現可能ベンチマーク・性能回帰ゲート(R08/R17)",
+      "proposal": "ADOPT",
+      "mode": "REQUIRED",
+      "providers": [
+        "PR-104"
+      ],
+      "depends_on": [
+        "F01",
+        "F22"
+      ],
+      "requirements": [],
+      "adrs": [
+        "ADR-013"
+      ]
+    }
+  ],
+  "prs": [
+    {
+      "id": "PR-101",
+      "phase": 1,
+      "mode": "REQUIRED",
+      "title": "Pin upstream and prove isolated bootstrap",
+      "features": [
+        "F01",
+        "F02",
+        "F10",
+        "F16.4"
+      ],
+      "prepare_after": [],
+      "integrate_after": [],
+      "resources": [
+        "CI",
+        "FIXTURES"
+      ],
+      "gates": [
+        "EV-ISOLATION"
+      ],
+      "allowed_paths": [
+        ".github/workflows/ci-isolated.yml",
+        "sync/upstream-pin.json",
+        "docs/ci-isolation.md"
+      ]
+    },
+    {
+      "id": "PR-102",
+      "phase": 1,
+      "mode": "REQUIRED",
+      "title": "Patch schema and actual replay harness",
+      "features": [
+        "F22"
+      ],
+      "prepare_after": [
+        "PR-101"
+      ],
+      "integrate_after": [
+        "PR-101"
+      ],
+      "resources": [
+        "PATCH",
+        "CI",
+        "FIXTURES"
+      ],
+      "gates": [
+        "EV-SCHEMA"
+      ],
+      "allowed_paths": [
+        "sync/**",
+        ".github/workflows/upstream-sync.yml"
+      ]
+    },
+    {
+      "id": "PR-103",
+      "phase": 1,
+      "mode": "REQUIRED",
+      "title": "Crypto and strict audit remediation",
+      "features": [
+        "F21.1",
+        "F21.2"
+      ],
+      "prepare_after": [
+        "PR-101"
+      ],
+      "integrate_after": [
+        "PR-102"
+      ],
+      "resources": [
+        "CARGO",
+        "LOCK",
+        "AUXLOCK",
+        "PATCH",
+        "CI"
+      ],
+      "gates": [
+        "SEC-CRYPTO",
+        "EV-AUDIT"
+      ],
+      "allowed_paths": [
+        "Cargo.toml",
+        "Cargo.lock",
+        "extensions/**/Cargo.lock",
+        "examples/extensions/**/Cargo.lock",
+        "fuzz/Cargo.lock",
+        "vendor/hpke-rs*/**",
+        "vendor/davey*/**",
+        "crates/discord-voice/Cargo.toml",
+        "deny.toml",
+        ".cargo/audit.toml",
+        ".github/workflows/security-audit.yml",
+        ".github/workflows/fuzz.yml",
+        "sync/patch-stack.toml"
+      ]
+    },
+    {
+      "id": "PR-104",
+      "phase": 1,
+      "mode": "REQUIRED",
+      "title": "Performance harness and neutral fixtures",
+      "features": [
+        "F23"
+      ],
+      "prepare_after": [
+        "PR-101"
+      ],
+      "integrate_after": [
+        "PR-101"
+      ],
+      "resources": [
+        "CI",
+        "FIXTURES"
+      ],
+      "gates": [
+        "EV-PERF-HARNESS"
+      ],
+      "allowed_paths": [
+        "tools/perf-harness/**",
+        ".github/workflows/perf-baseline.yml",
+        "docs/benchmark-runbook.md"
+      ]
+    },
+    {
+      "id": "PR-105",
+      "phase": 1,
+      "mode": "REQUIRED",
+      "title": "Japanese FTL and asset rights remediation",
+      "features": [
+        "F20",
+        "F21.3"
+      ],
+      "prepare_after": [
+        "PR-101"
+      ],
+      "integrate_after": [
+        "PR-101"
+      ],
+      "resources": [
+        "CI",
+        "PATCH"
+      ],
+      "gates": [
+        "LIC-ASSETS",
+        "EV-FTL"
+      ],
+      "allowed_paths": [
+        "crates/ui/locales/ja/main.ftl",
+        "assets/sounds/**",
+        "assets/ASSETS_MANIFEST.json",
+        ".github/workflows/i18n-assets.yml"
+      ]
+    },
+    {
+      "id": "PR-201",
+      "phase": 2,
+      "mode": "REQUIRED",
+      "title": "Semantic conflict, exact-commit sync and U/S/X checks",
+      "features": [
+        "F22"
+      ],
+      "prepare_after": [
+        "M-01"
+      ],
+      "integrate_after": [
+        "M-01"
+      ],
+      "resources": [
+        "PATCH",
+        "CI",
+        "FIXTURES"
+      ],
+      "gates": [
+        "EV-SYNC",
+        "EV-PROFILES"
+      ],
+      "allowed_paths": [
+        "sync/**",
+        ".github/workflows/upstream-sync.yml"
+      ]
+    },
+    {
+      "id": "PR-106",
+      "phase": 3,
+      "mode": "REQUIRED",
+      "title": "OS credential store and no plaintext fallback",
+      "features": [
+        "F21.2"
+      ],
+      "prepare_after": [
+        "M-01"
+      ],
+      "integrate_after": [
+        "PR-103"
+      ],
+      "resources": [
+        "PATCH",
+        "SCHEMA",
+        "LOCK"
+      ],
+      "gates": [
+        "SEC-CREDENTIAL"
+      ],
+      "allowed_paths": [
+        "crates/platform/**",
+        "apps/desktop/src/**"
+      ]
+    },
+    {
+      "id": "PR-107",
+      "phase": 3,
+      "mode": "REQUIRED",
+      "title": "Mandatory durable cleanup and account isolation",
+      "features": [
+        "F04",
+        "F04.2"
+      ],
+      "prepare_after": [
+        "M-01"
+      ],
+      "integrate_after": [
+        "PR-106"
+      ],
+      "resources": [
+        "PATCH",
+        "SCHEMA",
+        "LOCK",
+        "CORE"
+      ],
+      "gates": [
+        "SEC-CACHE"
+      ],
+      "allowed_paths": [
+        "crates/local-store/**",
+        "crates/client-core/**",
+        "apps/desktop/src/**"
+      ]
+    },
+    {
+      "id": "PR-402",
+      "phase": 3,
+      "mode": "REQUIRED",
+      "title": "Mandatory typed diagnostic redaction",
+      "features": [
+        "F13"
+      ],
+      "prepare_after": [
+        "M-01"
+      ],
+      "integrate_after": [
+        "PR-106"
+      ],
+      "resources": [
+        "PATCH",
+        "LOCK",
+        "CORE"
+      ],
+      "gates": [
+        "SEC-REDACTION"
+      ],
+      "allowed_paths": [
+        "crates/diagnostics/**",
+        "apps/desktop/src/**",
+        "crates/client-core/**"
+      ]
+    },
+    {
+      "id": "PR-401",
+      "phase": 4,
+      "mode": "REQUIRED",
+      "title": "Minimal host boundary and Mod test harness",
+      "features": [
+        "F15"
+      ],
+      "prepare_after": [
+        "M-03"
+      ],
+      "integrate_after": [
+        "M-03"
+      ],
+      "resources": [
+        "CARGO",
+        "LOCK",
+        "PATCH",
+        "ADAPTER",
+        "FLAGS",
+        "UI",
+        "DESKTOP",
+        "CI",
+        "FIXTURES"
+      ],
+      "gates": [
+        "EV-MOD-HARNESS"
+      ],
+      "allowed_paths": [
+        "tools/mod-verify/**",
+        "crates/ui/src/lib.rs",
+        "apps/desktop/src/main.rs",
+        "Cargo.toml",
+        "Cargo.lock",
+        "ext/**"
+      ]
+    },
+    {
+      "id": "PR-501",
+      "phase": 5,
+      "mode": "OPTIONAL",
+      "title": "Image eviction and downscale",
+      "features": [
+        "F19"
+      ],
+      "prepare_after": [
+        "M-04"
+      ],
+      "integrate_after": [
+        "M-04"
+      ],
+      "resources": [
+        "ADAPTER",
+        "UI",
+        "DESKTOP",
+        "PATCH",
+        "FLAGS"
+      ],
+      "gates": [
+        "EV-PERF"
+      ],
+      "allowed_paths": [
+        "apps/desktop/src/avatars.rs",
+        "crates/ui/src/**",
+        "ext/**"
+      ]
+    },
+    {
+      "id": "PR-502",
+      "phase": 5,
+      "mode": "OPTIONAL",
+      "title": "Hidden repaint and allocator evidence",
+      "features": [
+        "F17"
+      ],
+      "prepare_after": [
+        "M-04"
+      ],
+      "integrate_after": [
+        "M-04"
+      ],
+      "resources": [
+        "ADAPTER",
+        "UI",
+        "DESKTOP",
+        "PATCH",
+        "FLAGS"
+      ],
+      "gates": [
+        "EV-PERF"
+      ],
+      "allowed_paths": [
+        "apps/desktop/src/main.rs",
+        "crates/ui/src/memory.rs",
+        "ext/**"
+      ]
+    },
+    {
+      "id": "PR-601",
+      "phase": 6,
+      "mode": "OPTIONAL",
+      "title": "Gateway recovery and input atomicity residuals",
+      "features": [
+        "F01.1",
+        "F01.2"
+      ],
+      "prepare_after": [
+        "M-04"
+      ],
+      "integrate_after": [
+        "M-04"
+      ],
+      "resources": [
+        "CORE",
+        "PATCH",
+        "FIXTURES"
+      ],
+      "gates": [
+        "EV-CORE"
+      ],
+      "allowed_paths": [
+        "crates/discord-gateway/src/**",
+        "crates/client-core/src/**"
+      ]
+    },
+    {
+      "id": "PR-602",
+      "phase": 6,
+      "mode": "OPTIONAL",
+      "title": "Force Sync only; durable cleanup remains mandatory",
+      "features": [
+        "F04.1"
+      ],
+      "prepare_after": [
+        "M-04"
+      ],
+      "integrate_after": [
+        "M-04",
+        "PR-107"
+      ],
+      "resources": [
+        "SCHEMA",
+        "CORE",
+        "PATCH",
+        "FLAGS",
+        "LOCK"
+      ],
+      "gates": [
+        "SEC-CACHE",
+        "EV-FORCE-SYNC"
+      ],
+      "allowed_paths": [
+        "ext/serein-force-sync/**",
+        "crates/client-core/src/**",
+        "apps/desktop/src/**"
+      ]
+    },
+    {
+      "id": "PR-701",
+      "phase": 7,
+      "mode": "OPTIONAL",
+      "title": "Voice recovery and Soundboard",
+      "features": [
+        "F09",
+        "F10.1"
+      ],
+      "prepare_after": [
+        "M-04"
+      ],
+      "integrate_after": [
+        "M-04"
+      ],
+      "resources": [
+        "ADAPTER",
+        "DESKTOP",
+        "PATCH",
+        "FLAGS",
+        "LOCK"
+      ],
+      "gates": [
+        "EV-AUDIO"
+      ],
+      "allowed_paths": [
+        "crates/discord-voice/src/**",
+        "apps/desktop/src/**",
+        "ext/**"
+      ]
+    },
+    {
+      "id": "PR-702",
+      "phase": 7,
+      "mode": "OPTIONAL",
+      "title": "Single-stream PiP independent of NVENC",
+      "features": [
+        "F12.1"
+      ],
+      "prepare_after": [
+        "M-04"
+      ],
+      "integrate_after": [
+        "M-04"
+      ],
+      "resources": [
+        "UI",
+        "DESKTOP",
+        "PATCH",
+        "FLAGS"
+      ],
+      "gates": [
+        "EV-VIDEO"
+      ],
+      "allowed_paths": [
+        "apps/desktop/src/**",
+        "crates/ui/src/**"
+      ]
+    },
+    {
+      "id": "PR-703",
+      "phase": 7,
+      "mode": "CONDITIONAL",
+      "title": "Verified native NVENC and GPU capture residual",
+      "features": [
+        "F06.1",
+        "F07"
+      ],
+      "prepare_after": [
+        "M-04"
+      ],
+      "integrate_after": [
+        "M-04"
+      ],
+      "resources": [
+        "DESKTOP",
+        "PATCH",
+        "FLAGS",
+        "LOCK",
+        "CARGO"
+      ],
+      "gates": [
+        "LIC-CODEC",
+        "EV-VIDEO",
+        "EV-PERF"
+      ],
+      "allowed_paths": [
+        "crates/discord-voice/**",
+        "crates/platform/**",
+        "apps/desktop/src/**"
+      ]
+    },
+    {
+      "id": "PR-801",
+      "phase": 8,
+      "mode": "OPTIONAL",
+      "title": "ClearURLs and prioritized native Mods",
+      "features": [
+        "F16.1",
+        "F16.2"
+      ],
+      "prepare_after": [
+        "M-04"
+      ],
+      "integrate_after": [
+        "M-04",
+        "PR-105"
+      ],
+      "resources": [
+        "ADAPTER",
+        "UI",
+        "PATCH",
+        "FLAGS",
+        "LOCK"
+      ],
+      "gates": [
+        "LIC-PROVENANCE",
+        "EV-MOD"
+      ],
+      "allowed_paths": [
+        "ext/serein-mods/**",
+        "crates/ui/src/lib.rs"
+      ]
+    },
+    {
+      "id": "PR-802",
+      "phase": 8,
+      "mode": "CONDITIONAL",
+      "title": "Explicit translation and on-demand worker together",
+      "features": [
+        "F16.3",
+        "F18"
+      ],
+      "prepare_after": [
+        "M-04"
+      ],
+      "integrate_after": [
+        "M-04"
+      ],
+      "resources": [
+        "ADAPTER",
+        "PATCH",
+        "FLAGS",
+        "LOCK",
+        "CARGO"
+      ],
+      "gates": [
+        "SEC-BROKER",
+        "SEC-WORKER",
+        "LIC-PROVENANCE",
+        "EV-MOD",
+        "EV-PERF"
+      ],
+      "allowed_paths": [
+        "ext/serein-worker-supervisor/**",
+        "extensions/plugins/local-translate/**",
+        "apps/desktop/src/**"
+      ]
+    },
+    {
+      "id": "PR-803",
+      "phase": 8,
+      "mode": "OPTIONAL",
+      "title": "Bounded batch download separately",
+      "features": [
+        "F14"
+      ],
+      "prepare_after": [
+        "M-04"
+      ],
+      "integrate_after": [
+        "M-04"
+      ],
+      "resources": [
+        "ADAPTER",
+        "PATCH",
+        "FLAGS",
+        "LOCK"
+      ],
+      "gates": [
+        "SEC-DOWNLOAD",
+        "EV-MOD"
+      ],
+      "allowed_paths": [
+        "ext/serein-batch-dl/**",
+        "apps/desktop/src/**",
+        "crates/ui/src/**"
+      ]
+    },
+    {
+      "id": "PR-901",
+      "phase": 9,
+      "mode": "REQUIRED",
+      "title": "Japanese IME safety, search and accessibility residuals",
+      "features": [
+        "F03.1",
+        "F05",
+        "F13.1",
+        "F20.1"
+      ],
+      "prepare_after": [
+        "M-04"
+      ],
+      "integrate_after": [
+        "M-04",
+        "PR-105"
+      ],
+      "resources": [
+        "ADAPTER",
+        "UI",
+        "PATCH",
+        "FLAGS",
+        "CORE",
+        "LOCK"
+      ],
+      "gates": [
+        "EV-IME",
+        "EV-CORE"
+      ],
+      "allowed_paths": [
+        "crates/ui/src/**",
+        "crates/platform/src/**",
+        "ext/**"
+      ]
+    },
+    {
+      "id": "PR-1101",
+      "phase": 9,
+      "mode": "REQUIRED",
+      "title": "Updater and package/provenance code before integration",
+      "features": [
+        "F21.2"
+      ],
+      "prepare_after": [
+        "M-04"
+      ],
+      "integrate_after": [
+        "M-04"
+      ],
+      "resources": [
+        "CARGO",
+        "LOCK",
+        "PATCH",
+        "CI",
+        "DESKTOP"
+      ],
+      "gates": [
+        "SEC-UPDATER",
+        "LIC-PACKAGE"
+      ],
+      "allowed_paths": [
+        "ext/serein-updater-verify/**",
+        "apps/desktop/src/**",
+        ".github/workflows/release.yml",
+        "Cargo.toml",
+        "Cargo.lock"
+      ]
+    },
+    {
+      "id": "PR-1102",
+      "phase": 11,
+      "mode": "REQUIRED",
+      "title": "Promote exact tested artifact; no source change",
+      "features": [
+        "F21.2"
+      ],
+      "prepare_after": [
+        "M-10"
+      ],
+      "integrate_after": [
+        "M-10"
+      ],
+      "resources": [
+        "CI",
+        "RELEASE"
+      ],
+      "gates": [
+        "EV-RELEASE"
+      ],
+      "allowed_paths": [
+        "NONE (receipt only)"
+      ]
+    }
+  ],
+  "phases": [
+    {
+      "id": "PH-01",
+      "number": 1,
+      "depends_on": [],
+      "prs": [
+        "PR-101",
+        "PR-102",
+        "PR-103",
+        "PR-104",
+        "PR-105"
+      ],
+      "milestones": [
+        "M-01"
+      ],
+      "completion": "all required PRs and milestones"
+    },
+    {
+      "id": "PH-02",
+      "number": 2,
+      "depends_on": [
+        "PH-01"
+      ],
+      "prs": [
+        "PR-201"
+      ],
+      "milestones": [
+        "M-02"
+      ],
+      "completion": "all required PRs and milestones"
+    },
+    {
+      "id": "PH-03",
+      "number": 3,
+      "depends_on": [
+        "PH-02"
+      ],
+      "prs": [
+        "PR-106",
+        "PR-107",
+        "PR-402"
+      ],
+      "milestones": [
+        "M-03"
+      ],
+      "completion": "all required PRs and milestones"
+    },
+    {
+      "id": "PH-04",
+      "number": 4,
+      "depends_on": [
+        "PH-03"
+      ],
+      "prs": [
+        "PR-401"
+      ],
+      "milestones": [
+        "M-04"
+      ],
+      "completion": "all required PRs and milestones"
+    },
+    {
+      "id": "PH-05",
+      "number": 5,
+      "depends_on": [
+        "PH-04"
+      ],
+      "prs": [
+        "PR-501",
+        "PR-502"
+      ],
+      "milestones": [],
+      "completion": "all REQUIRED plus selected PRs; unselected optional recorded; no safety gate omitted"
+    },
+    {
+      "id": "PH-06",
+      "number": 6,
+      "depends_on": [
+        "PH-04"
+      ],
+      "prs": [
+        "PR-601",
+        "PR-602"
+      ],
+      "milestones": [],
+      "completion": "all REQUIRED plus selected PRs; unselected optional recorded; no safety gate omitted"
+    },
+    {
+      "id": "PH-07",
+      "number": 7,
+      "depends_on": [
+        "PH-04"
+      ],
+      "prs": [
+        "PR-701",
+        "PR-702",
+        "PR-703"
+      ],
+      "milestones": [],
+      "completion": "all REQUIRED plus selected PRs; unselected optional recorded; no safety gate omitted"
+    },
+    {
+      "id": "PH-08",
+      "number": 8,
+      "depends_on": [
+        "PH-04"
+      ],
+      "prs": [
+        "PR-801",
+        "PR-802",
+        "PR-803"
+      ],
+      "milestones": [],
+      "completion": "all REQUIRED plus selected PRs; unselected optional recorded; no safety gate omitted"
+    },
+    {
+      "id": "PH-09",
+      "number": 9,
+      "depends_on": [
+        "PH-04"
+      ],
+      "prs": [
+        "PR-901",
+        "PR-1101"
+      ],
+      "milestones": [],
+      "completion": "all REQUIRED plus selected PRs; unselected optional recorded; no safety gate omitted"
+    },
+    {
+      "id": "PH-10",
+      "number": 10,
+      "depends_on": [
+        "PH-05",
+        "PH-06",
+        "PH-07",
+        "PH-08",
+        "PH-09"
+      ],
+      "prs": [],
+      "milestones": [
+        "M-10"
+      ],
+      "completion": "all required PRs and milestones"
+    },
+    {
+      "id": "PH-11",
+      "number": 11,
+      "depends_on": [
+        "PH-10"
+      ],
+      "prs": [
+        "PR-1102"
+      ],
+      "milestones": [
+        "M-11"
+      ],
+      "completion": "all required PRs and milestones"
+    }
+  ],
+  "milestones": [
+    {
+      "id": "M-01",
+      "phase": 1,
+      "requires": [
+        "PR-101",
+        "PR-102",
+        "PR-103",
+        "PR-104",
+        "PR-105"
+      ],
+      "gates": [
+        "EV-ISOLATION",
+        "EV-SCHEMA"
+      ],
+      "meaning": "Private remediation baseline; audit results recorded; no promotion"
+    },
+    {
+      "id": "M-02",
+      "phase": 2,
+      "requires": [
+        "M-01",
+        "PR-201"
+      ],
+      "gates": [
+        "EV-SYNC",
+        "EV-PROFILES"
+      ],
+      "meaning": "Sync and exact commit transaction proven"
+    },
+    {
+      "id": "M-03",
+      "phase": 3,
+      "requires": [
+        "M-02",
+        "PR-106",
+        "PR-107",
+        "PR-402"
+      ],
+      "gates": [
+        "SEC-CRYPTO",
+        "SEC-CREDENTIAL",
+        "SEC-CACHE",
+        "SEC-REDACTION",
+        "EV-AUDIT",
+        "EV-ISOLATION",
+        "EV-SYNC",
+        "EV-PROFILES",
+        "LIC-ASSETS",
+        "EV-PERF-HARNESS",
+        "EV-FTL",
+        "LIC-PROVENANCE",
+        "EV-HUMAN"
+      ],
+      "meaning": "Secure product baseline promotion"
+    },
+    {
+      "id": "M-04",
+      "phase": 4,
+      "requires": [
+        "M-03",
+        "PR-401"
+      ],
+      "gates": [
+        "EV-MOD-HARNESS"
+      ],
+      "meaning": "Minimal tested integration boundary"
+    },
+    {
+      "id": "M-10",
+      "phase": 10,
+      "requires": [
+        "M-04",
+        "PR-901",
+        "PR-1101"
+      ],
+      "selected_phase_range": [
+        5,
+        9
+      ],
+      "gates": [
+        "EV-FINAL",
+        "EV-PERF",
+        "EV-IME",
+        "EV-AUDIT",
+        "EV-ISOLATION",
+        "EV-SYNC",
+        "SEC-CRYPTO",
+        "SEC-CREDENTIAL",
+        "SEC-CACHE",
+        "SEC-REDACTION",
+        "SEC-UPDATER",
+        "LIC-ASSETS",
+        "LIC-PACKAGE",
+        "LIC-PROVENANCE"
+      ],
+      "meaning": "All selected PRs and mandatory tests on exact final candidate; any change invalidates receipt"
+    },
+    {
+      "id": "M-11",
+      "phase": 11,
+      "requires": [
+        "M-10",
+        "PR-1102"
+      ],
+      "gates": [
+        "EV-RELEASE",
+        "EV-HUMAN"
+      ],
+      "meaning": "Same tested artifact digests and final commit; no source changes"
+    }
+  ],
+  "gates": [
+    {
+      "id": "SEC-CRYPTO",
+      "kind": "SECURITY",
+      "producer": "PR-103",
+      "criteria": "T01; resolved target graph; fixed/current DB; KAT, MLS/rekey/replay, nonce/zeroization, interoperability",
+      "waivable": false,
+      "scope": "APPLICABLE"
+    },
+    {
+      "id": "SEC-CREDENTIAL",
+      "kind": "SECURITY",
+      "producer": "PR-106",
+      "criteria": "T06; OS store or session-only; no plaintext; logout and generation race",
+      "waivable": false,
+      "scope": "APPLICABLE"
+    },
+    {
+      "id": "SEC-CACHE",
+      "kind": "SECURITY",
+      "producer": "PR-107",
+      "criteria": "T11; account/epoch/AAD, durable cleanup and revocation, no optional toggle",
+      "waivable": false,
+      "scope": "APPLICABLE"
+    },
+    {
+      "id": "SEC-REDACTION",
+      "kind": "SECURITY",
+      "producer": "PR-402",
+      "criteria": "T05; all sinks and sentinel leakage",
+      "waivable": false,
+      "scope": "APPLICABLE"
+    },
+    {
+      "id": "SEC-ROUTE",
+      "kind": "SECURITY",
+      "producer": null,
+      "criteria": "T02-T04; deferred PROTECT, not selectable in this plan",
+      "waivable": false,
+      "scope": "DEFERRED"
+    },
+    {
+      "id": "SEC-DOWNLOAD",
+      "kind": "SECURITY",
+      "producer": "PR-803",
+      "criteria": "T12; path, redirect, limit, authorization and cancellation",
+      "waivable": false,
+      "scope": "APPLICABLE"
+    },
+    {
+      "id": "SEC-BROKER",
+      "kind": "SECURITY",
+      "producer": "PR-802",
+      "criteria": "T07/T08; explicit consent, revocation, no direct fallback",
+      "waivable": false,
+      "scope": "APPLICABLE"
+    },
+    {
+      "id": "SEC-WORKER",
+      "kind": "SECURITY",
+      "producer": "PR-802",
+      "criteria": "T09; bounded IPC and orphan checks",
+      "waivable": false,
+      "scope": "APPLICABLE"
+    },
+    {
+      "id": "SEC-UPDATER",
+      "kind": "SECURITY",
+      "producer": "PR-1101",
+      "criteria": "T10; signature, channel, rollback floor, pre-extraction safety",
+      "waivable": false,
+      "scope": "APPLICABLE"
+    },
+    {
+      "id": "LIC-ASSETS",
+      "kind": "LICENSE",
+      "producer": "PR-105",
+      "criteria": "Exact assets manifest, rights, hashes; no unlicensed notifications",
+      "waivable": false,
+      "scope": "APPLICABLE"
+    },
+    {
+      "id": "LIC-CODEC",
+      "kind": "LICENSE",
+      "producer": "PR-703",
+      "criteria": "Target SDK, codec patent and package rights; no GPL copying",
+      "waivable": false,
+      "scope": "APPLICABLE"
+    },
+    {
+      "id": "LIC-MODEL",
+      "kind": "LICENSE",
+      "producer": null,
+      "criteria": "Deferred model weight provenance; not selectable",
+      "waivable": false,
+      "scope": "DEFERRED"
+    },
+    {
+      "id": "LIC-PROVENANCE",
+      "kind": "LICENSE",
+      "producer": "PR-105",
+      "criteria": "Review source rights and clean-room provenance; per selected source and package",
+      "waivable": false,
+      "scope": "APPLICABLE"
+    },
+    {
+      "id": "LIC-PACKAGE",
+      "kind": "LICENSE",
+      "producer": "PR-1101",
+      "criteria": "Exact package SBOM, notices, SDK, model/font and asset closure",
+      "waivable": false,
+      "scope": "APPLICABLE"
+    },
+    {
+      "id": "EV-ISOLATION",
+      "kind": "EVIDENCE",
+      "producer": "PR-101",
+      "criteria": "Supported native targets, DNS IPv6 child positive and negative canaries; private runner if needed",
+      "waivable": false,
+      "scope": "APPLICABLE"
+    },
+    {
+      "id": "EV-SCHEMA",
+      "kind": "EVIDENCE",
+      "producer": "PR-102",
+      "criteria": "Patch ID DAG, schema and negative tests",
+      "waivable": false,
+      "scope": "APPLICABLE"
+    },
+    {
+      "id": "EV-AUDIT",
+      "kind": "EVIDENCE",
+      "producer": "PR-103",
+      "criteria": "Pinned and latest DB, deny, classified failures; no ignore",
+      "waivable": false,
+      "scope": "APPLICABLE"
+    },
+    {
+      "id": "EV-PERF-HARNESS",
+      "kind": "EVIDENCE",
+      "producer": "PR-104",
+      "criteria": "Schema, fixture hashes, metrics and paired comparison",
+      "waivable": false,
+      "scope": "APPLICABLE"
+    },
+    {
+      "id": "EV-FTL",
+      "kind": "EVIDENCE",
+      "producer": "PR-105",
+      "criteria": "Fluent AST and human review",
+      "waivable": false,
+      "scope": "APPLICABLE"
+    },
+    {
+      "id": "EV-SYNC",
+      "kind": "EVIDENCE",
+      "producer": "PR-201",
+      "criteria": "Real upstream replay, semantic conflict, exact final SHA, protection and stale lease",
+      "waivable": false,
+      "scope": "APPLICABLE"
+    },
+    {
+      "id": "EV-PROFILES",
+      "kind": "EVIDENCE",
+      "producer": "PR-201",
+      "criteria": "U/S/X per target/package feature/link proof",
+      "waivable": false,
+      "scope": "APPLICABLE"
+    },
+    {
+      "id": "EV-MOD-HARNESS",
+      "kind": "EVIDENCE",
+      "producer": "PR-401",
+      "criteria": "Negative mutation and actual behavior test harness",
+      "waivable": false,
+      "scope": "APPLICABLE"
+    },
+    {
+      "id": "EV-PERF",
+      "kind": "EVIDENCE",
+      "producer": "PR-104",
+      "criteria": "Final paired hardware evidence; 17 scenarios, 10 pairs where applicable, 24h soak",
+      "waivable": false,
+      "scope": "APPLICABLE"
+    },
+    {
+      "id": "EV-CORE",
+      "kind": "EVIDENCE",
+      "producer": "PR-601",
+      "criteria": "Regression and atomicity; PR-901 provides own exact scope",
+      "waivable": false,
+      "scope": "APPLICABLE"
+    },
+    {
+      "id": "EV-FORCE-SYNC",
+      "kind": "EVIDENCE",
+      "producer": "PR-602",
+      "criteria": "Rate limits, cancellation, permission revocation, off",
+      "waivable": false,
+      "scope": "APPLICABLE"
+    },
+    {
+      "id": "EV-AUDIO",
+      "kind": "EVIDENCE",
+      "producer": "PR-701",
+      "criteria": "Real device, permission, audio dropout",
+      "waivable": false,
+      "scope": "APPLICABLE"
+    },
+    {
+      "id": "EV-VIDEO",
+      "kind": "EVIDENCE",
+      "producer": "PR-702",
+      "criteria": "Actual GPU/GUI, stream teardown and selected capability",
+      "waivable": false,
+      "scope": "APPLICABLE"
+    },
+    {
+      "id": "EV-MOD",
+      "kind": "EVIDENCE",
+      "producer": "PR-401",
+      "criteria": "Per selected Mod real runtime/restart/account/off/permission",
+      "waivable": false,
+      "scope": "APPLICABLE"
+    },
+    {
+      "id": "EV-IME",
+      "kind": "EVIDENCE",
+      "producer": "PR-901",
+      "criteria": "Real OS IME; no accidental send; localization/accessibility",
+      "waivable": false,
+      "scope": "APPLICABLE"
+    },
+    {
+      "id": "EV-FINAL",
+      "kind": "EVIDENCE",
+      "producer": null,
+      "criteria": "Exact final commit and all selected scope acceptance; no stale receipts",
+      "waivable": false,
+      "scope": "APPLICABLE"
+    },
+    {
+      "id": "EV-RELEASE",
+      "kind": "EVIDENCE",
+      "producer": "PR-1102",
+      "criteria": "Exact package digest, signatures and trusted provenance; post-merge SHA recheck",
+      "waivable": false,
+      "scope": "RELEASE"
+    },
+    {
+      "id": "EV-HUMAN",
+      "kind": "EVIDENCE",
+      "producer": null,
+      "criteria": "Human signed scope/ADR/commit approval; independent audit not self-approval",
+      "waivable": false,
+      "scope": "APPLICABLE"
+    }
+  ],
+  "resources": [
+    {
+      "id": "CARGO",
+      "owner": "Integrator",
+      "paths": "Cargo.toml;all workspace manifests/membership",
+      "lease": "base SHA + policy/manifest digest + sorted exclusive resource set; reacquire after drift"
+    },
+    {
+      "id": "LOCK",
+      "owner": "Integrator",
+      "paths": "Cargo.lock",
+      "lease": "base SHA + policy/manifest digest + sorted exclusive resource set; reacquire after drift"
+    },
+    {
+      "id": "AUXLOCK",
+      "owner": "Integrator",
+      "paths": "extensions/examples/fuzz lockfiles",
+      "lease": "base SHA + policy/manifest digest + sorted exclusive resource set; reacquire after drift"
+    },
+    {
+      "id": "PATCH",
+      "owner": "Integrator",
+      "paths": "sync/patch-stack.toml",
+      "lease": "base SHA + policy/manifest digest + sorted exclusive resource set; reacquire after drift"
+    },
+    {
+      "id": "ADAPTER",
+      "owner": "Integrator",
+      "paths": "ext/* adapter/API",
+      "lease": "base SHA + policy/manifest digest + sorted exclusive resource set; reacquire after drift"
+    },
+    {
+      "id": "FLAGS",
+      "owner": "Integrator",
+      "paths": "Cargo feature declarations and runtime flags",
+      "lease": "base SHA + policy/manifest digest + sorted exclusive resource set; reacquire after drift"
+    },
+    {
+      "id": "UI",
+      "owner": "Integrator",
+      "paths": "crates/ui/src/lib.rs",
+      "lease": "base SHA + policy/manifest digest + sorted exclusive resource set; reacquire after drift"
+    },
+    {
+      "id": "DESKTOP",
+      "owner": "Integrator",
+      "paths": "apps/desktop/src/main.rs",
+      "lease": "base SHA + policy/manifest digest + sorted exclusive resource set; reacquire after drift"
+    },
+    {
+      "id": "SCHEMA",
+      "owner": "Integrator",
+      "paths": "all persistent schema and migration",
+      "lease": "base SHA + policy/manifest digest + sorted exclusive resource set; reacquire after drift"
+    },
+    {
+      "id": "CI",
+      "owner": "Integrator",
+      "paths": ".github/workflows/**",
+      "lease": "base SHA + policy/manifest digest + sorted exclusive resource set; reacquire after drift"
+    },
+    {
+      "id": "FIXTURES",
+      "owner": "Integrator",
+      "paths": "shared test fixture hashes",
+      "lease": "base SHA + policy/manifest digest + sorted exclusive resource set; reacquire after drift"
+    },
+    {
+      "id": "CORE",
+      "owner": "Integrator",
+      "paths": "client-core shared types and events",
+      "lease": "base SHA + policy/manifest digest + sorted exclusive resource set; reacquire after drift"
+    },
+    {
+      "id": "RELEASE",
+      "owner": "Release custodian + Integrator",
+      "paths": "package digests and release manifest",
+      "lease": "base SHA + policy/manifest digest + sorted exclusive resource set; reacquire after drift"
+    }
+  ],
+  "adrs": [
+    "ADR-001",
+    "ADR-002",
+    "ADR-003",
+    "ADR-004",
+    "ADR-005",
+    "ADR-006",
+    "ADR-007",
+    "ADR-008",
+    "ADR-009",
+    "ADR-010",
+    "ADR-011",
+    "ADR-012",
+    "ADR-013",
+    "ADR-014",
+    "ADR-015",
+    "ADR-016"
+  ],
+  "blockers": [
+    {
+      "id": "BLK-01",
+      "features": [
+        "F01",
+        "F01.1",
+        "F01.2",
+        "F02",
+        "F02.1",
+        "F03",
+        "F03.1",
+        "F03.2",
+        "F04",
+        "F04.1",
+        "F04.2",
+        "F05",
+        "F06",
+        "F06.1",
+        "F07",
+        "F07.1",
+        "F08",
+        "F09",
+        "F09.1",
+        "F10",
+        "F10.1",
+        "F11",
+        "F12",
+        "F12.1",
+        "F13",
+        "F13.1",
+        "F14",
+        "F14.1",
+        "F15",
+        "F15.1",
+        "F15.2",
+        "F16.1",
+        "F16.2",
+        "F16.3",
+        "F16.4",
+        "F17",
+        "F17.1",
+        "F17.2",
+        "F18",
+        "F19",
+        "F19.1",
+        "F20",
+        "F20.1",
+        "F21.1",
+        "F21.2",
+        "F21.3",
+        "F22",
+        "F23"
+      ],
+      "stage": "PHASE1_START_BLOCKER",
+      "criteria": "R12独立監査完了と人間によるADR承認"
+    },
+    {
+      "id": "BLK-02",
+      "features": [
+        "F01",
+        "F21.1"
+      ],
+      "stage": "MERGE_BLOCKER",
+      "criteria": "crypto-bigint >=0.7.6連動更新＋DAVE/MLS T01試験＋strict cargo-audit/deny PASS"
+    },
+    {
+      "id": "BLK-03",
+      "features": [
+        "F21.2",
+        "F21.3"
+      ],
+      "stage": "RELEASE_BLOCKER",
+      "criteria": "CC0/MIT素材差替＋自動SBOM/NOTICE生成＋artifact全件スキャンPASS"
+    },
+    {
+      "id": "BLK-04",
+      "features": [
+        "F11"
+      ],
+      "stage": "FEATURE_IMPL_BLOCKER",
+      "criteria": "tri-state起動＋route lease/socket retire ACK＋T02–T04パケット漏れ否定試験"
+    },
+    {
+      "id": "BLK-05",
+      "features": [
+        "F06",
+        "F07.1"
+      ],
+      "stage": "FEATURE_IMPL_BLOCKER",
+      "criteria": "LGPL構成(B15)比較またはGPLv3 ADR＋法務確認、shaderは独立実装"
+    },
+    {
+      "id": "BLK-06",
+      "features": [
+        "F08",
+        "F10"
+      ],
+      "stage": "FEATURE_IMPL_BLOCKER",
+      "criteria": "原典ライセンス・SHA-256 manifest・再配布権利の確認"
+    },
+    {
+      "id": "BLK-07",
+      "features": [
+        "F04",
+        "F04.1",
+        "F04.2"
+      ],
+      "stage": "FEATURE_IMPL_BLOCKER",
+      "criteria": "T11 account/epoch/key結合テスト合格"
+    },
+    {
+      "id": "BLK-08",
+      "features": [
+        "F13"
+      ],
+      "stage": "FEATURE_IMPL_BLOCKER",
+      "criteria": "T05合成sentinel漏洩否定試験合格"
+    },
+    {
+      "id": "BLK-09",
+      "features": [
+        "F01",
+        "F01.1"
+      ],
+      "stage": "MERGE_BLOCKER",
+      "criteria": "fail-closed隔離runner構築＋macOS/Windows製品ビルド＆テストPASS"
+    },
+    {
+      "id": "BLK-10",
+      "features": [
+        "F17",
+        "F19",
+        "F23"
+      ],
+      "stage": "RELEASE_BLOCKER",
+      "criteria": "実機runnerでのR08基準合格・全子プロセスRAM/VRAM記録"
+    },
+    {
+      "id": "BLK-11",
+      "features": [
+        "F20.1"
+      ],
+      "stage": "RELEASE_BLOCKER",
+      "criteria": "全主要OS/IMEでの変換Enter非送信・preedit位置・undo/accessibility合格"
+    },
+    {
+      "id": "BLK-12",
+      "features": [
+        "F06.1",
+        "F21.2"
+      ],
+      "stage": "RELEASE_BLOCKER",
+      "criteria": "OS別配布・署名・特許リスクの法務確認完了"
+    },
+    {
+      "id": "BLK-13",
+      "features": [
+        "F17.1"
+      ],
+      "stage": "FUTURE_VERIFICATION",
+      "criteria": "Phase 5低侵襲最適化で目標未達時のみ実測"
+    },
+    {
+      "id": "BLK-14",
+      "features": [],
+      "stage": "FUTURE_VERIFICATION",
+      "criteria": "採用候補に直接関係する範囲のみオンデマンド確認（全数再調査不要）"
+    },
+    {
+      "id": "BLK-15",
+      "features": [
+        "F03",
+        "F15.1",
+        "F15.2",
+        "F17.2",
+        "F19.1"
+      ],
+      "stage": "NO_FURTHER_RESEARCH_REJECTED",
+      "criteria": "非採用決定済みのため追加調査不要"
+    }
+  ],
+  "couplings": [
+    {
+      "from": "F03",
+      "to": "F03.1",
+      "type": "mutually_exclusive",
+      "note": "Full Signal Desk vs narrow Busy widget"
+    },
+    {
+      "from": "F17",
+      "to": "F17.2",
+      "type": "mutually_exclusive",
+      "note": "Keep egui vs iced/GPUI rewrite"
+    },
+    {
+      "from": "F06",
+      "to": "F06.1",
+      "type": "mutually_exclusive",
+      "note": "GPL FFmpeg replacement vs native NVENC"
+    },
+    {
+      "from": "F06",
+      "to": "F21.3",
+      "type": "license_dependency",
+      "note": "Shared MIT/Apache vs GPL distribution decision (ADR-005)"
+    },
+    {
+      "from": "F08",
+      "to": "F21.3",
+      "type": "license_dependency",
+      "note": "Model weight provenance (B17)"
+    },
+    {
+      "from": "F04.1",
+      "to": "F04",
+      "type": "shared_schema",
+      "note": "Must isolate checkpoint DB from upstream LocalStore v29"
+    },
+    {
+      "from": "F20.1",
+      "to": "F16.2",
+      "type": "shared_upstream_hook",
+      "note": "Both touch composer in crates/ui/src/lib.rs"
+    },
+    {
+      "from": "F12",
+      "to": "F12.1",
+      "type": "shared_state",
+      "note": "Both touch active.watching voice state"
+    }
+  ],
+  "selection": {
+    "default": "REQUIRED_ONLY",
+    "optional_modes": [
+      "OPTIONAL",
+      "CONDITIONAL"
+    ],
+    "conditional_requires": "independent evidence and human scope approval",
+    "no_exclusion": "REQUIRED and applicable security/license gates",
+    "closure": "select all provider PRs for selected feature and recursively all hard dependencies and all selected PR integration prerequisites; add all selected phase 5–9 PRs and gates to M-10; no product selection of OUT_OF_SCOPE or EXPERIMENT_ONLY"
+  }
+}

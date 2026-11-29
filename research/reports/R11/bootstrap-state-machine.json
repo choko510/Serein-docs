@@ -1,0 +1,240 @@
+{
+  "schema_version": 1,
+  "policy_version": "R11-B/1",
+  "initial": "UPSTREAM_PINNED",
+  "states": [
+    {
+      "id": "UPSTREAM_PINNED",
+      "ref": "private or ephemeral isolated research ref (no product main)",
+      "roles": [
+        "authorized_researcher",
+        "integrator"
+      ],
+      "operations": [
+        "synthetic_fixture",
+        "isolated_build",
+        "private_evidence"
+      ],
+      "real_account": false,
+      "public_binary": false,
+      "product_main": false,
+      "artifact_visibility": "private evidence only"
+    },
+    {
+      "id": "ISOLATED_BOOTSTRAP",
+      "ref": "private or ephemeral isolated research ref (no product main)",
+      "roles": [
+        "authorized_researcher",
+        "integrator"
+      ],
+      "operations": [
+        "synthetic_fixture",
+        "isolated_build",
+        "private_evidence"
+      ],
+      "real_account": false,
+      "public_binary": false,
+      "product_main": false,
+      "artifact_visibility": "private evidence only"
+    },
+    {
+      "id": "SECURITY_REMEDIATION",
+      "ref": "private or ephemeral isolated research ref (no product main)",
+      "roles": [
+        "authorized_researcher",
+        "integrator"
+      ],
+      "operations": [
+        "synthetic_fixture",
+        "isolated_build",
+        "private_evidence"
+      ],
+      "real_account": false,
+      "public_binary": false,
+      "product_main": false,
+      "artifact_visibility": "private evidence only"
+    },
+    {
+      "id": "SECURE_CANDIDATE",
+      "ref": "private or ephemeral isolated research ref (no product main)",
+      "roles": [
+        "authorized_researcher",
+        "integrator"
+      ],
+      "operations": [
+        "synthetic_fixture",
+        "isolated_build",
+        "private_evidence"
+      ],
+      "real_account": false,
+      "public_binary": false,
+      "product_main": false,
+      "artifact_visibility": "private evidence only"
+    },
+    {
+      "id": "APPROVED_PRODUCT_BASELINE",
+      "ref": "protected main (exact approved secure commit)",
+      "roles": [
+        "integrator",
+        "independent_reviewer",
+        "human_approver"
+      ],
+      "operations": [
+        "approved_scope_test",
+        "private_candidate",
+        "review"
+      ],
+      "real_account": false,
+      "public_binary": false,
+      "product_main": true,
+      "artifact_visibility": "private evidence only"
+    },
+    {
+      "id": "EXTENDED_CANDIDATE",
+      "ref": "protected private candidate ref",
+      "roles": [
+        "integrator",
+        "independent_reviewer",
+        "human_approver"
+      ],
+      "operations": [
+        "approved_scope_test",
+        "private_candidate",
+        "review"
+      ],
+      "real_account": false,
+      "public_binary": false,
+      "product_main": false,
+      "artifact_visibility": "private evidence only"
+    },
+    {
+      "id": "RELEASE_CANDIDATE",
+      "ref": "protected private candidate ref",
+      "roles": [
+        "integrator",
+        "independent_reviewer",
+        "human_approver"
+      ],
+      "operations": [
+        "approved_scope_test",
+        "private_candidate",
+        "review"
+      ],
+      "real_account": false,
+      "public_binary": false,
+      "product_main": false,
+      "artifact_visibility": "private evidence only"
+    },
+    {
+      "id": "RELEASE_APPROVED",
+      "ref": "protected release tag of approved commit",
+      "roles": [
+        "integrator",
+        "independent_reviewer",
+        "human_approver"
+      ],
+      "operations": [
+        "publish_exact_approved_artifact"
+      ],
+      "real_account": false,
+      "public_binary": true,
+      "product_main": true,
+      "artifact_visibility": "approved package only"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "UPSTREAM_PINNED",
+      "to": "ISOLATED_BOOTSTRAP",
+      "requires": [
+        "EV-HUMAN",
+        "EV-ISOLATION"
+      ],
+      "exact_context": true,
+      "on_failure": "STOP; retain last approved secure ref; invalidate candidate receipts; no downgrade"
+    },
+    {
+      "from": "ISOLATED_BOOTSTRAP",
+      "to": "SECURITY_REMEDIATION",
+      "requires": [
+        "EV-SCHEMA"
+      ],
+      "exact_context": true,
+      "on_failure": "STOP; retain last approved secure ref; invalidate candidate receipts; no downgrade"
+    },
+    {
+      "from": "SECURITY_REMEDIATION",
+      "to": "SECURE_CANDIDATE",
+      "requires": [
+        "SEC-CRYPTO",
+        "SEC-CREDENTIAL",
+        "SEC-CACHE",
+        "SEC-REDACTION",
+        "EV-AUDIT",
+        "LIC-ASSETS"
+      ],
+      "exact_context": true,
+      "on_failure": "STOP; retain last approved secure ref; invalidate candidate receipts; no downgrade"
+    },
+    {
+      "from": "SECURE_CANDIDATE",
+      "to": "APPROVED_PRODUCT_BASELINE",
+      "requires": [
+        "M-03",
+        "EV-HUMAN",
+        "EV-SYNC",
+        "EV-PROFILES"
+      ],
+      "exact_context": true,
+      "on_failure": "STOP; retain last approved secure ref; invalidate candidate receipts; no downgrade"
+    },
+    {
+      "from": "APPROVED_PRODUCT_BASELINE",
+      "to": "EXTENDED_CANDIDATE",
+      "requires": [
+        "M-04",
+        "EV-HUMAN"
+      ],
+      "exact_context": true,
+      "on_failure": "STOP; retain last approved secure ref; invalidate candidate receipts; no downgrade"
+    },
+    {
+      "from": "EXTENDED_CANDIDATE",
+      "to": "RELEASE_CANDIDATE",
+      "requires": [
+        "M-10",
+        "EV-FINAL",
+        "LIC-PACKAGE",
+        "SEC-UPDATER"
+      ],
+      "exact_context": true,
+      "on_failure": "STOP; retain last approved secure ref; invalidate candidate receipts; no downgrade"
+    },
+    {
+      "from": "RELEASE_CANDIDATE",
+      "to": "RELEASE_APPROVED",
+      "requires": [
+        "M-11",
+        "EV-RELEASE",
+        "EV-HUMAN"
+      ],
+      "exact_context": true,
+      "on_failure": "STOP; retain last approved secure ref; invalidate candidate receipts; no downgrade"
+    }
+  ],
+  "always_forbidden": [
+    "known vulnerability ignore",
+    "unapproved distribution",
+    "required gate waiver",
+    "CI-only promotion",
+    "real service without separate explicit authorization and isolation",
+    "force push protected ref"
+  ],
+  "invalidation": [
+    "base/head/tree/manifest/policy/toolchain/selected scope change",
+    "expired/replayed receipt",
+    "dependency withdrawal",
+    "upstream non-fast-forward"
+  ],
+  "rollback": "forward security-preserving commit, new evidence and approval; never restore vulnerable U"
+}
