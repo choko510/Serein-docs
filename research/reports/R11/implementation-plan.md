@@ -1,17 +1,49 @@
-# Redesigned Implementation Roadmap (Phase 1–11) (R11)
+# R11-B — 改訂設計（未承認）
 
-既存 `docs/04-roadmap.md` を17件の調査・実測結果に基づき再設計した改訂案である。早期に「本家相当が動く最小・安全な基盤」を確立し、個別機能を独立PRで段階追加できる構成を採る。**Phase 1開始は最終ライセンス未承認コードの移植や高リスク機能導入を意味しない。**
+正本: [canonical-plan.json](canonical-plan.json)。R12 #19 固定監査 SHA: `b92ddc4950bd2da01876ff070314362a89055cb9`。この文書は設計契約であり、実装・試験の合格・ADR承認を意味しない。
 
-| Phase | 目的 | 開始条件 | 完了条件 | 対象Feature ID | 依存Phase | PR概算 | 並列性 | Patch予算上限 | セキュリティ/性能ゲート | Rollback / 中止条件 |
-|---|---|---|---|---|---|---:|---|---|---|---|
-| **Phase 1** | 上流基盤・製品リポジトリ・多OS隔離CI | R12監査完了＋人間ADR承認(ADR-001/002/005) | 固定SHAベースラインのLinux/Win/macOS隔離ビルド＆テストPASS、feature-off基準一致 | `F01`, `F02`, `F22` | Phase 0 | 4–5 | 高 (3並列) | 0 files (基準) | 隔離CI fail-closed・fmt/clippy PASS | リポジトリ初期化破棄 / 隔離ビルド不可時停止 |
-| **Phase 2** | 自動上流同期・Patch Stack・Rollback基盤 | Phase 1完了 | 2区間実Serein replay PASS、exact-tree統合・lease検証・semantic conflict検知・rollback試験PASS | `F22` | Phase 1 | 3–4 | 中 (2並列) | 0 files (CI/scripts) | 競合時セキュリティ修正優先縮退試験 | sync workflow無効化 / replay失敗時機能追加凍結 |
-| **Phase 3** | 性能計測・セキュリティ・ライセンスゲート | Phase 1完了 (Phase 2と並列可) | `F21.1` (`crypto-bigint >=0.7.6`) 解消＆上流PR、strict audit/deny PASS、fuzz 4種常設、`tools/perf-harness` 稼働 | `F21.1`, `F21.2`, `F23` | Phase 1 | 4–5 | 高 (3並列) | ≤8 files (lock/vendor) | **P0: strict RustSec 0 vulns**, T01 DAVE KAT, R08 schema v1.1 | 依存更新前SHAへ戻す(但しリリース不可) / DAVE破壊時中止 |
-| **Phase 4** | 必要最小限の拡張境界・検証ハーネス | Phase 2, 3完了 | `ext/serein-flags`, `serein-ext-adapters`, R18 `tools/mod-verify` CI統合、中央redaction (`F13`) T05 PASS | `F02`, `F13`, `F15` | Phase 2, 3 | 3–4 | 中 (2並列) | ≤5 files, ≤300 LOC | T05 redaction, T07 WASM limits, R18 28 negative cases | 独立crate削除 / hotspot>25%時境界再設計 |
-| **Phase 5** | 低侵襲な軽量化 (方式A＋画像/予算) | Phase 3, 4完了 | `P01/P02/P14/P18`・`myamusashi` 縮小デコード実装、R08 10+ペア実測で有意改善＆機能/IME無劣化 | `F17`, `F19` | Phase 3, 4 | 4–5 | 中 (2並列) | ≤6 files, ≤400 LOC | R08 10+ペア統計有意改善、回帰≤10% | 個別feature-off / 改善ノイズ内ならpatch撤回 |
-| **Phase 6** | 安定性・Core機能・キャッシュ改善 | Phase 4完了 (Phase 5と一部並列可) | `F01.1/F01.2` 上流PR還元、`F04.2` durable cleanup、`F04.1` Force Sync独立DB、T11アカウント分離PASS | `F01.1`, `F01.2`, `F04`, `F04.1`, `F04.2` | Phase 4 | 4–5 | 中 (2並列) | ≤10 files, ≤800 LOC | T11 account AAD分離、429厳守、上流v29不変 | 独立DB破棄＋patch撤回 / 上流競合大なら撤回 |
-| **Phase 7** | 音声・映像機能（段階導入） | Phase 4, 5完了 | `F10.1` マイク復旧/通知出力先、`F09` Soundboard、`F06.1` 上流NVENC PR #1190統合、`F12.1` 単一PiP、条件付き `F18` | `F06.1`, `F07`, `F09`, `F10`, `F10.1`, `F12.1`, `F18` | Phase 4, 5 | 5–6 | 中 (2並列) | ≤15 files, ≤1,200 LOC | DAVE不変、単一DSP排他、T09 orphan=0、実GPU/音声試験 | 個別feature-off / B14/B17未解消ならF06/F08非導入 |
-| **Phase 8** | Native Mods・拡張機能（厳選クリーンルーム） | Phase 4完了 (Phase 6/7と並列可) | ClearURLs (`F16.1`), PinDMs/QuickReply/ImageZoom (`F16.2`), 明示翻訳 (`F16.3`), 一括DL (`F14`) 全件R18ハーネスPASS | `F14`, `F16.1`, `F16.2`, `F16.3`, `F16.4` | Phase 4 | 5–6 | 高 (3並列) | ≤8 files, ≤600 LOC | 全Mod R18 negative test PASS、MIT/Apache独立実装 | Mod単位のfeature-off・crate除外 |
-| **Phase 9** | 日本語・IME・アクセシビリティ・UI仕上げ | Phase 4完了 (Phase 8と並列可) | 日本語252キー補完上流PR (`F20`)、IME確定Enter誤送信防止＆Unicode検索 (`F20.1`)、Busy/reduced motion (`F03.1`)、DLL保護 (`F13.1`) | `F03.1`, `F05`, `F13.1`, `F20`, `F20.1` | Phase 4 | 4–5 | 高 (3並列) | ≤6 files, ≤450 LOC | Fluent AST 0エラー、IME誤送信0、AccessKit維持 | 個別patch撤回 / IME劣化時即時revert |
-| **Phase 10** | 統合・実機検証・長時間稼働 | Phase 5–9完了 | Windows x64 RTX 4060 Ti 8GB 85シナリオ計測、日本語IME 420ケース実機試験、24h soak、全OS回帰試験PASS | `F17`, `F19`, `F20.1`, `F23` | Phase 5–9 | 2–3 | 低 (統合検証) | 0新規機能 | 24h soakメモリ単調増加なし、全P0/P1テストPASS | 問題機能のfeature-off隔離 / 未解決P0時はリリース延期 |
-| **Phase 11** | 配布・署名・アップデート・リリース | Phase 10完了＋法務確認(B21) | 未許諾素材置換 (`F21.3`)、minisign検証 (`F21.2` T10)、全OS SBOM/NOTICE/SLSA provenance/署名、rollback実機確認 | `F21.2`, `F21.3` | Phase 10 | 3–4 | 中 (2並列) | ≤3 files | T10改ざん/ダウングレード拒否、artifact全件ライセンスPASS | 前リリースへのatomic rollback / B18/B21未解決時リリース中止 |
+## 11 Phase / 23 PR / 6 milestones
+| Phase | 依存Phase | 実装PR | 完了条件 |
+| --- | --- | --- | --- |
+| PH-01 | 人間承認 | PR-101, PR-102, PR-103, PR-104, PR-105 | M-01 |
+| PH-02 | PH-01 | PR-201 | M-02 |
+| PH-03 | PH-02 | PR-106, PR-107, PR-402 | M-03 |
+| PH-04 | PH-03 | PR-401 | M-04 |
+| PH-05 | PH-04 | PR-501, PR-502 | 選択済PR＋必須PRの完了 |
+| PH-06 | PH-04 | PR-601, PR-602 | 選択済PR＋必須PRの完了 |
+| PH-07 | PH-04 | PR-701, PR-702, PR-703 | 選択済PR＋必須PRの完了 |
+| PH-08 | PH-04 | PR-801, PR-802, PR-803 | 選択済PR＋必須PRの完了 |
+| PH-09 | PH-04 | PR-901, PR-1101 | 選択済PR＋必須PRの完了 |
+| PH-10 | PH-05, PH-06, PH-07, PH-08, PH-09 | 試験のみ | M-10 |
+| PH-11 | PH-10 | PR-1102 | M-11 |
+
+Phase 1は隔離・非公開の作業基盤。Phase 2は同期契約。Phase 3のM-03までは製品mainに昇格しない。Phase 4は最小境界。Phase 5–9はM-04から並行準備するが共有資源への書込は直列。Phase 10は選択閉包＋全必須ゲートを同一最終commit/配布物で実施。Phase 11 PR-1102は承認・配布receiptのみ。PR-1101のアップデータ・packageコードをPhase 9へ移したのでPhase 10より後のソース変更は禁止。必要ならPhase 10へ戻る。
+## PRの区分
+REQUIREDを除外不可。OPTIONAL/CONDITIONALだけ明示的な未選択を許す。CONDITIONALは証拠と人間承認が揃って初めて選択できる。EXPERIMENT_ONLYとOUT_OF_SCOPEは製品グラフから排除。PR単位の機能bundleを選ぶため、一機能の選択は同一PRの全機能、全hard依存、provider PR、PR前提、適用ゲートまで再帰閉包を取る。不要なbundleは分割して正本を更新する。M-10は全選択PRのgateとfeature requirementsを再検証する。
+| PR | 区分 | 開始準備 | 統合前提 |
+| --- | --- | --- | --- |
+| PR-101 | REQUIRED | 承認済scope | 承認済scope |
+| PR-102 | REQUIRED | PR-101 | PR-101 |
+| PR-103 | REQUIRED | PR-101 | PR-102 |
+| PR-104 | REQUIRED | PR-101 | PR-101 |
+| PR-105 | REQUIRED | PR-101 | PR-101 |
+| PR-201 | REQUIRED | M-01 | M-01 |
+| PR-106 | REQUIRED | M-01 | PR-103 |
+| PR-107 | REQUIRED | M-01 | PR-106 |
+| PR-402 | REQUIRED | M-01 | PR-106 |
+| PR-401 | REQUIRED | M-03 | M-03 |
+| PR-501 | OPTIONAL | M-04 | M-04 |
+| PR-502 | OPTIONAL | M-04 | M-04 |
+| PR-601 | OPTIONAL | M-04 | M-04 |
+| PR-602 | OPTIONAL | M-04 | M-04, PR-107 |
+| PR-701 | OPTIONAL | M-04 | M-04 |
+| PR-702 | OPTIONAL | M-04 | M-04 |
+| PR-703 | CONDITIONAL | M-04 | M-04 |
+| PR-801 | OPTIONAL | M-04 | M-04, PR-105 |
+| PR-802 | CONDITIONAL | M-04 | M-04 |
+| PR-803 | OPTIONAL | M-04 | M-04 |
+| PR-901 | REQUIRED | M-04 | M-04, PR-105 |
+| PR-1101 | REQUIRED | M-04 | M-04 |
+| PR-1102 | REQUIRED | M-10 | M-10 |
+
+PR-107は必須cleanup、PR-602は任意Force Sync。PR-106資格情報、PR-402redactionはM-03前。PR-702 PiPとPR-703 NVENC/captureは独立。後者は上流同等機能の実在と権利・実機証拠を要し、未選択でPiPを止めない。PR-803 downloadはPR-802 translation/workerから分離。

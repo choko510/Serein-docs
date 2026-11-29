@@ -1,20 +1,33 @@
-# Multi-AI Parallel Development Plan (R11)
+# R11-B — 改訂設計（未承認）
 
-複数AIが並列実装しても `Cargo.toml` / `Cargo.lock` / `crates/ui/src/lib.rs` / `apps/desktop/src/main.rs` / `local-store` で衝突・手戻りを起こさないための分担計画。
+正本: [canonical-plan.json](canonical-plan.json)。R12 #19 固定監査 SHA: `b92ddc4950bd2da01876ff070314362a89055cb9`。この文書は設計契約であり、実装・試験の合格・ADR承認を意味しない。
 
-## 1. 共有基盤の直列化ルール（絶対遵守）
-1. **Wave 0 (`PR-101`) 完了前に下流PRを着手しない**（固定ベースラインと隔離CIが全PRの共通前提）。
-2. **`Cargo.lock` 編集権の排他**: `PR-103` (`crypto-bigint >=0.7.6`) がマージされるまで、他の並列AIは `Cargo.lock` を変更しない。
-3. **共通境界 (`PR-401`) 完了前に機能実装へ進まない**: `ext/serein-flags` と `ext/serein-ext-adapters` のtrait定義をPhase 4で確定してから、Phase 5〜9を並列展開する。
-4. **Hotspot Integrator の設置**: `crates/ui/src/lib.rs`（90日414回）と `apps/desktop/src/main.rs`（337回）への登録行追加は、各機能AIが独立crateを完成させた後、統合担当が直列で接続する。
+## 準備と統合を分ける
+| PR | 準備前提 | 統合前提 | 共有資源 |
+| --- | --- | --- | --- |
+| PR-101 | 承認 | 承認 | CI;FIXTURES |
+| PR-102 | PR-101 | PR-101 | PATCH;CI;FIXTURES |
+| PR-103 | PR-101 | PR-102 | CARGO;LOCK;AUXLOCK;PATCH;CI |
+| PR-104 | PR-101 | PR-101 | CI;FIXTURES |
+| PR-105 | PR-101 | PR-101 | CI;PATCH |
+| PR-201 | M-01 | M-01 | PATCH;CI;FIXTURES |
+| PR-106 | M-01 | PR-103 | PATCH;SCHEMA;LOCK |
+| PR-107 | M-01 | PR-106 | PATCH;SCHEMA;LOCK;CORE |
+| PR-402 | M-01 | PR-106 | PATCH;LOCK;CORE |
+| PR-401 | M-03 | M-03 | CARGO;LOCK;PATCH;ADAPTER;FLAGS;UI;DESKTOP;CI;FIXTURES |
+| PR-501 | M-04 | M-04 | ADAPTER;UI;DESKTOP;PATCH;FLAGS |
+| PR-502 | M-04 | M-04 | ADAPTER;UI;DESKTOP;PATCH;FLAGS |
+| PR-601 | M-04 | M-04 | CORE;PATCH;FIXTURES |
+| PR-602 | M-04 | M-04;PR-107 | SCHEMA;CORE;PATCH;FLAGS;LOCK |
+| PR-701 | M-04 | M-04 | ADAPTER;DESKTOP;PATCH;FLAGS;LOCK |
+| PR-702 | M-04 | M-04 | UI;DESKTOP;PATCH;FLAGS |
+| PR-703 | M-04 | M-04 | DESKTOP;PATCH;FLAGS;LOCK;CARGO |
+| PR-801 | M-04 | M-04;PR-105 | ADAPTER;UI;PATCH;FLAGS;LOCK |
+| PR-802 | M-04 | M-04 | ADAPTER;PATCH;FLAGS;LOCK;CARGO |
+| PR-803 | M-04 | M-04 | ADAPTER;PATCH;FLAGS;LOCK |
+| PR-901 | M-04 | M-04;PR-105 | ADAPTER;UI;PATCH;FLAGS;CORE;LOCK |
+| PR-1101 | M-04 | M-04 | CARGO;LOCK;PATCH;CI;DESKTOP |
+| PR-1102 | M-10 | M-10 | CI;RELEASE |
 
-## 2. 並列作業グループ（AI割当単位）
-
-| Wave | 並列実行可能なPR群 | AIロール分担 | 変更領域の非重複保証 |
-|---|---|---|---|
-| **Wave 1 (Phase 1基盤)** | `PR-101` (単独先行) | AI-Infra | ベースライン・隔離CI確立 |
-| **Wave 2 (Phase 1–3並列)** | `PR-102` (同期), `PR-103` (暗号/監査), `PR-104` (性能), `PR-105` (日本語FTL/素材) | AI-Sync / AI-Sec / AI-Perf / AI-i18n (**4並列**) | `sync/` vs `Cargo.lock/vendor` vs `tools/perf-harness/` vs `locales/ja` & `assets/sounds` で完全分離 |
-| **Wave 3 (Phase 2/4基盤)** | `PR-201` (意味競合CI), `PR-401` (拡張境界・R18ハーネス) | AI-Sync / AI-Arch (**2並列**) | `sync/` vs `ext/` & `tools/mod-verify/` で分離 |
-| **Wave 4 (Phase 4–6並列)** | `PR-402` (診断redaction), `PR-501` (画像軽量化), `PR-502` (repaint最適化), `PR-601` (Gateway/Core修正), `PR-602` (Cache/Force Sync) | AI-Sec / AI-Perf1 / AI-Perf2 / AI-Core / AI-Storage (**最大5並列**) | `diagnostics/` vs `ui/avatars,resample` vs `main/memory` vs `gateway/client-core` vs `local-store/ext/force-sync` |
-| **Wave 5 (Phase 7–9並列)** | `PR-701` (音声/Soundboard), `PR-801` (優先Mods), `PR-802` (翻訳/一括DL), `PR-901` (IME/検索/DLL保護) | AI-Audio / AI-Mods / AI-Worker / AI-i18n (**4並列**) | `discord-voice/` vs `ext/serein-mods/` vs `ext/worker,batch-dl/` vs `ui/search` & `platform/dll`（※`ui/lib.rs` hookは統合担当が直列適用） |
-| **Wave 6 (Phase 7後半 & 11)** | `PR-702` (PiP/NVENC), `PR-1101` (署名Updater/SBOM) | AI-Video / AI-Release (**2並列**) | `desktop/pip` & `video_capabilities` vs `ext/updater-verify` & `release.yml` |
+正本のshared resourcesは[shared-resource-ownership.csv](shared-resource-ownership.csv)。Integratorは一名/サービスアカウントの責任ロール。実人員・権限は人間が指定。並列AIは固定baseのtopic branch上で調査、fixture、API案、パッチ準備だけ行う。共有Cargo.toml/Cargo.lock、auxiliary locks、patch-stack、schema、UI/lib.rs、desktop/main.rs、adapter/flags、CI/fixturesはsorted resource IDsの排他leaseを取得する単一integratorが統合する。変更パスの重複なしでも同じAPI/schemaは競合扱い。
+Lease = previous main SHA + candidate SHA + manifest/policy digest + owner + resource set + expiry/nonce。統合直前に再読込、任意の差異・未完の依存・許可外パスを拒否。rebaseは新candidateを作り、旧receiptを失効、依存全試験を再実行。共有ファイルへの追加書込は計画に明示し、担当外変更はscope変更承認を要する。lockfileはintegratorが再解決し差分・graph・licenseを検査。衝突時は停止して依存順序を再定義。PR-103は未作成schemaへ登録しない。

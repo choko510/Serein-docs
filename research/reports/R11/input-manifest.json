@@ -2438,5 +2438,11 @@
         "NFC/NFKC search normalization not yet implemented"
       ]
     }
-  ]
+  ],
+  "r11b": {
+    "r11_before": "f209330ec51216fea7e2471a213cbbacccf5c38d",
+    "r12_audit": "b92ddc4950bd2da01876ff070314362a89055cb9",
+    "policy_version": "R11-B/1",
+    "input_pr_head_check": "17/17 match at R11-B retrieval; source pins unchanged; later changes require recheck"
+  }
 }

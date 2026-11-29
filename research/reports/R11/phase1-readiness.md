@@ -1,12 +1,10 @@
-# Phase 1 Readiness Assessment (R11)
+# R11-B — 改訂設計（未承認）
 
-## 3軸最終判定
-| 評価軸 | 判定 | 根拠 |
-|---|---|---|
-| **Research Synthesis** | **`COMPLETE`** | 全17件の調査PR (#1–#17) の固定SHA・Actions Run/Job/Artifactを漏れなく統合し、矛盾台帳・正規化48機能マトリクス・無循環依存グラフ・Modバックログ・16 ADR案・11 Phase計画・18 PR仕様・Phase 1フルプロンプトを単一情報源として完成。 |
-| **Architecture Proposal** | **`REVIEW_READY`** | Serein最新main (`6d1fa13f`) を基盤とし、`ext/` 独立crate＋既存Wasmi SDK＋exact-tree同期＋多軸保守予算による上流追従最優先アーキテクチャを具体化。並列AI開発の衝突防止境界まで設計完了。 |
-| **Phase 1 Readiness** | **`CONDITIONAL`** | **R11成果物の完成はPhase 1開始許可を意味しない。** 開始には (1) R12独立監査の完了、(2) 人間によるADR-001/002/005承認および製品名・実装repo決定 (`BLK-01`) が必須。またPhase 1/3内でP0 `crypto-bigint >=0.7.6` (`BLK-02`) と隔離CI (`BLK-09`) を最優先解消する条件付き。 |
+正本: [canonical-plan.json](canonical-plan.json)。R12 #19 固定監査 SHA: `b92ddc4950bd2da01876ff070314362a89055cb9`。この文書は設計契約であり、実装・試験の合格・ADR承認を意味しない。
 
-## Phase 1 開始条件と製品リリース条件の厳格分離
-- **Phase 1開始に不要**: `F11` (PROTECT), `F06` (GPL FFmpeg), `F17.1` (CPU renderer PoC), 実機Windows RTX 4060 Ti 85シナリオ測定, 日本語IME 420ケース実機試験, 全937 Mod検証。
-- **製品リリース(Phase 11)に必須**: `BLK-02` (`crypto-bigint`), `BLK-03` (B18通知音置換＋B23 SBOM/NOTICE), `BLK-10` (実機ベンチ＆24h soak), `BLK-11` (日本語IME実機), `BLK-12` (B21 OS署名・法務確認)。
+## 判定: NOT_READY
+- R12の20指摘に修正台帳を設けたが独立監査を経ていない。設計修正は実証ではない。
+- R12再監査、製品名、実装repo、ADR、対応OS、runner予算、ライセンス/配布条件の人間承認をBLK-01として残す。
+- R13/R16/R17/R19は入力HEAD一致。実上流replay・最終統合commitの保護ルール・暗号相互運用・全OS隔離・実機性能/IME・raw artifact検証は未完。
+- source-coverageはID保存と一部対応付けであり、選択候補の意味的採否証明は別ゲート。
+- mainへのmerge、製品コード着手、公開配布は承認されていない。

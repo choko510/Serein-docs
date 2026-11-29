@@ -1981,8 +1981,8 @@
     {
       "id": "EV-CORE",
       "kind": "EVIDENCE",
-      "producer": "PR-601",
-      "criteria": "Regression and atomicity; PR-901 provides own exact scope",
+      "producer": null,
+      "criteria": "Each applicable PR supplies scoped atomicity/regression evidence; no dependency on optional PR-601 for PR-901",
       "waivable": false,
       "scope": "APPLICABLE"
     },
@@ -2005,16 +2005,16 @@
     {
       "id": "EV-VIDEO",
       "kind": "EVIDENCE",
-      "producer": "PR-702",
-      "criteria": "Actual GPU/GUI, stream teardown and selected capability",
+      "producer": null,
+      "criteria": "Each selected PiP or encoder/capture PR supplies actual GPU/GUI and lifecycle evidence independently; no dependency of PR-703 on PR-702",
       "waivable": false,
       "scope": "APPLICABLE"
     },
     {
       "id": "EV-MOD",
       "kind": "EVIDENCE",
-      "producer": "PR-401",
-      "criteria": "Per selected Mod real runtime/restart/account/off/permission",
+      "producer": null,
+      "criteria": "Each selected mod/download/broker PR supplies its own behavior, account, off/restart and permission tests",
       "waivable": false,
       "scope": "APPLICABLE"
     },
@@ -2211,7 +2211,7 @@
         "F01",
         "F21.1"
       ],
-      "stage": "MERGE_BLOCKER",
+      "stage": "SECURE_PROMOTION_BLOCKER",
       "criteria": "crypto-bigint >=0.7.6連動更新＋DAVE/MLS T01試験＋strict cargo-audit/deny PASS"
     },
     {
@@ -2256,7 +2256,7 @@
         "F04.1",
         "F04.2"
       ],
-      "stage": "FEATURE_IMPL_BLOCKER",
+      "stage": "SECURE_PROMOTION_BLOCKER",
       "criteria": "T11 account/epoch/key結合テスト合格"
     },
     {
@@ -2264,7 +2264,7 @@
       "features": [
         "F13"
       ],
-      "stage": "FEATURE_IMPL_BLOCKER",
+      "stage": "SECURE_PROMOTION_BLOCKER",
       "criteria": "T05合成sentinel漏洩否定試験合格"
     },
     {
@@ -2273,7 +2273,7 @@
         "F01",
         "F01.1"
       ],
-      "stage": "MERGE_BLOCKER",
+      "stage": "ISOLATION_AND_PROMOTION_BLOCKER",
       "criteria": "fail-closed隔離runner構築＋macOS/Windows製品ビルド＆テストPASS"
     },
     {
@@ -2388,6 +2388,27 @@
     ],
     "conditional_requires": "independent evidence and human scope approval",
     "no_exclusion": "REQUIRED and applicable security/license gates",
-    "closure": "select all provider PRs for selected feature and recursively all hard dependencies and all selected PR integration prerequisites; add all selected phase 5–9 PRs and gates to M-10; no product selection of OUT_OF_SCOPE or EXPERIMENT_ONLY"
+    "closure": "select all provider PRs for selected feature and recursively all hard dependencies and all selected PR integration prerequisites; add all selected phase 5–9 PRs and gates to M-10; no product selection of OUT_OF_SCOPE or EXPERIMENT_ONLY",
+    "atomic_pr_bundle": true,
+    "explicit_conditional_approval": "All features in a selected PR bundle are selected; any CONDITIONAL member requires explicit approval and candidate evidence. A deferred feature cannot be selected by alias.",
+    "required_pr_ids": [
+      "PR-101",
+      "PR-102",
+      "PR-103",
+      "PR-104",
+      "PR-105",
+      "PR-201",
+      "PR-106",
+      "PR-107",
+      "PR-402",
+      "PR-401",
+      "PR-901",
+      "PR-1101",
+      "PR-1102"
+    ],
+    "final_candidate_gate_union": "M-10 gates + applicable gates of every selected PR except release-only EV-RELEASE + selected feature requirements; every gate has scope-specific exact final context receipts; harness/setup gates also require matching final run or authenticated immutable provenance where not source-dependent.",
+    "approval_required_for_phase1": true,
+    "blocker_policy": "BLK-01 before any product work; other blockers by explicit stage and applicable scope, no mandatory security waiver. Unknown scope blocks promotion. OUT_OF_SCOPE gates never silently count PASS.",
+    "source_evidence": "MAPPED means linkage only. A selected feature requires a reviewed candidate-specific evidence receipt from pinned source, not all unrelated source rows being semantically resolved. UNVERIFIED cannot be relied on as adoption evidence."
   }
 }

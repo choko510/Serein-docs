@@ -12,13 +12,13 @@
       ],
       "operations": [
         "synthetic_fixture",
-        "isolated_build",
-        "private_evidence"
+        "isolation_positive_negative_canaries",
+        "pin_source_and_dependencies"
       ],
       "real_account": false,
       "public_binary": false,
       "product_main": false,
-      "artifact_visibility": "private evidence only"
+      "artifact_visibility": "private evidence only; no product build before isolation"
     },
     {
       "id": "ISOLATED_BOOTSTRAP",
@@ -127,7 +127,7 @@
     },
     {
       "id": "RELEASE_APPROVED",
-      "ref": "protected release tag of approved commit",
+      "ref": "protected release tag of exact approved product commit",
       "roles": [
         "integrator",
         "independent_reviewer",
@@ -138,7 +138,7 @@
       ],
       "real_account": false,
       "public_binary": true,
-      "product_main": true,
+      "product_main": false,
       "artifact_visibility": "approved package only"
     }
   ],
