@@ -1,0 +1,131 @@
+name: R13 macOS isolated Gateway retry
+on:
+  push:
+    branches: ['research/r13-build-verification']
+    paths: ['.github/workflows/r13-macos-gateway-retry.yml']
+permissions: {}
+env:
+  SHA: 6d1fa13f776545492a0250ca3973c54890d8a286
+  LOCK: 4806023f33a6beeec0e9b7ef2992aad8de6d584a
+jobs:
+  mac:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: macos-15
+            host: aarch64-apple-darwin
+          - os: macos-15-intel
+            host: x86_64-apple-darwin
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 100
+    env:
+      HOST_TRIPLE: ${{ matrix.host }}
+    steps:
+      - name: Prepare fixed source and stage Cargo dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          root=/private/tmp/r13-native-gateway
+          mkdir -p "$root"/{src,cargo,target,home,evidence}
+          e="$root/evidence"
+          printf 'run=%s\njob=%s\nsha=%s\nhost=%s\n' "$GITHUB_RUN_ID" "$GITHUB_JOB" "$SHA" "$HOST_TRIPLE" > "$e/identity.txt"
+          git init -q "$root/src"
+          GIT_CONFIG_NOSYSTEM=1 GIT_CONFIG_GLOBAL=/dev/null GIT_TERMINAL_PROMPT=0 git -C "$root/src" -c core.hooksPath=/dev/null fetch --depth=1 --no-tags https://github.com/ViceVerse-cz/Serein.git "$SHA" > "$e/source.log" 2>&1
+          test "$(git -C "$root/src" rev-parse FETCH_HEAD)" = "$SHA"
+          test "$(git -C "$root/src" rev-parse FETCH_HEAD:Cargo.lock)" = "$LOCK"
+          git -C "$root/src" -c core.hooksPath=/dev/null checkout --detach FETCH_HEAD
+          toolchain="1.99.1-$HOST_TRIPLE"
+          rustup toolchain install "$toolchain" --profile minimal --component clippy --component rustfmt > "$e/toolchain.log" 2>&1
+          rustup run "$toolchain" rustc -vV >> "$e/toolchain.log"
+          grep -F "host: $HOST_TRIPLE" "$e/toolchain.log"
+          rust_dir="$(dirname "$(dirname "$(rustup which --toolchain "$toolchain" rustc)")")"
+          ditto "$rust_dir" "$root/rust"
+          cd "$root/src"
+          CARGO_HOME="$root/cargo" "$root/rust/bin/cargo" fetch --locked > "$e/fetch.log" 2>&1
+          # All executable code is invoked only after the unprivileged sandbox
+          # and loopback canaries succeed. Product never sees runner credentials.
+          sudo chown -R root:wheel "$root/src" "$root/rust"
+          sudo chmod -R a+rX,go-w "$root/src" "$root/rust"
+          mkdir -p "$root/home/tmp"
+          sudo chown -R nobody "$root/cargo" "$root/target" "$root/home"
+          chmod 755 "$root"
+          cat > "$root/sandbox.sb" <<'SB'
+          (version 1)
+          (allow default)
+          (deny network*)
+          (allow network* (local ip "localhost:*"))
+          (allow network* (remote ip "localhost:*"))
+          SB
+          # Explicitly deny the runner home; SDK/compiler inputs are staged
+          # outside it. The low-privilege account cannot inspect runner env.
+          printf '(deny file-read* (subpath "%s"))\n' "$HOME" >> "$root/sandbox.sb"
+      - name: Fail-closed native sandbox and Gateway repetitions
+        shell: bash
+        run: |
+          set -euo pipefail
+          root=/private/tmp/r13-native-gateway
+          e="$root/evidence"
+          printf 'test\tstatus\texit\tcommand\n' > "$e/results.tsv"
+          isolate() {
+            sudo -u nobody /usr/bin/env -i HOME="$root/home" TMPDIR="$root/home/tmp" CARGO_HOME="$root/cargo" CARGO_TARGET_DIR="$root/target" CARGO_NET_OFFLINE=true CARGO_BUILD_JOBS=2 CARGO_PROFILE_DEV_DEBUG=0 CARGO_PROFILE_TEST_DEBUG=0 CARGO_INCREMENTAL=0 PATH="$root/rust/bin:/usr/bin:/bin:/usr/sbin:/sbin" GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=safe.directory GIT_CONFIG_VALUE_0="$root/src" /usr/bin/sandbox-exec -f "$root/sandbox.sb" "$@"
+          }
+          # Known public host must be reachable before the sandbox check.
+          public_ip="$(python3 -c 'import socket; a=socket.getaddrinfo("github.com",443,socket.AF_INET,socket.SOCK_STREAM)[0][4][0]; s=socket.create_connection((a,443),5); s.close(); print(a)')"
+          cat > "$root/canary.py" <<'PY'
+          import socket, sys, os
+          assert os.geteuid() != 0
+          for family, addr in [(socket.AF_INET, "127.0.0.1"),(socket.AF_INET6, "::1")]:
+              with socket.socket(family) as server:
+                  server.settimeout(3)
+                  server.bind((addr, 0))
+                  server.listen(1)
+                  with socket.create_connection((addr, server.getsockname()[1]), 3):
+                      connection, _ = server.accept()
+                      connection.close()
+          for addr in [sys.argv[1], "2606:4700:4700::1111"]:
+              try:
+                  with socket.create_connection((addr,443),3):
+                      raise AssertionError("external network unexpectedly reachable: " + addr)
+              except OSError as exc:
+                  print("external blocked", addr, exc.errno)
+          print("loopback IPv4/IPv6 allowed; external canary denied; non-root")
+          PY
+          cd "$root/src"
+          if ! isolate /usr/bin/python3 "$root/canary.py" "$public_ip" > "$e/isolation.log" 2>&1; then
+            printf 'native-isolation\tBLOCKED\t1\tcanary failed; no product execution\n' >> "$e/results.tsv"
+            exit 1
+          fi
+          printf 'native-isolation\tPASS\t0\tcanary\n' >> "$e/results.tsv"
+          failed=0
+          run() {
+            local name="$1"; shift
+            local rc=0
+            isolate "$@" > "$e/$name.log" 2>&1 || rc=$?
+            printf '%s\t%s\t%s\t%s\n' "$name" "$(if [ "$rc" -eq 0 ]; then echo EXIT_0_REVIEW; else echo FAIL_OR_BLOCKED; fi)" "$rc" "$*" >> "$e/results.tsv"
+            if [ "$rc" -ne 0 ]; then failed=1; fi
+            return "$rc"
+          }
+          if run gateway-compile cargo test --locked --offline -p discord-gateway --lib --no-run; then
+            for n in $(seq 1 20); do
+              run "gateway-$n" cargo test --locked --offline -p discord-gateway --lib recovery_tests::recovery_probes_a_ready_socket_and_resumes_only_when_it_is_silent -- --exact --nocapture --test-threads=1 || true
+            done
+            run gateway-suite cargo test --locked --offline -p discord-gateway --lib || true
+          fi
+          run locked-build cargo build --locked --offline --workspace || true
+          run workspace-tests cargo test --locked --offline --workspace || true
+          run doc-tests cargo test --locked --offline --workspace --doc || true
+          run clippy cargo clippy --locked --offline --workspace --all-targets -- -D warnings || true
+          run release-build cargo build --locked --offline --workspace --release || true
+          test "$(sudo git -C "$root/src" -c safe.directory="$root/src" rev-parse HEAD)" = "$SHA"
+          sudo git -C "$root/src" -c safe.directory="$root/src" status --porcelain > "$e/source-after.txt"
+          test ! -s "$e/source-after.txt"
+          exit "$failed"
+      - name: Preserve evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: r13-mac-gateway-${{ matrix.os }}-${{ github.run_attempt }}
+          path: /private/tmp/r13-native-gateway/evidence
+          if-no-files-found: error
+          retention-days: 14
