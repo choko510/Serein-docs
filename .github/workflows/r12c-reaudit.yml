@@ -43,6 +43,7 @@ jobs:
           run python3 "$scripts/check_graph.py" "$root"
           run python3 "$root/git_contract.py"
           run node "$scripts/r12c-adversarial.mjs" "$root" evidence/adversarial.json
+          run python3 "$scripts/r12c-reference.py" evidence/reference.json
           while read -r sha; do run git -C target fetch --no-tags origin "$sha"; done < <(python3 -c 'import json; print("\n".join(sorted({x["head"] for x in json.load(open("target/research/reports/R11/source-coverage-summary.json"))["inventories"]})))')
           run python3 "$scripts/r12c-independent.py" "$root" target evidence/independent.json
           run git -C target fetch --no-tags origin 5a2eafb50956cc5b6124498f9431feffb283ea3f
