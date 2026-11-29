@@ -31,7 +31,7 @@ jobs:
           exec > >(tee evidence/commands.log) 2>&1
           git --version; python3 --version; node --version
           git -C target rev-parse HEAD; git -C audit rev-parse HEAD
-          run() { printf 'ARGV: '; printf '%q ' "$@"; printf '\n'; "$@"; code=$?; echo "EXIT_CODE=$code"; }
+          run() { printf 'ARGV: '; printf '%q ' "$@"; printf '\n'; if "$@"; then code=0; else code=$?; fi; echo "EXIT_CODE=$code"; }
           root=target/research/reports/R11
           scripts=audit/research/reports/R12/validators
           run python3 "$root/validate_r11.py"
