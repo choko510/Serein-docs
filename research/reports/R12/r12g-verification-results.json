@@ -1,0 +1,1041 @@
+{
+  "audited_target_sha": "40714dcc084b663d846c1dd2064f1986a4e431d3",
+  "audit_workflow_sha": "a8bf0af607d1be0a4736a11b8b9a78555be5077b",
+  "previous_target_sha": "1f8ae428affed1199d8c250b32096c9489d11225",
+  "prior_audit_sha": "8923613c508427f5607b05e9953c6c433305234a",
+  "target_ci": {
+    "run": 46250674595,
+    "job": 141307961971,
+    "conclusion": "success",
+    "self_fixture_passed": 32,
+    "self_fixture_total": 32,
+    "git_passed": 15,
+    "git_total": 15
+  },
+  "independent_ci": {
+    "run": 46251180014,
+    "job": 141309532969,
+    "conclusion": "success",
+    "toolchain": {
+      "git": "2.56.1",
+      "python": "3.14.4",
+      "node": "24.22.3"
+    }
+  },
+  "commands": [
+    {
+      "argv": "python3 target/research/reports/R11/validate_r11.py",
+      "exit": 0
+    },
+    {
+      "argv": "python3 target/research/reports/R11/git_contract.py",
+      "exit": 0
+    },
+    {
+      "argv": "node audit/research/reports/R12/validators/r12f-recheck.mjs target/research/reports/R11 evidence/targeted.json",
+      "exit": 0
+    },
+    {
+      "argv": "python3 target/research/reports/R11/generate_projections.py",
+      "exit": 0
+    },
+    {
+      "argv": "git -C target diff --exit-code research/reports/R11",
+      "exit": 0
+    },
+    {
+      "argv": "python3 target/research/reports/R11/generate_projections.py",
+      "exit": 0
+    },
+    {
+      "argv": "git -C target diff --exit-code research/reports/R11",
+      "exit": 0
+    }
+  ],
+  "regression": {
+    "total": 111,
+    "matched": 111,
+    "unexpected_accepts": 0,
+    "unexpected_rejects": 0,
+    "script": "validators/r12f-recheck.mjs",
+    "unchanged": true,
+    "metadata_caveat": "The unchanged R12-F script has a hardcoded prior-target label (1f8ae428...). Preserve raw results; actual checkout and command-log git rev-parse HEAD prove target 40714dcc... . The label is not authoritative."
+  },
+  "raw_results": {
+    "target": "1f8ae428affed1199d8c250b32096c9489d11225",
+    "scope": "Actual pinned R11-D final correction model. Independent Node crypto signer, public fixture keys only; no product runtime or real GitHub enforcement. Reentrant race is deterministic interleaving, not an OS process test.",
+    "tests": [
+      {
+        "id": "valid-independent-signed-evidence",
+        "expected": "ACCEPT",
+        "observed": "ACCEPT",
+        "matched": true
+      },
+      {
+        "id": "empty-context",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "matched": true,
+        "detail": "external manifest unbound to trusted context"
+      },
+      {
+        "id": "missing:repo_id",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "matched": true,
+        "detail": "external manifest unbound to trusted context"
+      },
+      {
+        "id": "missing:operation",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "matched": true,
+        "detail": "external manifest unbound to trusted context"
+      },
+      {
+        "id": "missing:epoch",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "matched": true,
+        "detail": "external manifest unbound to trusted context"
+      },
+      {
+        "id": "missing:upstream_sha",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "matched": true,
+        "detail": "external manifest unbound to trusted context"
+      },
+      {
+        "id": "missing:previous_main_sha",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "matched": true,
+        "detail": "external manifest unbound to trusted context"
+      },
+      {
+        "id": "missing:patch_stack_digest",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "matched": true,
+        "detail": "external manifest unbound to trusted context"
+      },
+      {
+        "id": "missing:manifest_digest",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "matched": true,
+        "detail": "external manifest unbound to trusted context"
+      },
+      {
+        "id": "missing:selection_digest",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "matched": true,
+        "detail": "external manifest unbound to trusted context"
+      },
+      {
+        "id": "missing:candidate_commit_sha",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "matched": true,
+        "detail": "external manifest unbound to trusted context"
+      },
+      {
+        "id": "missing:candidate_tree_oid",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "matched": true,
+        "detail": "external manifest unbound to trusted context"
+      },
+      {
+        "id": "missing:final_integration_commit_sha",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "matched": true,
+        "detail": "external manifest unbound to trusted context"
+      },
+      {
+        "id": "missing:final_integration_tree_oid",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "matched": true,
+        "detail": "external manifest unbound to trusted context"
+      },
+      {
+        "id": "missing:approval_target_sha",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "matched": true,
+        "detail": "external manifest unbound to trusted context"
+      },
+      {
+        "id": "missing:policy_version",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "matched": true,
+        "detail": "external manifest unbound to trusted context"
+      },
+      {
+        "id": "missing:target",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "matched": true,
+        "detail": "external manifest unbound to trusted context"
+      },
+      {
+        "id": "missing:profile",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "matched": true,
+        "detail": "external manifest unbound to trusted context"
+      },
+      {
+        "id": "missing:toolchain",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "matched": true,
+        "detail": "external manifest unbound to trusted context"
+      },
+      {
+        "id": "missing:fixture_digest",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "matched": true,
+        "detail": "external manifest unbound to trusted context"
+      },
+      {
+        "id": "missing:advisory_db_sha",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "matched": true,
+        "detail": "external manifest unbound to trusted context"
+      },
+      {
+        "id": "missing:artifact_set_digest",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "matched": true,
+        "detail": "external manifest unbound to trusted context"
+      },
+      {
+        "id": "missing:external_evidence_manifest_digest",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "matched": true,
+        "detail": "external manifest unbound to trusted context"
+      },
+      {
+        "id": "unknown-context-key",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "matched": true,
+        "detail": "external manifest unbound to trusted context"
+      },
+      {
+        "id": "invalid:upstream_sha:null",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "matched": true,
+        "detail": "external manifest unbound to trusted context"
+      },
+      {
+        "id": "invalid:manifest_digest:undefined",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "matched": true,
+        "detail": "external manifest unbound to trusted context"
+      },
+      {
+        "id": "invalid:patch_stack_digest:",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "matched": true,
+        "detail": "external manifest unbound to trusted context"
+      },
+      {
+        "id": "invalid:target:23",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "matched": true,
+        "detail": "external manifest unbound to trusted context"
+      },
+      {
+        "id": "invalid:policy_version:obsolete",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "matched": true,
+        "detail": "external manifest unbound to trusted context"
+      },
+      {
+        "id": "invalid:target:bad",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "matched": true,
+        "detail": "external manifest unbound to trusted context"
+      },
+      {
+        "id": "invalid:profile:INVALID",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "matched": true,
+        "detail": "external manifest unbound to trusted context"
+      },
+      {
+        "id": "bad-issuer",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "matched": true,
+        "detail": "untrusted issuer"
+      },
+      {
+        "id": "wrong-signature",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "matched": true,
+        "detail": "external manifest unbound to trusted context"
+      },
+      {
+        "id": "wrong-gate",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "matched": true,
+        "detail": "gate_id must match subject"
+      },
+      {
+        "id": "signed-exit-nonzero",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "matched": true,
+        "detail": "unrelated or disallowed verification command: false"
+      },
+      {
+        "id": "signed-malformed-command",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "matched": true,
+        "detail": "missing command_results"
+      },
+      {
+        "id": "expired",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "matched": true,
+        "detail": "external manifest unbound to trusted context"
+      },
+      {
+        "id": "different-approval-commit",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "matched": true,
+        "detail": "external manifest unbound to trusted context"
+      },
+      {
+        "id": "wrong-scope-against-trusted",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "matched": true,
+        "detail": "external manifest unbound to trusted context"
+      },
+      {
+        "id": "wrong-target-against-trusted",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "matched": true,
+        "detail": "external manifest unbound to trusted context"
+      },
+      {
+        "id": "wrong-profile-against-trusted",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "matched": true,
+        "detail": "external manifest unbound to trusted context"
+      },
+      {
+        "id": "malformed-sha-digest-signed",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "matched": true,
+        "detail": "external manifest unbound to trusted context"
+      },
+      {
+        "id": "standalone-18-key-context",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "matched": true,
+        "detail": "external manifest unbound to trusted context"
+      },
+      {
+        "id": "signed-unknown-envelope-field",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "matched": true,
+        "detail": "unknown envelope field extra"
+      },
+      {
+        "id": "signed-invalid-argv-type",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "matched": true,
+        "detail": "invalid argv element type"
+      },
+      {
+        "id": "signed-artifact-unknown-name",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "matched": true,
+        "detail": "unexpected artifact name unexpected.bin"
+      },
+      {
+        "id": "signed-artifact-manifest-disconnected",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "matched": true,
+        "detail": "external manifest unbound to trusted context"
+      },
+      {
+        "id": "signed-manifest-context-unbound",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "matched": true,
+        "detail": "external manifest unbound to trusted context"
+      },
+      {
+        "id": "signed-artifact-duplicates-negative-size",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "matched": true,
+        "detail": "invalid or negative artifact size"
+      },
+      {
+        "id": "signed-unrelated-command",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "matched": true,
+        "detail": "unrelated or disallowed verification command: true"
+      },
+      {
+        "id": "issuer-role-mismatch-signed",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "matched": true,
+        "detail": "issuer role mismatch: expected isolated_runner"
+      },
+      {
+        "id": "full-chain:S0",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "matched": true,
+        "detail": "profile S0 ends at APPROVED_PRODUCT_BASELINE and cannot publish"
+      },
+      {
+        "id": "full-chain:S1",
+        "expected": "ACCEPT",
+        "observed": "ACCEPT",
+        "matched": true
+      },
+      {
+        "id": "full-chain:X",
+        "expected": "ACCEPT",
+        "observed": "ACCEPT",
+        "matched": true
+      },
+      {
+        "id": "full-chain:E",
+        "expected": "ACCEPT",
+        "observed": "ACCEPT",
+        "matched": true
+      },
+      {
+        "id": "full-chain:M",
+        "expected": "ACCEPT",
+        "observed": "ACCEPT",
+        "matched": true
+      },
+      {
+        "id": "full-chain:U",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "matched": true,
+        "detail": "profile U is research-only and cannot promote"
+      },
+      {
+        "id": "S0-no-phase9-or11",
+        "expected": "ACCEPT",
+        "observed": "ACCEPT",
+        "matched": true
+      },
+      {
+        "id": "U-no-product-prs",
+        "expected": "ACCEPT",
+        "observed": "ACCEPT",
+        "matched": true
+      },
+      {
+        "id": "X-has-mod-boundary",
+        "expected": "ACCEPT",
+        "observed": "ACCEPT",
+        "matched": true
+      },
+      {
+        "id": "E-explicit-selection-not-silently-ignored",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "matched": true,
+        "detail": "E profile forbids explicit optional feature request (use profile X)"
+      },
+      {
+        "id": "S1-no-optional-request",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "matched": true,
+        "detail": "S1 profile forbids explicit optional feature request (use profile X)"
+      },
+      {
+        "id": "E-release-pr-withdrawal",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "matched": true,
+        "detail": "release pipeline PR withdrawal forbidden"
+      },
+      {
+        "id": "same-execution-evidence-reuse-across-transition",
+        "expected": "ACCEPT",
+        "observed": "ACCEPT",
+        "matched": true
+      },
+      {
+        "id": "reopen-does-not-reset",
+        "expected": "ACCEPT",
+        "observed": "ACCEPT",
+        "matched": true
+      },
+      {
+        "id": "concurrent-interleaving-only-one-winner",
+        "expected": "ACCEPT",
+        "observed": "ACCEPT",
+        "matched": true
+      },
+      {
+        "id": "missing-m03-constituents",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "matched": true,
+        "detail": "missing required receipt for SEC-UPDATER-OFF"
+      },
+      {
+        "id": "stale-epoch",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "matched": true,
+        "detail": "competing concurrent epoch detected"
+      },
+      {
+        "id": "pending-M10-reconcile-retains-lock",
+        "expected": "ACCEPT",
+        "observed": "ACCEPT",
+        "matched": true
+      },
+      {
+        "id": "pending-unexpected-remote-ref-stays-blocked",
+        "expected": "ACCEPT",
+        "observed": "ACCEPT",
+        "matched": true
+      },
+      {
+        "id": "U-baseline-promotion",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "matched": true,
+        "detail": "profile U is research-only and cannot promote"
+      },
+      {
+        "id": "S0-baseline-only-chain",
+        "expected": "ACCEPT",
+        "observed": "ACCEPT",
+        "matched": true
+      },
+      {
+        "id": "withdrawal-invalidates-m10-and-release-state",
+        "expected": "ACCEPT",
+        "observed": "ACCEPT",
+        "matched": true
+      },
+      {
+        "id": "lease-same-owner-ABA-fence",
+        "expected": "ACCEPT",
+        "observed": "ACCEPT",
+        "matched": true
+      },
+      {
+        "id": "lease-unknown-resource",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "matched": true,
+        "detail": "unknown resource UNKNOWN"
+      },
+      {
+        "id": "lease-expiry-invalid",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "matched": true,
+        "detail": "invalid lease expiry (must be > now)"
+      },
+      {
+        "id": "resource-prefix-false-match",
+        "expected": "ACCEPT",
+        "observed": "ACCEPT",
+        "matched": true
+      },
+      {
+        "id": "validator-original-projections",
+        "expected": "ACCEPT",
+        "observed": "ACCEPT",
+        "matched": true
+      },
+      {
+        "id": "validator-transition-security-gate-omission",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "matched": true,
+        "detail": "missing mandatory transition requirement SEC-CRYPTO at step 2"
+      },
+      {
+        "id": "validator-transition-publish-approval-omission",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "matched": true,
+        "detail": "missing mandatory transition requirement M-11 at step 6"
+      },
+      {
+        "id": "validator-transition-skip",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "matched": true,
+        "detail": "state transition bypass at 0"
+      },
+      {
+        "id": "validator-phase-dependency-unknown",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "matched": true,
+        "detail": "unknown PH-02 phase dependency PH-NOT-FOUND"
+      },
+      {
+        "id": "validator-projection-feature-dependency-drift",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "matched": true,
+        "detail": "matrix divergence F01"
+      },
+      {
+        "id": "validator-projection-pr-integration-drift",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "matched": true,
+        "detail": "PR CSV divergence PR-101"
+      },
+      {
+        "id": "validator-emergency-gate-unknown",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "matched": true,
+        "detail": "unknown M-10 emergency_gates UNKNOWN-GATE"
+      },
+      {
+        "id": "model-sha256-non-bmp-interoperability",
+        "expected": "ACCEPT",
+        "observed": "ACCEPT",
+        "matched": true
+      },
+      {
+        "id": "restore-from-U-before-work-denied",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "matched": true,
+        "detail": "profile U cannot restore to a product profile"
+      },
+      {
+        "id": "restore-from-unstarted-E-denied",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "matched": true,
+        "detail": "restore requires a durable recorded approved baseline receipt"
+      },
+      {
+        "id": "restore-from-unstarted-S1-denied",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "matched": true,
+        "detail": "restore requires a durable recorded approved baseline receipt"
+      },
+      {
+        "id": "legitimate-E-restore",
+        "expected": "ACCEPT",
+        "observed": "ACCEPT",
+        "matched": true
+      },
+      {
+        "id": "restored-U-skips-work-and-baseline-to-publication",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "matched": true,
+        "detail": "profile U cannot restore to a product profile"
+      },
+      {
+        "id": "transition-signed-unbound-gate-manifest",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "matched": true,
+        "detail": "external manifest unbound to trusted context"
+      },
+      {
+        "id": "transition-signed-unrelated-allowed-binary",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "matched": true,
+        "detail": "unrelated or disallowed verification command: git --version"
+      },
+      {
+        "id": "transition-signed-wrong-artifact",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "matched": true,
+        "detail": "unexpected artifact name unrelated.bin"
+      },
+      {
+        "id": "transition-distinct-approved-baseline-and-final-SHA",
+        "expected": "ACCEPT",
+        "observed": "ACCEPT",
+        "matched": true
+      },
+      {
+        "id": "pending-withdrawal-denied",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "matched": true,
+        "detail": "cannot withdraw while pending_tx active — fail closed"
+      },
+      {
+        "id": "pending-reconcile-does-not-resurrect-withdrawn-scope",
+        "expected": "ACCEPT",
+        "observed": "ACCEPT",
+        "matched": true
+      },
+      {
+        "id": "reopen-wrong-repo-denied",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "matched": true,
+        "detail": "reopen repo_id mismatch: stored org/serein != other/repo"
+      },
+      {
+        "id": "validator-publish-gate-kind-downgrade",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "matched": true,
+        "detail": "approval gate invariant violated: EV-HUMAN-PUBLISH"
+      },
+      {
+        "id": "validator-emergency-dependency-self-loop",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "matched": true,
+        "detail": "cycle/self-loop M-10"
+      },
+      {
+        "id": "validator-state-role-operation-mutation",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "matched": true,
+        "detail": "state operation policy violated: UPSTREAM_PINNED"
+      },
+      {
+        "id": "lease-change-invalidates-after-generation",
+        "expected": "ACCEPT",
+        "observed": "ACCEPT",
+        "matched": true
+      },
+      {
+        "id": "full-chain-reuses-identical-evidence",
+        "expected": "ACCEPT",
+        "observed": "ACCEPT",
+        "matched": true
+      },
+      {
+        "id": "epoch-after-pending-record-is-advanced",
+        "expected": "ACCEPT",
+        "observed": "ACCEPT",
+        "matched": true
+      },
+      {
+        "id": "positive-distinct-baseline-final-chain",
+        "expected": "ACCEPT",
+        "observed": "ACCEPT",
+        "matched": true
+      },
+      {
+        "id": "signed-incorrect-manifest-with-trusted-map",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "matched": true,
+        "detail": "artifact digest mismatch bundle.bin"
+      },
+      {
+        "id": "pending-blocks-existing-lease-use",
+        "expected": "ACCEPT",
+        "observed": "ACCEPT",
+        "matched": true
+      },
+      {
+        "id": "lease-mutation-advances-revision",
+        "expected": "ACCEPT",
+        "observed": "ACCEPT",
+        "matched": true
+      },
+      {
+        "id": "reentrant-lease-acquisition-single-winner",
+        "expected": "ACCEPT",
+        "observed": "ACCEPT",
+        "matched": true
+      },
+      {
+        "id": "generation-change-rejects-prior-generation-evidence",
+        "expected": "REJECT",
+        "observed": "REJECT",
+        "matched": true,
+        "detail": "invalid or mismatched epoch"
+      },
+      {
+        "id": "candidate-generation-changes-upstream-and-patch-manifest",
+        "expected": "ACCEPT",
+        "observed": "ACCEPT",
+        "matched": true
+      }
+    ],
+    "total": 111,
+    "unexpected_accepts": 0,
+    "unexpected_rejects": 0,
+    "profiles": {
+      "S0": {
+        "profile": "S0",
+        "features": [
+          "F01",
+          "F02",
+          "F04",
+          "F04.2",
+          "F10",
+          "F13",
+          "F13.1",
+          "F16.4",
+          "F20",
+          "F21.1",
+          "F21.2",
+          "F21.3",
+          "F22",
+          "F23"
+        ],
+        "prs": [
+          "PR-101",
+          "PR-102",
+          "PR-103",
+          "PR-104",
+          "PR-105",
+          "PR-106",
+          "PR-107",
+          "PR-108",
+          "PR-201",
+          "PR-402"
+        ],
+        "milestones": [
+          "M-01",
+          "M-02",
+          "M-03"
+        ],
+        "gates": [
+          "EV-AUDIT",
+          "EV-FTL",
+          "EV-HUMAN-BASELINE",
+          "EV-ISOLATION",
+          "EV-PERF-HARNESS",
+          "EV-PROFILES",
+          "EV-SCHEMA",
+          "EV-SYNC",
+          "LIC-ASSETS",
+          "LIC-PROVENANCE",
+          "SEC-CACHE",
+          "SEC-CREDENTIAL",
+          "SEC-CRYPTO",
+          "SEC-DLL",
+          "SEC-REDACTION",
+          "SEC-UPDATER-OFF",
+          "SEC-WASM-OFF"
+        ],
+        "final_prs": [
+          "PR-101",
+          "PR-102",
+          "PR-103",
+          "PR-104",
+          "PR-105",
+          "PR-106",
+          "PR-107",
+          "PR-108",
+          "PR-201",
+          "PR-402"
+        ],
+        "final_gates": [
+          "EV-AUDIT",
+          "EV-FTL",
+          "EV-ISOLATION",
+          "EV-PERF-HARNESS",
+          "EV-PROFILES",
+          "EV-SCHEMA",
+          "EV-SYNC",
+          "LIC-ASSETS",
+          "LIC-PROVENANCE",
+          "SEC-CACHE",
+          "SEC-CREDENTIAL",
+          "SEC-CRYPTO",
+          "SEC-DLL",
+          "SEC-REDACTION",
+          "SEC-UPDATER-OFF",
+          "SEC-WASM-OFF"
+        ],
+        "selection_digest": "08d2b89ed64de64d3030f54ddd8529c337358c8c72151b7aa483af204b2042e0"
+      },
+      "U": {
+        "profile": "U",
+        "features": [],
+        "prs": [],
+        "milestones": [],
+        "gates": [],
+        "final_prs": [],
+        "final_gates": [],
+        "selection_digest": "80b7ff95065e735b43c7515b971d7940c0c97efbe21bb1176a062e579ec98e0c"
+      },
+      "E": {
+        "profile": "E",
+        "features": [
+          "F01",
+          "F02",
+          "F04",
+          "F04.2",
+          "F10",
+          "F13",
+          "F13.1",
+          "F16.4",
+          "F20",
+          "F21.1",
+          "F21.2",
+          "F21.3",
+          "F22",
+          "F23"
+        ],
+        "prs": [
+          "PR-101",
+          "PR-102",
+          "PR-103",
+          "PR-104",
+          "PR-105",
+          "PR-106",
+          "PR-107",
+          "PR-108",
+          "PR-1101",
+          "PR-1102",
+          "PR-201",
+          "PR-402"
+        ],
+        "milestones": [
+          "M-01",
+          "M-02",
+          "M-03",
+          "M-10",
+          "M-11"
+        ],
+        "gates": [
+          "EV-AUDIT",
+          "EV-FINAL",
+          "EV-FTL",
+          "EV-HUMAN-BASELINE",
+          "EV-HUMAN-EXTEND",
+          "EV-HUMAN-PUBLISH",
+          "EV-ISOLATION",
+          "EV-PERF-HARNESS",
+          "EV-PROFILES",
+          "EV-RELEASE",
+          "EV-SCHEMA",
+          "EV-SYNC",
+          "LIC-ASSETS",
+          "LIC-PACKAGE",
+          "LIC-PROVENANCE",
+          "SEC-CACHE",
+          "SEC-CREDENTIAL",
+          "SEC-CRYPTO",
+          "SEC-DLL",
+          "SEC-REDACTION",
+          "SEC-UPDATER",
+          "SEC-UPDATER-OFF",
+          "SEC-WASM-OFF"
+        ],
+        "final_prs": [
+          "PR-101",
+          "PR-102",
+          "PR-103",
+          "PR-104",
+          "PR-105",
+          "PR-106",
+          "PR-107",
+          "PR-108",
+          "PR-1101",
+          "PR-201",
+          "PR-402"
+        ],
+        "final_gates": [
+          "EV-AUDIT",
+          "EV-FINAL",
+          "EV-FTL",
+          "EV-ISOLATION",
+          "EV-PERF-HARNESS",
+          "EV-PROFILES",
+          "EV-SCHEMA",
+          "EV-SYNC",
+          "LIC-ASSETS",
+          "LIC-PACKAGE",
+          "LIC-PROVENANCE",
+          "SEC-CACHE",
+          "SEC-CREDENTIAL",
+          "SEC-CRYPTO",
+          "SEC-DLL",
+          "SEC-REDACTION",
+          "SEC-UPDATER",
+          "SEC-UPDATER-OFF",
+          "SEC-WASM-OFF"
+        ],
+        "selection_digest": "736fab36569670c90847944580727204b04a06868ae290813a2ef69919922933"
+      }
+    },
+    "enumeration": {
+      "bundles": 12,
+      "count": 4096,
+      "distinct": 2304,
+      "duplicates": 1792,
+      "failed": []
+    }
+  },
+  "artifact": {
+    "id": 15306360927,
+    "bytes": 7588,
+    "sha256": "0c8e7ab18aec9ed9f94f04d9c85ea725e3eb30da439104df169185c1c0e072b6",
+    "downloaded_rehashed": true,
+    "crc_ok": true,
+    "files": {
+      "commands.log": "72c4fbda6da9776f7e7b672a5290b8bc7b6f88fa9396905aa4aca46a2bf4b385",
+      "targeted.json": "c84c0c2abc976c0cac387d56dca591f8aa141889a5e2049ccbc97ad178debcc8"
+    }
+  },
+  "limits": [
+    "Bounded research model regression, not production verification. No new scope, multiprocess storage, real protected GitHub ref, production PKI, product/runtime/hardware or selected-source rights proof.",
+    "Human approvals NOT recorded. ADR-002 historical R11-B wording is inconsistent with R11-D/1 exact expected-old contract; proposed decision explicitly supersedes old ordinary-FF-only wording, pending human approval.",
+    "No product repository creation or modifications to target/main."
+  ]
+}

@@ -1,0 +1,30 @@
+name: R11-D research model validation
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'research/reports/R11/**'
+      - 'research/reports/R11-synthesis.md'
+      - '.github/workflows/r11b-research-validation.yml'
+permissions:
+  contents: read
+jobs:
+  design-contract:
+    if: github.event.pull_request.number == 18 && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout revised R11 exact head
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - name: Verify projection idempotency and design contracts
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 research/reports/R11/generate_projections.py
+          python3 research/reports/R11/generate_projections.py
+          git diff --exit-code research/reports/R11/
+          python3 research/reports/R11/validate_r11.py
+          python3 research/reports/R11/git_contract.py

@@ -1,0 +1,60 @@
+name: R19 pinned Rust source census
+on:
+  push:
+    branches: ['research/r19-japanese-support']
+    paths:
+      - '.github/workflows/r19-source-census.yml'
+      - 'research/reports/R19/verify_source_census.py'
+permissions:
+  contents: read
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - client: Serein
+            repo: ViceVerse-cz/Serein
+            sha: 6d1fa13f776545492a0250ca3973c54890d8a286
+          - client: NuSerein
+            repo: MCShotty/NuSerein
+            sha: d63ec3b7055b6a122ea4df469e6c6be82c7fa4e3
+          - client: Nivra
+            repo: vitorhubdev/Nivra
+            sha: 53f89bf4f7e2a64f3d57093ab505716ac163ae37
+          - client: dsrp
+            repo: projecthorizon993/dsrp
+            sha: f5a8dfec0dfbfd345ad94dac980251783d90ac61
+          - client: YapFast
+            repo: yapfast/yapfast
+            sha: cfa11e7cad4849dd4b29307ef862ac4216deb6c7
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Fetch exact commit without checkout or build
+        shell: bash
+        env:
+          SOURCE_REPO: ${{ matrix.repo }}
+          SOURCE_SHA: ${{ matrix.sha }}
+        run: |
+          set -euo pipefail
+          git init --bare "$RUNNER_TEMP/r19-source"
+          git -C "$RUNNER_TEMP/r19-source" fetch --no-tags --depth=1 "https://github.com/$SOURCE_REPO.git" "$SOURCE_SHA"
+          test "$(git -C "$RUNNER_TEMP/r19-source" rev-parse FETCH_HEAD)" = "$SOURCE_SHA"
+      - name: Verify blobs and scan lexical candidates
+        shell: bash
+        env:
+          CLIENT: ${{ matrix.client }}
+        run: |
+          set -euo pipefail
+          python3 research/reports/R19/verify_source_census.py --client "$CLIENT" --repo-dir "$RUNNER_TEMP/r19-source" --out "$RUNNER_TEMP/r19-source-evidence"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r19-source-${{ matrix.client }}
+          path: ${{ runner.temp }}/r19-source-evidence/
+          if-no-files-found: error
+          retention-days: 14

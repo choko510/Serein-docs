@@ -1,0 +1,136 @@
+{
+  "scope": "Latest-attempt first-page metadata only, not raw artifact content or command-level proof",
+  "runs": [
+    {
+      "run_id": 46168492059,
+      "jobs": [
+        {
+          "id": 141051317716,
+          "name": "history",
+          "conclusion": "success"
+        },
+        {
+          "id": 141051317899,
+          "name": "contracts (macos-latest)",
+          "conclusion": "success"
+        },
+        {
+          "id": 141051317927,
+          "name": "contracts (windows-latest)",
+          "conclusion": "success"
+        },
+        {
+          "id": 141051317956,
+          "name": "contracts (ubuntu-latest)",
+          "conclusion": "success"
+        },
+        {
+          "id": 141051318604,
+          "name": "contracts (windows-11-arm)",
+          "conclusion": "success"
+        }
+      ],
+      "artifacts": [
+        {
+          "id": 15274566132,
+          "name": "r07-contracts-windows-11-arm",
+          "expired": false,
+          "digest": "sha256:0fbecd6c9ce044cfa6db3ec29d2135df30a5e18d16955c3967ae242d3e20b381"
+        },
+        {
+          "id": 15273419829,
+          "name": "r07-contracts-windows-latest",
+          "expired": false,
+          "digest": "sha256:188abbec18c4b7717e129c18facfe027435d4ad7fcf7cbbd9059c176bf26b2e5"
+        },
+        {
+          "id": 15273411978,
+          "name": "r07-contracts-ubuntu-latest",
+          "expired": false,
+          "digest": "sha256:38f428969da5c0f17474305e5a869dbfea50cc89af91f42cd5b2e96c6ec79ee9"
+        },
+        {
+          "id": 15273184477,
+          "name": "r07-contracts-macos-latest",
+          "expired": false,
+          "digest": "sha256:0d5d6dd7879fa2a358e883b7aad228a8887030dd08fb63431f4e76db7b429c0b"
+        },
+        {
+          "id": 15272522688,
+          "name": "r07-history-evidence",
+          "expired": false,
+          "digest": "sha256:2e65e813475dfd5250a66a5d8a24925a67f77920cf099a457f5cdaa9d7c889c2"
+        }
+      ]
+    },
+    {
+      "run_id": 46169897302,
+      "jobs": [
+        {
+          "id": 141055726996,
+          "name": "isolated (Serein, ViceVerse-cz/Serein, 6d1fa13f776545492a0250ca3973c54890d8a286, 1.99.1, 4806023f...",
+          "conclusion": "success"
+        },
+        {
+          "id": 141055727207,
+          "name": "isolated (Nivra, vitorhubdev/Nivra, 53f89bf4f7e2a64f3d57093ab505716ac163ae37, 1.98.1, 7184cbccf2e...",
+          "conclusion": "success"
+        },
+        {
+          "id": 141055727210,
+          "name": "isolated (dsrp, projecthorizon993/dsrp, f5a8dfec0dfbfd345ad94dac980251783d90ac61, 1.98.1, 1d3fbe0...",
+          "conclusion": "success"
+        },
+        {
+          "id": 141055727319,
+          "name": "isolated (NuSerein, MCShotty/NuSerein, d63ec3b7055b6a122ea4df469e6c6be82c7fa4e3, 1.98.1, a9caca77...",
+          "conclusion": "success"
+        }
+      ],
+      "artifacts": [
+        {
+          "id": 15273308685,
+          "name": "r13-fuzz-retry-NuSerein-1",
+          "expired": false,
+          "digest": "sha256:60a358c04c9ebefb8b8e354cdf32a0ccb41da4cc8887fb39ef8106050362a161"
+        },
+        {
+          "id": 15273098922,
+          "name": "r13-fuzz-retry-Nivra-1",
+          "expired": false,
+          "digest": "sha256:e81b98ef593831fd8af8606fe6366dda7cf409870d04a416926ba8a40ffb4690"
+        },
+        {
+          "id": 15272957933,
+          "name": "r13-fuzz-retry-dsrp-1",
+          "expired": false,
+          "digest": "sha256:5b87dcfefcf09b5226737612b2d84d9b208a3c279c69a85290deb7ca756f1924"
+        },
+        {
+          "id": 15272763609,
+          "name": "r13-fuzz-retry-Serein-1",
+          "expired": false,
+          "digest": "sha256:e48499dfd8a21232f69252d4fd8ccd592e9b599b44c96f306bd565b187089747"
+        }
+      ]
+    },
+    {
+      "run_id": 46169210928,
+      "jobs": [
+        {
+          "id": 141053542871,
+          "name": "deny",
+          "conclusion": "failure"
+        }
+      ],
+      "artifacts": [
+        {
+          "id": 15273416489,
+          "name": "r16-deny-retry",
+          "expired": false,
+          "digest": "sha256:3d5b6c263c19194013a07e754d3070aa9458f152926d414861d28bf2c8933737"
+        }
+      ]
+    }
+  ]
+}

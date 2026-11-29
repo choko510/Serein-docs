@@ -1,0 +1,3584 @@
+{
+  "schema_version": 3,
+  "policy_version": "R11-D/1",
+  "status": "PROPOSED_NOT_READY",
+  "inputs": {
+    "r11": "f209330ec51216fea7e2471a213cbbacccf5c38d",
+    "r12": "b92ddc4950bd2da01876ff070314362a89055cb9"
+  },
+  "aliases": {},
+  "features": [
+    {
+      "id": "F01",
+      "label": "Gateway/REST/認証/DAVE基盤維持",
+      "proposal": "KEEP_UPSTREAM",
+      "mode": "REQUIRED",
+      "providers": [
+        "PR-101"
+      ],
+      "depends_on": [],
+      "requirements": [],
+      "adrs": [
+        "ADR-001"
+      ],
+      "profile_tier": "S0_SECURITY_FLOOR"
+    },
+    {
+      "id": "F01.1",
+      "label": "Gateway/REST入力境界・再接続回帰試験",
+      "proposal": "UPSTREAM_CONTRIBUTION",
+      "mode": "OPTIONAL",
+      "providers": [
+        "PR-601"
+      ],
+      "depends_on": [
+        "F01",
+        "F22"
+      ],
+      "requirements": [],
+      "adrs": [
+        "ADR-001",
+        "ADR-003"
+      ],
+      "profile_tier": "OPTIONAL_X"
+    },
+    {
+      "id": "F01.2",
+      "label": "メッセージ過大入力拒否の原子性修正",
+      "proposal": "UPSTREAM_CONTRIBUTION",
+      "mode": "OPTIONAL",
+      "providers": [
+        "PR-601"
+      ],
+      "depends_on": [
+        "F01"
+      ],
+      "requirements": [],
+      "adrs": [
+        "ADR-003"
+      ],
+      "profile_tier": "OPTIONAL_X"
+    },
+    {
+      "id": "F02",
+      "label": "既存Wasmi拡張SDK・権限境界維持",
+      "proposal": "KEEP_UPSTREAM",
+      "mode": "REQUIRED",
+      "providers": [
+        "PR-101"
+      ],
+      "depends_on": [
+        "F01"
+      ],
+      "requirements": [],
+      "adrs": [
+        "ADR-004"
+      ],
+      "profile_tier": "S0_SECURITY_FLOOR"
+    },
+    {
+      "id": "F02.1",
+      "label": "拡張デコレーション有界キャッシュ",
+      "proposal": "DEFER",
+      "mode": "OUT_OF_SCOPE",
+      "providers": [],
+      "depends_on": [
+        "F02"
+      ],
+      "requirements": [],
+      "adrs": [
+        "ADR-004"
+      ],
+      "profile_tier": "OUT_OF_SCOPE"
+    },
+    {
+      "id": "F03",
+      "label": "Signal Desk全面UI置換",
+      "proposal": "REJECT",
+      "mode": "OUT_OF_SCOPE",
+      "providers": [],
+      "depends_on": [
+        "F01"
+      ],
+      "requirements": [],
+      "adrs": [
+        "ADR-001",
+        "ADR-003"
+      ],
+      "profile_tier": "OUT_OF_SCOPE"
+    },
+    {
+      "id": "F03.1",
+      "label": "Busyインジケータ・Reduced Motion改善",
+      "proposal": "REIMPLEMENT",
+      "mode": "OPTIONAL",
+      "providers": [
+        "PR-902"
+      ],
+      "depends_on": [
+        "F01",
+        "F02"
+      ],
+      "requirements": [],
+      "adrs": [
+        "ADR-015"
+      ],
+      "profile_tier": "OPTIONAL_X"
+    },
+    {
+      "id": "F03.2",
+      "label": "Desktop Island常駐オーバーレイ",
+      "proposal": "DEFER",
+      "mode": "OUT_OF_SCOPE",
+      "providers": [],
+      "depends_on": [
+        "F01"
+      ],
+      "requirements": [],
+      "adrs": [
+        "ADR-006"
+      ],
+      "profile_tier": "OUT_OF_SCOPE"
+    },
+    {
+      "id": "F04",
+      "label": "履歴・キャッシュ・Resync保持",
+      "proposal": "KEEP_UPSTREAM",
+      "mode": "REQUIRED",
+      "providers": [
+        "PR-107"
+      ],
+      "depends_on": [
+        "F01"
+      ],
+      "requirements": [
+        "SEC-CRYPTO",
+        "SEC-CACHE",
+        "SEC-CREDENTIAL"
+      ],
+      "adrs": [
+        "ADR-007",
+        "ADR-014"
+      ],
+      "profile_tier": "S0_SECURITY_FLOOR"
+    },
+    {
+      "id": "F04.1",
+      "label": "Force Sync(明示的オンデマンド同期)",
+      "proposal": "REIMPLEMENT",
+      "mode": "OPTIONAL",
+      "providers": [
+        "PR-602"
+      ],
+      "depends_on": [
+        "F04"
+      ],
+      "requirements": [
+        "SEC-CACHE",
+        "SEC-CREDENTIAL"
+      ],
+      "adrs": [
+        "ADR-007"
+      ],
+      "profile_tier": "OPTIONAL_X"
+    },
+    {
+      "id": "F04.2",
+      "label": "Durable Cache Cleanup(アカウント分離削除)",
+      "proposal": "ADOPT",
+      "mode": "REQUIRED",
+      "providers": [
+        "PR-107"
+      ],
+      "depends_on": [
+        "F04"
+      ],
+      "requirements": [
+        "SEC-CREDENTIAL"
+      ],
+      "adrs": [
+        "ADR-007",
+        "ADR-014"
+      ],
+      "profile_tier": "S0_SECURITY_FLOOR"
+    },
+    {
+      "id": "F05",
+      "label": "メンバー・メンション検索残差改善",
+      "proposal": "REIMPLEMENT",
+      "mode": "OPTIONAL",
+      "providers": [
+        "PR-902"
+      ],
+      "depends_on": [
+        "F01",
+        "F20"
+      ],
+      "requirements": [],
+      "adrs": [
+        "ADR-015"
+      ],
+      "profile_tier": "OPTIONAL_X"
+    },
+    {
+      "id": "F06",
+      "label": "FFmpeg全面置換・8K配信エンコード",
+      "proposal": "DEFER",
+      "mode": "OUT_OF_SCOPE",
+      "providers": [],
+      "depends_on": [
+        "F01",
+        "F18"
+      ],
+      "requirements": [
+        "SEC-CRYPTO",
+        "LIC-CODEC"
+      ],
+      "adrs": [
+        "ADR-010",
+        "ADR-005"
+      ],
+      "profile_tier": "OUT_OF_SCOPE"
+    },
+    {
+      "id": "F06.1",
+      "label": "ハードウェアエンコード(NVENC/AMF/QSV/VT)能力交渉",
+      "proposal": "CONDITIONAL",
+      "mode": "CONDITIONAL",
+      "providers": [
+        "PR-703"
+      ],
+      "depends_on": [
+        "F01",
+        "F23"
+      ],
+      "requirements": [],
+      "adrs": [
+        "ADR-010"
+      ],
+      "profile_tier": "CONDITIONAL_X"
+    },
+    {
+      "id": "F07",
+      "label": "Windows GPU画面キャプチャ最適化",
+      "proposal": "CONDITIONAL",
+      "mode": "CONDITIONAL",
+      "providers": [
+        "PR-703"
+      ],
+      "depends_on": [
+        "F01",
+        "F23"
+      ],
+      "requirements": [],
+      "adrs": [
+        "ADR-010"
+      ],
+      "profile_tier": "CONDITIONAL_X"
+    },
+    {
+      "id": "F07.1",
+      "label": "GPUカメラノイズ除去(Camera Denoise)",
+      "proposal": "DEFER",
+      "mode": "OUT_OF_SCOPE",
+      "providers": [],
+      "depends_on": [
+        "F07"
+      ],
+      "requirements": [],
+      "adrs": [
+        "ADR-010",
+        "ADR-005"
+      ],
+      "profile_tier": "OUT_OF_SCOPE"
+    },
+    {
+      "id": "F08",
+      "label": "LavaSRv2 音質改善(AI音声処理)",
+      "proposal": "DEFER",
+      "mode": "OUT_OF_SCOPE",
+      "providers": [],
+      "depends_on": [
+        "F10",
+        "F18"
+      ],
+      "requirements": [
+        "SEC-CRYPTO",
+        "LIC-MODEL"
+      ],
+      "adrs": [
+        "ADR-009",
+        "ADR-005"
+      ],
+      "profile_tier": "OUT_OF_SCOPE"
+    },
+    {
+      "id": "F09",
+      "label": "Soundboard閲覧・送信・受信再生",
+      "proposal": "REIMPLEMENT",
+      "mode": "OPTIONAL",
+      "providers": [
+        "PR-701"
+      ],
+      "depends_on": [
+        "F01",
+        "F10"
+      ],
+      "requirements": [],
+      "adrs": [
+        "ADR-009"
+      ],
+      "profile_tier": "OPTIONAL_X"
+    },
+    {
+      "id": "F09.1",
+      "label": "サーバー管理・AutoMod・Stage・イベント残差",
+      "proposal": "DEFER",
+      "mode": "OUT_OF_SCOPE",
+      "providers": [],
+      "depends_on": [
+        "F01"
+      ],
+      "requirements": [],
+      "adrs": [
+        "ADR-003"
+      ],
+      "profile_tier": "OUT_OF_SCOPE"
+    },
+    {
+      "id": "F10",
+      "label": "ノイズ除去(DeepFilterNet/RNNoise/WebRTC)",
+      "proposal": "KEEP_UPSTREAM",
+      "mode": "REQUIRED",
+      "providers": [
+        "PR-101"
+      ],
+      "depends_on": [
+        "F01"
+      ],
+      "requirements": [],
+      "adrs": [
+        "ADR-009"
+      ],
+      "profile_tier": "S0_SECURITY_FLOOR"
+    },
+    {
+      "id": "F10.1",
+      "label": "マイク再接続・デバイス復旧・通知出力先選択",
+      "proposal": "REIMPLEMENT",
+      "mode": "OPTIONAL",
+      "providers": [
+        "PR-701"
+      ],
+      "depends_on": [
+        "F10"
+      ],
+      "requirements": [],
+      "adrs": [
+        "ADR-009"
+      ],
+      "profile_tier": "OPTIONAL_X"
+    },
+    {
+      "id": "F11",
+      "label": "PROTECT / 内蔵WireGuard / 明示経路制御",
+      "proposal": "DEFER",
+      "mode": "OUT_OF_SCOPE",
+      "providers": [],
+      "depends_on": [
+        "F01"
+      ],
+      "requirements": [
+        "SEC-CRYPTO",
+        "SEC-ROUTE"
+      ],
+      "adrs": [
+        "ADR-011",
+        "ADR-014"
+      ],
+      "profile_tier": "OUT_OF_SCOPE"
+    },
+    {
+      "id": "F12",
+      "label": "複数配信同時視聴(最大4ストリーム)",
+      "proposal": "DEFER",
+      "mode": "OUT_OF_SCOPE",
+      "providers": [],
+      "depends_on": [
+        "F01",
+        "F06.1",
+        "F23"
+      ],
+      "requirements": [],
+      "adrs": [
+        "ADR-010"
+      ],
+      "profile_tier": "OUT_OF_SCOPE"
+    },
+    {
+      "id": "F12.1",
+      "label": "Picture-in-Picture (PiP) ビューポート",
+      "proposal": "REIMPLEMENT",
+      "mode": "OPTIONAL",
+      "providers": [
+        "PR-702"
+      ],
+      "depends_on": [
+        "F01"
+      ],
+      "requirements": [],
+      "adrs": [
+        "ADR-010",
+        "ADR-006"
+      ],
+      "profile_tier": "OPTIONAL_X"
+    },
+    {
+      "id": "F13",
+      "label": "構造化診断・中央Redactionエクスポート",
+      "proposal": "REIMPLEMENT",
+      "mode": "REQUIRED",
+      "providers": [
+        "PR-402"
+      ],
+      "depends_on": [
+        "F01"
+      ],
+      "requirements": [
+        "SEC-CRYPTO",
+        "SEC-CREDENTIAL"
+      ],
+      "adrs": [
+        "ADR-014"
+      ],
+      "profile_tier": "S0_SECURITY_FLOOR"
+    },
+    {
+      "id": "F13.1",
+      "label": "Windows DLL読み込み保護",
+      "proposal": "UPSTREAM_CONTRIBUTION",
+      "mode": "REQUIRED",
+      "providers": [
+        "PR-108"
+      ],
+      "depends_on": [
+        "F01"
+      ],
+      "requirements": [
+        "SEC-DLL"
+      ],
+      "adrs": [
+        "ADR-014"
+      ],
+      "profile_tier": "S0_SECURITY_FLOOR"
+    },
+    {
+      "id": "F14",
+      "label": "添付ファイル一括ダウンロード",
+      "proposal": "REIMPLEMENT",
+      "mode": "OPTIONAL",
+      "providers": [
+        "PR-803"
+      ],
+      "depends_on": [
+        "F01"
+      ],
+      "requirements": [
+        "SEC-CREDENTIAL",
+        "SEC-CACHE",
+        "SEC-DOWNLOAD"
+      ],
+      "adrs": [
+        "ADR-004"
+      ],
+      "profile_tier": "OPTIONAL_X"
+    },
+    {
+      "id": "F14.1",
+      "label": "フォーラムギャラリー表示",
+      "proposal": "DEFER",
+      "mode": "OUT_OF_SCOPE",
+      "providers": [],
+      "depends_on": [
+        "F01",
+        "F19"
+      ],
+      "requirements": [],
+      "adrs": [
+        "ADR-007"
+      ],
+      "profile_tier": "OUT_OF_SCOPE"
+    },
+    {
+      "id": "F15",
+      "label": "Mod検証ハーネス(Negative Mutation & CI Gate)",
+      "proposal": "ADOPT",
+      "mode": "OPTIONAL",
+      "providers": [
+        "PR-401"
+      ],
+      "depends_on": [
+        "F02",
+        "F22"
+      ],
+      "requirements": [],
+      "adrs": [
+        "ADR-012"
+      ],
+      "profile_tier": "EXTENSION_INFRA"
+    },
+    {
+      "id": "F15.1",
+      "label": "dsrp生成カタログ・無制限動的Native Mods",
+      "proposal": "REJECT",
+      "mode": "OUT_OF_SCOPE",
+      "providers": [],
+      "depends_on": [
+        "F02"
+      ],
+      "requirements": [],
+      "adrs": [
+        "ADR-012",
+        "ADR-005"
+      ],
+      "profile_tier": "OUT_OF_SCOPE"
+    },
+    {
+      "id": "F15.2",
+      "label": "権限・有料機能・セキュリティ警告回避系Mod",
+      "proposal": "REJECT",
+      "mode": "OUT_OF_SCOPE",
+      "providers": [],
+      "depends_on": [],
+      "requirements": [],
+      "adrs": [
+        "ADR-012"
+      ],
+      "profile_tier": "OUT_OF_SCOPE"
+    },
+    {
+      "id": "F16.1",
+      "label": "ClearURLs (追跡パラメータ除去)",
+      "proposal": "REIMPLEMENT",
+      "mode": "OPTIONAL",
+      "providers": [
+        "PR-801"
+      ],
+      "depends_on": [
+        "F02",
+        "F15"
+      ],
+      "requirements": [],
+      "adrs": [
+        "ADR-012"
+      ],
+      "profile_tier": "OPTIONAL_X"
+    },
+    {
+      "id": "F16.2",
+      "label": "PinDMs / QuickReply / ImageZoom (優先UI Mod群)",
+      "proposal": "REIMPLEMENT",
+      "mode": "OPTIONAL",
+      "providers": [
+        "PR-801"
+      ],
+      "depends_on": [
+        "F02",
+        "F15",
+        "F20"
+      ],
+      "requirements": [],
+      "adrs": [
+        "ADR-012"
+      ],
+      "profile_tier": "OPTIONAL_X"
+    },
+    {
+      "id": "F16.3",
+      "label": "ローカル/外部翻訳連携 (明示選択のみ)",
+      "proposal": "REIMPLEMENT",
+      "mode": "OPTIONAL",
+      "providers": [
+        "PR-802"
+      ],
+      "depends_on": [
+        "F02",
+        "F18"
+      ],
+      "requirements": [
+        "SEC-CREDENTIAL",
+        "SEC-BROKER",
+        "LIC-PROVENANCE"
+      ],
+      "adrs": [
+        "ADR-004",
+        "ADR-012"
+      ],
+      "profile_tier": "OPTIONAL_X"
+    },
+    {
+      "id": "F16.4",
+      "label": "上流同等Mod再利用(ExpandedRoles / NoTypingAnimation)",
+      "proposal": "KEEP_UPSTREAM",
+      "mode": "REQUIRED",
+      "providers": [
+        "PR-101"
+      ],
+      "depends_on": [
+        "F01"
+      ],
+      "requirements": [],
+      "adrs": [
+        "ADR-012"
+      ],
+      "profile_tier": "S0_SECURITY_FLOOR"
+    },
+    {
+      "id": "F17",
+      "label": "既存egui/wgpuレンダラー維持＋低侵襲最適化(方式A)",
+      "proposal": "ADOPT",
+      "mode": "OPTIONAL",
+      "providers": [
+        "PR-502"
+      ],
+      "depends_on": [
+        "F01",
+        "F23"
+      ],
+      "requirements": [],
+      "adrs": [
+        "ADR-006"
+      ],
+      "profile_tier": "OPTIONAL_X"
+    },
+    {
+      "id": "F17.1",
+      "label": "egui software backend / GPU遅延初期化PoC(方式B/C)",
+      "proposal": "EXPERIMENT_ONLY",
+      "mode": "EXPERIMENT_ONLY",
+      "providers": [],
+      "depends_on": [
+        "F17",
+        "F23"
+      ],
+      "requirements": [],
+      "adrs": [
+        "ADR-006"
+      ],
+      "profile_tier": "EXPERIMENT_ONLY"
+    },
+    {
+      "id": "F17.2",
+      "label": "iced / GPUI への全面UIフレームワーク移行(方式D)",
+      "proposal": "REJECT",
+      "mode": "OUT_OF_SCOPE",
+      "providers": [],
+      "depends_on": [],
+      "requirements": [],
+      "adrs": [
+        "ADR-006",
+        "ADR-001"
+      ],
+      "profile_tier": "OUT_OF_SCOPE"
+    },
+    {
+      "id": "F18",
+      "label": "オンデマンドWorker監督・有界IPC・完全解放設計",
+      "proposal": "CONDITIONAL",
+      "mode": "CONDITIONAL",
+      "providers": [
+        "PR-802"
+      ],
+      "depends_on": [
+        "F01",
+        "F23"
+      ],
+      "requirements": [
+        "SEC-WORKER"
+      ],
+      "adrs": [
+        "ADR-008"
+      ],
+      "profile_tier": "CONDITIONAL_X"
+    },
+    {
+      "id": "F19",
+      "label": "非表示画像解放・表示サイズ別デコード・不変データ共有",
+      "proposal": "REIMPLEMENT",
+      "mode": "OPTIONAL",
+      "providers": [
+        "PR-501"
+      ],
+      "depends_on": [
+        "F01",
+        "F23"
+      ],
+      "requirements": [],
+      "adrs": [
+        "ADR-007"
+      ],
+      "profile_tier": "OPTIONAL_X"
+    },
+    {
+      "id": "F19.1",
+      "label": "無条件のScratch Buffer再利用",
+      "proposal": "REJECT",
+      "mode": "OUT_OF_SCOPE",
+      "providers": [],
+      "depends_on": [
+        "F23"
+      ],
+      "requirements": [],
+      "adrs": [
+        "ADR-007"
+      ],
+      "profile_tier": "OUT_OF_SCOPE"
+    },
+    {
+      "id": "F20",
+      "label": "日本語FTL不足キー補完(252件)＋翻訳一貫性ゲート",
+      "proposal": "UPSTREAM_CONTRIBUTION",
+      "mode": "REQUIRED",
+      "providers": [
+        "PR-105"
+      ],
+      "depends_on": [
+        "F01"
+      ],
+      "requirements": [],
+      "adrs": [
+        "ADR-015"
+      ],
+      "profile_tier": "S0_SECURITY_FLOOR"
+    },
+    {
+      "id": "F20.1",
+      "label": "日本語IME確定Enter誤送信防止・CJKフォント・Unicode検索正規化",
+      "proposal": "REIMPLEMENT",
+      "mode": "REQUIRED",
+      "providers": [
+        "PR-901"
+      ],
+      "depends_on": [
+        "F01",
+        "F20"
+      ],
+      "requirements": [],
+      "adrs": [
+        "ADR-015"
+      ],
+      "profile_tier": "S1_PRODUCT_UX"
+    },
+    {
+      "id": "F21.1",
+      "label": "暗号依存更新(crypto-bigint >=0.7.6 / hpke-rs 0.8.1 / davey連動)",
+      "proposal": "UPSTREAM_CONTRIBUTION",
+      "mode": "REQUIRED",
+      "providers": [
+        "PR-103"
+      ],
+      "depends_on": [
+        "F01",
+        "F22"
+      ],
+      "requirements": [],
+      "adrs": [
+        "ADR-014",
+        "ADR-005"
+      ],
+      "profile_tier": "S0_SECURITY_FLOOR"
+    },
+    {
+      "id": "F21.2",
+      "label": "厳格依存監査・SBOM・署名付きUpdater・資格情報保護",
+      "proposal": "ADOPT",
+      "mode": "REQUIRED",
+      "providers": [
+        "PR-103",
+        "PR-106",
+        "PR-1101",
+        "PR-1102"
+      ],
+      "depends_on": [
+        "F01",
+        "F21.1"
+      ],
+      "requirements": [
+        "EV-AUDIT",
+        "SEC-CREDENTIAL",
+        "SEC-UPDATER-OFF",
+        "SEC-UPDATER",
+        "LIC-PACKAGE",
+        "EV-RELEASE"
+      ],
+      "adrs": [
+        "ADR-014",
+        "ADR-016"
+      ],
+      "stage_providers": {
+        "phase1_audit": [
+          "PR-103"
+        ],
+        "phase3_s0_security": [
+          "PR-106"
+        ],
+        "phase9_updater_package": [
+          "PR-1101"
+        ],
+        "phase11_release_receipt": [
+          "PR-1102"
+        ]
+      },
+      "profile_tier": "S0_SECURITY_FLOOR"
+    },
+    {
+      "id": "F21.3",
+      "label": "Discord通知音・未許諾素材の置換",
+      "proposal": "REIMPLEMENT",
+      "mode": "REQUIRED",
+      "providers": [
+        "PR-105"
+      ],
+      "depends_on": [
+        "F01"
+      ],
+      "requirements": [],
+      "adrs": [
+        "ADR-005"
+      ],
+      "profile_tier": "S0_SECURITY_FLOOR"
+    },
+    {
+      "id": "F22",
+      "label": "Upstream-first自動同期・Patch Stack・Exact-Tree反映・Rollback",
+      "proposal": "ADOPT",
+      "mode": "REQUIRED",
+      "providers": [
+        "PR-102",
+        "PR-201"
+      ],
+      "depends_on": [
+        "F01"
+      ],
+      "requirements": [],
+      "adrs": [
+        "ADR-002",
+        "ADR-003"
+      ],
+      "profile_tier": "S0_SECURITY_FLOOR"
+    },
+    {
+      "id": "F23",
+      "label": "再現可能ベンチマーク・性能回帰ゲート(R08/R17)",
+      "proposal": "ADOPT",
+      "mode": "REQUIRED",
+      "providers": [
+        "PR-104"
+      ],
+      "depends_on": [
+        "F01",
+        "F22"
+      ],
+      "requirements": [],
+      "adrs": [
+        "ADR-013"
+      ],
+      "profile_tier": "S0_SECURITY_FLOOR"
+    }
+  ],
+  "prs": [
+    {
+      "id": "PR-101",
+      "phase": 1,
+      "mode": "REQUIRED",
+      "title": "Pin upstream and prove isolated bootstrap",
+      "features": [
+        "F01",
+        "F02",
+        "F10",
+        "F16.4"
+      ],
+      "prepare_after": [],
+      "integrate_after": [],
+      "resources": [
+        "CI",
+        "PATCH"
+      ],
+      "gates": [
+        "EV-ISOLATION"
+      ],
+      "allowed_paths": [
+        "docs/*",
+        "sync/upstream-pin.json",
+        ".github/workflows/*"
+      ],
+      "gate_scope": "ISOLATION_ONLY",
+      "topic_allowed_paths": [
+        "docs/*",
+        "sync/upstream-pin.json"
+      ],
+      "integrator_owned_paths": [
+        ".github/workflows/*"
+      ],
+      "postconditions": [
+        "EV-ISOLATION"
+      ],
+      "profile_tier": "S0_SECURITY_FLOOR"
+    },
+    {
+      "id": "PR-102",
+      "phase": 1,
+      "mode": "REQUIRED",
+      "title": "Patch schema and actual replay harness",
+      "features": [
+        "F22"
+      ],
+      "prepare_after": [
+        "PR-101"
+      ],
+      "integrate_after": [
+        "PR-101"
+      ],
+      "resources": [
+        "CI",
+        "PATCH"
+      ],
+      "gates": [
+        "EV-SCHEMA"
+      ],
+      "allowed_paths": [
+        "sync/scripts/*",
+        "sync/patch-stack.toml",
+        ".github/workflows/*"
+      ],
+      "topic_allowed_paths": [
+        "sync/scripts/*"
+      ],
+      "integrator_owned_paths": [
+        "sync/patch-stack.toml",
+        ".github/workflows/*"
+      ],
+      "postconditions": [
+        "EV-SCHEMA"
+      ],
+      "profile_tier": "S0_SECURITY_FLOOR"
+    },
+    {
+      "id": "PR-103",
+      "phase": 1,
+      "mode": "REQUIRED",
+      "title": "Crypto and strict audit remediation",
+      "features": [
+        "F21.1",
+        "F21.2"
+      ],
+      "prepare_after": [
+        "PR-101"
+      ],
+      "integrate_after": [
+        "PR-102"
+      ],
+      "resources": [
+        "AUXLOCK",
+        "CARGO",
+        "CI",
+        "LOCK",
+        "PATCH"
+      ],
+      "gates": [
+        "SEC-CRYPTO",
+        "EV-AUDIT"
+      ],
+      "allowed_paths": [
+        "vendor/hpke-rs-*",
+        "Cargo.toml",
+        "Cargo.lock",
+        "extensions/Cargo.toml",
+        "extensions/Cargo.lock",
+        "examples/extensions/Cargo.lock",
+        "fuzz/Cargo.lock",
+        "sync/patch-stack.toml",
+        ".github/workflows/*",
+        "deny.toml"
+      ],
+      "topic_allowed_paths": [
+        "vendor/hpke-rs-*"
+      ],
+      "integrator_owned_paths": [
+        "Cargo.toml",
+        "Cargo.lock",
+        "extensions/Cargo.toml",
+        "extensions/Cargo.lock",
+        "examples/extensions/Cargo.lock",
+        "fuzz/Cargo.lock",
+        "sync/patch-stack.toml",
+        ".github/workflows/*",
+        "deny.toml"
+      ],
+      "postconditions": [
+        "SEC-CRYPTO",
+        "EV-AUDIT"
+      ],
+      "profile_tier": "S0_SECURITY_FLOOR"
+    },
+    {
+      "id": "PR-104",
+      "phase": 1,
+      "mode": "REQUIRED",
+      "title": "Performance harness and neutral fixtures",
+      "features": [
+        "F23"
+      ],
+      "prepare_after": [
+        "PR-101"
+      ],
+      "integrate_after": [
+        "PR-101"
+      ],
+      "resources": [
+        "CARGO",
+        "CI",
+        "FIXTURES",
+        "LOCK"
+      ],
+      "gates": [
+        "EV-PERF-HARNESS"
+      ],
+      "allowed_paths": [
+        "tools/perf-harness/*",
+        "Cargo.toml",
+        "Cargo.lock",
+        ".github/workflows/*"
+      ],
+      "topic_allowed_paths": [
+        "tools/perf-harness/*"
+      ],
+      "integrator_owned_paths": [
+        "Cargo.toml",
+        "Cargo.lock",
+        ".github/workflows/*"
+      ],
+      "postconditions": [
+        "EV-PERF-HARNESS"
+      ],
+      "profile_tier": "S0_SECURITY_FLOOR"
+    },
+    {
+      "id": "PR-105",
+      "phase": 1,
+      "mode": "REQUIRED",
+      "title": "Japanese FTL and asset rights remediation",
+      "features": [
+        "F20",
+        "F21.3"
+      ],
+      "prepare_after": [
+        "PR-101"
+      ],
+      "integrate_after": [
+        "PR-101",
+        "PR-102"
+      ],
+      "resources": [
+        "CI",
+        "PATCH"
+      ],
+      "gates": [
+        "LIC-ASSETS",
+        "EV-FTL",
+        "LIC-PROVENANCE"
+      ],
+      "allowed_paths": [
+        "crates/ui/locales/ja/main.ftl",
+        "assets/sounds/*",
+        "assets/ASSETS_MANIFEST.json",
+        "sync/patch-stack.toml",
+        ".github/workflows/*"
+      ],
+      "topic_allowed_paths": [
+        "crates/ui/locales/ja/main.ftl",
+        "assets/sounds/*",
+        "assets/ASSETS_MANIFEST.json"
+      ],
+      "integrator_owned_paths": [
+        "sync/patch-stack.toml",
+        ".github/workflows/*"
+      ],
+      "postconditions": [
+        "LIC-ASSETS",
+        "EV-FTL",
+        "LIC-PROVENANCE"
+      ],
+      "profile_tier": "S0_SECURITY_FLOOR"
+    },
+    {
+      "id": "PR-201",
+      "phase": 2,
+      "mode": "REQUIRED",
+      "title": "Semantic conflict, exact-commit sync and U/S/X checks",
+      "features": [
+        "F22"
+      ],
+      "prepare_after": [
+        "M-01"
+      ],
+      "integrate_after": [
+        "M-01"
+      ],
+      "resources": [
+        "CI",
+        "PATCH"
+      ],
+      "gates": [
+        "EV-SYNC",
+        "EV-PROFILES"
+      ],
+      "allowed_paths": [
+        "sync/scripts/*",
+        "sync/patch-stack.toml",
+        ".github/workflows/*"
+      ],
+      "topic_allowed_paths": [
+        "sync/scripts/*"
+      ],
+      "integrator_owned_paths": [
+        "sync/patch-stack.toml",
+        ".github/workflows/*"
+      ],
+      "postconditions": [
+        "EV-SYNC",
+        "EV-PROFILES"
+      ],
+      "profile_tier": "S0_SECURITY_FLOOR"
+    },
+    {
+      "id": "PR-106",
+      "phase": 3,
+      "mode": "REQUIRED",
+      "title": "OS credential store and no plaintext fallback",
+      "features": [
+        "F21.2"
+      ],
+      "prepare_after": [
+        "M-01"
+      ],
+      "integrate_after": [
+        "M-02",
+        "PR-103"
+      ],
+      "resources": [
+        "DESKTOP",
+        "LOCK",
+        "PATCH",
+        "SCHEMA"
+      ],
+      "gates": [
+        "SEC-CREDENTIAL",
+        "SEC-UPDATER-OFF"
+      ],
+      "allowed_paths": [
+        "apps/desktop/src/credentials.rs",
+        "crates/platform/src/login_keyring.rs",
+        "apps/desktop/src/updater.rs",
+        "apps/desktop/src/main.rs",
+        "crates/local-store/*",
+        "Cargo.lock",
+        "sync/patch-stack.toml"
+      ],
+      "topic_allowed_paths": [
+        "apps/desktop/src/credentials.rs",
+        "crates/platform/src/login_keyring.rs",
+        "apps/desktop/src/updater.rs"
+      ],
+      "integrator_owned_paths": [
+        "apps/desktop/src/main.rs",
+        "crates/local-store/*",
+        "Cargo.lock",
+        "sync/patch-stack.toml"
+      ],
+      "postconditions": [
+        "SEC-CREDENTIAL",
+        "SEC-UPDATER-OFF"
+      ],
+      "profile_tier": "S0_SECURITY_FLOOR"
+    },
+    {
+      "id": "PR-107",
+      "phase": 3,
+      "mode": "REQUIRED",
+      "title": "Mandatory durable cleanup and account isolation",
+      "features": [
+        "F04",
+        "F04.2"
+      ],
+      "prepare_after": [
+        "M-01"
+      ],
+      "integrate_after": [
+        "PR-106"
+      ],
+      "resources": [
+        "CORE",
+        "LOCK",
+        "PATCH",
+        "SCHEMA"
+      ],
+      "gates": [
+        "SEC-CACHE",
+        "SEC-WASM-OFF"
+      ],
+      "allowed_paths": [
+        "crates/local-store/src/cache_cleanup.rs",
+        "crates/extensions/src/runtime.rs",
+        "crates/client-core/*",
+        "Cargo.lock",
+        "sync/patch-stack.toml"
+      ],
+      "topic_allowed_paths": [
+        "crates/local-store/src/cache_cleanup.rs",
+        "crates/extensions/src/runtime.rs"
+      ],
+      "integrator_owned_paths": [
+        "crates/client-core/*",
+        "Cargo.lock",
+        "sync/patch-stack.toml"
+      ],
+      "postconditions": [
+        "SEC-CACHE",
+        "SEC-WASM-OFF"
+      ],
+      "profile_tier": "S0_SECURITY_FLOOR"
+    },
+    {
+      "id": "PR-108",
+      "phase": 3,
+      "mode": "REQUIRED",
+      "profile_tier": "S0_SECURITY_FLOOR",
+      "title": "Windows DLL load protection before S0 promotion (F13.1)",
+      "purpose": "Resolve platform DLL search-order hijacking risk before M-03 S0 promotion",
+      "features": [
+        "F13.1"
+      ],
+      "adrs": [
+        "ADR-014"
+      ],
+      "prepare_after": [
+        "M-01"
+      ],
+      "integrate_after": [
+        "M-02",
+        "PR-106"
+      ],
+      "gates": [
+        "SEC-DLL"
+      ],
+      "postconditions": [
+        "SEC-DLL"
+      ],
+      "topic_allowed_paths": [
+        "crates/platform/src/dll.rs"
+      ],
+      "integrator_owned_paths": [
+        "apps/desktop/src/main.rs",
+        "sync/patch-stack.toml"
+      ],
+      "forbidden_paths": [
+        "crates/ui/*",
+        "crates/discord-voice/*",
+        "Cargo.lock"
+      ],
+      "new_crates": [],
+      "allowed_paths": [
+        "crates/platform/src/dll.rs",
+        "apps/desktop/src/main.rs",
+        "sync/patch-stack.toml"
+      ],
+      "resources": [
+        "DESKTOP",
+        "PATCH"
+      ]
+    },
+    {
+      "id": "PR-402",
+      "phase": 3,
+      "mode": "REQUIRED",
+      "title": "Mandatory typed diagnostic redaction",
+      "features": [
+        "F13"
+      ],
+      "prepare_after": [
+        "M-01"
+      ],
+      "integrate_after": [
+        "PR-106"
+      ],
+      "resources": [
+        "CORE",
+        "LOCK",
+        "PATCH"
+      ],
+      "gates": [
+        "SEC-REDACTION"
+      ],
+      "allowed_paths": [
+        "crates/diagnostics/*",
+        "crates/client-core/*",
+        "Cargo.lock",
+        "sync/patch-stack.toml"
+      ],
+      "topic_allowed_paths": [
+        "crates/diagnostics/*"
+      ],
+      "integrator_owned_paths": [
+        "crates/client-core/*",
+        "Cargo.lock",
+        "sync/patch-stack.toml"
+      ],
+      "postconditions": [
+        "SEC-REDACTION"
+      ],
+      "profile_tier": "S0_SECURITY_FLOOR"
+    },
+    {
+      "id": "PR-401",
+      "phase": 4,
+      "mode": "OPTIONAL",
+      "title": "Minimal host boundary and Mod test harness",
+      "features": [
+        "F15"
+      ],
+      "prepare_after": [
+        "M-03"
+      ],
+      "integrate_after": [
+        "M-03"
+      ],
+      "resources": [
+        "ADAPTER",
+        "CARGO",
+        "CI",
+        "DESKTOP",
+        "FIXTURES",
+        "FLAGS",
+        "LOCK",
+        "PATCH",
+        "UI"
+      ],
+      "gates": [
+        "EV-MOD-HARNESS"
+      ],
+      "allowed_paths": [
+        "ext/serein-flags/*",
+        "ext/serein-ext-adapters/*",
+        "tools/mod-verify/*",
+        "Cargo.toml",
+        "Cargo.lock",
+        "crates/ui/src/lib.rs",
+        "apps/desktop/src/main.rs",
+        "sync/patch-stack.toml",
+        ".github/workflows/*"
+      ],
+      "profile_tier": "EXTENSION_INFRA",
+      "topic_allowed_paths": [
+        "ext/serein-flags/*",
+        "ext/serein-ext-adapters/*",
+        "tools/mod-verify/*"
+      ],
+      "integrator_owned_paths": [
+        "Cargo.toml",
+        "Cargo.lock",
+        "crates/ui/src/lib.rs",
+        "apps/desktop/src/main.rs",
+        "sync/patch-stack.toml",
+        ".github/workflows/*"
+      ],
+      "postconditions": [
+        "EV-MOD-HARNESS"
+      ]
+    },
+    {
+      "id": "PR-501",
+      "phase": 5,
+      "mode": "OPTIONAL",
+      "title": "Image eviction and downscale",
+      "features": [
+        "F19"
+      ],
+      "prepare_after": [
+        "M-03"
+      ],
+      "integrate_after": [
+        "M-03"
+      ],
+      "resources": [
+        "ADAPTER",
+        "FLAGS",
+        "PATCH",
+        "UI"
+      ],
+      "gates": [
+        "EV-PERF"
+      ],
+      "allowed_paths": [
+        "crates/ui/src/avatars.rs",
+        "crates/ui/src/resample.rs",
+        "ext/serein-ext-adapters/*",
+        "ext/serein-flags/*",
+        "crates/ui/src/lib.rs",
+        "sync/patch-stack.toml"
+      ],
+      "topic_allowed_paths": [
+        "crates/ui/src/avatars.rs",
+        "crates/ui/src/resample.rs"
+      ],
+      "integrator_owned_paths": [
+        "ext/serein-ext-adapters/*",
+        "ext/serein-flags/*",
+        "crates/ui/src/lib.rs",
+        "sync/patch-stack.toml"
+      ],
+      "postconditions": [
+        "EV-PERF"
+      ],
+      "profile_tier": "OPTIONAL_X"
+    },
+    {
+      "id": "PR-502",
+      "phase": 5,
+      "mode": "OPTIONAL",
+      "title": "Hidden repaint and allocator evidence",
+      "features": [
+        "F17"
+      ],
+      "prepare_after": [
+        "M-03"
+      ],
+      "integrate_after": [
+        "M-03"
+      ],
+      "resources": [
+        "ADAPTER",
+        "DESKTOP",
+        "FLAGS",
+        "PATCH"
+      ],
+      "gates": [
+        "EV-PERF"
+      ],
+      "allowed_paths": [
+        "crates/ui/src/memory.rs",
+        "apps/desktop/src/main.rs",
+        "ext/serein-ext-adapters/*",
+        "ext/serein-flags/*",
+        "sync/patch-stack.toml"
+      ],
+      "topic_allowed_paths": [
+        "crates/ui/src/memory.rs"
+      ],
+      "integrator_owned_paths": [
+        "apps/desktop/src/main.rs",
+        "ext/serein-ext-adapters/*",
+        "ext/serein-flags/*",
+        "sync/patch-stack.toml"
+      ],
+      "postconditions": [
+        "EV-PERF"
+      ],
+      "profile_tier": "OPTIONAL_X"
+    },
+    {
+      "id": "PR-601",
+      "phase": 6,
+      "mode": "OPTIONAL",
+      "title": "Gateway recovery and input atomicity residuals",
+      "features": [
+        "F01.1",
+        "F01.2"
+      ],
+      "prepare_after": [
+        "M-03"
+      ],
+      "integrate_after": [
+        "M-03"
+      ],
+      "resources": [
+        "CORE",
+        "FIXTURES",
+        "PATCH"
+      ],
+      "gates": [
+        "EV-CORE"
+      ],
+      "allowed_paths": [
+        "crates/discord-gateway/src/recovery_tests.rs",
+        "crates/client-core/src/lib.rs",
+        "sync/patch-stack.toml"
+      ],
+      "topic_allowed_paths": [
+        "crates/discord-gateway/src/recovery_tests.rs",
+        "crates/client-core/src/lib.rs"
+      ],
+      "integrator_owned_paths": [
+        "sync/patch-stack.toml"
+      ],
+      "postconditions": [
+        "EV-CORE"
+      ],
+      "profile_tier": "OPTIONAL_X"
+    },
+    {
+      "id": "PR-602",
+      "phase": 6,
+      "mode": "OPTIONAL",
+      "title": "Force Sync only; durable cleanup remains mandatory",
+      "features": [
+        "F04.1"
+      ],
+      "prepare_after": [
+        "M-03"
+      ],
+      "integrate_after": [
+        "M-03",
+        "PR-107"
+      ],
+      "resources": [
+        "CARGO",
+        "CORE",
+        "FLAGS",
+        "LOCK",
+        "PATCH",
+        "SCHEMA"
+      ],
+      "gates": [
+        "SEC-CACHE",
+        "EV-FORCE-SYNC"
+      ],
+      "allowed_paths": [
+        "ext/serein-force-sync/*",
+        "Cargo.toml",
+        "Cargo.lock",
+        "crates/client-core/*",
+        "ext/serein-flags/*",
+        "sync/patch-stack.toml"
+      ],
+      "topic_allowed_paths": [
+        "ext/serein-force-sync/*"
+      ],
+      "integrator_owned_paths": [
+        "Cargo.toml",
+        "Cargo.lock",
+        "crates/client-core/*",
+        "ext/serein-flags/*",
+        "sync/patch-stack.toml"
+      ],
+      "postconditions": [
+        "SEC-CACHE",
+        "EV-FORCE-SYNC"
+      ],
+      "profile_tier": "OPTIONAL_X"
+    },
+    {
+      "id": "PR-701",
+      "phase": 7,
+      "mode": "OPTIONAL",
+      "title": "Voice recovery and Soundboard",
+      "features": [
+        "F09",
+        "F10.1"
+      ],
+      "prepare_after": [
+        "M-03"
+      ],
+      "integrate_after": [
+        "M-03"
+      ],
+      "resources": [
+        "ADAPTER",
+        "DESKTOP",
+        "FLAGS",
+        "LOCK",
+        "PATCH"
+      ],
+      "gates": [
+        "EV-AUDIO"
+      ],
+      "allowed_paths": [
+        "crates/discord-voice/src/audio.rs",
+        "apps/desktop/src/notification_sounds.rs",
+        "apps/desktop/src/main.rs",
+        "ext/serein-ext-adapters/*",
+        "ext/serein-flags/*",
+        "Cargo.lock",
+        "sync/patch-stack.toml"
+      ],
+      "topic_allowed_paths": [
+        "crates/discord-voice/src/audio.rs",
+        "apps/desktop/src/notification_sounds.rs"
+      ],
+      "integrator_owned_paths": [
+        "apps/desktop/src/main.rs",
+        "ext/serein-ext-adapters/*",
+        "ext/serein-flags/*",
+        "Cargo.lock",
+        "sync/patch-stack.toml"
+      ],
+      "postconditions": [
+        "EV-AUDIO"
+      ],
+      "profile_tier": "OPTIONAL_X"
+    },
+    {
+      "id": "PR-702",
+      "phase": 7,
+      "mode": "OPTIONAL",
+      "title": "Single-stream PiP independent of NVENC",
+      "features": [
+        "F12.1"
+      ],
+      "prepare_after": [
+        "M-03"
+      ],
+      "integrate_after": [
+        "M-03"
+      ],
+      "resources": [
+        "DESKTOP",
+        "FLAGS",
+        "PATCH",
+        "UI"
+      ],
+      "gates": [
+        "EV-VIDEO"
+      ],
+      "allowed_paths": [
+        "apps/desktop/src/pip.rs",
+        "apps/desktop/src/main.rs",
+        "crates/ui/src/lib.rs",
+        "ext/serein-flags/*",
+        "sync/patch-stack.toml"
+      ],
+      "topic_allowed_paths": [
+        "apps/desktop/src/pip.rs"
+      ],
+      "integrator_owned_paths": [
+        "apps/desktop/src/main.rs",
+        "crates/ui/src/lib.rs",
+        "ext/serein-flags/*",
+        "sync/patch-stack.toml"
+      ],
+      "postconditions": [
+        "EV-VIDEO"
+      ],
+      "profile_tier": "OPTIONAL_X"
+    },
+    {
+      "id": "PR-703",
+      "phase": 7,
+      "mode": "CONDITIONAL",
+      "title": "Verified native NVENC and GPU capture residual",
+      "features": [
+        "F06.1",
+        "F07"
+      ],
+      "prepare_after": [
+        "M-03"
+      ],
+      "integrate_after": [
+        "M-03"
+      ],
+      "resources": [
+        "CARGO",
+        "DESKTOP",
+        "FLAGS",
+        "LOCK",
+        "PATCH"
+      ],
+      "gates": [
+        "LIC-CODEC",
+        "EV-VIDEO",
+        "EV-PERF"
+      ],
+      "allowed_paths": [
+        "crates/discord-voice/src/video_capabilities.rs",
+        "apps/desktop/src/main.rs",
+        "Cargo.toml",
+        "Cargo.lock",
+        "ext/serein-flags/*",
+        "sync/patch-stack.toml"
+      ],
+      "topic_allowed_paths": [
+        "crates/discord-voice/src/video_capabilities.rs"
+      ],
+      "integrator_owned_paths": [
+        "apps/desktop/src/main.rs",
+        "Cargo.toml",
+        "Cargo.lock",
+        "ext/serein-flags/*",
+        "sync/patch-stack.toml"
+      ],
+      "postconditions": [
+        "LIC-CODEC",
+        "EV-VIDEO",
+        "EV-PERF"
+      ],
+      "profile_tier": "CONDITIONAL_X"
+    },
+    {
+      "id": "PR-801",
+      "phase": 8,
+      "mode": "OPTIONAL",
+      "title": "ClearURLs and prioritized native Mods",
+      "features": [
+        "F16.1",
+        "F16.2"
+      ],
+      "prepare_after": [
+        "M-04"
+      ],
+      "integrate_after": [
+        "M-04",
+        "PR-105"
+      ],
+      "resources": [
+        "ADAPTER",
+        "CARGO",
+        "FLAGS",
+        "LOCK",
+        "PATCH",
+        "SCHEMA",
+        "UI"
+      ],
+      "gates": [
+        "LIC-PROVENANCE",
+        "EV-MOD"
+      ],
+      "allowed_paths": [
+        "ext/serein-mods/*",
+        "Cargo.toml",
+        "Cargo.lock",
+        "crates/ui/src/lib.rs",
+        "ext/serein-ext-adapters/*",
+        "ext/serein-flags/*",
+        "sync/patch-stack.toml"
+      ],
+      "topic_allowed_paths": [
+        "ext/serein-mods/*"
+      ],
+      "integrator_owned_paths": [
+        "Cargo.toml",
+        "Cargo.lock",
+        "crates/ui/src/lib.rs",
+        "ext/serein-ext-adapters/*",
+        "ext/serein-flags/*",
+        "sync/patch-stack.toml"
+      ],
+      "postconditions": [
+        "LIC-PROVENANCE",
+        "EV-MOD"
+      ],
+      "profile_tier": "OPTIONAL_X"
+    },
+    {
+      "id": "PR-802",
+      "phase": 8,
+      "mode": "CONDITIONAL",
+      "title": "Explicit translation and on-demand worker together",
+      "features": [
+        "F16.3",
+        "F18"
+      ],
+      "prepare_after": [
+        "M-04"
+      ],
+      "integrate_after": [
+        "M-04"
+      ],
+      "resources": [
+        "ADAPTER",
+        "CARGO",
+        "FLAGS",
+        "LOCK",
+        "PATCH"
+      ],
+      "gates": [
+        "SEC-BROKER",
+        "SEC-WORKER",
+        "LIC-PROVENANCE",
+        "EV-MOD",
+        "EV-PERF"
+      ],
+      "allowed_paths": [
+        "ext/serein-worker-supervisor/*",
+        "extensions/plugins/local-translate/*",
+        "Cargo.toml",
+        "Cargo.lock",
+        "ext/serein-ext-adapters/*",
+        "ext/serein-flags/*",
+        "sync/patch-stack.toml"
+      ],
+      "topic_allowed_paths": [
+        "ext/serein-worker-supervisor/*",
+        "extensions/plugins/local-translate/*"
+      ],
+      "integrator_owned_paths": [
+        "Cargo.toml",
+        "Cargo.lock",
+        "ext/serein-ext-adapters/*",
+        "ext/serein-flags/*",
+        "sync/patch-stack.toml"
+      ],
+      "postconditions": [
+        "SEC-BROKER",
+        "SEC-WORKER",
+        "LIC-PROVENANCE",
+        "EV-MOD",
+        "EV-PERF"
+      ],
+      "profile_tier": "CONDITIONAL_X"
+    },
+    {
+      "id": "PR-803",
+      "phase": 8,
+      "mode": "OPTIONAL",
+      "title": "Bounded batch download separately",
+      "features": [
+        "F14"
+      ],
+      "prepare_after": [
+        "M-04"
+      ],
+      "integrate_after": [
+        "M-04"
+      ],
+      "resources": [
+        "ADAPTER",
+        "CARGO",
+        "FLAGS",
+        "LOCK",
+        "PATCH"
+      ],
+      "gates": [
+        "SEC-DOWNLOAD",
+        "EV-MOD"
+      ],
+      "allowed_paths": [
+        "ext/serein-batch-dl/*",
+        "Cargo.toml",
+        "Cargo.lock",
+        "ext/serein-ext-adapters/*",
+        "ext/serein-flags/*",
+        "sync/patch-stack.toml"
+      ],
+      "topic_allowed_paths": [
+        "ext/serein-batch-dl/*"
+      ],
+      "integrator_owned_paths": [
+        "Cargo.toml",
+        "Cargo.lock",
+        "ext/serein-ext-adapters/*",
+        "ext/serein-flags/*",
+        "sync/patch-stack.toml"
+      ],
+      "postconditions": [
+        "SEC-DOWNLOAD",
+        "EV-MOD"
+      ],
+      "profile_tier": "OPTIONAL_X"
+    },
+    {
+      "id": "PR-901",
+      "phase": 9,
+      "mode": "REQUIRED",
+      "title": "Japanese IME safety, search and accessibility residuals",
+      "features": [
+        "F20.1"
+      ],
+      "prepare_after": [
+        "M-03"
+      ],
+      "integrate_after": [
+        "M-03",
+        "PR-105"
+      ],
+      "resources": [
+        "FLAGS",
+        "PATCH",
+        "UI"
+      ],
+      "gates": [
+        "EV-IME"
+      ],
+      "allowed_paths": [
+        "crates/ui/src/search.rs",
+        "crates/ui/src/ime_guard.rs",
+        "crates/ui/src/lib.rs",
+        "ext/serein-flags/*",
+        "sync/patch-stack.toml"
+      ],
+      "profile_tier": "S1_PRODUCT_UX",
+      "topic_allowed_paths": [
+        "crates/ui/src/search.rs",
+        "crates/ui/src/ime_guard.rs"
+      ],
+      "integrator_owned_paths": [
+        "crates/ui/src/lib.rs",
+        "ext/serein-flags/*",
+        "sync/patch-stack.toml"
+      ],
+      "postconditions": [
+        "EV-IME"
+      ]
+    },
+    {
+      "id": "PR-902",
+      "phase": 9,
+      "mode": "OPTIONAL",
+      "profile_tier": "OPTIONAL_X",
+      "title": "Optional UX polish: Busy reduced-motion widget (F03.1) and member search residual (F05)",
+      "purpose": "Deliver optional UX improvements decoupled from mandatory security floor and Japanese IME",
+      "features": [
+        "F03.1",
+        "F05"
+      ],
+      "adrs": [
+        "ADR-015"
+      ],
+      "prepare_after": [
+        "M-03"
+      ],
+      "integrate_after": [
+        "M-03"
+      ],
+      "gates": [
+        "EV-CORE"
+      ],
+      "postconditions": [
+        "EV-CORE"
+      ],
+      "topic_allowed_paths": [
+        "crates/ui/src/design/busy.rs",
+        "apps/desktop/src/member_cache_search.rs"
+      ],
+      "integrator_owned_paths": [
+        "crates/ui/src/lib.rs",
+        "ext/serein-flags/*",
+        "sync/patch-stack.toml"
+      ],
+      "forbidden_paths": [
+        "crates/discord-voice/*",
+        "Cargo.lock"
+      ],
+      "new_crates": [],
+      "allowed_paths": [
+        "crates/ui/src/design/busy.rs",
+        "apps/desktop/src/member_cache_search.rs",
+        "crates/ui/src/lib.rs",
+        "ext/serein-flags/*",
+        "sync/patch-stack.toml"
+      ],
+      "resources": [
+        "DESKTOP",
+        "FLAGS",
+        "PATCH",
+        "UI"
+      ]
+    },
+    {
+      "id": "PR-1101",
+      "phase": 9,
+      "mode": "REQUIRED",
+      "title": "Updater and package/provenance code before integration",
+      "features": [
+        "F21.2"
+      ],
+      "prepare_after": [
+        "M-03"
+      ],
+      "integrate_after": [
+        "M-03"
+      ],
+      "resources": [
+        "CARGO",
+        "CI",
+        "DESKTOP",
+        "LOCK",
+        "PATCH"
+      ],
+      "gates": [
+        "SEC-UPDATER",
+        "LIC-PACKAGE"
+      ],
+      "allowed_paths": [
+        "ext/serein-updater-verify/*",
+        "apps/desktop/src/updater.rs",
+        "Cargo.toml",
+        "Cargo.lock",
+        "apps/desktop/src/main.rs",
+        "sync/patch-stack.toml",
+        ".github/workflows/*"
+      ],
+      "topic_allowed_paths": [
+        "ext/serein-updater-verify/*",
+        "apps/desktop/src/updater.rs"
+      ],
+      "integrator_owned_paths": [
+        "Cargo.toml",
+        "Cargo.lock",
+        "apps/desktop/src/main.rs",
+        "sync/patch-stack.toml",
+        ".github/workflows/*"
+      ],
+      "postconditions": [
+        "SEC-UPDATER",
+        "LIC-PACKAGE"
+      ],
+      "profile_tier": "S1_RELEASE_PIPELINE"
+    },
+    {
+      "id": "PR-1102",
+      "phase": 11,
+      "mode": "REQUIRED",
+      "title": "Promote exact tested artifact; no source change",
+      "features": [
+        "F21.2"
+      ],
+      "prepare_after": [
+        "M-10"
+      ],
+      "integrate_after": [
+        "M-10"
+      ],
+      "resources": [
+        "RELEASE"
+      ],
+      "gates": [
+        "EV-RELEASE"
+      ],
+      "allowed_paths": [
+        "NONE (receipt only)"
+      ],
+      "gate_scope": "RELEASE_RECEIPT_ONLY",
+      "topic_allowed_paths": [],
+      "integrator_owned_paths": [
+        "NONE (receipt only)"
+      ],
+      "postconditions": [
+        "EV-RELEASE"
+      ],
+      "profile_tier": "S1_RELEASE_PIPELINE"
+    }
+  ],
+  "phases": [
+    {
+      "id": "PH-01",
+      "number": 1,
+      "depends_on": [],
+      "prs": [
+        "PR-101",
+        "PR-102",
+        "PR-103",
+        "PR-104",
+        "PR-105"
+      ],
+      "milestones": [
+        "M-01"
+      ],
+      "completion": "all required PRs and milestones"
+    },
+    {
+      "id": "PH-02",
+      "number": 2,
+      "depends_on": [
+        "PH-01"
+      ],
+      "prs": [
+        "PR-201"
+      ],
+      "milestones": [
+        "M-02"
+      ],
+      "completion": "all required PRs and milestones"
+    },
+    {
+      "id": "PH-03",
+      "number": 3,
+      "depends_on": [
+        "PH-02"
+      ],
+      "prs": [
+        "PR-106",
+        "PR-107",
+        "PR-402",
+        "PR-108"
+      ],
+      "milestones": [
+        "M-03"
+      ],
+      "completion": "all required PRs and milestones"
+    },
+    {
+      "id": "PH-04",
+      "number": 4,
+      "depends_on": [
+        "PH-03"
+      ],
+      "prs": [
+        "PR-401"
+      ],
+      "milestones": [
+        "M-04"
+      ],
+      "completion": "all required PRs and milestones"
+    },
+    {
+      "id": "PH-05",
+      "number": 5,
+      "depends_on": [
+        "PH-03"
+      ],
+      "prs": [
+        "PR-501",
+        "PR-502"
+      ],
+      "milestones": [],
+      "completion": "all REQUIRED plus selected PRs; unselected optional recorded; no safety gate omitted"
+    },
+    {
+      "id": "PH-06",
+      "number": 6,
+      "depends_on": [
+        "PH-03"
+      ],
+      "prs": [
+        "PR-601",
+        "PR-602"
+      ],
+      "milestones": [],
+      "completion": "all REQUIRED plus selected PRs; unselected optional recorded; no safety gate omitted"
+    },
+    {
+      "id": "PH-07",
+      "number": 7,
+      "depends_on": [
+        "PH-03"
+      ],
+      "prs": [
+        "PR-701",
+        "PR-702",
+        "PR-703"
+      ],
+      "milestones": [],
+      "completion": "all REQUIRED plus selected PRs; unselected optional recorded; no safety gate omitted"
+    },
+    {
+      "id": "PH-08",
+      "number": 8,
+      "depends_on": [
+        "PH-04"
+      ],
+      "prs": [
+        "PR-801",
+        "PR-802",
+        "PR-803"
+      ],
+      "milestones": [],
+      "completion": "all REQUIRED plus selected PRs; unselected optional recorded; no safety gate omitted"
+    },
+    {
+      "id": "PH-09",
+      "number": 9,
+      "depends_on": [
+        "PH-03"
+      ],
+      "prs": [
+        "PR-901",
+        "PR-1101",
+        "PR-902"
+      ],
+      "milestones": [],
+      "completion": "all REQUIRED plus selected PRs; unselected optional recorded; no safety gate omitted"
+    },
+    {
+      "id": "PH-10",
+      "number": 10,
+      "depends_on": [
+        "PH-05",
+        "PH-06",
+        "PH-07",
+        "PH-08",
+        "PH-09"
+      ],
+      "prs": [],
+      "milestones": [
+        "M-10"
+      ],
+      "completion": "all required PRs and milestones"
+    },
+    {
+      "id": "PH-11",
+      "number": 11,
+      "depends_on": [
+        "PH-10"
+      ],
+      "prs": [
+        "PR-1102"
+      ],
+      "milestones": [
+        "M-11"
+      ],
+      "completion": "all required PRs and milestones"
+    }
+  ],
+  "milestones": [
+    {
+      "id": "M-01",
+      "phase": 1,
+      "requires": [
+        "PR-101",
+        "PR-102",
+        "PR-103",
+        "PR-104",
+        "PR-105"
+      ],
+      "gates": [
+        "EV-ISOLATION",
+        "EV-SCHEMA"
+      ],
+      "meaning": "Private remediation baseline; audit results recorded; no promotion"
+    },
+    {
+      "id": "M-02",
+      "phase": 2,
+      "requires": [
+        "M-01",
+        "PR-201"
+      ],
+      "gates": [
+        "EV-SYNC",
+        "EV-PROFILES"
+      ],
+      "meaning": "Sync and exact commit transaction proven"
+    },
+    {
+      "id": "M-03",
+      "phase": 3,
+      "requires": [
+        "M-02",
+        "PR-106",
+        "PR-107",
+        "PR-108",
+        "PR-402"
+      ],
+      "gates": [
+        "SEC-CRYPTO",
+        "SEC-CREDENTIAL",
+        "SEC-CACHE",
+        "SEC-REDACTION",
+        "SEC-UPDATER-OFF",
+        "SEC-WASM-OFF",
+        "SEC-DLL",
+        "EV-AUDIT",
+        "EV-ISOLATION",
+        "EV-SYNC",
+        "EV-PROFILES",
+        "LIC-ASSETS",
+        "EV-PERF-HARNESS",
+        "EV-FTL",
+        "LIC-PROVENANCE",
+        "EV-HUMAN-BASELINE"
+      ],
+      "meaning": "S0 minimal secure baseline promotion: unproven updater & extensions disabled; DLL/crypto/keyring/cache/redaction proven"
+    },
+    {
+      "id": "M-04",
+      "phase": 4,
+      "requires": [
+        "M-03",
+        "PR-401"
+      ],
+      "gates": [
+        "EV-MOD-HARNESS"
+      ],
+      "meaning": "Minimal tested extension integration boundary (required ONLY when extension/Mod PRs are selected)",
+      "optional_when_no_extensions": true
+    },
+    {
+      "id": "M-10",
+      "phase": 10,
+      "requires": [
+        "M-03",
+        "PR-901",
+        "PR-1101"
+      ],
+      "selected_phase_range": [
+        5,
+        9
+      ],
+      "gates": [
+        "EV-FINAL",
+        "EV-PERF",
+        "EV-IME",
+        "EV-AUDIT",
+        "EV-ISOLATION",
+        "EV-SYNC",
+        "SEC-CRYPTO",
+        "SEC-CREDENTIAL",
+        "SEC-CACHE",
+        "SEC-REDACTION",
+        "SEC-UPDATER",
+        "SEC-DLL",
+        "LIC-ASSETS",
+        "LIC-PACKAGE",
+        "LIC-PROVENANCE",
+        "EV-PROFILES",
+        "EV-HUMAN-EXTEND"
+      ],
+      "meaning": "All selected PRs and mandatory tests on exact final candidate; any change invalidates receipt",
+      "emergency_requires": [
+        "M-03",
+        "PR-1101"
+      ],
+      "emergency_gates": [
+        "EV-FINAL",
+        "EV-AUDIT",
+        "EV-ISOLATION",
+        "EV-SYNC",
+        "SEC-CRYPTO",
+        "SEC-CREDENTIAL",
+        "SEC-CACHE",
+        "SEC-REDACTION",
+        "SEC-UPDATER",
+        "SEC-DLL",
+        "LIC-ASSETS",
+        "LIC-PACKAGE",
+        "LIC-PROVENANCE",
+        "EV-PROFILES",
+        "EV-HUMAN-EXTEND"
+      ]
+    },
+    {
+      "id": "M-11",
+      "phase": 11,
+      "requires": [
+        "M-10",
+        "PR-1102"
+      ],
+      "gates": [
+        "EV-RELEASE",
+        "EV-HUMAN-PUBLISH"
+      ],
+      "meaning": "Same tested artifact digests and final commit; no source changes"
+    }
+  ],
+  "gates": [
+    {
+      "id": "SEC-CRYPTO",
+      "kind": "SECURITY",
+      "producer": "PR-103",
+      "criteria": "T01; resolved target graph; fixed/current DB; KAT, MLS/rekey/replay, nonce/zeroization, interoperability",
+      "waivable": false,
+      "scope": "APPLICABLE",
+      "operation": "VERIFY",
+      "issuer_role": "isolated_runner",
+      "one_time": false,
+      "allowed_command_binaries": [
+        "cargo",
+        "python3",
+        "node",
+        "git",
+        "gh"
+      ]
+    },
+    {
+      "id": "SEC-CREDENTIAL",
+      "kind": "SECURITY",
+      "producer": "PR-106",
+      "criteria": "T06; OS store or session-only; no plaintext; logout and generation race",
+      "waivable": false,
+      "scope": "APPLICABLE",
+      "operation": "VERIFY",
+      "issuer_role": "isolated_runner",
+      "one_time": false,
+      "allowed_command_binaries": [
+        "cargo",
+        "python3",
+        "node",
+        "git",
+        "gh"
+      ]
+    },
+    {
+      "id": "SEC-CACHE",
+      "kind": "SECURITY",
+      "producer": "PR-107",
+      "criteria": "T11; account/epoch/AAD, durable cleanup and revocation, no optional toggle",
+      "waivable": false,
+      "scope": "APPLICABLE",
+      "operation": "VERIFY",
+      "issuer_role": "isolated_runner",
+      "one_time": false,
+      "allowed_command_binaries": [
+        "cargo",
+        "python3",
+        "node",
+        "git",
+        "gh"
+      ]
+    },
+    {
+      "id": "SEC-REDACTION",
+      "kind": "SECURITY",
+      "producer": "PR-402",
+      "criteria": "T05; all sinks and sentinel leakage",
+      "waivable": false,
+      "scope": "APPLICABLE",
+      "operation": "VERIFY",
+      "issuer_role": "isolated_runner",
+      "one_time": false,
+      "allowed_command_binaries": [
+        "cargo",
+        "python3",
+        "node",
+        "git",
+        "gh"
+      ]
+    },
+    {
+      "id": "SEC-ROUTE",
+      "kind": "SECURITY",
+      "producer": null,
+      "criteria": "T02-T04; deferred PROTECT, not selectable in this plan",
+      "waivable": false,
+      "scope": "DEFERRED",
+      "operation": "VERIFY",
+      "issuer_role": "isolated_runner",
+      "one_time": false,
+      "allowed_command_binaries": [
+        "cargo",
+        "python3",
+        "node",
+        "git",
+        "gh"
+      ]
+    },
+    {
+      "id": "SEC-DOWNLOAD",
+      "kind": "SECURITY",
+      "producer": "PR-803",
+      "criteria": "T12; path, redirect, limit, authorization and cancellation",
+      "waivable": false,
+      "scope": "APPLICABLE",
+      "operation": "VERIFY",
+      "issuer_role": "isolated_runner",
+      "one_time": false,
+      "allowed_command_binaries": [
+        "cargo",
+        "python3",
+        "node",
+        "git",
+        "gh"
+      ]
+    },
+    {
+      "id": "SEC-BROKER",
+      "kind": "SECURITY",
+      "producer": "PR-802",
+      "criteria": "T07/T08; explicit consent, revocation, no direct fallback",
+      "waivable": false,
+      "scope": "APPLICABLE",
+      "operation": "VERIFY",
+      "issuer_role": "isolated_runner",
+      "one_time": false,
+      "allowed_command_binaries": [
+        "cargo",
+        "python3",
+        "node",
+        "git",
+        "gh"
+      ]
+    },
+    {
+      "id": "SEC-WORKER",
+      "kind": "SECURITY",
+      "producer": "PR-802",
+      "criteria": "T09; bounded IPC and orphan checks",
+      "waivable": false,
+      "scope": "APPLICABLE",
+      "operation": "VERIFY",
+      "issuer_role": "isolated_runner",
+      "one_time": false,
+      "allowed_command_binaries": [
+        "cargo",
+        "python3",
+        "node",
+        "git",
+        "gh"
+      ]
+    },
+    {
+      "id": "SEC-UPDATER",
+      "kind": "SECURITY",
+      "producer": "PR-1101",
+      "criteria": "T10; signature, channel, rollback floor, pre-extraction safety",
+      "waivable": false,
+      "scope": "APPLICABLE",
+      "operation": "VERIFY",
+      "issuer_role": "isolated_runner",
+      "one_time": false,
+      "allowed_command_binaries": [
+        "cargo",
+        "python3",
+        "node",
+        "git",
+        "gh"
+      ]
+    },
+    {
+      "id": "LIC-ASSETS",
+      "kind": "LICENSE",
+      "producer": "PR-105",
+      "criteria": "Exact assets manifest, rights, hashes; no unlicensed notifications",
+      "waivable": false,
+      "scope": "APPLICABLE",
+      "operation": "VERIFY",
+      "issuer_role": "isolated_runner",
+      "one_time": false,
+      "allowed_command_binaries": [
+        "cargo",
+        "python3",
+        "node",
+        "git",
+        "gh"
+      ]
+    },
+    {
+      "id": "LIC-CODEC",
+      "kind": "LICENSE",
+      "producer": "PR-703",
+      "criteria": "Target SDK, codec patent and package rights; no GPL copying",
+      "waivable": false,
+      "scope": "APPLICABLE",
+      "operation": "VERIFY",
+      "issuer_role": "isolated_runner",
+      "one_time": false,
+      "allowed_command_binaries": [
+        "cargo",
+        "python3",
+        "node",
+        "git",
+        "gh"
+      ]
+    },
+    {
+      "id": "LIC-MODEL",
+      "kind": "LICENSE",
+      "producer": null,
+      "criteria": "Deferred model weight provenance; not selectable",
+      "waivable": false,
+      "scope": "DEFERRED",
+      "operation": "VERIFY",
+      "issuer_role": "isolated_runner",
+      "one_time": false,
+      "allowed_command_binaries": [
+        "cargo",
+        "python3",
+        "node",
+        "git",
+        "gh"
+      ]
+    },
+    {
+      "id": "LIC-PROVENANCE",
+      "kind": "LICENSE",
+      "producer": "PR-105",
+      "criteria": "Review source rights and clean-room provenance; per selected source and package",
+      "waivable": false,
+      "scope": "APPLICABLE",
+      "operation": "VERIFY",
+      "issuer_role": "isolated_runner",
+      "one_time": false,
+      "allowed_command_binaries": [
+        "cargo",
+        "python3",
+        "node",
+        "git",
+        "gh"
+      ]
+    },
+    {
+      "id": "LIC-PACKAGE",
+      "kind": "LICENSE",
+      "producer": "PR-1101",
+      "criteria": "Exact package SBOM, notices, SDK, model/font and asset closure",
+      "waivable": false,
+      "scope": "APPLICABLE",
+      "operation": "VERIFY",
+      "issuer_role": "isolated_runner",
+      "one_time": false,
+      "allowed_command_binaries": [
+        "cargo",
+        "python3",
+        "node",
+        "git",
+        "gh"
+      ]
+    },
+    {
+      "id": "EV-ISOLATION",
+      "kind": "EVIDENCE",
+      "producer": "PR-101",
+      "criteria": "Supported native targets, DNS IPv6 child positive and negative canaries; private runner if needed",
+      "waivable": false,
+      "scope": "APPLICABLE",
+      "operation": "VERIFY",
+      "issuer_role": "isolated_runner",
+      "one_time": false,
+      "allowed_command_binaries": [
+        "cargo",
+        "python3",
+        "node",
+        "git",
+        "gh"
+      ]
+    },
+    {
+      "id": "EV-SCHEMA",
+      "kind": "EVIDENCE",
+      "producer": "PR-102",
+      "criteria": "Patch ID DAG, schema and negative tests",
+      "waivable": false,
+      "scope": "APPLICABLE",
+      "operation": "VERIFY",
+      "issuer_role": "isolated_runner",
+      "one_time": false,
+      "allowed_command_binaries": [
+        "cargo",
+        "python3",
+        "node",
+        "git",
+        "gh"
+      ]
+    },
+    {
+      "id": "EV-AUDIT",
+      "kind": "EVIDENCE",
+      "producer": "PR-103",
+      "criteria": "Pinned and latest DB, deny, classified failures; no ignore",
+      "waivable": false,
+      "scope": "APPLICABLE",
+      "operation": "VERIFY",
+      "issuer_role": "isolated_runner",
+      "one_time": false,
+      "allowed_command_binaries": [
+        "cargo",
+        "python3",
+        "node",
+        "git",
+        "gh"
+      ]
+    },
+    {
+      "id": "EV-PERF-HARNESS",
+      "kind": "EVIDENCE",
+      "producer": "PR-104",
+      "criteria": "Schema, fixture hashes, metrics and paired comparison",
+      "waivable": false,
+      "scope": "APPLICABLE",
+      "operation": "VERIFY",
+      "issuer_role": "isolated_runner",
+      "one_time": false,
+      "allowed_command_binaries": [
+        "cargo",
+        "python3",
+        "node",
+        "git",
+        "gh"
+      ]
+    },
+    {
+      "id": "EV-FTL",
+      "kind": "EVIDENCE",
+      "producer": "PR-105",
+      "criteria": "Fluent AST and human review",
+      "waivable": false,
+      "scope": "APPLICABLE",
+      "operation": "VERIFY",
+      "issuer_role": "isolated_runner",
+      "one_time": false,
+      "allowed_command_binaries": [
+        "cargo",
+        "python3",
+        "node",
+        "git",
+        "gh"
+      ]
+    },
+    {
+      "id": "EV-SYNC",
+      "kind": "EVIDENCE",
+      "producer": "PR-201",
+      "criteria": "Real upstream replay, semantic conflict, exact final SHA, protection and stale lease",
+      "waivable": false,
+      "scope": "APPLICABLE",
+      "operation": "VERIFY",
+      "issuer_role": "isolated_runner",
+      "one_time": false,
+      "allowed_command_binaries": [
+        "cargo",
+        "python3",
+        "node",
+        "git",
+        "gh"
+      ]
+    },
+    {
+      "id": "EV-PROFILES",
+      "kind": "EVIDENCE",
+      "producer": "PR-201",
+      "criteria": "U/S/X per target/package feature/link proof",
+      "waivable": false,
+      "scope": "APPLICABLE",
+      "operation": "VERIFY",
+      "issuer_role": "isolated_runner",
+      "one_time": false,
+      "allowed_command_binaries": [
+        "cargo",
+        "python3",
+        "node",
+        "git",
+        "gh"
+      ]
+    },
+    {
+      "id": "EV-MOD-HARNESS",
+      "kind": "EVIDENCE",
+      "producer": "PR-401",
+      "criteria": "Negative mutation and actual behavior test harness",
+      "waivable": false,
+      "scope": "APPLICABLE",
+      "operation": "VERIFY",
+      "issuer_role": "isolated_runner",
+      "one_time": false,
+      "allowed_command_binaries": [
+        "cargo",
+        "python3",
+        "node",
+        "git",
+        "gh"
+      ]
+    },
+    {
+      "id": "EV-PERF",
+      "kind": "EVIDENCE",
+      "producer": "PR-104",
+      "criteria": "Final paired hardware evidence; 17 scenarios, 10 pairs where applicable, 24h soak",
+      "waivable": false,
+      "scope": "APPLICABLE",
+      "operation": "VERIFY",
+      "issuer_role": "isolated_runner",
+      "one_time": false,
+      "allowed_command_binaries": [
+        "cargo",
+        "python3",
+        "node",
+        "git",
+        "gh"
+      ]
+    },
+    {
+      "id": "EV-CORE",
+      "kind": "EVIDENCE",
+      "producer": null,
+      "criteria": "Each applicable PR supplies scoped atomicity/regression evidence; no dependency on optional PR-601 for PR-901",
+      "waivable": false,
+      "scope": "APPLICABLE",
+      "operation": "VERIFY",
+      "issuer_role": "isolated_runner",
+      "one_time": false,
+      "allowed_command_binaries": [
+        "cargo",
+        "python3",
+        "node",
+        "git",
+        "gh"
+      ]
+    },
+    {
+      "id": "EV-FORCE-SYNC",
+      "kind": "EVIDENCE",
+      "producer": "PR-602",
+      "criteria": "Rate limits, cancellation, permission revocation, off",
+      "waivable": false,
+      "scope": "APPLICABLE",
+      "operation": "VERIFY",
+      "issuer_role": "isolated_runner",
+      "one_time": false,
+      "allowed_command_binaries": [
+        "cargo",
+        "python3",
+        "node",
+        "git",
+        "gh"
+      ]
+    },
+    {
+      "id": "EV-AUDIO",
+      "kind": "EVIDENCE",
+      "producer": "PR-701",
+      "criteria": "Real device, permission, audio dropout",
+      "waivable": false,
+      "scope": "APPLICABLE",
+      "operation": "VERIFY",
+      "issuer_role": "isolated_runner",
+      "one_time": false,
+      "allowed_command_binaries": [
+        "cargo",
+        "python3",
+        "node",
+        "git",
+        "gh"
+      ]
+    },
+    {
+      "id": "EV-VIDEO",
+      "kind": "EVIDENCE",
+      "producer": null,
+      "criteria": "Each selected PiP or encoder/capture PR supplies actual GPU/GUI and lifecycle evidence independently; no dependency of PR-703 on PR-702",
+      "waivable": false,
+      "scope": "APPLICABLE",
+      "operation": "VERIFY",
+      "issuer_role": "isolated_runner",
+      "one_time": false,
+      "allowed_command_binaries": [
+        "cargo",
+        "python3",
+        "node",
+        "git",
+        "gh"
+      ]
+    },
+    {
+      "id": "EV-MOD",
+      "kind": "EVIDENCE",
+      "producer": null,
+      "criteria": "Each selected mod/download/broker PR supplies its own behavior, account, off/restart and permission tests",
+      "waivable": false,
+      "scope": "APPLICABLE",
+      "operation": "VERIFY",
+      "issuer_role": "isolated_runner",
+      "one_time": false,
+      "allowed_command_binaries": [
+        "cargo",
+        "python3",
+        "node",
+        "git",
+        "gh"
+      ]
+    },
+    {
+      "id": "EV-IME",
+      "kind": "EVIDENCE",
+      "producer": "PR-901",
+      "criteria": "Real OS IME; no accidental send; localization/accessibility",
+      "waivable": false,
+      "scope": "APPLICABLE",
+      "operation": "VERIFY",
+      "issuer_role": "isolated_runner",
+      "one_time": false,
+      "allowed_command_binaries": [
+        "cargo",
+        "python3",
+        "node",
+        "git",
+        "gh"
+      ]
+    },
+    {
+      "id": "EV-FINAL",
+      "kind": "EVIDENCE",
+      "producer": null,
+      "criteria": "Exact final commit and all selected scope acceptance; no stale receipts",
+      "waivable": false,
+      "scope": "APPLICABLE",
+      "operation": "VERIFY",
+      "issuer_role": "isolated_runner",
+      "one_time": false,
+      "allowed_command_binaries": [
+        "cargo",
+        "python3",
+        "node",
+        "git",
+        "gh"
+      ]
+    },
+    {
+      "id": "EV-RELEASE",
+      "kind": "EVIDENCE",
+      "producer": "PR-1102",
+      "criteria": "Exact package digest, signatures and trusted provenance; post-merge SHA recheck",
+      "waivable": false,
+      "scope": "RELEASE",
+      "operation": "VERIFY",
+      "issuer_role": "isolated_runner",
+      "one_time": false,
+      "allowed_command_binaries": [
+        "cargo",
+        "python3",
+        "node",
+        "git",
+        "gh"
+      ]
+    },
+    {
+      "id": "EV-HUMAN-WORK",
+      "kind": "APPROVAL",
+      "operation": "WORK_AUTH",
+      "issuer_role": "human_approver",
+      "one_time": true,
+      "scope": "APPLICABLE",
+      "waivable": false,
+      "producer": null,
+      "criteria": "One-time human work authorization binding exact repo, upstream SHA, policy, and scope before isolated bootstrap"
+    },
+    {
+      "id": "EV-HUMAN-BASELINE",
+      "kind": "APPROVAL",
+      "operation": "BASELINE_PROMOTE",
+      "issuer_role": "human_approver",
+      "one_time": true,
+      "scope": "APPLICABLE",
+      "waivable": false,
+      "producer": null,
+      "criteria": "One-time human approval to promote exact S0 secure baseline candidate to protected main"
+    },
+    {
+      "id": "EV-HUMAN-EXTEND",
+      "kind": "APPROVAL",
+      "operation": "EXTEND_APPROVE",
+      "issuer_role": "human_approver",
+      "one_time": true,
+      "scope": "APPLICABLE",
+      "waivable": false,
+      "producer": null,
+      "criteria": "One-time human scope approval for selected extended features and explicit bundle closure"
+    },
+    {
+      "id": "EV-HUMAN-PUBLISH",
+      "kind": "APPROVAL",
+      "operation": "RELEASE_PUBLISH",
+      "issuer_role": "human_approver",
+      "one_time": true,
+      "scope": "RELEASE",
+      "waivable": false,
+      "producer": null,
+      "criteria": "One-time human publication approval bound to exact immutable M-10 artifact_set_digest and final_integration_commit_sha"
+    },
+    {
+      "id": "SEC-UPDATER-OFF",
+      "kind": "EVIDENCE",
+      "operation": "VERIFY",
+      "issuer_role": "isolated_runner",
+      "one_time": false,
+      "scope": "APPLICABLE",
+      "waivable": false,
+      "producer": "PR-106",
+      "criteria": "S0 capability gate: unproven updater disabled (network/check/download/install/restart + stale staged packages purged) with negative test",
+      "allowed_command_binaries": [
+        "cargo",
+        "python3",
+        "node",
+        "git",
+        "gh"
+      ]
+    },
+    {
+      "id": "SEC-WASM-OFF",
+      "kind": "EVIDENCE",
+      "operation": "VERIFY",
+      "issuer_role": "isolated_runner",
+      "one_time": false,
+      "scope": "APPLICABLE",
+      "waivable": false,
+      "producer": "PR-107",
+      "criteria": "S0 capability gate: unproven extension execution paths disabled or T07 import-denial/revocation proven before M-03",
+      "allowed_command_binaries": [
+        "cargo",
+        "python3",
+        "node",
+        "git",
+        "gh"
+      ]
+    },
+    {
+      "id": "SEC-DLL",
+      "kind": "EVIDENCE",
+      "operation": "VERIFY",
+      "issuer_role": "isolated_runner",
+      "one_time": false,
+      "scope": "APPLICABLE",
+      "waivable": false,
+      "producer": "PR-108",
+      "criteria": "S0 Windows DLL load protection (SetDefaultDllDirectories / safe search order) verified per target before M-03",
+      "allowed_command_binaries": [
+        "cargo",
+        "python3",
+        "node",
+        "git",
+        "gh"
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "id": "CARGO",
+      "owner": "Integrator",
+      "paths": "Cargo.toml;all workspace manifests/membership",
+      "lease": "base SHA + policy/manifest digest + sorted exclusive resource set; reacquire after drift"
+    },
+    {
+      "id": "LOCK",
+      "owner": "Integrator",
+      "paths": "Cargo.lock",
+      "lease": "base SHA + policy/manifest digest + sorted exclusive resource set; reacquire after drift"
+    },
+    {
+      "id": "AUXLOCK",
+      "owner": "Integrator",
+      "paths": "extensions/examples/fuzz lockfiles",
+      "lease": "base SHA + policy/manifest digest + sorted exclusive resource set; reacquire after drift"
+    },
+    {
+      "id": "PATCH",
+      "owner": "Integrator",
+      "paths": "sync/patch-stack.toml",
+      "lease": "base SHA + policy/manifest digest + sorted exclusive resource set; reacquire after drift"
+    },
+    {
+      "id": "ADAPTER",
+      "owner": "Integrator",
+      "paths": "ext/* adapter/API",
+      "lease": "base SHA + policy/manifest digest + sorted exclusive resource set; reacquire after drift"
+    },
+    {
+      "id": "FLAGS",
+      "owner": "Integrator",
+      "paths": "Cargo feature declarations and runtime flags",
+      "lease": "base SHA + policy/manifest digest + sorted exclusive resource set; reacquire after drift"
+    },
+    {
+      "id": "UI",
+      "owner": "Integrator",
+      "paths": "crates/ui/src/lib.rs",
+      "lease": "base SHA + policy/manifest digest + sorted exclusive resource set; reacquire after drift"
+    },
+    {
+      "id": "DESKTOP",
+      "owner": "Integrator",
+      "paths": "apps/desktop/src/main.rs",
+      "lease": "base SHA + policy/manifest digest + sorted exclusive resource set; reacquire after drift"
+    },
+    {
+      "id": "SCHEMA",
+      "owner": "Integrator",
+      "paths": "all persistent schema and migration",
+      "lease": "base SHA + policy/manifest digest + sorted exclusive resource set; reacquire after drift"
+    },
+    {
+      "id": "CI",
+      "owner": "Integrator",
+      "paths": ".github/workflows/**",
+      "lease": "base SHA + policy/manifest digest + sorted exclusive resource set; reacquire after drift"
+    },
+    {
+      "id": "FIXTURES",
+      "owner": "Integrator",
+      "paths": "shared test fixture hashes",
+      "lease": "base SHA + policy/manifest digest + sorted exclusive resource set; reacquire after drift"
+    },
+    {
+      "id": "CORE",
+      "owner": "Integrator",
+      "paths": "client-core shared types and events",
+      "lease": "base SHA + policy/manifest digest + sorted exclusive resource set; reacquire after drift"
+    },
+    {
+      "id": "RELEASE",
+      "owner": "Release custodian + Integrator",
+      "paths": "package digests and release manifest",
+      "lease": "base SHA + policy/manifest digest + sorted exclusive resource set; reacquire after drift"
+    }
+  ],
+  "adrs": [
+    "ADR-001",
+    "ADR-002",
+    "ADR-003",
+    "ADR-004",
+    "ADR-005",
+    "ADR-006",
+    "ADR-007",
+    "ADR-008",
+    "ADR-009",
+    "ADR-010",
+    "ADR-011",
+    "ADR-012",
+    "ADR-013",
+    "ADR-014",
+    "ADR-015",
+    "ADR-016"
+  ],
+  "blockers": [
+    {
+      "id": "BLK-01",
+      "features": [
+        "F01",
+        "F01.1",
+        "F01.2",
+        "F02",
+        "F02.1",
+        "F03",
+        "F03.1",
+        "F03.2",
+        "F04",
+        "F04.1",
+        "F04.2",
+        "F05",
+        "F06",
+        "F06.1",
+        "F07",
+        "F07.1",
+        "F08",
+        "F09",
+        "F09.1",
+        "F10",
+        "F10.1",
+        "F11",
+        "F12",
+        "F12.1",
+        "F13",
+        "F13.1",
+        "F14",
+        "F14.1",
+        "F15",
+        "F15.1",
+        "F15.2",
+        "F16.1",
+        "F16.2",
+        "F16.3",
+        "F16.4",
+        "F17",
+        "F17.1",
+        "F17.2",
+        "F18",
+        "F19",
+        "F19.1",
+        "F20",
+        "F20.1",
+        "F21.1",
+        "F21.2",
+        "F21.3",
+        "F22",
+        "F23"
+      ],
+      "stage": "PHASE1_START_BLOCKER",
+      "criteria": "R12独立監査完了と人間によるADR承認"
+    },
+    {
+      "id": "BLK-02",
+      "features": [
+        "F01",
+        "F21.1"
+      ],
+      "stage": "SECURE_PROMOTION_BLOCKER",
+      "criteria": "crypto-bigint >=0.7.6連動更新＋DAVE/MLS T01試験＋strict cargo-audit/deny PASS"
+    },
+    {
+      "id": "BLK-03",
+      "features": [
+        "F21.2",
+        "F21.3"
+      ],
+      "stage": "RELEASE_BLOCKER",
+      "criteria": "CC0/MIT素材差替＋自動SBOM/NOTICE生成＋artifact全件スキャンPASS"
+    },
+    {
+      "id": "BLK-04",
+      "features": [
+        "F11"
+      ],
+      "stage": "FEATURE_IMPL_BLOCKER",
+      "criteria": "tri-state起動＋route lease/socket retire ACK＋T02–T04パケット漏れ否定試験"
+    },
+    {
+      "id": "BLK-05",
+      "features": [
+        "F06",
+        "F07.1"
+      ],
+      "stage": "FEATURE_IMPL_BLOCKER",
+      "criteria": "LGPL構成(B15)比較またはGPLv3 ADR＋法務確認、shaderは独立実装"
+    },
+    {
+      "id": "BLK-06",
+      "features": [
+        "F08",
+        "F10"
+      ],
+      "stage": "FEATURE_IMPL_BLOCKER",
+      "criteria": "原典ライセンス・SHA-256 manifest・再配布権利の確認"
+    },
+    {
+      "id": "BLK-07",
+      "features": [
+        "F04",
+        "F04.1",
+        "F04.2"
+      ],
+      "stage": "SECURE_PROMOTION_BLOCKER",
+      "criteria": "T11 account/epoch/key結合テスト合格"
+    },
+    {
+      "id": "BLK-08",
+      "features": [
+        "F13"
+      ],
+      "stage": "SECURE_PROMOTION_BLOCKER",
+      "criteria": "T05合成sentinel漏洩否定試験合格"
+    },
+    {
+      "id": "BLK-09",
+      "features": [
+        "F01",
+        "F01.1"
+      ],
+      "stage": "ISOLATION_AND_PROMOTION_BLOCKER",
+      "criteria": "fail-closed隔離runner構築＋macOS/Windows製品ビルド＆テストPASS"
+    },
+    {
+      "id": "BLK-10",
+      "features": [
+        "F17",
+        "F19",
+        "F23"
+      ],
+      "stage": "RELEASE_BLOCKER",
+      "criteria": "実機runnerでのR08基準合格・全子プロセスRAM/VRAM記録"
+    },
+    {
+      "id": "BLK-11",
+      "features": [
+        "F20.1"
+      ],
+      "stage": "RELEASE_BLOCKER",
+      "criteria": "全主要OS/IMEでの変換Enter非送信・preedit位置・undo/accessibility合格"
+    },
+    {
+      "id": "BLK-12",
+      "features": [
+        "F06.1",
+        "F21.2"
+      ],
+      "stage": "RELEASE_BLOCKER",
+      "criteria": "OS別配布・署名・特許リスクの法務確認完了"
+    },
+    {
+      "id": "BLK-13",
+      "features": [
+        "F17.1"
+      ],
+      "stage": "FUTURE_VERIFICATION",
+      "criteria": "Phase 5低侵襲最適化で目標未達時のみ実測"
+    },
+    {
+      "id": "BLK-14",
+      "features": [],
+      "stage": "FUTURE_VERIFICATION",
+      "criteria": "採用候補に直接関係する範囲のみオンデマンド確認（全数再調査不要）"
+    },
+    {
+      "id": "BLK-15",
+      "features": [
+        "F03",
+        "F15.1",
+        "F15.2",
+        "F17.2",
+        "F19.1"
+      ],
+      "stage": "NO_FURTHER_RESEARCH_REJECTED",
+      "criteria": "非採用決定済みのため追加調査不要"
+    }
+  ],
+  "couplings": [
+    {
+      "from": "F03",
+      "to": "F03.1",
+      "type": "mutually_exclusive",
+      "note": "Full Signal Desk vs narrow Busy widget"
+    },
+    {
+      "from": "F17",
+      "to": "F17.2",
+      "type": "mutually_exclusive",
+      "note": "Keep egui vs iced/GPUI rewrite"
+    },
+    {
+      "from": "F06",
+      "to": "F06.1",
+      "type": "mutually_exclusive",
+      "note": "GPL FFmpeg replacement vs native NVENC"
+    },
+    {
+      "from": "F06",
+      "to": "F21.3",
+      "type": "license_dependency",
+      "note": "Shared MIT/Apache vs GPL distribution decision (ADR-005)"
+    },
+    {
+      "from": "F08",
+      "to": "F21.3",
+      "type": "license_dependency",
+      "note": "Model weight provenance (B17)"
+    },
+    {
+      "from": "F04.1",
+      "to": "F04",
+      "type": "shared_schema",
+      "note": "Must isolate checkpoint DB from upstream LocalStore v29"
+    },
+    {
+      "from": "F20.1",
+      "to": "F16.2",
+      "type": "shared_upstream_hook",
+      "note": "Both touch composer in crates/ui/src/lib.rs"
+    },
+    {
+      "from": "F12",
+      "to": "F12.1",
+      "type": "shared_state",
+      "note": "Both touch active.watching voice state"
+    }
+  ],
+  "selection": {
+    "default": "REQUIRED_ONLY",
+    "optional_modes": [
+      "OPTIONAL",
+      "CONDITIONAL"
+    ],
+    "conditional_requires": "independent evidence and human scope approval",
+    "no_exclusion": "REQUIRED and applicable security/license gates",
+    "closure": "select all provider PRs for selected feature and recursively all hard dependencies and all selected PR integration prerequisites; add all selected phase 5–9 PRs and gates to M-10; no product selection of OUT_OF_SCOPE or EXPERIMENT_ONLY",
+    "atomic_pr_bundle": true,
+    "explicit_conditional_approval": "All features in a selected PR bundle are selected; any CONDITIONAL member requires explicit approval and candidate evidence. A deferred feature cannot be selected by alias.",
+    "required_pr_ids": [
+      "PR-101",
+      "PR-102",
+      "PR-103",
+      "PR-104",
+      "PR-105",
+      "PR-201",
+      "PR-106",
+      "PR-107",
+      "PR-108",
+      "PR-402",
+      "PR-901",
+      "PR-1101",
+      "PR-1102"
+    ],
+    "final_candidate_gate_union": "M-10 gates + applicable gates of every selected PR except release-only EV-RELEASE + selected feature requirements; every gate has scope-specific exact final context receipts; harness/setup gates also require matching final run or authenticated immutable provenance where not source-dependent.",
+    "approval_required_for_phase1": true,
+    "blocker_policy": "BLK-01 before any product work; other blockers by explicit stage and applicable scope, no mandatory security waiver. Unknown scope blocks promotion. OUT_OF_SCOPE gates never silently count PASS.",
+    "source_evidence": "MAPPED means linkage only. A selected feature requires a reviewed candidate-specific evidence receipt from pinned source, not all unrelated source rows being semantically resolved. UNVERIFIED cannot be relied on as adoption evidence.",
+    "required_baseline_security": [
+      "PR-103",
+      "PR-106",
+      "PR-107",
+      "PR-108",
+      "PR-402",
+      "PR-1101"
+    ],
+    "required_final_gates": [
+      "EV-FINAL",
+      "EV-PERF",
+      "EV-IME",
+      "EV-AUDIT",
+      "EV-ISOLATION",
+      "EV-SYNC",
+      "SEC-CRYPTO",
+      "SEC-CREDENTIAL",
+      "SEC-CACHE",
+      "SEC-REDACTION",
+      "SEC-UPDATER",
+      "SEC-DLL",
+      "LIC-ASSETS",
+      "LIC-PACKAGE",
+      "LIC-PROVENANCE",
+      "EV-PROFILES",
+      "EV-HUMAN-EXTEND"
+    ],
+    "receipt_context_keys": [
+      "repo_id",
+      "operation",
+      "epoch",
+      "upstream_sha",
+      "previous_main_sha",
+      "patch_stack_digest",
+      "manifest_digest",
+      "selection_digest",
+      "candidate_commit_sha",
+      "candidate_tree_oid",
+      "final_integration_commit_sha",
+      "final_integration_tree_oid",
+      "approval_target_sha",
+      "policy_version",
+      "target",
+      "profile",
+      "toolchain",
+      "fixture_digest",
+      "advisory_db_sha",
+      "artifact_set_digest",
+      "external_evidence_manifest_digest"
+    ],
+    "execution_receipt_rule": "Validation model only; actual signature, nonce ledger, trusted issuer, check API, GitHub branch rule and command evidence verification must be implemented and independently proven before promotion.",
+    "profiles": {
+      "U": "Pinned upstream baseline (research/isolated only; never promoted directly if vulnerable)",
+      "S0": "Mandatory security floor at M-03 (PR-101..108, PR-201, PR-402): unproven updater & unproven extension paths disabled with negative tests",
+      "S1": "Normal product baseline (S0 + PR-901 Japanese IME + PR-1101 signed updater/package + PR-1102 release receipt)",
+      "X": "Extended product (S1 + selected OPTIONAL/CONDITIONAL bundles; PR-401/M-04 included ONLY when extension PRs are selected)",
+      "M": "Maintenance profile (S1/X with upstream non-security sync and full regression gates)",
+      "E": "Emergency security release (S0 + essential upstream security fix + PR-1101/PR-1102; may omit nonessential UX/extensions/24h soak with explicit reverse-closure withdrawal; ZERO security or license waiver; explicit restoration path to S1/X)"
+    },
+    "s0_security_floor_prs": [
+      "PR-101",
+      "PR-102",
+      "PR-103",
+      "PR-104",
+      "PR-105",
+      "PR-201",
+      "PR-106",
+      "PR-107",
+      "PR-108",
+      "PR-402"
+    ],
+    "emergency_final_gates": [
+      "EV-FINAL",
+      "EV-AUDIT",
+      "EV-ISOLATION",
+      "EV-SYNC",
+      "SEC-CRYPTO",
+      "SEC-CREDENTIAL",
+      "SEC-CACHE",
+      "SEC-REDACTION",
+      "SEC-UPDATER",
+      "SEC-DLL",
+      "LIC-ASSETS",
+      "LIC-PACKAGE",
+      "LIC-PROVENANCE",
+      "EV-PROFILES",
+      "EV-HUMAN-EXTEND"
+    ],
+    "repository_promotion_policy": {
+      "required_hosting_tier": "GitHub Organization repository (public Free or paid Team/Enterprise supporting rulesets/push actor restriction); personal repo promotion BLOCKED",
+      "exclusive_writer": "Single serialized GitHub App promotion worker with contents:write; no broad force push, no delete, no admin bypass",
+      "exact_ref_transaction": "Atomic expected_old == previous_main_sha CAS + ancestry verification (final^1 == previous_main_sha, final^2 == candidate_commit_sha, final^{tree} == candidate_tree_oid)",
+      "verified_status_issuer": "Isolated GitHub App check writer emitting non-skippable mandatory success/failure check verifying policy_version, base_sha, and freshness/expiry"
+    }
+  },
+  "audited_input_sha": "609e7f3a8bff9a9954b5d436a5c65859ed1bbee8",
+  "r12c_audit_sha": "a0b12cfc78eaad12e86888840647615b972d1428",
+  "resource_derivation_rules": [
+    {
+      "resource_id": "CARGO",
+      "path_patterns": [
+        "Cargo.toml",
+        "ext/*/Cargo.toml",
+        "tools/*/Cargo.toml",
+        "crates/*/Cargo.toml",
+        "apps/*/Cargo.toml"
+      ]
+    },
+    {
+      "resource_id": "LOCK",
+      "path_patterns": [
+        "Cargo.lock"
+      ]
+    },
+    {
+      "resource_id": "AUXLOCK",
+      "path_patterns": [
+        "extensions/Cargo.lock",
+        "extensions/Cargo.toml",
+        "examples/extensions/Cargo.lock",
+        "fuzz/Cargo.lock"
+      ]
+    },
+    {
+      "resource_id": "PATCH",
+      "path_patterns": [
+        "sync/patch-stack.toml",
+        "sync/*"
+      ]
+    },
+    {
+      "resource_id": "ADAPTER",
+      "path_patterns": [
+        "ext/serein-ext-adapters/*"
+      ]
+    },
+    {
+      "resource_id": "FLAGS",
+      "path_patterns": [
+        "ext/serein-flags/*"
+      ]
+    },
+    {
+      "resource_id": "UI",
+      "path_patterns": [
+        "crates/ui/src/lib.rs"
+      ]
+    },
+    {
+      "resource_id": "DESKTOP",
+      "path_patterns": [
+        "apps/desktop/src/main.rs",
+        "apps/desktop/**"
+      ]
+    },
+    {
+      "resource_id": "SCHEMA",
+      "path_patterns": [
+        "crates/local-store/*",
+        "ext/serein-force-sync/*",
+        "ext/serein-mods/*"
+      ]
+    },
+    {
+      "resource_id": "CI",
+      "path_patterns": [
+        ".github/workflows/*",
+        "deny.toml"
+      ]
+    },
+    {
+      "resource_id": "FIXTURES",
+      "path_patterns": [
+        "tools/perf-harness/*",
+        "tools/mod-verify/*",
+        "crates/discord-gateway/src/recovery_tests.rs"
+      ]
+    },
+    {
+      "resource_id": "CORE",
+      "path_patterns": [
+        "crates/client-core/*",
+        "crates/diagnostics/*"
+      ]
+    },
+    {
+      "resource_id": "RELEASE",
+      "path_patterns": [
+        "NONE (receipt only)",
+        "release-manifest.json"
+      ]
+    }
+  ],
+  "r12d_audit_sha": "8a824e0"
+}

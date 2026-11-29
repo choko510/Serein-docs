@@ -1,0 +1,48 @@
+name: R14 verified evidence publication
+on:
+  push:
+    branches: [research/r14-fork-closure]
+    paths:
+      - '.github/workflows/r14-publish.yml'
+permissions:
+  contents: write
+  actions: read
+jobs:
+  publish:
+    if: github.repository == 'choko510/Serein-docs' && github.ref == 'refs/heads/research/r14-fork-closure'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      GH_TOKEN: ${{ github.token }}
+      RUN_ID: '46168718299'
+      BRANCH: research/r14-fork-closure
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: research/r14-fork-closure
+      - name: Verify artifact and publish compact tables
+        shell: bash
+        run: |
+          set -euo pipefail
+          repo="$GITHUB_REPOSITORY"
+          # A failed acquisition still contains evidence; never mark it complete.
+          while [ "$(gh api "repos/$repo/actions/runs/$RUN_ID" --jq .status)" != completed ]; do sleep 15; done
+          gh api "repos/$repo/actions/runs/$RUN_ID/artifacts" > "$RUNNER_TEMP/artifacts.json"
+          id=$(jq -er --arg n "r14-census-$RUN_ID-1" '.artifacts[] | select(.name==$n) | .id' "$RUNNER_TEMP/artifacts.json")
+          digest=$(jq -er --argjson id "$id" '.artifacts[] | select(.id==$id) | .digest | sub("^sha256:";"")' "$RUNNER_TEMP/artifacts.json")
+          gh api "repos/$repo/actions/artifacts/$id/zip" > "$RUNNER_TEMP/r14.zip"
+          printf '%s  %s\n' "$digest" "$RUNNER_TEMP/r14.zip" | sha256sum -c -
+          mkdir -p "$RUNNER_TEMP/evidence" "$RUNNER_TEMP/r10"
+          unzip -q "$RUNNER_TEMP/r14.zip" -d "$RUNNER_TEMP/evidence"
+          git fetch --no-tags origin dc9baefda3e62f186c89b9ebeb909015e507d342
+          git archive FETCH_HEAD research/reports/R10/fork-inventory.csv research/reports/R10/branch-sha-inventory.csv | tar -x -C "$RUNNER_TEMP/r10"
+          git fetch origin "$BRANCH"
+          git checkout --detach FETCH_HEAD
+          python3 research/reports/R14/publish-evidence.py "$RUNNER_TEMP/evidence" "$RUNNER_TEMP/r10/research/reports/R10" research/reports/R14 "$RUN_ID" "$id" "$digest"
+          git add research/reports/R14/{census.csv,unique-heads.csv,unmerged-candidates.csv,coverage.json}
+          git diff --cached --stat
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "R14: publish verified compact evidence from run $RUN_ID"
+          git push origin "HEAD:refs/heads/$BRANCH"

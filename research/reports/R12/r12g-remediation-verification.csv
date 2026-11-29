@@ -1,0 +1,4 @@
+finding_id,status,stage,assessment
+R12F-01,VERIFIED_FIXED,PHASE1_START_BLOCKER,"Pending lease use blocked; revision advances; stale snapshot rejected"
+R12F-02,VERIFIED_FIXED,PHASE1_START_BLOCKER,"Old generation rejected; same-generation evidence reusable"
+R12F-03,DESIGN_FIXED_EVIDENCE_PENDING,SECURE_PROMOTION_BLOCKER,"New upstream/patch/manifest reference input reflected; actual sync later"

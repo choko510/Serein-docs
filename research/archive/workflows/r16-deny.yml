@@ -1,0 +1,26 @@
+name: R16 deny retry
+on:
+  push:
+    branches: [research/r16-compliance-closure]
+    paths:
+      - '.github/workflows/r16-deny.yml'
+      - 'research/reports/R16/deny-retry.py'
+permissions:
+  contents: read
+jobs:
+  deny:
+    if: github.ref == 'refs/heads/research/r16-compliance-closure'
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Run deny on fixed source and fixed advisory DB
+        run: python3 research/reports/R16/deny-retry.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r16-deny-retry
+          path: r16-evidence
+          retention-days: 30

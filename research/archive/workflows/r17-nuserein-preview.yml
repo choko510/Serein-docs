@@ -1,0 +1,85 @@
+name: R17 NuSerein pinned FFmpeg preview retry
+on:
+  push:
+    branches: [research/r17-memory-measurement]
+    paths:
+      - '.github/workflows/r17-nuserein-preview.yml'
+permissions:
+  contents: read
+jobs:
+  desktop:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: NuSerein
+            repo: MCShotty/NuSerein
+            sha: d63ec3b7055b6a122ea4df469e6c6be82c7fa4e3
+            rust: '1.98.1'
+            package: serein
+    runs-on: ubuntu-26.04
+    timeout-minutes: 90
+    env:
+      TARGET_REPO: ${{ matrix.repo }}
+      TARGET_SHA: ${{ matrix.sha }}
+      RUST_VERSION: ${{ matrix.rust }}
+      PACKAGE: ${{ matrix.package }}
+      CLIENT: ${{ matrix.name }}
+      CARGO_INCREMENTAL: 0
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Build prerequisites
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libgtk-4-dev libwebkitgtk-6.0-dev libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev gstreamer1.0-plugins-base gstreamer1.0-plugins-good gstreamer1.0-plugins-bad gstreamer1.0-libav gstreamer1.0-tools libxkbcommon-dev libxkbcommon-x11-dev libwayland-dev libx11-dev libxi-dev libxrandr-dev libxcursor-dev libvulkan-dev mesa-vulkan-drivers libgl1-mesa-dev libasound2-dev libpulse-dev cmake libclang-dev nasm meson ninja-build pkg-config libva-dev libdrm-dev libgbm-dev libpipewire-0.3-dev libxfixes-dev libxdamage-dev libxcomposite-dev libxext-dev libxcb1-dev libfontconfig1-dev libfreetype6-dev libglib2.0-dev libssl-dev protobuf-compiler ffmpeg xvfb xauth openbox wmctrl xdotool imagemagick dbus-x11 fonts-noto-cjk
+          git init client
+          git -C client remote add origin "https://github.com/$TARGET_REPO.git"
+          git -C client fetch --depth=1 origin "$TARGET_SHA"
+          git -C client checkout --detach FETCH_HEAD
+          test "$(git -C client rev-parse HEAD)" = "$TARGET_SHA"
+          git -C client rev-parse HEAD > evidence/source-sha.txt
+          uname -a > evidence/environment.txt
+          lscpu >> evidence/environment.txt
+          rustup toolchain install "$RUST_VERSION" --profile minimal
+          rustc "+$RUST_VERSION" -Vv >> evidence/environment.txt
+      - name: Build pinned NuSerein FFmpeg bundle
+        run: |
+          set -euo pipefail
+          root="$RUNNER_TEMP/serein-ffmpeg"
+          echo "FFMPEG_DIR=$root/prefix" >> "$GITHUB_ENV"
+          cd client
+          python3 scripts/build-ffmpeg.py --prefix "$root/prefix" --work-dir "$root/build" --cache-dir "$root/sources" 2>&1 | tee ../evidence/ffmpeg-build.log
+      - name: Locked desktop build
+        run: |
+          set -euo pipefail
+          cd client
+          if [ "$CLIENT" = YapFast ]; then
+            cargo "+$RUST_VERSION" build --release --locked -p "$PACKAGE" --bin "$PACKAGE" 2>&1 | tee ../evidence/build.log
+          else
+            cargo "+$RUST_VERSION" build --release --locked -p "$PACKAGE" --bin "$PACKAGE" --features demo 2>&1 | tee ../evidence/build.log
+          fi
+          sha256sum "target/release/$PACKAGE" > ../evidence/binary-sha.txt
+          git diff --exit-code
+      - name: Five isolated offline previews
+        run: |
+          set -euo pipefail
+          SCRATCH="$(mktemp -d)"
+          python -m venv "$SCRATCH/venv"
+          "$SCRATCH/venv/bin/python" -m pip install psutil==7.2.2 Pillow
+          mkdir "$SCRATCH/home"
+          PYTHON="$SCRATCH/venv/bin/python"
+          HOST_NET="$(readlink /proc/self/ns/net)"
+          ISOLATOR="$PWD/research/reports/R17/isolation_exec.py"
+          PROBE="$PWD/research/reports/R17/desktop_probe.py"
+          BINARY="$PWD/client/target/release/$PACKAGE"
+          sudo -n unshare --net -- setpriv --reuid="$(id -u)" --regid="$(id -g)" --clear-groups --no-new-privs -- /usr/bin/env -i HOME="$SCRATCH/home" PATH=/usr/bin:/bin LD_LIBRARY_PATH="$FFMPEG_DIR/lib" "$PYTHON" "$ISOLATOR" "$(id -u)" "$HOST_NET" "$PYTHON" "$PROBE" --client "$CLIENT" --binary "$BINARY" --out "$PWD/evidence/preview" --runs 5
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r17-preview-nuserein-ffmpeg
+          path: evidence/
+          retention-days: 30

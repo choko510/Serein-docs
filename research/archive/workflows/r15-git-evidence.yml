@@ -1,0 +1,32 @@
+name: R15 Git evidence
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'research/reports/R15/**'
+      - '.github/workflows/r15-git-evidence.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: Collect pinned history without executing target code
+        env:
+          R15_OUTPUT: ${{ runner.temp }}/r15-evidence
+          GIT_TERMINAL_PROMPT: '0'
+          GIT_CONFIG_NOSYSTEM: '1'
+        run: python3 research/reports/R15/git-evidence.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r15-git-evidence
+          path: ${{ runner.temp }}/r15-evidence
+          if-no-files-found: warn
+          retention-days: 7
