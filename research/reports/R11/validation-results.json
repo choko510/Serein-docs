@@ -1,22 +1,21 @@
 {
-  "status": "DESIGN_MODEL_AND_RESEARCH_CI_PASS_NOT_INDEPENDENT_APPROVAL",
-  "input_snapshot": "dd6e7abfb57c7faede313894ffeb16bfe2f97616",
-  "command": "Code Mode: model().validate(canonical-plan, bootstrap-state-machine, feature/pr projections, dependency graph, remediation ledger, source coverage summary); model fixture tests",
-  "execution_environment": "JavaScript Code Mode",
-  "process_exit_code": null,
-  "positive": {
-    "default_selection": {
+  "policy_version": "R11-C/1",
+  "status": "SELF_TEST_PASS_NOT_INDEPENDENT_APPROVAL",
+  "audited_base_sha": "bad806fd23af31be924081712f048201a9d4a4d0",
+  "r12c_reference_sha": "a0b12cfc78eaad12e86888840647615b972d1428",
+  "validate_r11": {
+    "status": "DESIGN_MODEL_PASS_NOT_INDEPENDENT",
+    "policy_version": "R11-C/1",
+    "selected": {
+      "profile": "S1",
       "features": [
         "F01",
         "F02",
-        "F03.1",
         "F04",
         "F04.2",
-        "F05",
         "F10",
         "F13",
         "F13.1",
-        "F15",
         "F16.4",
         "F20",
         "F20.1",
@@ -34,10 +33,10 @@
         "PR-105",
         "PR-106",
         "PR-107",
+        "PR-108",
         "PR-1101",
         "PR-1102",
         "PR-201",
-        "PR-401",
         "PR-402",
         "PR-901"
       ],
@@ -45,19 +44,18 @@
         "M-01",
         "M-02",
         "M-03",
-        "M-04",
         "M-10",
         "M-11"
       ],
       "gates": [
         "EV-AUDIT",
-        "EV-CORE",
         "EV-FINAL",
         "EV-FTL",
-        "EV-HUMAN",
+        "EV-HUMAN-BASELINE",
+        "EV-HUMAN-EXTEND",
+        "EV-HUMAN-PUBLISH",
         "EV-IME",
         "EV-ISOLATION",
-        "EV-MOD-HARNESS",
         "EV-PERF",
         "EV-PERF-HARNESS",
         "EV-PROFILES",
@@ -70,8 +68,11 @@
         "SEC-CACHE",
         "SEC-CREDENTIAL",
         "SEC-CRYPTO",
+        "SEC-DLL",
         "SEC-REDACTION",
-        "SEC-UPDATER"
+        "SEC-UPDATER",
+        "SEC-UPDATER-OFF",
+        "SEC-WASM-OFF"
       ],
       "final_prs": [
         "PR-101",
@@ -81,21 +82,18 @@
         "PR-105",
         "PR-106",
         "PR-107",
+        "PR-108",
         "PR-1101",
         "PR-201",
-        "PR-401",
         "PR-402",
         "PR-901"
       ],
       "final_gates": [
         "EV-AUDIT",
-        "EV-CORE",
         "EV-FINAL",
         "EV-FTL",
-        "EV-HUMAN",
         "EV-IME",
         "EV-ISOLATION",
-        "EV-MOD-HARNESS",
         "EV-PERF",
         "EV-PERF-HARNESS",
         "EV-PROFILES",
@@ -107,230 +105,23 @@
         "SEC-CACHE",
         "SEC-CREDENTIAL",
         "SEC-CRYPTO",
+        "SEC-DLL",
         "SEC-REDACTION",
-        "SEC-UPDATER"
-      ]
+        "SEC-UPDATER",
+        "SEC-UPDATER-OFF",
+        "SEC-WASM-OFF"
+      ],
+      "selection_digest": "9536bffcfd67a05ac9bd4f5fecb009572abd8a4bfad0c0b092ee876bdf1e46f7"
     },
-    "optional_pip": true,
-    "conditional_translation": true,
-    "final_transition": true,
-    "optional_withdrawal": true
-  },
-  "negative_tests": [
-    {
-      "name": "undefined ID",
-      "expected": "REJECT",
-      "actual": "REJECT",
-      "pass": true,
-      "reason": "unknown F01 dependency F21"
-    },
-    {
-      "name": "duplicate ID",
-      "expected": "REJECT",
-      "actual": "REJECT",
-      "pass": true,
-      "reason": "duplicate feature"
-    },
-    {
-      "name": "duplicate edge",
-      "expected": "REJECT",
-      "actual": "REJECT",
-      "pass": true,
-      "reason": "duplicate F01.1 dependency"
-    },
-    {
-      "name": "self loop",
-      "expected": "REJECT",
-      "actual": "REJECT",
-      "pass": true,
-      "reason": "cycle/self-loop F01"
-    },
-    {
-      "name": "cycle",
-      "expected": "REJECT",
-      "actual": "REJECT",
-      "pass": true,
-      "reason": "cycle/self-loop F01"
-    },
-    {
-      "name": "invalid alias",
-      "expected": "REJECT",
-      "actual": "REJECT",
-      "pass": true,
-      "reason": "invalid alias"
-    },
-    {
-      "name": "phase order",
-      "expected": "REJECT",
-      "actual": "REJECT",
-      "pass": true,
-      "reason": "phase order PR-101 PR-1102"
-    },
-    {
-      "name": "missing final gate",
-      "expected": "REJECT",
-      "actual": "REJECT",
-      "pass": true,
-      "reason": "required final gate missing"
-    },
-    {
-      "name": "unassigned adopted feature",
-      "expected": "REJECT",
-      "actual": "REJECT",
-      "pass": true,
-      "reason": "unassigned/ineligible feature F14"
-    },
-    {
-      "name": "required PR optionalized",
-      "expected": "REJECT",
-      "actual": "REJECT",
-      "pass": true,
-      "reason": "required PR removed"
-    },
-    {
-      "name": "state gate removal",
-      "expected": "REJECT",
-      "actual": "REJECT",
-      "pass": true,
-      "reason": "state transition bypass"
-    },
-    {
-      "name": "unsafe bootstrap publish",
-      "expected": "REJECT",
-      "actual": "REJECT",
-      "pass": true,
-      "reason": "unsafe state"
-    },
-    {
-      "name": "projection drift",
-      "expected": "REJECT",
-      "actual": "REJECT",
-      "pass": true,
-      "reason": "matrix divergence F01"
-    },
-    {
-      "name": "release bypass",
-      "expected": "REJECT",
-      "actual": "REJECT",
-      "pass": true,
-      "reason": "release bypass"
-    },
-    {
-      "name": "gate waiver",
-      "expected": "REJECT",
-      "actual": "REJECT",
-      "pass": true,
-      "reason": "waivable gate SEC-CRYPTO"
-    },
-    {
-      "name": "patch schema race",
-      "expected": "REJECT",
-      "actual": "REJECT",
-      "pass": true,
-      "reason": "patch schema race"
-    },
-    {
-      "name": "required exclusion",
-      "expected": "REJECT",
-      "actual": "REJECT",
-      "pass": true,
-      "reason": "required/selected PR excluded PR-107"
-    },
-    {
-      "name": "conditional without approval",
-      "expected": "REJECT",
-      "actual": "REJECT",
-      "pass": true,
-      "reason": "conditional approval missing F18"
-    },
-    {
-      "name": "out of scope selection",
-      "expected": "REJECT",
-      "actual": "REJECT",
-      "pass": true,
-      "reason": "feature not selectable F11"
-    },
-    {
-      "name": "security withdrawal",
-      "expected": "REJECT",
-      "actual": "REJECT",
-      "pass": true,
-      "reason": "mandatory security/required withdrawal"
-    },
-    {
-      "name": "stale receipt",
-      "expected": "REJECT",
-      "actual": "REJECT",
-      "pass": true,
-      "reason": "stale receipt"
-    },
-    {
-      "name": "replayed receipt",
-      "expected": "REJECT",
-      "actual": "REJECT",
-      "pass": true,
-      "reason": "receipt replay"
-    },
-    {
-      "name": "manifest drift",
-      "expected": "REJECT",
-      "actual": "REJECT",
-      "pass": true,
-      "reason": "receipt context mismatch"
-    },
-    {
-      "name": "same tree wrong commit",
-      "expected": "REJECT",
-      "actual": "REJECT",
-      "pass": true,
-      "reason": "receipt context mismatch"
-    },
-    {
-      "name": "unauthenticated receipt",
-      "expected": "REJECT",
-      "actual": "REJECT",
-      "pass": true,
-      "reason": "missing or unauthenticated fixture receipt"
-    },
-    {
-      "name": "state skip",
-      "expected": "REJECT",
-      "actual": "REJECT",
-      "pass": true,
-      "reason": "illegal transition"
-    },
-    {
-      "name": "final receipt absent",
-      "expected": "REJECT",
-      "actual": "REJECT",
-      "pass": true,
-      "reason": "receipt subject mismatch M-10"
-    },
-    {
-      "name": "selected PiP receipt omitted",
-      "expected": "REJECT",
-      "actual": "REJECT",
-      "pass": true,
-      "reason": "receipt subject mismatch PR-702"
+    "fixtures_summary": {
+      "total": 55,
+      "passed": 55,
+      "unexpected_accepts": 0
     }
-  ],
-  "negative_count": 28,
-  "negative_rejected": 28,
-  "limitations": [
-    "Synthetic fixture receipt authenticated flag is not actual cryptographic signature verification; no production promotion authorized.",
-    "Actual Serein replay, protected GitHub ref enforcement and runtime gates not executed.",
-    "Latest evidence-only commit records prior tested SHA; no claim that an untested SHA is identical without inspection.",
-    "R12 validator pass is a reused independent implementation, not independent R12 re-audit approval.",
-    "No uploaded artifact in research CI; evidence is exact job log and command-level exits."
-  ],
-  "input_sha_note": "Input files read from parent; model also checks explicit in-memory fixes included in this commit. Result not proof of future HEAD.",
-  "local_git": {
-    "command": "python3 /tmp/r11b/git_contract.py",
-    "python_version": "3.13.5",
-    "git_version": "2.47.3",
-    "exit_code": 0,
-    "passed": 12,
-    "total": 12,
+  },
+  "git_contract": {
+    "command": "python3 git_contract.py",
+    "git_version": "git version 2.39.5",
     "results": {
       "upstream_ff": true,
       "same_tree_different_commit": true,
@@ -343,67 +134,20 @@
       "nonff_upstream_rejected": true,
       "approval_sha_mismatch_rejected": true,
       "candidate_drift_rejected": true,
-      "candidate_tree_drift_rejected": true
+      "candidate_tree_drift_rejected": true,
+      "ordinary_ff_accepts_intervening_ancestor": true,
+      "exact_cas_rejects_intervening_ancestor": true,
+      "exact_cas_accepts_matching_expected_old": true
     },
-    "fixture_only": true,
-    "run_id": null,
-    "job_id": null,
-    "artifact_id": null
+    "passed": 15,
+    "total": 15,
+    "exit_code": 0,
+    "scope": "Synthetic local Git fixture including R12C-06 ordinary-FF vs exact-CAS comparison; server-side GitHub ruleset/exclusive-writer verification is a PR-102/PR-201 promotion gate."
   },
-  "source_coverage": {
-    "records": 8114,
-    "counts": {
-      "MAPPED": 5546,
-      "UNVERIFIED": 2533,
-      "REJECTED": 32,
-      "DEFERRED": 3
-    },
-    "inventory_count": 14,
-    "commit_set_difference": 0,
-    "mod_set_difference": 0,
-    "method": "connector fetch and RFC-style CSV parse, source ID sets; not semantic certification"
-  },
-  "research_ci": {
-    "run_id": 46241119824,
-    "job_id": 141277905319,
-    "url": "https://github.com/choko510/Serein-docs/actions/runs/46241119824/job/141277905319",
-    "head_sha": "9af0f2b6a029ab159eccffdc46df31f33b7c7950",
-    "status": "completed",
-    "conclusion": "success",
-    "toolchain": {
-      "git": "2.56.1",
-      "python": "3.14.4",
-      "node": "24.22.3"
-    },
-    "checkouts": {
-      "original": "f209330ec51216fea7e2471a213cbbacccf5c38d",
-      "revised": "9af0f2b6a029ab159eccffdc46df31f33b7c7950",
-      "independent": "b92ddc4950bd2da01876ff070314362a89055cb9"
-    },
-    "commands": [
-      {
-        "argv": "python3 original/research/reports/R11/validate_r11.py",
-        "exit_code": 0,
-        "result": "Original validator PASS (17 surveys, 48 features, 18 PRs, 16 ADRs, 56 Markdown, zero reported cycles/broken links; known F21 skip not evidence of correctness)"
-      },
-      {
-        "argv": "python3 revised/research/reports/R11/validate_r11.py",
-        "exit_code": 0,
-        "result": "Actual committed model, source ledger checks and 28 negative fixtures PASS"
-      },
-      {
-        "argv": "python3 independent/research/reports/R12/validators/check_graph.py revised/research/reports/R11",
-        "exit_code": 0,
-        "result": "errors: [] (R12 validator executed against revised plan; not independent human review)"
-      },
-      {
-        "argv": "python3 revised/research/reports/R11/git_contract.py",
-        "exit_code": 0,
-        "result": "12/12 synthetic observations"
-      }
-    ],
-    "raw_log_observed": true,
-    "artifact_id": null,
-    "scope": "Documentation/model validation only; no actual Serein build/runtime, isolated product network, signature or GitHub protected ref test."
+  "r12c_adversarial_rerun": {
+    "unexpected_accepts": 0,
+    "total_tests": 47,
+    "combination_count": 4096,
+    "combination_failures": []
   }
 }

@@ -1,6 +1,6 @@
 {
-  "schema_version": 1,
-  "policy_version": "R11-B/1",
+  "schema_version": 2,
+  "policy_version": "R11-C/1",
   "initial": "UPSTREAM_PINNED",
   "states": [
     {
@@ -148,11 +148,13 @@
       "from": "UPSTREAM_PINNED",
       "to": "ISOLATED_BOOTSTRAP",
       "requires": [
-        "EV-HUMAN",
+        "EV-HUMAN-WORK",
         "EV-ISOLATION"
       ],
       "exact_context": true,
-      "on_failure": "STOP; retain last approved secure ref; invalidate candidate receipts; no downgrade"
+      "on_failure": "STOP; retain last approved secure ref; invalidate candidate receipts; no downgrade",
+      "operation": "WORK_AUTH",
+      "recursive_milestone_proof": true
     },
     {
       "from": "ISOLATED_BOOTSTRAP",
@@ -161,7 +163,9 @@
         "EV-SCHEMA"
       ],
       "exact_context": true,
-      "on_failure": "STOP; retain last approved secure ref; invalidate candidate receipts; no downgrade"
+      "on_failure": "STOP; retain last approved secure ref; invalidate candidate receipts; no downgrade",
+      "operation": "SCHEMA_ADVANCE",
+      "recursive_milestone_proof": true
     },
     {
       "from": "SECURITY_REMEDIATION",
@@ -171,33 +175,41 @@
         "SEC-CREDENTIAL",
         "SEC-CACHE",
         "SEC-REDACTION",
+        "SEC-UPDATER-OFF",
+        "SEC-WASM-OFF",
+        "SEC-DLL",
         "EV-AUDIT",
         "LIC-ASSETS"
       ],
       "exact_context": true,
-      "on_failure": "STOP; retain last approved secure ref; invalidate candidate receipts; no downgrade"
+      "on_failure": "STOP; retain last approved secure ref; invalidate candidate receipts; no downgrade",
+      "operation": "SECURITY_CANDIDATE",
+      "recursive_milestone_proof": true
     },
     {
       "from": "SECURE_CANDIDATE",
       "to": "APPROVED_PRODUCT_BASELINE",
       "requires": [
         "M-03",
-        "EV-HUMAN",
+        "EV-HUMAN-BASELINE",
         "EV-SYNC",
         "EV-PROFILES"
       ],
       "exact_context": true,
-      "on_failure": "STOP; retain last approved secure ref; invalidate candidate receipts; no downgrade"
+      "on_failure": "STOP; retain last approved secure ref; invalidate candidate receipts; no downgrade",
+      "operation": "BASELINE_PROMOTE",
+      "recursive_milestone_proof": true
     },
     {
       "from": "APPROVED_PRODUCT_BASELINE",
       "to": "EXTENDED_CANDIDATE",
       "requires": [
-        "M-04",
-        "EV-HUMAN"
+        "EV-HUMAN-EXTEND"
       ],
       "exact_context": true,
-      "on_failure": "STOP; retain last approved secure ref; invalidate candidate receipts; no downgrade"
+      "on_failure": "STOP; retain last approved secure ref; invalidate candidate receipts; no downgrade",
+      "operation": "EXTEND_APPROVE",
+      "recursive_milestone_proof": true
     },
     {
       "from": "EXTENDED_CANDIDATE",
@@ -209,7 +221,9 @@
         "SEC-UPDATER"
       ],
       "exact_context": true,
-      "on_failure": "STOP; retain last approved secure ref; invalidate candidate receipts; no downgrade"
+      "on_failure": "STOP; retain last approved secure ref; invalidate candidate receipts; no downgrade",
+      "operation": "RELEASE_CANDIDATE_LOCK",
+      "recursive_milestone_proof": true
     },
     {
       "from": "RELEASE_CANDIDATE",
@@ -217,10 +231,12 @@
       "requires": [
         "M-11",
         "EV-RELEASE",
-        "EV-HUMAN"
+        "EV-HUMAN-PUBLISH"
       ],
       "exact_context": true,
-      "on_failure": "STOP; retain last approved secure ref; invalidate candidate receipts; no downgrade"
+      "on_failure": "STOP; retain last approved secure ref; invalidate candidate receipts; no downgrade",
+      "operation": "RELEASE_PUBLISH",
+      "recursive_milestone_proof": true
     }
   ],
   "always_forbidden": [
@@ -237,5 +253,21 @@
     "dependency withdrawal",
     "upstream non-fast-forward"
   ],
-  "rollback": "forward security-preserving commit, new evidence and approval; never restore vulnerable U"
+  "rollback": "forward security-preserving commit, new evidence and approval; never restore vulnerable U",
+  "persistence_contract": {
+    "storage": "Durable atomic transactional state (SQLite BEGIN IMMEDIATE reference model; production server DB/protected control plane in PR-102/201)",
+    "state_keys": [
+      "repo_id",
+      "current_state",
+      "epoch",
+      "trusted_context",
+      "selected_profile",
+      "selected_scope_digest",
+      "pending_promotion_tx",
+      "spent_approval_nonces",
+      "m10_artifact_set_digest"
+    ],
+    "crash_recovery": "Pre-commit crash rolls back state and approval nonce atomically; post-pending crash blocks further promotion/publication until remote ref reconciliation completes",
+    "reusable_evidence_vs_approvals": "Immutable execution evidence (kind=EVIDENCE) is reusable across transitions ONLY for identical trusted context and re-validated on reuse; human approvals (kind=APPROVAL) are typed by operation and atomically consumed once"
+  }
 }

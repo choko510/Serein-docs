@@ -1,247 +1,295 @@
 {
-  "schema_version": "2.0",
+  "schema_version": "3.0",
   "acyclic_verified": true,
   "node_count": 48,
-  "edge_count": 77,
+  "edge_count": 69,
   "nodes": [
     {
       "id": "F01",
-      "label": "Gateway/REST/認証/DAVE基盤維持",
+      "mode": "REQUIRED",
+      "profile_tier": "S0_SECURITY_FLOOR",
       "proposal": "KEEP_UPSTREAM"
     },
     {
       "id": "F01.1",
-      "label": "Gateway/REST入力境界・再接続回帰試験",
+      "mode": "OPTIONAL",
+      "profile_tier": "OPTIONAL_X",
       "proposal": "UPSTREAM_CONTRIBUTION"
     },
     {
       "id": "F01.2",
-      "label": "メッセージ過大入力拒否の原子性修正",
+      "mode": "OPTIONAL",
+      "profile_tier": "OPTIONAL_X",
       "proposal": "UPSTREAM_CONTRIBUTION"
     },
     {
       "id": "F02",
-      "label": "既存Wasmi拡張SDK・権限境界維持",
+      "mode": "REQUIRED",
+      "profile_tier": "S0_SECURITY_FLOOR",
       "proposal": "KEEP_UPSTREAM"
     },
     {
       "id": "F02.1",
-      "label": "拡張デコレーション有界キャッシュ",
+      "mode": "OUT_OF_SCOPE",
+      "profile_tier": "OUT_OF_SCOPE",
       "proposal": "DEFER"
     },
     {
       "id": "F03",
-      "label": "Signal Desk全面UI置換",
+      "mode": "OUT_OF_SCOPE",
+      "profile_tier": "OUT_OF_SCOPE",
       "proposal": "REJECT"
     },
     {
       "id": "F03.1",
-      "label": "Busyインジケータ・Reduced Motion改善",
+      "mode": "OPTIONAL",
+      "profile_tier": "OPTIONAL_X",
       "proposal": "REIMPLEMENT"
     },
     {
       "id": "F03.2",
-      "label": "Desktop Island常駐オーバーレイ",
+      "mode": "OUT_OF_SCOPE",
+      "profile_tier": "OUT_OF_SCOPE",
       "proposal": "DEFER"
     },
     {
       "id": "F04",
-      "label": "履歴・キャッシュ・Resync保持",
+      "mode": "REQUIRED",
+      "profile_tier": "S0_SECURITY_FLOOR",
       "proposal": "KEEP_UPSTREAM"
     },
     {
       "id": "F04.1",
-      "label": "Force Sync(明示的オンデマンド同期)",
+      "mode": "OPTIONAL",
+      "profile_tier": "OPTIONAL_X",
       "proposal": "REIMPLEMENT"
     },
     {
       "id": "F04.2",
-      "label": "Durable Cache Cleanup(アカウント分離削除)",
+      "mode": "REQUIRED",
+      "profile_tier": "S0_SECURITY_FLOOR",
       "proposal": "ADOPT"
     },
     {
       "id": "F05",
-      "label": "メンバー・メンション検索残差改善",
+      "mode": "OPTIONAL",
+      "profile_tier": "OPTIONAL_X",
       "proposal": "REIMPLEMENT"
     },
     {
       "id": "F06",
-      "label": "FFmpeg全面置換・8K配信エンコード",
+      "mode": "OUT_OF_SCOPE",
+      "profile_tier": "OUT_OF_SCOPE",
       "proposal": "DEFER"
     },
     {
       "id": "F06.1",
-      "label": "ハードウェアエンコード(NVENC/AMF/QSV/VT)能力交渉",
+      "mode": "CONDITIONAL",
+      "profile_tier": "CONDITIONAL_X",
       "proposal": "CONDITIONAL"
     },
     {
       "id": "F07",
-      "label": "Windows GPU画面キャプチャ最適化",
+      "mode": "CONDITIONAL",
+      "profile_tier": "CONDITIONAL_X",
       "proposal": "CONDITIONAL"
     },
     {
       "id": "F07.1",
-      "label": "GPUカメラノイズ除去(Camera Denoise)",
+      "mode": "OUT_OF_SCOPE",
+      "profile_tier": "OUT_OF_SCOPE",
       "proposal": "DEFER"
     },
     {
       "id": "F08",
-      "label": "LavaSRv2 音質改善(AI音声処理)",
+      "mode": "OUT_OF_SCOPE",
+      "profile_tier": "OUT_OF_SCOPE",
       "proposal": "DEFER"
     },
     {
       "id": "F09",
-      "label": "Soundboard閲覧・送信・受信再生",
+      "mode": "OPTIONAL",
+      "profile_tier": "OPTIONAL_X",
       "proposal": "REIMPLEMENT"
     },
     {
       "id": "F09.1",
-      "label": "サーバー管理・AutoMod・Stage・イベント残差",
+      "mode": "OUT_OF_SCOPE",
+      "profile_tier": "OUT_OF_SCOPE",
       "proposal": "DEFER"
     },
     {
       "id": "F10",
-      "label": "ノイズ除去(DeepFilterNet/RNNoise/WebRTC)",
+      "mode": "REQUIRED",
+      "profile_tier": "S0_SECURITY_FLOOR",
       "proposal": "KEEP_UPSTREAM"
     },
     {
       "id": "F10.1",
-      "label": "マイク再接続・デバイス復旧・通知出力先選択",
+      "mode": "OPTIONAL",
+      "profile_tier": "OPTIONAL_X",
       "proposal": "REIMPLEMENT"
     },
     {
       "id": "F11",
-      "label": "PROTECT / 内蔵WireGuard / 明示経路制御",
+      "mode": "OUT_OF_SCOPE",
+      "profile_tier": "OUT_OF_SCOPE",
       "proposal": "DEFER"
     },
     {
       "id": "F12",
-      "label": "複数配信同時視聴(最大4ストリーム)",
+      "mode": "OUT_OF_SCOPE",
+      "profile_tier": "OUT_OF_SCOPE",
       "proposal": "DEFER"
     },
     {
       "id": "F12.1",
-      "label": "Picture-in-Picture (PiP) ビューポート",
+      "mode": "OPTIONAL",
+      "profile_tier": "OPTIONAL_X",
       "proposal": "REIMPLEMENT"
     },
     {
       "id": "F13",
-      "label": "構造化診断・中央Redactionエクスポート",
+      "mode": "REQUIRED",
+      "profile_tier": "S0_SECURITY_FLOOR",
       "proposal": "REIMPLEMENT"
     },
     {
       "id": "F13.1",
-      "label": "Windows DLL読み込み保護",
+      "mode": "REQUIRED",
+      "profile_tier": "S0_SECURITY_FLOOR",
       "proposal": "UPSTREAM_CONTRIBUTION"
     },
     {
       "id": "F14",
-      "label": "添付ファイル一括ダウンロード",
+      "mode": "OPTIONAL",
+      "profile_tier": "OPTIONAL_X",
       "proposal": "REIMPLEMENT"
     },
     {
       "id": "F14.1",
-      "label": "フォーラムギャラリー表示",
+      "mode": "OUT_OF_SCOPE",
+      "profile_tier": "OUT_OF_SCOPE",
       "proposal": "DEFER"
     },
     {
       "id": "F15",
-      "label": "Mod検証ハーネス(Negative Mutation & CI Gate)",
+      "mode": "OPTIONAL",
+      "profile_tier": "EXTENSION_INFRA",
       "proposal": "ADOPT"
     },
     {
       "id": "F15.1",
-      "label": "dsrp生成カタログ・無制限動的Native Mods",
+      "mode": "OUT_OF_SCOPE",
+      "profile_tier": "OUT_OF_SCOPE",
       "proposal": "REJECT"
     },
     {
       "id": "F15.2",
-      "label": "権限・有料機能・セキュリティ警告回避系Mod",
+      "mode": "OUT_OF_SCOPE",
+      "profile_tier": "OUT_OF_SCOPE",
       "proposal": "REJECT"
     },
     {
       "id": "F16.1",
-      "label": "ClearURLs (追跡パラメータ除去)",
+      "mode": "OPTIONAL",
+      "profile_tier": "OPTIONAL_X",
       "proposal": "REIMPLEMENT"
     },
     {
       "id": "F16.2",
-      "label": "PinDMs / QuickReply / ImageZoom (優先UI Mod群)",
+      "mode": "OPTIONAL",
+      "profile_tier": "OPTIONAL_X",
       "proposal": "REIMPLEMENT"
     },
     {
       "id": "F16.3",
-      "label": "ローカル/外部翻訳連携 (明示選択のみ)",
+      "mode": "OPTIONAL",
+      "profile_tier": "OPTIONAL_X",
       "proposal": "REIMPLEMENT"
     },
     {
       "id": "F16.4",
-      "label": "上流同等Mod再利用(ExpandedRoles / NoTypingAnimation)",
+      "mode": "REQUIRED",
+      "profile_tier": "S0_SECURITY_FLOOR",
       "proposal": "KEEP_UPSTREAM"
     },
     {
       "id": "F17",
-      "label": "既存egui/wgpuレンダラー維持＋低侵襲最適化(方式A)",
+      "mode": "OPTIONAL",
+      "profile_tier": "OPTIONAL_X",
       "proposal": "ADOPT"
     },
     {
       "id": "F17.1",
-      "label": "egui software backend / GPU遅延初期化PoC(方式B/C)",
+      "mode": "EXPERIMENT_ONLY",
+      "profile_tier": "EXPERIMENT_ONLY",
       "proposal": "EXPERIMENT_ONLY"
     },
     {
       "id": "F17.2",
-      "label": "iced / GPUI への全面UIフレームワーク移行(方式D)",
+      "mode": "OUT_OF_SCOPE",
+      "profile_tier": "OUT_OF_SCOPE",
       "proposal": "REJECT"
     },
     {
       "id": "F18",
-      "label": "オンデマンドWorker監督・有界IPC・完全解放設計",
+      "mode": "CONDITIONAL",
+      "profile_tier": "CONDITIONAL_X",
       "proposal": "CONDITIONAL"
     },
     {
       "id": "F19",
-      "label": "非表示画像解放・表示サイズ別デコード・不変データ共有",
+      "mode": "OPTIONAL",
+      "profile_tier": "OPTIONAL_X",
       "proposal": "REIMPLEMENT"
     },
     {
       "id": "F19.1",
-      "label": "無条件のScratch Buffer再利用",
+      "mode": "OUT_OF_SCOPE",
+      "profile_tier": "OUT_OF_SCOPE",
       "proposal": "REJECT"
     },
     {
       "id": "F20",
-      "label": "日本語FTL不足キー補完(252件)＋翻訳一貫性ゲート",
+      "mode": "REQUIRED",
+      "profile_tier": "S0_SECURITY_FLOOR",
       "proposal": "UPSTREAM_CONTRIBUTION"
     },
     {
       "id": "F20.1",
-      "label": "日本語IME確定Enter誤送信防止・CJKフォント・Unicode検索正規化",
+      "mode": "REQUIRED",
+      "profile_tier": "S1_PRODUCT_UX",
       "proposal": "REIMPLEMENT"
     },
     {
       "id": "F21.1",
-      "label": "暗号依存更新(crypto-bigint >=0.7.6 / hpke-rs 0.8.1 / davey連動)",
+      "mode": "REQUIRED",
+      "profile_tier": "S0_SECURITY_FLOOR",
       "proposal": "UPSTREAM_CONTRIBUTION"
     },
     {
       "id": "F21.2",
-      "label": "厳格依存監査・SBOM・署名付きUpdater・資格情報保護",
+      "mode": "REQUIRED",
+      "profile_tier": "S0_SECURITY_FLOOR",
       "proposal": "ADOPT"
     },
     {
       "id": "F21.3",
-      "label": "Discord通知音・未許諾素材の置換",
+      "mode": "REQUIRED",
+      "profile_tier": "S0_SECURITY_FLOOR",
       "proposal": "REIMPLEMENT"
     },
     {
       "id": "F22",
-      "label": "Upstream-first自動同期・Patch Stack・Exact-Tree反映・Rollback",
+      "mode": "REQUIRED",
+      "profile_tier": "S0_SECURITY_FLOOR",
       "proposal": "ADOPT"
     },
     {
       "id": "F23",
-      "label": "再現可能ベンチマーク・性能回帰ゲート(R08/R17)",
+      "mode": "REQUIRED",
+      "profile_tier": "S0_SECURITY_FLOOR",
       "proposal": "ADOPT"
     }
   ],
@@ -775,5 +823,6 @@
       "to": "SEC-WORKER",
       "type": "security_requirement"
     }
-  ]
+  ],
+  "policy_version": "R11-C/1"
 }

@@ -1,10 +1,12 @@
-# R11-B — 改訂設計（未承認）
+# Phase 1 Readiness Assessment (R11-C — Draft / NOT_READY)
 
-正本: [canonical-plan.json](canonical-plan.json)。R12 #19 固定監査 SHA: `b92ddc4950bd2da01876ff070314362a89055cb9`。この文書は設計契約であり、実装・試験の合格・ADR承認を意味しない。
+- **状態**: **Draft / `NOT_READY`**（R12独立再検証および人間によるADR承認が完了するまでPhase 1実装を開始しない）
+- **対象PR**: [choko510/Serein-docs#18](https://github.com/choko510/Serein-docs/pull/18) (`research/r11-synthesis`)
+- **基準監査SHA**: `bad806fd23af31be924081712f048201a9d4a4d0` / R12-C指摘SHA: `a0b12cfc78eaad12e86888840647615b972d1428`
 
-## 判定: NOT_READY
-- R12の20指摘に修正台帳を設けたが独立監査を経ていない。設計修正は実証ではない。
-- R12再監査、製品名、実装repo、ADR、対応OS、runner予算、ライセンス/配布条件の人間承認をBLK-01として残す。
-- R13/R16/R17/R19は入力HEAD一致。実上流replay・最終統合commitの保護ルール・暗号相互運用・全OS隔離・実機性能/IME・raw artifact検証は未完。
-- source-coverageはID保存と一部対応付けであり、選択候補の意味的採否証明は別ゲート。
-- mainへのmerge、製品コード着手、公開配布は承認されていない。
+## 3軸判定
+| 軸 | 判定 | 根拠 |
+|---|---|---|
+| **Research Synthesis** | `COMPLETE` | 全17調査PRの統合とR12-C指摘10件 (`R12C-01`..`R12C-10`) の契約是正を完了。追加fork調査は実施せず。 |
+| **Architecture Proposal** | `CONDITIONAL` | R11-C契約・参照モデル・敵対的検証（unexpected_accepts=0, 55/55 PASS）・Git CAS検証（15/15 PASS）は自己検証済み。独立再検証待ち。 |
+| **Phase 1 Readiness** | **`NOT_READY`** | 独立設計再チェック（R12）および人間承認（`ADR-001`, `ADR-002`, `ADR-005`, Orgリポジトリ選定）が完了するまで着手禁止。 |

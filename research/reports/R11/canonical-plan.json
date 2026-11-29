@@ -1,6 +1,6 @@
 {
-  "schema_version": 2,
-  "policy_version": "R11-B/1",
+  "schema_version": 3,
+  "policy_version": "R11-C/1",
   "status": "PROPOSED_NOT_READY",
   "inputs": {
     "r11": "f209330ec51216fea7e2471a213cbbacccf5c38d",
@@ -20,7 +20,8 @@
       "requirements": [],
       "adrs": [
         "ADR-001"
-      ]
+      ],
+      "profile_tier": "S0_SECURITY_FLOOR"
     },
     {
       "id": "F01.1",
@@ -38,7 +39,8 @@
       "adrs": [
         "ADR-001",
         "ADR-003"
-      ]
+      ],
+      "profile_tier": "OPTIONAL_X"
     },
     {
       "id": "F01.2",
@@ -54,7 +56,8 @@
       "requirements": [],
       "adrs": [
         "ADR-003"
-      ]
+      ],
+      "profile_tier": "OPTIONAL_X"
     },
     {
       "id": "F02",
@@ -70,7 +73,8 @@
       "requirements": [],
       "adrs": [
         "ADR-004"
-      ]
+      ],
+      "profile_tier": "S0_SECURITY_FLOOR"
     },
     {
       "id": "F02.1",
@@ -84,7 +88,8 @@
       "requirements": [],
       "adrs": [
         "ADR-004"
-      ]
+      ],
+      "profile_tier": "OUT_OF_SCOPE"
     },
     {
       "id": "F03",
@@ -99,15 +104,16 @@
       "adrs": [
         "ADR-001",
         "ADR-003"
-      ]
+      ],
+      "profile_tier": "OUT_OF_SCOPE"
     },
     {
       "id": "F03.1",
       "label": "Busyインジケータ・Reduced Motion改善",
       "proposal": "REIMPLEMENT",
-      "mode": "REQUIRED",
+      "mode": "OPTIONAL",
       "providers": [
-        "PR-901"
+        "PR-902"
       ],
       "depends_on": [
         "F01",
@@ -116,7 +122,8 @@
       "requirements": [],
       "adrs": [
         "ADR-015"
-      ]
+      ],
+      "profile_tier": "OPTIONAL_X"
     },
     {
       "id": "F03.2",
@@ -130,7 +137,8 @@
       "requirements": [],
       "adrs": [
         "ADR-006"
-      ]
+      ],
+      "profile_tier": "OUT_OF_SCOPE"
     },
     {
       "id": "F04",
@@ -151,7 +159,8 @@
       "adrs": [
         "ADR-007",
         "ADR-014"
-      ]
+      ],
+      "profile_tier": "S0_SECURITY_FLOOR"
     },
     {
       "id": "F04.1",
@@ -170,7 +179,8 @@
       ],
       "adrs": [
         "ADR-007"
-      ]
+      ],
+      "profile_tier": "OPTIONAL_X"
     },
     {
       "id": "F04.2",
@@ -189,15 +199,16 @@
       "adrs": [
         "ADR-007",
         "ADR-014"
-      ]
+      ],
+      "profile_tier": "S0_SECURITY_FLOOR"
     },
     {
       "id": "F05",
       "label": "メンバー・メンション検索残差改善",
       "proposal": "REIMPLEMENT",
-      "mode": "REQUIRED",
+      "mode": "OPTIONAL",
       "providers": [
-        "PR-901"
+        "PR-902"
       ],
       "depends_on": [
         "F01",
@@ -206,7 +217,8 @@
       "requirements": [],
       "adrs": [
         "ADR-015"
-      ]
+      ],
+      "profile_tier": "OPTIONAL_X"
     },
     {
       "id": "F06",
@@ -225,7 +237,8 @@
       "adrs": [
         "ADR-010",
         "ADR-005"
-      ]
+      ],
+      "profile_tier": "OUT_OF_SCOPE"
     },
     {
       "id": "F06.1",
@@ -242,7 +255,8 @@
       "requirements": [],
       "adrs": [
         "ADR-010"
-      ]
+      ],
+      "profile_tier": "CONDITIONAL_X"
     },
     {
       "id": "F07",
@@ -259,7 +273,8 @@
       "requirements": [],
       "adrs": [
         "ADR-010"
-      ]
+      ],
+      "profile_tier": "CONDITIONAL_X"
     },
     {
       "id": "F07.1",
@@ -274,7 +289,8 @@
       "adrs": [
         "ADR-010",
         "ADR-005"
-      ]
+      ],
+      "profile_tier": "OUT_OF_SCOPE"
     },
     {
       "id": "F08",
@@ -293,7 +309,8 @@
       "adrs": [
         "ADR-009",
         "ADR-005"
-      ]
+      ],
+      "profile_tier": "OUT_OF_SCOPE"
     },
     {
       "id": "F09",
@@ -310,7 +327,8 @@
       "requirements": [],
       "adrs": [
         "ADR-009"
-      ]
+      ],
+      "profile_tier": "OPTIONAL_X"
     },
     {
       "id": "F09.1",
@@ -324,7 +342,8 @@
       "requirements": [],
       "adrs": [
         "ADR-003"
-      ]
+      ],
+      "profile_tier": "OUT_OF_SCOPE"
     },
     {
       "id": "F10",
@@ -340,7 +359,8 @@
       "requirements": [],
       "adrs": [
         "ADR-009"
-      ]
+      ],
+      "profile_tier": "S0_SECURITY_FLOOR"
     },
     {
       "id": "F10.1",
@@ -356,7 +376,8 @@
       "requirements": [],
       "adrs": [
         "ADR-009"
-      ]
+      ],
+      "profile_tier": "OPTIONAL_X"
     },
     {
       "id": "F11",
@@ -374,7 +395,8 @@
       "adrs": [
         "ADR-011",
         "ADR-014"
-      ]
+      ],
+      "profile_tier": "OUT_OF_SCOPE"
     },
     {
       "id": "F12",
@@ -390,7 +412,8 @@
       "requirements": [],
       "adrs": [
         "ADR-010"
-      ]
+      ],
+      "profile_tier": "OUT_OF_SCOPE"
     },
     {
       "id": "F12.1",
@@ -407,7 +430,8 @@
       "adrs": [
         "ADR-010",
         "ADR-006"
-      ]
+      ],
+      "profile_tier": "OPTIONAL_X"
     },
     {
       "id": "F13",
@@ -426,7 +450,8 @@
       ],
       "adrs": [
         "ADR-014"
-      ]
+      ],
+      "profile_tier": "S0_SECURITY_FLOOR"
     },
     {
       "id": "F13.1",
@@ -434,15 +459,18 @@
       "proposal": "UPSTREAM_CONTRIBUTION",
       "mode": "REQUIRED",
       "providers": [
-        "PR-901"
+        "PR-108"
       ],
       "depends_on": [
         "F01"
       ],
-      "requirements": [],
+      "requirements": [
+        "SEC-DLL"
+      ],
       "adrs": [
         "ADR-014"
-      ]
+      ],
+      "profile_tier": "S0_SECURITY_FLOOR"
     },
     {
       "id": "F14",
@@ -462,7 +490,8 @@
       ],
       "adrs": [
         "ADR-004"
-      ]
+      ],
+      "profile_tier": "OPTIONAL_X"
     },
     {
       "id": "F14.1",
@@ -477,13 +506,14 @@
       "requirements": [],
       "adrs": [
         "ADR-007"
-      ]
+      ],
+      "profile_tier": "OUT_OF_SCOPE"
     },
     {
       "id": "F15",
       "label": "Mod検証ハーネス(Negative Mutation & CI Gate)",
       "proposal": "ADOPT",
-      "mode": "REQUIRED",
+      "mode": "OPTIONAL",
       "providers": [
         "PR-401"
       ],
@@ -494,7 +524,8 @@
       "requirements": [],
       "adrs": [
         "ADR-012"
-      ]
+      ],
+      "profile_tier": "EXTENSION_INFRA"
     },
     {
       "id": "F15.1",
@@ -509,7 +540,8 @@
       "adrs": [
         "ADR-012",
         "ADR-005"
-      ]
+      ],
+      "profile_tier": "OUT_OF_SCOPE"
     },
     {
       "id": "F15.2",
@@ -521,7 +553,8 @@
       "requirements": [],
       "adrs": [
         "ADR-012"
-      ]
+      ],
+      "profile_tier": "OUT_OF_SCOPE"
     },
     {
       "id": "F16.1",
@@ -538,7 +571,8 @@
       "requirements": [],
       "adrs": [
         "ADR-012"
-      ]
+      ],
+      "profile_tier": "OPTIONAL_X"
     },
     {
       "id": "F16.2",
@@ -556,7 +590,8 @@
       "requirements": [],
       "adrs": [
         "ADR-012"
-      ]
+      ],
+      "profile_tier": "OPTIONAL_X"
     },
     {
       "id": "F16.3",
@@ -578,7 +613,8 @@
       "adrs": [
         "ADR-004",
         "ADR-012"
-      ]
+      ],
+      "profile_tier": "OPTIONAL_X"
     },
     {
       "id": "F16.4",
@@ -594,7 +630,8 @@
       "requirements": [],
       "adrs": [
         "ADR-012"
-      ]
+      ],
+      "profile_tier": "S0_SECURITY_FLOOR"
     },
     {
       "id": "F17",
@@ -611,7 +648,8 @@
       "requirements": [],
       "adrs": [
         "ADR-006"
-      ]
+      ],
+      "profile_tier": "OPTIONAL_X"
     },
     {
       "id": "F17.1",
@@ -626,7 +664,8 @@
       "requirements": [],
       "adrs": [
         "ADR-006"
-      ]
+      ],
+      "profile_tier": "EXPERIMENT_ONLY"
     },
     {
       "id": "F17.2",
@@ -639,7 +678,8 @@
       "adrs": [
         "ADR-006",
         "ADR-001"
-      ]
+      ],
+      "profile_tier": "OUT_OF_SCOPE"
     },
     {
       "id": "F18",
@@ -658,7 +698,8 @@
       ],
       "adrs": [
         "ADR-008"
-      ]
+      ],
+      "profile_tier": "CONDITIONAL_X"
     },
     {
       "id": "F19",
@@ -675,7 +716,8 @@
       "requirements": [],
       "adrs": [
         "ADR-007"
-      ]
+      ],
+      "profile_tier": "OPTIONAL_X"
     },
     {
       "id": "F19.1",
@@ -689,7 +731,8 @@
       "requirements": [],
       "adrs": [
         "ADR-007"
-      ]
+      ],
+      "profile_tier": "OUT_OF_SCOPE"
     },
     {
       "id": "F20",
@@ -705,7 +748,8 @@
       "requirements": [],
       "adrs": [
         "ADR-015"
-      ]
+      ],
+      "profile_tier": "S0_SECURITY_FLOOR"
     },
     {
       "id": "F20.1",
@@ -722,7 +766,8 @@
       "requirements": [],
       "adrs": [
         "ADR-015"
-      ]
+      ],
+      "profile_tier": "S1_PRODUCT_UX"
     },
     {
       "id": "F21.1",
@@ -740,7 +785,8 @@
       "adrs": [
         "ADR-014",
         "ADR-005"
-      ]
+      ],
+      "profile_tier": "S0_SECURITY_FLOOR"
     },
     {
       "id": "F21.2",
@@ -757,11 +803,33 @@
         "F01",
         "F21.1"
       ],
-      "requirements": [],
+      "requirements": [
+        "EV-AUDIT",
+        "SEC-CREDENTIAL",
+        "SEC-UPDATER-OFF",
+        "SEC-UPDATER",
+        "LIC-PACKAGE",
+        "EV-RELEASE"
+      ],
       "adrs": [
         "ADR-014",
         "ADR-016"
-      ]
+      ],
+      "stage_providers": {
+        "phase1_audit": [
+          "PR-103"
+        ],
+        "phase3_s0_security": [
+          "PR-106"
+        ],
+        "phase9_updater_package": [
+          "PR-1101"
+        ],
+        "phase11_release_receipt": [
+          "PR-1102"
+        ]
+      },
+      "profile_tier": "S0_SECURITY_FLOOR"
     },
     {
       "id": "F21.3",
@@ -777,7 +845,8 @@
       "requirements": [],
       "adrs": [
         "ADR-005"
-      ]
+      ],
+      "profile_tier": "S0_SECURITY_FLOOR"
     },
     {
       "id": "F22",
@@ -795,7 +864,8 @@
       "adrs": [
         "ADR-002",
         "ADR-003"
-      ]
+      ],
+      "profile_tier": "S0_SECURITY_FLOOR"
     },
     {
       "id": "F23",
@@ -812,7 +882,8 @@
       "requirements": [],
       "adrs": [
         "ADR-013"
-      ]
+      ],
+      "profile_tier": "S0_SECURITY_FLOOR"
     }
   ],
   "prs": [
@@ -831,17 +902,28 @@
       "integrate_after": [],
       "resources": [
         "CI",
-        "FIXTURES"
+        "PATCH"
       ],
       "gates": [
         "EV-ISOLATION"
       ],
       "allowed_paths": [
-        ".github/workflows/ci-isolated.yml",
+        "docs/*",
         "sync/upstream-pin.json",
-        "docs/ci-isolation.md"
+        ".github/workflows/*"
       ],
-      "gate_scope": "ISOLATION_ONLY"
+      "gate_scope": "ISOLATION_ONLY",
+      "topic_allowed_paths": [
+        "docs/*",
+        "sync/upstream-pin.json"
+      ],
+      "integrator_owned_paths": [
+        ".github/workflows/*"
+      ],
+      "postconditions": [
+        "EV-ISOLATION"
+      ],
+      "profile_tier": "S0_SECURITY_FLOOR"
     },
     {
       "id": "PR-102",
@@ -858,17 +940,28 @@
         "PR-101"
       ],
       "resources": [
-        "PATCH",
         "CI",
-        "FIXTURES"
+        "PATCH"
       ],
       "gates": [
         "EV-SCHEMA"
       ],
       "allowed_paths": [
-        "sync/**",
-        ".github/workflows/upstream-sync.yml"
-      ]
+        "sync/scripts/*",
+        "sync/patch-stack.toml",
+        ".github/workflows/*"
+      ],
+      "topic_allowed_paths": [
+        "sync/scripts/*"
+      ],
+      "integrator_owned_paths": [
+        "sync/patch-stack.toml",
+        ".github/workflows/*"
+      ],
+      "postconditions": [
+        "EV-SCHEMA"
+      ],
+      "profile_tier": "S0_SECURITY_FLOOR"
     },
     {
       "id": "PR-103",
@@ -886,31 +979,47 @@
         "PR-102"
       ],
       "resources": [
-        "CARGO",
-        "LOCK",
         "AUXLOCK",
-        "PATCH",
-        "CI"
+        "CARGO",
+        "CI",
+        "LOCK",
+        "PATCH"
       ],
       "gates": [
         "SEC-CRYPTO",
         "EV-AUDIT"
       ],
       "allowed_paths": [
+        "vendor/hpke-rs-*",
+        "deny.toml",
         "Cargo.toml",
         "Cargo.lock",
-        "extensions/**/Cargo.lock",
-        "examples/extensions/**/Cargo.lock",
+        "extensions/Cargo.toml",
+        "extensions/Cargo.lock",
+        "examples/extensions/Cargo.lock",
         "fuzz/Cargo.lock",
-        "vendor/hpke-rs*/**",
-        "vendor/davey*/**",
-        "crates/discord-voice/Cargo.toml",
-        "deny.toml",
-        ".cargo/audit.toml",
-        ".github/workflows/security-audit.yml",
-        ".github/workflows/fuzz.yml",
-        "sync/patch-stack.toml"
-      ]
+        "sync/patch-stack.toml",
+        ".github/workflows/*"
+      ],
+      "topic_allowed_paths": [
+        "vendor/hpke-rs-*",
+        "deny.toml"
+      ],
+      "integrator_owned_paths": [
+        "Cargo.toml",
+        "Cargo.lock",
+        "extensions/Cargo.toml",
+        "extensions/Cargo.lock",
+        "examples/extensions/Cargo.lock",
+        "fuzz/Cargo.lock",
+        "sync/patch-stack.toml",
+        ".github/workflows/*"
+      ],
+      "postconditions": [
+        "SEC-CRYPTO",
+        "EV-AUDIT"
+      ],
+      "profile_tier": "S0_SECURITY_FLOOR"
     },
     {
       "id": "PR-104",
@@ -927,17 +1036,32 @@
         "PR-101"
       ],
       "resources": [
+        "CARGO",
         "CI",
-        "FIXTURES"
+        "FIXTURES",
+        "LOCK"
       ],
       "gates": [
         "EV-PERF-HARNESS"
       ],
       "allowed_paths": [
-        "tools/perf-harness/**",
-        ".github/workflows/perf-baseline.yml",
-        "docs/benchmark-runbook.md"
-      ]
+        "tools/perf-harness/*",
+        "Cargo.toml",
+        "Cargo.lock",
+        ".github/workflows/*"
+      ],
+      "topic_allowed_paths": [
+        "tools/perf-harness/*"
+      ],
+      "integrator_owned_paths": [
+        "Cargo.toml",
+        "Cargo.lock",
+        ".github/workflows/*"
+      ],
+      "postconditions": [
+        "EV-PERF-HARNESS"
+      ],
+      "profile_tier": "S0_SECURITY_FLOOR"
     },
     {
       "id": "PR-105",
@@ -961,14 +1085,31 @@
       ],
       "gates": [
         "LIC-ASSETS",
-        "EV-FTL"
+        "EV-FTL",
+        "LIC-PROVENANCE"
       ],
       "allowed_paths": [
         "crates/ui/locales/ja/main.ftl",
-        "assets/sounds/**",
+        "assets/sounds/*",
         "assets/ASSETS_MANIFEST.json",
-        ".github/workflows/i18n-assets.yml"
-      ]
+        "sync/patch-stack.toml",
+        ".github/workflows/*"
+      ],
+      "topic_allowed_paths": [
+        "crates/ui/locales/ja/main.ftl",
+        "assets/sounds/*",
+        "assets/ASSETS_MANIFEST.json"
+      ],
+      "integrator_owned_paths": [
+        "sync/patch-stack.toml",
+        ".github/workflows/*"
+      ],
+      "postconditions": [
+        "LIC-ASSETS",
+        "EV-FTL",
+        "LIC-PROVENANCE"
+      ],
+      "profile_tier": "S0_SECURITY_FLOOR"
     },
     {
       "id": "PR-201",
@@ -985,18 +1126,30 @@
         "M-01"
       ],
       "resources": [
-        "PATCH",
         "CI",
-        "FIXTURES"
+        "PATCH"
       ],
       "gates": [
         "EV-SYNC",
         "EV-PROFILES"
       ],
       "allowed_paths": [
-        "sync/**",
-        ".github/workflows/upstream-sync.yml"
-      ]
+        "sync/scripts/*",
+        "sync/patch-stack.toml",
+        ".github/workflows/*"
+      ],
+      "topic_allowed_paths": [
+        "sync/scripts/*"
+      ],
+      "integrator_owned_paths": [
+        "sync/patch-stack.toml",
+        ".github/workflows/*"
+      ],
+      "postconditions": [
+        "EV-SYNC",
+        "EV-PROFILES"
+      ],
+      "profile_tier": "S0_SECURITY_FLOOR"
     },
     {
       "id": "PR-106",
@@ -1014,17 +1167,40 @@
         "PR-103"
       ],
       "resources": [
+        "DESKTOP",
+        "LOCK",
         "PATCH",
-        "SCHEMA",
-        "LOCK"
+        "SCHEMA"
       ],
       "gates": [
-        "SEC-CREDENTIAL"
+        "SEC-CREDENTIAL",
+        "SEC-UPDATER-OFF"
       ],
       "allowed_paths": [
-        "crates/platform/**",
-        "apps/desktop/src/**"
-      ]
+        "apps/desktop/src/credentials.rs",
+        "crates/platform/src/login_keyring.rs",
+        "apps/desktop/src/updater.rs",
+        "apps/desktop/src/main.rs",
+        "crates/local-store/*",
+        "Cargo.lock",
+        "sync/patch-stack.toml"
+      ],
+      "topic_allowed_paths": [
+        "apps/desktop/src/credentials.rs",
+        "crates/platform/src/login_keyring.rs",
+        "apps/desktop/src/updater.rs"
+      ],
+      "integrator_owned_paths": [
+        "apps/desktop/src/main.rs",
+        "crates/local-store/*",
+        "Cargo.lock",
+        "sync/patch-stack.toml"
+      ],
+      "postconditions": [
+        "SEC-CREDENTIAL",
+        "SEC-UPDATER-OFF"
+      ],
+      "profile_tier": "S0_SECURITY_FLOOR"
     },
     {
       "id": "PR-107",
@@ -1042,18 +1218,84 @@
         "PR-106"
       ],
       "resources": [
-        "PATCH",
-        "SCHEMA",
+        "CORE",
         "LOCK",
-        "CORE"
+        "PATCH",
+        "SCHEMA"
       ],
       "gates": [
-        "SEC-CACHE"
+        "SEC-CACHE",
+        "SEC-WASM-OFF"
       ],
       "allowed_paths": [
-        "crates/local-store/**",
-        "crates/client-core/**",
-        "apps/desktop/src/**"
+        "crates/local-store/src/cache_cleanup.rs",
+        "crates/extensions/src/runtime.rs",
+        "crates/client-core/*",
+        "Cargo.lock",
+        "sync/patch-stack.toml"
+      ],
+      "topic_allowed_paths": [
+        "crates/local-store/src/cache_cleanup.rs",
+        "crates/extensions/src/runtime.rs"
+      ],
+      "integrator_owned_paths": [
+        "crates/client-core/*",
+        "Cargo.lock",
+        "sync/patch-stack.toml"
+      ],
+      "postconditions": [
+        "SEC-CACHE",
+        "SEC-WASM-OFF"
+      ],
+      "profile_tier": "S0_SECURITY_FLOOR"
+    },
+    {
+      "id": "PR-108",
+      "phase": 3,
+      "mode": "REQUIRED",
+      "profile_tier": "S0_SECURITY_FLOOR",
+      "title": "Windows DLL load protection before S0 promotion (F13.1)",
+      "purpose": "Resolve platform DLL search-order hijacking risk before M-03 S0 promotion",
+      "features": [
+        "F13.1"
+      ],
+      "adrs": [
+        "ADR-014"
+      ],
+      "prepare_after": [
+        "M-01"
+      ],
+      "integrate_after": [
+        "M-02",
+        "PR-106"
+      ],
+      "gates": [
+        "SEC-DLL"
+      ],
+      "postconditions": [
+        "SEC-DLL"
+      ],
+      "topic_allowed_paths": [
+        "crates/platform/src/dll.rs"
+      ],
+      "integrator_owned_paths": [
+        "apps/desktop/src/main.rs",
+        "sync/patch-stack.toml"
+      ],
+      "forbidden_paths": [
+        "crates/ui/*",
+        "crates/discord-voice/*",
+        "Cargo.lock"
+      ],
+      "new_crates": [],
+      "allowed_paths": [
+        "crates/platform/src/dll.rs",
+        "apps/desktop/src/main.rs",
+        "sync/patch-stack.toml"
+      ],
+      "resources": [
+        "DESKTOP",
+        "PATCH"
       ]
     },
     {
@@ -1071,23 +1313,36 @@
         "PR-106"
       ],
       "resources": [
-        "PATCH",
+        "CORE",
         "LOCK",
-        "CORE"
+        "PATCH"
       ],
       "gates": [
         "SEC-REDACTION"
       ],
       "allowed_paths": [
-        "crates/diagnostics/**",
-        "apps/desktop/src/**",
-        "crates/client-core/**"
-      ]
+        "crates/diagnostics/*",
+        "crates/client-core/*",
+        "Cargo.lock",
+        "sync/patch-stack.toml"
+      ],
+      "topic_allowed_paths": [
+        "crates/diagnostics/*"
+      ],
+      "integrator_owned_paths": [
+        "crates/client-core/*",
+        "Cargo.lock",
+        "sync/patch-stack.toml"
+      ],
+      "postconditions": [
+        "SEC-REDACTION"
+      ],
+      "profile_tier": "S0_SECURITY_FLOOR"
     },
     {
       "id": "PR-401",
       "phase": 4,
-      "mode": "REQUIRED",
+      "mode": "OPTIONAL",
       "title": "Minimal host boundary and Mod test harness",
       "features": [
         "F15"
@@ -1099,26 +1354,46 @@
         "M-03"
       ],
       "resources": [
+        "ADAPTER",
         "CARGO",
+        "CI",
+        "DESKTOP",
+        "FIXTURES",
+        "FLAGS",
         "LOCK",
         "PATCH",
-        "ADAPTER",
-        "FLAGS",
-        "UI",
-        "DESKTOP",
-        "CI",
-        "FIXTURES"
+        "UI"
       ],
       "gates": [
         "EV-MOD-HARNESS"
       ],
       "allowed_paths": [
-        "tools/mod-verify/**",
-        "crates/ui/src/lib.rs",
-        "apps/desktop/src/main.rs",
+        "ext/serein-flags/*",
+        "ext/serein-ext-adapters/*",
+        "tools/mod-verify/*",
         "Cargo.toml",
         "Cargo.lock",
-        "ext/**"
+        "crates/ui/src/lib.rs",
+        "apps/desktop/src/main.rs",
+        "sync/patch-stack.toml",
+        ".github/workflows/*"
+      ],
+      "profile_tier": "EXTENSION_INFRA",
+      "topic_allowed_paths": [
+        "ext/serein-flags/*",
+        "ext/serein-ext-adapters/*",
+        "tools/mod-verify/*"
+      ],
+      "integrator_owned_paths": [
+        "Cargo.toml",
+        "Cargo.lock",
+        "crates/ui/src/lib.rs",
+        "apps/desktop/src/main.rs",
+        "sync/patch-stack.toml",
+        ".github/workflows/*"
+      ],
+      "postconditions": [
+        "EV-MOD-HARNESS"
       ]
     },
     {
@@ -1130,26 +1405,42 @@
         "F19"
       ],
       "prepare_after": [
-        "M-04"
+        "M-03"
       ],
       "integrate_after": [
-        "M-04"
+        "M-03"
       ],
       "resources": [
         "ADAPTER",
-        "UI",
-        "DESKTOP",
+        "FLAGS",
         "PATCH",
-        "FLAGS"
+        "UI"
       ],
       "gates": [
         "EV-PERF"
       ],
       "allowed_paths": [
-        "apps/desktop/src/avatars.rs",
-        "crates/ui/src/**",
-        "ext/**"
-      ]
+        "crates/ui/src/avatars.rs",
+        "crates/ui/src/resample.rs",
+        "ext/serein-ext-adapters/*",
+        "ext/serein-flags/*",
+        "crates/ui/src/lib.rs",
+        "sync/patch-stack.toml"
+      ],
+      "topic_allowed_paths": [
+        "crates/ui/src/avatars.rs",
+        "crates/ui/src/resample.rs"
+      ],
+      "integrator_owned_paths": [
+        "ext/serein-ext-adapters/*",
+        "ext/serein-flags/*",
+        "crates/ui/src/lib.rs",
+        "sync/patch-stack.toml"
+      ],
+      "postconditions": [
+        "EV-PERF"
+      ],
+      "profile_tier": "OPTIONAL_X"
     },
     {
       "id": "PR-502",
@@ -1160,26 +1451,40 @@
         "F17"
       ],
       "prepare_after": [
-        "M-04"
+        "M-03"
       ],
       "integrate_after": [
-        "M-04"
+        "M-03"
       ],
       "resources": [
         "ADAPTER",
-        "UI",
         "DESKTOP",
-        "PATCH",
-        "FLAGS"
+        "FLAGS",
+        "PATCH"
       ],
       "gates": [
         "EV-PERF"
       ],
       "allowed_paths": [
-        "apps/desktop/src/main.rs",
         "crates/ui/src/memory.rs",
-        "ext/**"
-      ]
+        "apps/desktop/src/main.rs",
+        "ext/serein-ext-adapters/*",
+        "ext/serein-flags/*",
+        "sync/patch-stack.toml"
+      ],
+      "topic_allowed_paths": [
+        "crates/ui/src/memory.rs"
+      ],
+      "integrator_owned_paths": [
+        "apps/desktop/src/main.rs",
+        "ext/serein-ext-adapters/*",
+        "ext/serein-flags/*",
+        "sync/patch-stack.toml"
+      ],
+      "postconditions": [
+        "EV-PERF"
+      ],
+      "profile_tier": "OPTIONAL_X"
     },
     {
       "id": "PR-601",
@@ -1191,23 +1496,35 @@
         "F01.2"
       ],
       "prepare_after": [
-        "M-04"
+        "M-03"
       ],
       "integrate_after": [
-        "M-04"
+        "M-03"
       ],
       "resources": [
         "CORE",
-        "PATCH",
-        "FIXTURES"
+        "FIXTURES",
+        "PATCH"
       ],
       "gates": [
         "EV-CORE"
       ],
       "allowed_paths": [
-        "crates/discord-gateway/src/**",
-        "crates/client-core/src/**"
-      ]
+        "crates/discord-gateway/src/recovery_tests.rs",
+        "crates/client-core/src/lib.rs",
+        "sync/patch-stack.toml"
+      ],
+      "topic_allowed_paths": [
+        "crates/discord-gateway/src/recovery_tests.rs",
+        "crates/client-core/src/lib.rs"
+      ],
+      "integrator_owned_paths": [
+        "sync/patch-stack.toml"
+      ],
+      "postconditions": [
+        "EV-CORE"
+      ],
+      "profile_tier": "OPTIONAL_X"
     },
     {
       "id": "PR-602",
@@ -1218,28 +1535,47 @@
         "F04.1"
       ],
       "prepare_after": [
-        "M-04"
+        "M-03"
       ],
       "integrate_after": [
-        "M-04",
+        "M-03",
         "PR-107"
       ],
       "resources": [
-        "SCHEMA",
+        "CARGO",
         "CORE",
-        "PATCH",
         "FLAGS",
-        "LOCK"
+        "LOCK",
+        "PATCH",
+        "SCHEMA"
       ],
       "gates": [
         "SEC-CACHE",
         "EV-FORCE-SYNC"
       ],
       "allowed_paths": [
-        "ext/serein-force-sync/**",
-        "crates/client-core/src/**",
-        "apps/desktop/src/**"
-      ]
+        "ext/serein-force-sync/*",
+        "Cargo.toml",
+        "Cargo.lock",
+        "crates/client-core/*",
+        "ext/serein-flags/*",
+        "sync/patch-stack.toml"
+      ],
+      "topic_allowed_paths": [
+        "ext/serein-force-sync/*"
+      ],
+      "integrator_owned_paths": [
+        "Cargo.toml",
+        "Cargo.lock",
+        "crates/client-core/*",
+        "ext/serein-flags/*",
+        "sync/patch-stack.toml"
+      ],
+      "postconditions": [
+        "SEC-CACHE",
+        "EV-FORCE-SYNC"
+      ],
+      "profile_tier": "OPTIONAL_X"
     },
     {
       "id": "PR-701",
@@ -1251,26 +1587,45 @@
         "F10.1"
       ],
       "prepare_after": [
-        "M-04"
+        "M-03"
       ],
       "integrate_after": [
-        "M-04"
+        "M-03"
       ],
       "resources": [
         "ADAPTER",
         "DESKTOP",
-        "PATCH",
         "FLAGS",
-        "LOCK"
+        "LOCK",
+        "PATCH"
       ],
       "gates": [
         "EV-AUDIO"
       ],
       "allowed_paths": [
-        "crates/discord-voice/src/**",
-        "apps/desktop/src/**",
-        "ext/**"
-      ]
+        "crates/discord-voice/src/audio.rs",
+        "apps/desktop/src/notification_sounds.rs",
+        "apps/desktop/src/main.rs",
+        "ext/serein-ext-adapters/*",
+        "ext/serein-flags/*",
+        "Cargo.lock",
+        "sync/patch-stack.toml"
+      ],
+      "topic_allowed_paths": [
+        "crates/discord-voice/src/audio.rs",
+        "apps/desktop/src/notification_sounds.rs"
+      ],
+      "integrator_owned_paths": [
+        "apps/desktop/src/main.rs",
+        "ext/serein-ext-adapters/*",
+        "ext/serein-flags/*",
+        "Cargo.lock",
+        "sync/patch-stack.toml"
+      ],
+      "postconditions": [
+        "EV-AUDIO"
+      ],
+      "profile_tier": "OPTIONAL_X"
     },
     {
       "id": "PR-702",
@@ -1281,24 +1636,40 @@
         "F12.1"
       ],
       "prepare_after": [
-        "M-04"
+        "M-03"
       ],
       "integrate_after": [
-        "M-04"
+        "M-03"
       ],
       "resources": [
-        "UI",
         "DESKTOP",
+        "FLAGS",
         "PATCH",
-        "FLAGS"
+        "UI"
       ],
       "gates": [
         "EV-VIDEO"
       ],
       "allowed_paths": [
-        "apps/desktop/src/**",
-        "crates/ui/src/**"
-      ]
+        "apps/desktop/src/pip.rs",
+        "apps/desktop/src/main.rs",
+        "crates/ui/src/lib.rs",
+        "ext/serein-flags/*",
+        "sync/patch-stack.toml"
+      ],
+      "topic_allowed_paths": [
+        "apps/desktop/src/pip.rs"
+      ],
+      "integrator_owned_paths": [
+        "apps/desktop/src/main.rs",
+        "crates/ui/src/lib.rs",
+        "ext/serein-flags/*",
+        "sync/patch-stack.toml"
+      ],
+      "postconditions": [
+        "EV-VIDEO"
+      ],
+      "profile_tier": "OPTIONAL_X"
     },
     {
       "id": "PR-703",
@@ -1310,17 +1681,17 @@
         "F07"
       ],
       "prepare_after": [
-        "M-04"
+        "M-03"
       ],
       "integrate_after": [
-        "M-04"
+        "M-03"
       ],
       "resources": [
+        "CARGO",
         "DESKTOP",
-        "PATCH",
         "FLAGS",
         "LOCK",
-        "CARGO"
+        "PATCH"
       ],
       "gates": [
         "LIC-CODEC",
@@ -1328,10 +1699,29 @@
         "EV-PERF"
       ],
       "allowed_paths": [
-        "crates/discord-voice/**",
-        "crates/platform/**",
-        "apps/desktop/src/**"
-      ]
+        "crates/discord-voice/src/video_capabilities.rs",
+        "apps/desktop/src/main.rs",
+        "Cargo.toml",
+        "Cargo.lock",
+        "ext/serein-flags/*",
+        "sync/patch-stack.toml"
+      ],
+      "topic_allowed_paths": [
+        "crates/discord-voice/src/video_capabilities.rs"
+      ],
+      "integrator_owned_paths": [
+        "apps/desktop/src/main.rs",
+        "Cargo.toml",
+        "Cargo.lock",
+        "ext/serein-flags/*",
+        "sync/patch-stack.toml"
+      ],
+      "postconditions": [
+        "LIC-CODEC",
+        "EV-VIDEO",
+        "EV-PERF"
+      ],
+      "profile_tier": "CONDITIONAL_X"
     },
     {
       "id": "PR-801",
@@ -1351,19 +1741,42 @@
       ],
       "resources": [
         "ADAPTER",
-        "UI",
-        "PATCH",
+        "CARGO",
         "FLAGS",
-        "LOCK"
+        "LOCK",
+        "PATCH",
+        "SCHEMA",
+        "UI"
       ],
       "gates": [
         "LIC-PROVENANCE",
         "EV-MOD"
       ],
       "allowed_paths": [
-        "ext/serein-mods/**",
-        "crates/ui/src/lib.rs"
-      ]
+        "ext/serein-mods/*",
+        "Cargo.toml",
+        "Cargo.lock",
+        "crates/ui/src/lib.rs",
+        "ext/serein-ext-adapters/*",
+        "ext/serein-flags/*",
+        "sync/patch-stack.toml"
+      ],
+      "topic_allowed_paths": [
+        "ext/serein-mods/*"
+      ],
+      "integrator_owned_paths": [
+        "Cargo.toml",
+        "Cargo.lock",
+        "crates/ui/src/lib.rs",
+        "ext/serein-ext-adapters/*",
+        "ext/serein-flags/*",
+        "sync/patch-stack.toml"
+      ],
+      "postconditions": [
+        "LIC-PROVENANCE",
+        "EV-MOD"
+      ],
+      "profile_tier": "OPTIONAL_X"
     },
     {
       "id": "PR-802",
@@ -1382,10 +1795,10 @@
       ],
       "resources": [
         "ADAPTER",
-        "PATCH",
+        "CARGO",
         "FLAGS",
         "LOCK",
-        "CARGO"
+        "PATCH"
       ],
       "gates": [
         "SEC-BROKER",
@@ -1395,10 +1808,33 @@
         "EV-PERF"
       ],
       "allowed_paths": [
-        "ext/serein-worker-supervisor/**",
-        "extensions/plugins/local-translate/**",
-        "apps/desktop/src/**"
-      ]
+        "ext/serein-worker-supervisor/*",
+        "extensions/plugins/local-translate/*",
+        "Cargo.toml",
+        "Cargo.lock",
+        "ext/serein-ext-adapters/*",
+        "ext/serein-flags/*",
+        "sync/patch-stack.toml"
+      ],
+      "topic_allowed_paths": [
+        "ext/serein-worker-supervisor/*",
+        "extensions/plugins/local-translate/*"
+      ],
+      "integrator_owned_paths": [
+        "Cargo.toml",
+        "Cargo.lock",
+        "ext/serein-ext-adapters/*",
+        "ext/serein-flags/*",
+        "sync/patch-stack.toml"
+      ],
+      "postconditions": [
+        "SEC-BROKER",
+        "SEC-WORKER",
+        "LIC-PROVENANCE",
+        "EV-MOD",
+        "EV-PERF"
+      ],
+      "profile_tier": "CONDITIONAL_X"
     },
     {
       "id": "PR-803",
@@ -1416,19 +1852,38 @@
       ],
       "resources": [
         "ADAPTER",
-        "PATCH",
+        "CARGO",
         "FLAGS",
-        "LOCK"
+        "LOCK",
+        "PATCH"
       ],
       "gates": [
         "SEC-DOWNLOAD",
         "EV-MOD"
       ],
       "allowed_paths": [
-        "ext/serein-batch-dl/**",
-        "apps/desktop/src/**",
-        "crates/ui/src/**"
-      ]
+        "ext/serein-batch-dl/*",
+        "Cargo.toml",
+        "Cargo.lock",
+        "ext/serein-ext-adapters/*",
+        "ext/serein-flags/*",
+        "sync/patch-stack.toml"
+      ],
+      "topic_allowed_paths": [
+        "ext/serein-batch-dl/*"
+      ],
+      "integrator_owned_paths": [
+        "Cargo.toml",
+        "Cargo.lock",
+        "ext/serein-ext-adapters/*",
+        "ext/serein-flags/*",
+        "sync/patch-stack.toml"
+      ],
+      "postconditions": [
+        "SEC-DOWNLOAD",
+        "EV-MOD"
+      ],
+      "profile_tier": "OPTIONAL_X"
     },
     {
       "id": "PR-901",
@@ -1436,34 +1891,96 @@
       "mode": "REQUIRED",
       "title": "Japanese IME safety, search and accessibility residuals",
       "features": [
-        "F03.1",
-        "F05",
-        "F13.1",
         "F20.1"
       ],
       "prepare_after": [
-        "M-04"
+        "M-03"
       ],
       "integrate_after": [
-        "M-04",
+        "M-03",
         "PR-105"
       ],
       "resources": [
-        "ADAPTER",
-        "UI",
-        "PATCH",
         "FLAGS",
-        "CORE",
-        "LOCK"
+        "PATCH",
+        "UI"
       ],
       "gates": [
-        "EV-IME",
-        "EV-CORE"
+        "EV-IME"
       ],
       "allowed_paths": [
-        "crates/ui/src/**",
-        "crates/platform/src/**",
-        "ext/**"
+        "crates/ui/src/search.rs",
+        "crates/ui/src/ime_guard.rs",
+        "crates/ui/src/lib.rs",
+        "ext/serein-flags/*",
+        "sync/patch-stack.toml"
+      ],
+      "profile_tier": "S1_PRODUCT_UX",
+      "topic_allowed_paths": [
+        "crates/ui/src/search.rs",
+        "crates/ui/src/ime_guard.rs"
+      ],
+      "integrator_owned_paths": [
+        "crates/ui/src/lib.rs",
+        "ext/serein-flags/*",
+        "sync/patch-stack.toml"
+      ],
+      "postconditions": [
+        "EV-IME"
+      ]
+    },
+    {
+      "id": "PR-902",
+      "phase": 9,
+      "mode": "OPTIONAL",
+      "profile_tier": "OPTIONAL_X",
+      "title": "Optional UX polish: Busy reduced-motion widget (F03.1) and member search residual (F05)",
+      "purpose": "Deliver optional UX improvements decoupled from mandatory security floor and Japanese IME",
+      "features": [
+        "F03.1",
+        "F05"
+      ],
+      "adrs": [
+        "ADR-015"
+      ],
+      "prepare_after": [
+        "M-03"
+      ],
+      "integrate_after": [
+        "M-03"
+      ],
+      "gates": [
+        "EV-CORE"
+      ],
+      "postconditions": [
+        "EV-CORE"
+      ],
+      "topic_allowed_paths": [
+        "crates/ui/src/design/busy.rs",
+        "apps/desktop/src/member_cache_search.rs"
+      ],
+      "integrator_owned_paths": [
+        "crates/ui/src/lib.rs",
+        "ext/serein-flags/*",
+        "sync/patch-stack.toml"
+      ],
+      "forbidden_paths": [
+        "crates/discord-voice/*",
+        "Cargo.lock"
+      ],
+      "new_crates": [],
+      "allowed_paths": [
+        "crates/ui/src/design/busy.rs",
+        "apps/desktop/src/member_cache_search.rs",
+        "crates/ui/src/lib.rs",
+        "ext/serein-flags/*",
+        "sync/patch-stack.toml"
+      ],
+      "resources": [
+        "DESKTOP",
+        "FLAGS",
+        "PATCH",
+        "UI"
       ]
     },
     {
@@ -1475,29 +1992,47 @@
         "F21.2"
       ],
       "prepare_after": [
-        "M-04"
+        "M-03"
       ],
       "integrate_after": [
-        "M-04"
+        "M-03"
       ],
       "resources": [
         "CARGO",
-        "LOCK",
-        "PATCH",
         "CI",
-        "DESKTOP"
+        "DESKTOP",
+        "LOCK",
+        "PATCH"
       ],
       "gates": [
         "SEC-UPDATER",
         "LIC-PACKAGE"
       ],
       "allowed_paths": [
-        "ext/serein-updater-verify/**",
-        "apps/desktop/src/**",
-        ".github/workflows/release.yml",
+        "ext/serein-updater-verify/*",
+        "apps/desktop/src/updater.rs",
         "Cargo.toml",
-        "Cargo.lock"
-      ]
+        "Cargo.lock",
+        "apps/desktop/src/main.rs",
+        "sync/patch-stack.toml",
+        ".github/workflows/*"
+      ],
+      "topic_allowed_paths": [
+        "ext/serein-updater-verify/*",
+        "apps/desktop/src/updater.rs"
+      ],
+      "integrator_owned_paths": [
+        "Cargo.toml",
+        "Cargo.lock",
+        "apps/desktop/src/main.rs",
+        "sync/patch-stack.toml",
+        ".github/workflows/*"
+      ],
+      "postconditions": [
+        "SEC-UPDATER",
+        "LIC-PACKAGE"
+      ],
+      "profile_tier": "S1_RELEASE_PIPELINE"
     },
     {
       "id": "PR-1102",
@@ -1514,7 +2049,6 @@
         "M-10"
       ],
       "resources": [
-        "CI",
         "RELEASE"
       ],
       "gates": [
@@ -1523,7 +2057,15 @@
       "allowed_paths": [
         "NONE (receipt only)"
       ],
-      "gate_scope": "RELEASE_RECEIPT_ONLY"
+      "gate_scope": "RELEASE_RECEIPT_ONLY",
+      "topic_allowed_paths": [],
+      "integrator_owned_paths": [
+        "NONE (receipt only)"
+      ],
+      "postconditions": [
+        "EV-RELEASE"
+      ],
+      "profile_tier": "S1_RELEASE_PIPELINE"
     }
   ],
   "phases": [
@@ -1566,7 +2108,8 @@
       "prs": [
         "PR-106",
         "PR-107",
-        "PR-402"
+        "PR-402",
+        "PR-108"
       ],
       "milestones": [
         "M-03"
@@ -1649,7 +2192,8 @@
       ],
       "prs": [
         "PR-901",
-        "PR-1101"
+        "PR-1101",
+        "PR-902"
       ],
       "milestones": [],
       "completion": "all REQUIRED plus selected PRs; unselected optional recorded; no safety gate omitted"
@@ -1722,6 +2266,7 @@
         "M-02",
         "PR-106",
         "PR-107",
+        "PR-108",
         "PR-402"
       ],
       "gates": [
@@ -1729,6 +2274,9 @@
         "SEC-CREDENTIAL",
         "SEC-CACHE",
         "SEC-REDACTION",
+        "SEC-UPDATER-OFF",
+        "SEC-WASM-OFF",
+        "SEC-DLL",
         "EV-AUDIT",
         "EV-ISOLATION",
         "EV-SYNC",
@@ -1737,9 +2285,9 @@
         "EV-PERF-HARNESS",
         "EV-FTL",
         "LIC-PROVENANCE",
-        "EV-HUMAN"
+        "EV-HUMAN-BASELINE"
       ],
-      "meaning": "Secure product baseline promotion"
+      "meaning": "S0 minimal secure baseline promotion: unproven updater & extensions disabled; DLL/crypto/keyring/cache/redaction proven"
     },
     {
       "id": "M-04",
@@ -1751,13 +2299,14 @@
       "gates": [
         "EV-MOD-HARNESS"
       ],
-      "meaning": "Minimal tested integration boundary"
+      "meaning": "Minimal tested extension integration boundary (required ONLY when extension/Mod PRs are selected)",
+      "optional_when_no_extensions": true
     },
     {
       "id": "M-10",
       "phase": 10,
       "requires": [
-        "M-04",
+        "M-03",
         "PR-901",
         "PR-1101"
       ],
@@ -1777,13 +2326,35 @@
         "SEC-CACHE",
         "SEC-REDACTION",
         "SEC-UPDATER",
+        "SEC-DLL",
         "LIC-ASSETS",
         "LIC-PACKAGE",
         "LIC-PROVENANCE",
         "EV-PROFILES",
-        "EV-HUMAN"
+        "EV-HUMAN-EXTEND"
       ],
-      "meaning": "All selected PRs and mandatory tests on exact final candidate; any change invalidates receipt"
+      "meaning": "All selected PRs and mandatory tests on exact final candidate; any change invalidates receipt",
+      "emergency_requires": [
+        "M-03",
+        "PR-1101"
+      ],
+      "emergency_gates": [
+        "EV-FINAL",
+        "EV-AUDIT",
+        "EV-ISOLATION",
+        "EV-SYNC",
+        "SEC-CRYPTO",
+        "SEC-CREDENTIAL",
+        "SEC-CACHE",
+        "SEC-REDACTION",
+        "SEC-UPDATER",
+        "SEC-DLL",
+        "LIC-ASSETS",
+        "LIC-PACKAGE",
+        "LIC-PROVENANCE",
+        "EV-PROFILES",
+        "EV-HUMAN-EXTEND"
+      ]
     },
     {
       "id": "M-11",
@@ -1794,7 +2365,7 @@
       ],
       "gates": [
         "EV-RELEASE",
-        "EV-HUMAN"
+        "EV-HUMAN-PUBLISH"
       ],
       "meaning": "Same tested artifact digests and final commit; no source changes"
     }
@@ -1806,7 +2377,10 @@
       "producer": "PR-103",
       "criteria": "T01; resolved target graph; fixed/current DB; KAT, MLS/rekey/replay, nonce/zeroization, interoperability",
       "waivable": false,
-      "scope": "APPLICABLE"
+      "scope": "APPLICABLE",
+      "operation": "VERIFY",
+      "issuer_role": "isolated_runner",
+      "one_time": false
     },
     {
       "id": "SEC-CREDENTIAL",
@@ -1814,7 +2388,10 @@
       "producer": "PR-106",
       "criteria": "T06; OS store or session-only; no plaintext; logout and generation race",
       "waivable": false,
-      "scope": "APPLICABLE"
+      "scope": "APPLICABLE",
+      "operation": "VERIFY",
+      "issuer_role": "isolated_runner",
+      "one_time": false
     },
     {
       "id": "SEC-CACHE",
@@ -1822,7 +2399,10 @@
       "producer": "PR-107",
       "criteria": "T11; account/epoch/AAD, durable cleanup and revocation, no optional toggle",
       "waivable": false,
-      "scope": "APPLICABLE"
+      "scope": "APPLICABLE",
+      "operation": "VERIFY",
+      "issuer_role": "isolated_runner",
+      "one_time": false
     },
     {
       "id": "SEC-REDACTION",
@@ -1830,7 +2410,10 @@
       "producer": "PR-402",
       "criteria": "T05; all sinks and sentinel leakage",
       "waivable": false,
-      "scope": "APPLICABLE"
+      "scope": "APPLICABLE",
+      "operation": "VERIFY",
+      "issuer_role": "isolated_runner",
+      "one_time": false
     },
     {
       "id": "SEC-ROUTE",
@@ -1838,7 +2421,10 @@
       "producer": null,
       "criteria": "T02-T04; deferred PROTECT, not selectable in this plan",
       "waivable": false,
-      "scope": "DEFERRED"
+      "scope": "DEFERRED",
+      "operation": "VERIFY",
+      "issuer_role": "isolated_runner",
+      "one_time": false
     },
     {
       "id": "SEC-DOWNLOAD",
@@ -1846,7 +2432,10 @@
       "producer": "PR-803",
       "criteria": "T12; path, redirect, limit, authorization and cancellation",
       "waivable": false,
-      "scope": "APPLICABLE"
+      "scope": "APPLICABLE",
+      "operation": "VERIFY",
+      "issuer_role": "isolated_runner",
+      "one_time": false
     },
     {
       "id": "SEC-BROKER",
@@ -1854,7 +2443,10 @@
       "producer": "PR-802",
       "criteria": "T07/T08; explicit consent, revocation, no direct fallback",
       "waivable": false,
-      "scope": "APPLICABLE"
+      "scope": "APPLICABLE",
+      "operation": "VERIFY",
+      "issuer_role": "isolated_runner",
+      "one_time": false
     },
     {
       "id": "SEC-WORKER",
@@ -1862,7 +2454,10 @@
       "producer": "PR-802",
       "criteria": "T09; bounded IPC and orphan checks",
       "waivable": false,
-      "scope": "APPLICABLE"
+      "scope": "APPLICABLE",
+      "operation": "VERIFY",
+      "issuer_role": "isolated_runner",
+      "one_time": false
     },
     {
       "id": "SEC-UPDATER",
@@ -1870,7 +2465,10 @@
       "producer": "PR-1101",
       "criteria": "T10; signature, channel, rollback floor, pre-extraction safety",
       "waivable": false,
-      "scope": "APPLICABLE"
+      "scope": "APPLICABLE",
+      "operation": "VERIFY",
+      "issuer_role": "isolated_runner",
+      "one_time": false
     },
     {
       "id": "LIC-ASSETS",
@@ -1878,7 +2476,10 @@
       "producer": "PR-105",
       "criteria": "Exact assets manifest, rights, hashes; no unlicensed notifications",
       "waivable": false,
-      "scope": "APPLICABLE"
+      "scope": "APPLICABLE",
+      "operation": "VERIFY",
+      "issuer_role": "isolated_runner",
+      "one_time": false
     },
     {
       "id": "LIC-CODEC",
@@ -1886,7 +2487,10 @@
       "producer": "PR-703",
       "criteria": "Target SDK, codec patent and package rights; no GPL copying",
       "waivable": false,
-      "scope": "APPLICABLE"
+      "scope": "APPLICABLE",
+      "operation": "VERIFY",
+      "issuer_role": "isolated_runner",
+      "one_time": false
     },
     {
       "id": "LIC-MODEL",
@@ -1894,7 +2498,10 @@
       "producer": null,
       "criteria": "Deferred model weight provenance; not selectable",
       "waivable": false,
-      "scope": "DEFERRED"
+      "scope": "DEFERRED",
+      "operation": "VERIFY",
+      "issuer_role": "isolated_runner",
+      "one_time": false
     },
     {
       "id": "LIC-PROVENANCE",
@@ -1902,7 +2509,10 @@
       "producer": "PR-105",
       "criteria": "Review source rights and clean-room provenance; per selected source and package",
       "waivable": false,
-      "scope": "APPLICABLE"
+      "scope": "APPLICABLE",
+      "operation": "VERIFY",
+      "issuer_role": "isolated_runner",
+      "one_time": false
     },
     {
       "id": "LIC-PACKAGE",
@@ -1910,7 +2520,10 @@
       "producer": "PR-1101",
       "criteria": "Exact package SBOM, notices, SDK, model/font and asset closure",
       "waivable": false,
-      "scope": "APPLICABLE"
+      "scope": "APPLICABLE",
+      "operation": "VERIFY",
+      "issuer_role": "isolated_runner",
+      "one_time": false
     },
     {
       "id": "EV-ISOLATION",
@@ -1918,7 +2531,10 @@
       "producer": "PR-101",
       "criteria": "Supported native targets, DNS IPv6 child positive and negative canaries; private runner if needed",
       "waivable": false,
-      "scope": "APPLICABLE"
+      "scope": "APPLICABLE",
+      "operation": "VERIFY",
+      "issuer_role": "isolated_runner",
+      "one_time": false
     },
     {
       "id": "EV-SCHEMA",
@@ -1926,7 +2542,10 @@
       "producer": "PR-102",
       "criteria": "Patch ID DAG, schema and negative tests",
       "waivable": false,
-      "scope": "APPLICABLE"
+      "scope": "APPLICABLE",
+      "operation": "VERIFY",
+      "issuer_role": "isolated_runner",
+      "one_time": false
     },
     {
       "id": "EV-AUDIT",
@@ -1934,7 +2553,10 @@
       "producer": "PR-103",
       "criteria": "Pinned and latest DB, deny, classified failures; no ignore",
       "waivable": false,
-      "scope": "APPLICABLE"
+      "scope": "APPLICABLE",
+      "operation": "VERIFY",
+      "issuer_role": "isolated_runner",
+      "one_time": false
     },
     {
       "id": "EV-PERF-HARNESS",
@@ -1942,7 +2564,10 @@
       "producer": "PR-104",
       "criteria": "Schema, fixture hashes, metrics and paired comparison",
       "waivable": false,
-      "scope": "APPLICABLE"
+      "scope": "APPLICABLE",
+      "operation": "VERIFY",
+      "issuer_role": "isolated_runner",
+      "one_time": false
     },
     {
       "id": "EV-FTL",
@@ -1950,7 +2575,10 @@
       "producer": "PR-105",
       "criteria": "Fluent AST and human review",
       "waivable": false,
-      "scope": "APPLICABLE"
+      "scope": "APPLICABLE",
+      "operation": "VERIFY",
+      "issuer_role": "isolated_runner",
+      "one_time": false
     },
     {
       "id": "EV-SYNC",
@@ -1958,7 +2586,10 @@
       "producer": "PR-201",
       "criteria": "Real upstream replay, semantic conflict, exact final SHA, protection and stale lease",
       "waivable": false,
-      "scope": "APPLICABLE"
+      "scope": "APPLICABLE",
+      "operation": "VERIFY",
+      "issuer_role": "isolated_runner",
+      "one_time": false
     },
     {
       "id": "EV-PROFILES",
@@ -1966,7 +2597,10 @@
       "producer": "PR-201",
       "criteria": "U/S/X per target/package feature/link proof",
       "waivable": false,
-      "scope": "APPLICABLE"
+      "scope": "APPLICABLE",
+      "operation": "VERIFY",
+      "issuer_role": "isolated_runner",
+      "one_time": false
     },
     {
       "id": "EV-MOD-HARNESS",
@@ -1974,7 +2608,10 @@
       "producer": "PR-401",
       "criteria": "Negative mutation and actual behavior test harness",
       "waivable": false,
-      "scope": "APPLICABLE"
+      "scope": "APPLICABLE",
+      "operation": "VERIFY",
+      "issuer_role": "isolated_runner",
+      "one_time": false
     },
     {
       "id": "EV-PERF",
@@ -1982,7 +2619,10 @@
       "producer": "PR-104",
       "criteria": "Final paired hardware evidence; 17 scenarios, 10 pairs where applicable, 24h soak",
       "waivable": false,
-      "scope": "APPLICABLE"
+      "scope": "APPLICABLE",
+      "operation": "VERIFY",
+      "issuer_role": "isolated_runner",
+      "one_time": false
     },
     {
       "id": "EV-CORE",
@@ -1990,7 +2630,10 @@
       "producer": null,
       "criteria": "Each applicable PR supplies scoped atomicity/regression evidence; no dependency on optional PR-601 for PR-901",
       "waivable": false,
-      "scope": "APPLICABLE"
+      "scope": "APPLICABLE",
+      "operation": "VERIFY",
+      "issuer_role": "isolated_runner",
+      "one_time": false
     },
     {
       "id": "EV-FORCE-SYNC",
@@ -1998,7 +2641,10 @@
       "producer": "PR-602",
       "criteria": "Rate limits, cancellation, permission revocation, off",
       "waivable": false,
-      "scope": "APPLICABLE"
+      "scope": "APPLICABLE",
+      "operation": "VERIFY",
+      "issuer_role": "isolated_runner",
+      "one_time": false
     },
     {
       "id": "EV-AUDIO",
@@ -2006,7 +2652,10 @@
       "producer": "PR-701",
       "criteria": "Real device, permission, audio dropout",
       "waivable": false,
-      "scope": "APPLICABLE"
+      "scope": "APPLICABLE",
+      "operation": "VERIFY",
+      "issuer_role": "isolated_runner",
+      "one_time": false
     },
     {
       "id": "EV-VIDEO",
@@ -2014,7 +2663,10 @@
       "producer": null,
       "criteria": "Each selected PiP or encoder/capture PR supplies actual GPU/GUI and lifecycle evidence independently; no dependency of PR-703 on PR-702",
       "waivable": false,
-      "scope": "APPLICABLE"
+      "scope": "APPLICABLE",
+      "operation": "VERIFY",
+      "issuer_role": "isolated_runner",
+      "one_time": false
     },
     {
       "id": "EV-MOD",
@@ -2022,7 +2674,10 @@
       "producer": null,
       "criteria": "Each selected mod/download/broker PR supplies its own behavior, account, off/restart and permission tests",
       "waivable": false,
-      "scope": "APPLICABLE"
+      "scope": "APPLICABLE",
+      "operation": "VERIFY",
+      "issuer_role": "isolated_runner",
+      "one_time": false
     },
     {
       "id": "EV-IME",
@@ -2030,7 +2685,10 @@
       "producer": "PR-901",
       "criteria": "Real OS IME; no accidental send; localization/accessibility",
       "waivable": false,
-      "scope": "APPLICABLE"
+      "scope": "APPLICABLE",
+      "operation": "VERIFY",
+      "issuer_role": "isolated_runner",
+      "one_time": false
     },
     {
       "id": "EV-FINAL",
@@ -2038,7 +2696,10 @@
       "producer": null,
       "criteria": "Exact final commit and all selected scope acceptance; no stale receipts",
       "waivable": false,
-      "scope": "APPLICABLE"
+      "scope": "APPLICABLE",
+      "operation": "VERIFY",
+      "issuer_role": "isolated_runner",
+      "one_time": false
     },
     {
       "id": "EV-RELEASE",
@@ -2046,15 +2707,87 @@
       "producer": "PR-1102",
       "criteria": "Exact package digest, signatures and trusted provenance; post-merge SHA recheck",
       "waivable": false,
-      "scope": "RELEASE"
+      "scope": "RELEASE",
+      "operation": "VERIFY",
+      "issuer_role": "isolated_runner",
+      "one_time": false
     },
     {
-      "id": "EV-HUMAN",
-      "kind": "EVIDENCE",
-      "producer": null,
-      "criteria": "Human scope/ADR authorization before work and independent exact-commit approval before each promotion; separate receipt types",
+      "id": "EV-HUMAN-WORK",
+      "kind": "APPROVAL",
+      "operation": "WORK_AUTH",
+      "issuer_role": "human_approver",
+      "one_time": true,
+      "scope": "APPLICABLE",
       "waivable": false,
-      "scope": "APPLICABLE"
+      "producer": null,
+      "criteria": "One-time human work authorization binding exact repo, upstream SHA, policy, and scope before isolated bootstrap"
+    },
+    {
+      "id": "EV-HUMAN-BASELINE",
+      "kind": "APPROVAL",
+      "operation": "BASELINE_PROMOTE",
+      "issuer_role": "human_approver",
+      "one_time": true,
+      "scope": "APPLICABLE",
+      "waivable": false,
+      "producer": null,
+      "criteria": "One-time human approval to promote exact S0 secure baseline candidate to protected main"
+    },
+    {
+      "id": "EV-HUMAN-EXTEND",
+      "kind": "APPROVAL",
+      "operation": "EXTEND_APPROVE",
+      "issuer_role": "human_approver",
+      "one_time": true,
+      "scope": "APPLICABLE",
+      "waivable": false,
+      "producer": null,
+      "criteria": "One-time human scope approval for selected extended features and explicit bundle closure"
+    },
+    {
+      "id": "EV-HUMAN-PUBLISH",
+      "kind": "APPROVAL",
+      "operation": "RELEASE_PUBLISH",
+      "issuer_role": "human_approver",
+      "one_time": true,
+      "scope": "RELEASE",
+      "waivable": false,
+      "producer": null,
+      "criteria": "One-time human publication approval bound to exact immutable M-10 artifact_set_digest and final_integration_commit_sha"
+    },
+    {
+      "id": "SEC-UPDATER-OFF",
+      "kind": "EVIDENCE",
+      "operation": "VERIFY",
+      "issuer_role": "isolated_runner",
+      "one_time": false,
+      "scope": "APPLICABLE",
+      "waivable": false,
+      "producer": "PR-106",
+      "criteria": "S0 capability gate: unproven updater disabled (network/check/download/install/restart + stale staged packages purged) with negative test"
+    },
+    {
+      "id": "SEC-WASM-OFF",
+      "kind": "EVIDENCE",
+      "operation": "VERIFY",
+      "issuer_role": "isolated_runner",
+      "one_time": false,
+      "scope": "APPLICABLE",
+      "waivable": false,
+      "producer": "PR-107",
+      "criteria": "S0 capability gate: unproven extension execution paths disabled or T07 import-denial/revocation proven before M-03"
+    },
+    {
+      "id": "SEC-DLL",
+      "kind": "EVIDENCE",
+      "operation": "VERIFY",
+      "issuer_role": "isolated_runner",
+      "one_time": false,
+      "scope": "APPLICABLE",
+      "waivable": false,
+      "producer": "PR-108",
+      "criteria": "S0 Windows DLL load protection (SetDefaultDllDirectories / safe search order) verified per target before M-03"
     }
   ],
   "resources": [
@@ -2406,8 +3139,8 @@
       "PR-201",
       "PR-106",
       "PR-107",
+      "PR-108",
       "PR-402",
-      "PR-401",
       "PR-901",
       "PR-1101",
       "PR-1102"
@@ -2420,6 +3153,7 @@
       "PR-103",
       "PR-106",
       "PR-107",
+      "PR-108",
       "PR-402",
       "PR-1101"
     ],
@@ -2435,13 +3169,17 @@
       "SEC-CACHE",
       "SEC-REDACTION",
       "SEC-UPDATER",
+      "SEC-DLL",
       "LIC-ASSETS",
       "LIC-PACKAGE",
       "LIC-PROVENANCE",
       "EV-PROFILES",
-      "EV-HUMAN"
+      "EV-HUMAN-EXTEND"
     ],
     "receipt_context_keys": [
+      "repo_id",
+      "operation",
+      "epoch",
       "upstream_sha",
       "previous_main_sha",
       "patch_stack_digest",
@@ -2459,8 +3197,149 @@
       "fixture_digest",
       "advisory_db_sha",
       "artifact_set_digest",
-      "evidence_set_digest"
+      "external_evidence_manifest_digest"
     ],
-    "execution_receipt_rule": "Validation model only; actual signature, nonce ledger, trusted issuer, check API, GitHub branch rule and command evidence verification must be implemented and independently proven before promotion."
-  }
+    "execution_receipt_rule": "Validation model only; actual signature, nonce ledger, trusted issuer, check API, GitHub branch rule and command evidence verification must be implemented and independently proven before promotion.",
+    "profiles": {
+      "U": "Pinned upstream baseline (research/isolated only; never promoted directly if vulnerable)",
+      "S0": "Mandatory security floor at M-03 (PR-101..108, PR-201, PR-402): unproven updater & unproven extension paths disabled with negative tests",
+      "S1": "Normal product baseline (S0 + PR-901 Japanese IME + PR-1101 signed updater/package + PR-1102 release receipt)",
+      "X": "Extended product (S1 + selected OPTIONAL/CONDITIONAL bundles; PR-401/M-04 included ONLY when extension PRs are selected)",
+      "M": "Maintenance profile (S1/X with upstream non-security sync and full regression gates)",
+      "E": "Emergency security release (S0 + essential upstream security fix + PR-1101/PR-1102; may omit nonessential UX/extensions/24h soak with explicit reverse-closure withdrawal; ZERO security or license waiver; explicit restoration path to S1/X)"
+    },
+    "s0_security_floor_prs": [
+      "PR-101",
+      "PR-102",
+      "PR-103",
+      "PR-104",
+      "PR-105",
+      "PR-201",
+      "PR-106",
+      "PR-107",
+      "PR-108",
+      "PR-402"
+    ],
+    "emergency_final_gates": [
+      "EV-FINAL",
+      "EV-AUDIT",
+      "EV-ISOLATION",
+      "EV-SYNC",
+      "SEC-CRYPTO",
+      "SEC-CREDENTIAL",
+      "SEC-CACHE",
+      "SEC-REDACTION",
+      "SEC-UPDATER",
+      "SEC-DLL",
+      "LIC-ASSETS",
+      "LIC-PACKAGE",
+      "LIC-PROVENANCE",
+      "EV-PROFILES",
+      "EV-HUMAN-EXTEND"
+    ],
+    "repository_promotion_policy": {
+      "required_hosting_tier": "GitHub Organization repository (public Free or paid Team/Enterprise supporting rulesets/push actor restriction); personal repo promotion BLOCKED",
+      "exclusive_writer": "Single serialized GitHub App promotion worker with contents:write; no broad force push, no delete, no admin bypass",
+      "exact_ref_transaction": "Atomic expected_old == previous_main_sha CAS + ancestry verification (final^1 == previous_main_sha, final^2 == candidate_commit_sha, final^{tree} == candidate_tree_oid)",
+      "verified_status_issuer": "Isolated GitHub App check writer emitting non-skippable mandatory success/failure check verifying policy_version, base_sha, and freshness/expiry"
+    }
+  },
+  "audited_input_sha": "bad806fd23af31be924081712f048201a9d4a4d0",
+  "r12c_audit_sha": "a0b12cfc78eaad12e86888840647615b972d1428",
+  "resource_derivation_rules": [
+    {
+      "resource_id": "CARGO",
+      "path_patterns": [
+        "Cargo.toml",
+        "ext/*/Cargo.toml",
+        "tools/*/Cargo.toml",
+        "crates/*/Cargo.toml",
+        "apps/*/Cargo.toml"
+      ]
+    },
+    {
+      "resource_id": "LOCK",
+      "path_patterns": [
+        "Cargo.lock"
+      ]
+    },
+    {
+      "resource_id": "AUXLOCK",
+      "path_patterns": [
+        "extensions/Cargo.lock",
+        "extensions/Cargo.toml",
+        "examples/extensions/Cargo.lock",
+        "fuzz/Cargo.lock"
+      ]
+    },
+    {
+      "resource_id": "PATCH",
+      "path_patterns": [
+        "sync/patch-stack.toml",
+        "sync/*"
+      ]
+    },
+    {
+      "resource_id": "ADAPTER",
+      "path_patterns": [
+        "ext/serein-ext-adapters/*"
+      ]
+    },
+    {
+      "resource_id": "FLAGS",
+      "path_patterns": [
+        "ext/serein-flags/*"
+      ]
+    },
+    {
+      "resource_id": "UI",
+      "path_patterns": [
+        "crates/ui/src/lib.rs"
+      ]
+    },
+    {
+      "resource_id": "DESKTOP",
+      "path_patterns": [
+        "apps/desktop/src/main.rs",
+        "apps/desktop/**"
+      ]
+    },
+    {
+      "resource_id": "SCHEMA",
+      "path_patterns": [
+        "crates/local-store/*",
+        "ext/serein-force-sync/*",
+        "ext/serein-mods/*"
+      ]
+    },
+    {
+      "resource_id": "CI",
+      "path_patterns": [
+        ".github/workflows/*",
+        "deny.toml"
+      ]
+    },
+    {
+      "resource_id": "FIXTURES",
+      "path_patterns": [
+        "tools/perf-harness/*",
+        "tools/mod-verify/*",
+        "crates/discord-gateway/src/recovery_tests.rs"
+      ]
+    },
+    {
+      "resource_id": "CORE",
+      "path_patterns": [
+        "crates/client-core/*",
+        "crates/diagnostics/*"
+      ]
+    },
+    {
+      "resource_id": "RELEASE",
+      "path_patterns": [
+        "NONE (receipt only)",
+        "release-manifest.json"
+      ]
+    }
+  ]
 }

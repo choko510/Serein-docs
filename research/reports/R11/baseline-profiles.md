@@ -1,8 +1,17 @@
-# R11-B — 改訂設計（未承認）
+# R11-C — Security Floor, Baseline & Emergency Profiles (未承認)
 
-正本: [canonical-plan.json](canonical-plan.json)。R12 #19 固定監査 SHA: `b92ddc4950bd2da01876ff070314362a89055cb9`。この文書は設計契約であり、実装・試験の合格・ADR承認を意味しない。
+正本: [`canonical-plan.json`](canonical-plan.json) (`R11-C/1`)。R12C-04 / R12C-05 の是正契約。
 
-## U / S / X
-U = pinned upstreamの実際のpackage・target・default feature。desktop defaultはdevelopment-dataを含むため、単なる --no-default-features は同等ではない。Uは研究用で脆弱な場合は隔離のみ。
-S = Uと同じ対応対象に必須の暗号・OS資格情報・durable cleanup/account isolation・redactionを加えた安全基準。後続の必須安全修正もSに入れる。X = S + 選択した任意機能。feature-offでX→Sのみ。必須security patch撤回不可。
-各対応OS/targetとpackageで cargo metadata --locked --filter-platform <target>, cargo tree --locked -p <pkg> --target <target> -e features, cargo tree -i <crate>、normal/build/dev区分、default/optional/transitive features、workspace member、build.rs/native link、最終binary/package manifestを比較。--workspaceによるfeature unificationも別確認。元defaultを保持するexplicit profileを生成して必要feature差分を検査。runtime offは動作/状態/ネットワーク/permission撤回、compile offは依存・symbol/link/binary差分、patch withdrawalはGit依存閉包とschema/data rollback。三者を混同しない。
+## プロファイル区分 (`U / S0 / S1 / X / M / E`)
+| Profile | 位置づけ | 必須構成と安全不変条件 |
+|---|---|---|
+| **`U`** | 研究用Pinned Upstream | 無改変Serein (`6d1fa13f`)。脆弱依存を含むため隔離環境のみ。昇格禁止。 |
+| **`S0`** | **`M-03` 必須セキュリティ床** | `PR-101..108`, `PR-201`, `PR-402`。`PR-106` が未検証Updater（通信/確認/DL/展開/再起動/残留staged package）を完全無効化 (`SEC-UPDATER-OFF`)、`PR-107` が未検証拡張経路を無効化/隔離 (`SEC-WASM-OFF`)、`PR-108` がWindows DLL保護 (`SEC-DLL`) を `M-03` 前に確立。 |
+| **`S1`** | 通常製品ベースライン | `S0` ＋ `PR-901`（日本語IME安全UX）＋ `PR-1101`（署名Updater/Package）＋ `PR-1102`（リリースreceipt）。未選択の拡張基盤 (`PR-401`) や任意UX (`PR-902`: Busy/検索) は含めない。 |
+| **`X`** | 拡張製品 | `S1` ＋ 明示選択された `OPTIONAL`/`CONDITIONAL` バンドル。拡張/Mod (`PR-801..803`) を選択した場合のみ `PR-401` (`M-04`) を閉包に含める。 |
+| **`M`** | 保守同期 | `S1`/`X` の通常上流同期（全回帰ゲート実行）。 |
+| **`E`** | **緊急セキュリティリリース** | `S0` ＋ 必須上流セキュリティ修正 ＋ `PR-1101`/`PR-1102`。非必須UX (`PR-901`, `PR-902`)・任意拡張・24h soak/ハードウェア一括ゲートを明示的な逆閉包撤回で除外可能。**セキュリティ・ライセンスゲートの免除は0件**。緊急配布後は新鮮な証跡で `S1`/`X` へ復帰する。 |
+
+## Capability Allowlist (`M-03 / S0`)
+- 許可: コア通信 (`F01`), 上流DSP (`F10`), 日本語FTL (`F20`), 暗号更新 (`F21.1`), OS keyring/`session-only` (`SEC-CREDENTIAL`), アカウント分離キャッシュ (`SEC-CACHE`), 中央redaction (`SEC-REDACTION`), Windows DLL保護 (`SEC-DLL`)。
+- 明示無効化（negative test必須）: 未検証Updater (`SEC-UPDATER-OFF`), 未検証拡張実行経路 (`SEC-WASM-OFF`)。Phase 9以降の要件を `M-03` で達成済みと数えない。

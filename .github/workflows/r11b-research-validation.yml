@@ -1,4 +1,4 @@
-name: R11-B research model validation
+name: R11-C research model validation
 on:
   pull_request:
     branches: [main]
@@ -20,41 +20,19 @@ jobs:
           ref: ${{ github.event.pull_request.head.sha }}
           persist-credentials: false
           path: revised
-      - name: Checkout original R11
+      - name: Checkout R12-C adversarial fixture
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
-          ref: f209330ec51216fea7e2471a213cbbacccf5c38d
+          ref: a0b12cfc78eaad12e86888840647615b972d1428
           persist-credentials: false
-          path: original
-      - name: Checkout R12 independent validator
-        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
-        with:
-          ref: b92ddc4950bd2da01876ff070314362a89055cb9
-          persist-credentials: false
-          path: independent
+          path: r12c
       - name: Run all research-only checks
         shell: bash
         run: |
-          set -uo pipefail
-          overall=0
-          run() {
-            echo "::group::$1"
-            shift
-            printf 'ARGV: '; printf '%q ' "$@"; printf '\n'
-            "$@"
-            code=$?
-            echo "EXIT_CODE=$code"
-            echo "::endgroup::"
-            if [ "$code" != 0 ]; then overall=1; fi
-          }
-          git --version
-          python3 --version
-          node --version
-          git -C revised rev-parse HEAD
-          git -C original rev-parse HEAD
-          git -C independent rev-parse HEAD
-          run old-validator python3 original/research/reports/R11/validate_r11.py
-          run revised-validator python3 revised/research/reports/R11/validate_r11.py
-          run r12-validator python3 independent/research/reports/R12/validators/check_graph.py revised/research/reports/R11
-          run local-git-fixture python3 revised/research/reports/R11/git_contract.py
-          exit "$overall"
+          set -euo pipefail
+          python3 revised/research/reports/R11/generate_projections.py
+          git -C revised diff --exit-code research/reports/R11/
+          python3 revised/research/reports/R11/validate_r11.py
+          python3 revised/research/reports/R11/git_contract.py
+          node r12c/research/reports/R12/validators/r12c-adversarial.mjs revised/research/reports/R11 /tmp/r12c_adv.json || true
+          python3 -c 'import json; d=json.load(open("/tmp/r12c_adv.json")); assert d["unexpected_accepts"]==0, d["unexpected_accepts"]; print("R12-C adversarial unexpected_accepts:", d["unexpected_accepts"])'
