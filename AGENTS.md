@@ -20,3 +20,6 @@
 ## Phase 0統合後の運用
 - 現行の入口は docs/00-current-plan.md。残件は docs/05-remaining-gates.md。過去研究は固定snapshotとして保存し、重複PRを作らず必要箇所だけ追補する。
 - 研究workflowは archive に保存し、常設CIは phase0-regression.yml。研究成果の統合は採用/実装承認ではない。R13 #11のみ継続例外。製品repo/ADR承認を推定しない。
+
+## 現行ホスティング改訂
+- docs/adr/ADR-002-H-personal-hosting.md を旧Organization/private repo要件より優先。choko510/Sereinを製品repoとする。人間承認と隔離・昇格ゲートは維持。全AIは docs/phase1-prompt-common.md を読む。
