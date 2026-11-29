@@ -1,0 +1,871 @@
+{
+  "schema_version": "1.0",
+  "acyclic_verified": true,
+  "node_count": 48,
+  "edge_count": 88,
+  "nodes": [
+    {
+      "id": "F01",
+      "label": "Gateway/REST/認証/DAVE基盤維持",
+      "adoption_class": "A",
+      "proposal": "KEEP_UPSTREAM",
+      "readiness": "READY_FOR_PHASE1_PROPOSAL",
+      "priority": "P0"
+    },
+    {
+      "id": "F01.1",
+      "label": "Gateway/REST入力境界・再接続回帰試験",
+      "adoption_class": "C",
+      "proposal": "UPSTREAM_CONTRIBUTION",
+      "readiness": "READY_FOR_PHASE1_PROPOSAL",
+      "priority": "P1"
+    },
+    {
+      "id": "F01.2",
+      "label": "メッセージ過大入力拒否の原子性修正",
+      "adoption_class": "C",
+      "proposal": "UPSTREAM_CONTRIBUTION",
+      "readiness": "REQUIRES_EVIDENCE",
+      "priority": "P1"
+    },
+    {
+      "id": "F02",
+      "label": "既存Wasmi拡張SDK・権限境界維持",
+      "adoption_class": "A",
+      "proposal": "KEEP_UPSTREAM",
+      "readiness": "READY_FOR_PHASE1_PROPOSAL",
+      "priority": "P0"
+    },
+    {
+      "id": "F02.1",
+      "label": "拡張デコレーション有界キャッシュ",
+      "adoption_class": "B",
+      "proposal": "CONDITIONAL",
+      "readiness": "REQUIRES_EVIDENCE",
+      "priority": "P2"
+    },
+    {
+      "id": "F03",
+      "label": "Signal Desk全面UI置換",
+      "adoption_class": "D",
+      "proposal": "REJECT",
+      "readiness": "OUT_OF_SCOPE",
+      "priority": "P3"
+    },
+    {
+      "id": "F03.1",
+      "label": "Busyインジケータ・Reduced Motion改善",
+      "adoption_class": "B",
+      "proposal": "REIMPLEMENT",
+      "readiness": "REQUIRES_EVIDENCE",
+      "priority": "P2"
+    },
+    {
+      "id": "F03.2",
+      "label": "Desktop Island常駐オーバーレイ",
+      "adoption_class": "B",
+      "proposal": "DEFER",
+      "readiness": "REQUIRES_EVIDENCE",
+      "priority": "P3"
+    },
+    {
+      "id": "F04",
+      "label": "履歴・キャッシュ・Resync保持",
+      "adoption_class": "C",
+      "proposal": "KEEP_UPSTREAM",
+      "readiness": "SECURITY_BLOCKED",
+      "priority": "P1"
+    },
+    {
+      "id": "F04.1",
+      "label": "Force Sync(明示的オンデマンド同期)",
+      "adoption_class": "B",
+      "proposal": "REIMPLEMENT",
+      "readiness": "REQUIRES_EVIDENCE",
+      "priority": "P2"
+    },
+    {
+      "id": "F04.2",
+      "label": "Durable Cache Cleanup(アカウント分離削除)",
+      "adoption_class": "B",
+      "proposal": "ADOPT",
+      "readiness": "REQUIRES_EVIDENCE",
+      "priority": "P1"
+    },
+    {
+      "id": "F05",
+      "label": "メンバー・メンション検索残差改善",
+      "adoption_class": "B",
+      "proposal": "REIMPLEMENT",
+      "readiness": "REQUIRES_EVIDENCE",
+      "priority": "P2"
+    },
+    {
+      "id": "F06",
+      "label": "FFmpeg全面置換・8K配信エンコード",
+      "adoption_class": "D",
+      "proposal": "DEFER",
+      "readiness": "LICENSE_BLOCKED",
+      "priority": "P2"
+    },
+    {
+      "id": "F06.1",
+      "label": "ハードウェアエンコード(NVENC/AMF/QSV/VT)能力交渉",
+      "adoption_class": "B",
+      "proposal": "CONDITIONAL",
+      "readiness": "HARDWARE_TEST_REQUIRED",
+      "priority": "P2"
+    },
+    {
+      "id": "F07",
+      "label": "Windows GPU画面キャプチャ最適化",
+      "adoption_class": "C",
+      "proposal": "CONDITIONAL",
+      "readiness": "HARDWARE_TEST_REQUIRED",
+      "priority": "P2"
+    },
+    {
+      "id": "F07.1",
+      "label": "GPUカメラノイズ除去(Camera Denoise)",
+      "adoption_class": "B",
+      "proposal": "DEFER",
+      "readiness": "LICENSE_BLOCKED",
+      "priority": "P3"
+    },
+    {
+      "id": "F08",
+      "label": "LavaSRv2 音質改善(AI音声処理)",
+      "adoption_class": "A",
+      "proposal": "DEFER",
+      "readiness": "LICENSE_BLOCKED",
+      "priority": "P3"
+    },
+    {
+      "id": "F09",
+      "label": "Soundboard閲覧・送信・受信再生",
+      "adoption_class": "C",
+      "proposal": "REIMPLEMENT",
+      "readiness": "REQUIRES_EVIDENCE",
+      "priority": "P2"
+    },
+    {
+      "id": "F09.1",
+      "label": "サーバー管理・AutoMod・Stage・イベント残差",
+      "adoption_class": "C",
+      "proposal": "CONDITIONAL",
+      "readiness": "REQUIRES_EVIDENCE",
+      "priority": "P2"
+    },
+    {
+      "id": "F10",
+      "label": "ノイズ除去(DeepFilterNet/RNNoise/WebRTC)",
+      "adoption_class": "A",
+      "proposal": "KEEP_UPSTREAM",
+      "readiness": "READY_FOR_PHASE1_PROPOSAL",
+      "priority": "P1"
+    },
+    {
+      "id": "F10.1",
+      "label": "マイク再接続・デバイス復旧・通知出力先選択",
+      "adoption_class": "C",
+      "proposal": "REIMPLEMENT",
+      "readiness": "HARDWARE_TEST_REQUIRED",
+      "priority": "P1"
+    },
+    {
+      "id": "F11",
+      "label": "PROTECT / 内蔵WireGuard / 明示経路制御",
+      "adoption_class": "D",
+      "proposal": "DEFER",
+      "readiness": "SECURITY_BLOCKED",
+      "priority": "P3"
+    },
+    {
+      "id": "F12",
+      "label": "複数配信同時視聴(最大4ストリーム)",
+      "adoption_class": "D",
+      "proposal": "DEFER",
+      "readiness": "HARDWARE_TEST_REQUIRED",
+      "priority": "P3"
+    },
+    {
+      "id": "F12.1",
+      "label": "Picture-in-Picture (PiP) ビューポート",
+      "adoption_class": "B",
+      "proposal": "REIMPLEMENT",
+      "readiness": "HARDWARE_TEST_REQUIRED",
+      "priority": "P2"
+    },
+    {
+      "id": "F13",
+      "label": "構造化診断・中央Redactionエクスポート",
+      "adoption_class": "A",
+      "proposal": "REIMPLEMENT",
+      "readiness": "SECURITY_BLOCKED",
+      "priority": "P1"
+    },
+    {
+      "id": "F13.1",
+      "label": "Windows DLL読み込み保護",
+      "adoption_class": "B",
+      "proposal": "UPSTREAM_CONTRIBUTION",
+      "readiness": "HARDWARE_TEST_REQUIRED",
+      "priority": "P1"
+    },
+    {
+      "id": "F14",
+      "label": "添付ファイル一括ダウンロード",
+      "adoption_class": "B",
+      "proposal": "REIMPLEMENT",
+      "readiness": "REQUIRES_EVIDENCE",
+      "priority": "P2"
+    },
+    {
+      "id": "F14.1",
+      "label": "フォーラムギャラリー表示",
+      "adoption_class": "B",
+      "proposal": "DEFER",
+      "readiness": "REQUIRES_EVIDENCE",
+      "priority": "P3"
+    },
+    {
+      "id": "F15",
+      "label": "Mod検証ハーネス(Negative Mutation & CI Gate)",
+      "adoption_class": "A",
+      "proposal": "ADOPT",
+      "readiness": "READY_FOR_PHASE1_PROPOSAL",
+      "priority": "P1"
+    },
+    {
+      "id": "F15.1",
+      "label": "dsrp生成カタログ・無制限動的Native Mods",
+      "adoption_class": "D",
+      "proposal": "REJECT",
+      "readiness": "LICENSE_BLOCKED",
+      "priority": "P3"
+    },
+    {
+      "id": "F15.2",
+      "label": "権限・有料機能・セキュリティ警告回避系Mod",
+      "adoption_class": "D",
+      "proposal": "REJECT",
+      "readiness": "OUT_OF_SCOPE",
+      "priority": "P3"
+    },
+    {
+      "id": "F16.1",
+      "label": "ClearURLs (追跡パラメータ除去)",
+      "adoption_class": "B",
+      "proposal": "REIMPLEMENT",
+      "readiness": "REQUIRES_EVIDENCE",
+      "priority": "P1"
+    },
+    {
+      "id": "F16.2",
+      "label": "PinDMs / QuickReply / ImageZoom (優先UI Mod群)",
+      "adoption_class": "B",
+      "proposal": "REIMPLEMENT",
+      "readiness": "REQUIRES_EVIDENCE",
+      "priority": "P2"
+    },
+    {
+      "id": "F16.3",
+      "label": "ローカル/外部翻訳連携 (明示選択のみ)",
+      "adoption_class": "A",
+      "proposal": "REIMPLEMENT",
+      "readiness": "REQUIRES_EVIDENCE",
+      "priority": "P2"
+    },
+    {
+      "id": "F16.4",
+      "label": "上流同等Mod再利用(ExpandedRoles / NoTypingAnimation)",
+      "adoption_class": "A",
+      "proposal": "KEEP_UPSTREAM",
+      "readiness": "READY_FOR_PHASE1_PROPOSAL",
+      "priority": "P1"
+    },
+    {
+      "id": "F17",
+      "label": "既存egui/wgpuレンダラー維持＋低侵襲最適化(方式A)",
+      "adoption_class": "B",
+      "proposal": "ADOPT",
+      "readiness": "REQUIRES_EVIDENCE",
+      "priority": "P1"
+    },
+    {
+      "id": "F17.1",
+      "label": "egui software backend / GPU遅延初期化PoC(方式B/C)",
+      "adoption_class": "D",
+      "proposal": "EXPERIMENT_ONLY",
+      "readiness": "HARDWARE_TEST_REQUIRED",
+      "priority": "P3"
+    },
+    {
+      "id": "F17.2",
+      "label": "iced / GPUI への全面UIフレームワーク移行(方式D)",
+      "adoption_class": "D",
+      "proposal": "REJECT",
+      "readiness": "OUT_OF_SCOPE",
+      "priority": "P3"
+    },
+    {
+      "id": "F18",
+      "label": "オンデマンドWorker監督・有界IPC・完全解放設計",
+      "adoption_class": "A",
+      "proposal": "CONDITIONAL",
+      "readiness": "REQUIRES_EVIDENCE",
+      "priority": "P2"
+    },
+    {
+      "id": "F19",
+      "label": "非表示画像解放・表示サイズ別デコード・不変データ共有",
+      "adoption_class": "B",
+      "proposal": "REIMPLEMENT",
+      "readiness": "REQUIRES_EVIDENCE",
+      "priority": "P1"
+    },
+    {
+      "id": "F19.1",
+      "label": "無条件のScratch Buffer再利用",
+      "adoption_class": "C",
+      "proposal": "REJECT",
+      "readiness": "OUT_OF_SCOPE",
+      "priority": "P3"
+    },
+    {
+      "id": "F20",
+      "label": "日本語FTL不足キー補完(252件)＋翻訳一貫性ゲート",
+      "adoption_class": "A",
+      "proposal": "UPSTREAM_CONTRIBUTION",
+      "readiness": "READY_FOR_PHASE1_PROPOSAL",
+      "priority": "P1"
+    },
+    {
+      "id": "F20.1",
+      "label": "日本語IME確定Enter誤送信防止・CJKフォント・Unicode検索正規化",
+      "adoption_class": "C",
+      "proposal": "REIMPLEMENT",
+      "readiness": "HARDWARE_TEST_REQUIRED",
+      "priority": "P1"
+    },
+    {
+      "id": "F21.1",
+      "label": "暗号依存更新(crypto-bigint >=0.7.6 / hpke-rs 0.8.1 / davey連動)",
+      "adoption_class": "C",
+      "proposal": "UPSTREAM_CONTRIBUTION",
+      "readiness": "SECURITY_BLOCKED",
+      "priority": "P0"
+    },
+    {
+      "id": "F21.2",
+      "label": "厳格依存監査・SBOM・署名付きUpdater・資格情報保護",
+      "adoption_class": "A",
+      "proposal": "ADOPT",
+      "readiness": "READY_FOR_PHASE1_PROPOSAL",
+      "priority": "P0"
+    },
+    {
+      "id": "F21.3",
+      "label": "Discord通知音・未許諾素材の置換",
+      "adoption_class": "A",
+      "proposal": "REIMPLEMENT",
+      "readiness": "LICENSE_BLOCKED",
+      "priority": "P0"
+    },
+    {
+      "id": "F22",
+      "label": "Upstream-first自動同期・Patch Stack・Exact-Tree反映・Rollback",
+      "adoption_class": "A",
+      "proposal": "ADOPT",
+      "readiness": "READY_FOR_PHASE1_PROPOSAL",
+      "priority": "P0"
+    },
+    {
+      "id": "F23",
+      "label": "再現可能ベンチマーク・性能回帰ゲート(R08/R17)",
+      "adoption_class": "A",
+      "proposal": "ADOPT",
+      "readiness": "READY_FOR_PHASE1_PROPOSAL",
+      "priority": "P0"
+    }
+  ],
+  "dependency_edges": [
+    {
+      "from": "F01.1",
+      "to": "F01",
+      "type": "hard_dependency"
+    },
+    {
+      "from": "F01.1",
+      "to": "F22",
+      "type": "upstream_sync_dependency"
+    },
+    {
+      "from": "F01.2",
+      "to": "F01",
+      "type": "hard_dependency"
+    },
+    {
+      "from": "F02",
+      "to": "F01",
+      "type": "hard_dependency"
+    },
+    {
+      "from": "F02.1",
+      "to": "F02",
+      "type": "hard_dependency"
+    },
+    {
+      "from": "F03",
+      "to": "F01",
+      "type": "hard_dependency"
+    },
+    {
+      "from": "F03.1",
+      "to": "F01",
+      "type": "hard_dependency"
+    },
+    {
+      "from": "F03.1",
+      "to": "F02",
+      "type": "hard_dependency"
+    },
+    {
+      "from": "F03.2",
+      "to": "F01",
+      "type": "hard_dependency"
+    },
+    {
+      "from": "F04",
+      "to": "F01",
+      "type": "hard_dependency"
+    },
+    {
+      "from": "F04",
+      "to": "F21",
+      "type": "security_dependency"
+    },
+    {
+      "from": "F04.1",
+      "to": "F04",
+      "type": "hard_dependency"
+    },
+    {
+      "from": "F04.1",
+      "to": "F21",
+      "type": "security_dependency"
+    },
+    {
+      "from": "F04.2",
+      "to": "F04",
+      "type": "hard_dependency"
+    },
+    {
+      "from": "F04.2",
+      "to": "F21",
+      "type": "security_dependency"
+    },
+    {
+      "from": "F05",
+      "to": "F01",
+      "type": "hard_dependency"
+    },
+    {
+      "from": "F05",
+      "to": "F20",
+      "type": "hard_dependency"
+    },
+    {
+      "from": "F06",
+      "to": "F01",
+      "type": "hard_dependency"
+    },
+    {
+      "from": "F06",
+      "to": "F18",
+      "type": "hard_dependency"
+    },
+    {
+      "from": "F06",
+      "to": "F21",
+      "type": "security_dependency"
+    },
+    {
+      "from": "F06.1",
+      "to": "F01",
+      "type": "hard_dependency"
+    },
+    {
+      "from": "F06.1",
+      "to": "F23",
+      "type": "measurement_dependency"
+    },
+    {
+      "from": "F07",
+      "to": "F01",
+      "type": "hard_dependency"
+    },
+    {
+      "from": "F07",
+      "to": "F23",
+      "type": "measurement_dependency"
+    },
+    {
+      "from": "F07.1",
+      "to": "F07",
+      "type": "hard_dependency"
+    },
+    {
+      "from": "F08",
+      "to": "F10",
+      "type": "hard_dependency"
+    },
+    {
+      "from": "F08",
+      "to": "F18",
+      "type": "hard_dependency"
+    },
+    {
+      "from": "F08",
+      "to": "F21",
+      "type": "security_dependency"
+    },
+    {
+      "from": "F09",
+      "to": "F01",
+      "type": "hard_dependency"
+    },
+    {
+      "from": "F09",
+      "to": "F10",
+      "type": "hard_dependency"
+    },
+    {
+      "from": "F09.1",
+      "to": "F01",
+      "type": "hard_dependency"
+    },
+    {
+      "from": "F10",
+      "to": "F01",
+      "type": "hard_dependency"
+    },
+    {
+      "from": "F10.1",
+      "to": "F10",
+      "type": "hard_dependency"
+    },
+    {
+      "from": "F11",
+      "to": "F01",
+      "type": "hard_dependency"
+    },
+    {
+      "from": "F11",
+      "to": "F21",
+      "type": "security_dependency"
+    },
+    {
+      "from": "F12",
+      "to": "F01",
+      "type": "hard_dependency"
+    },
+    {
+      "from": "F12",
+      "to": "F06.1",
+      "type": "hard_dependency"
+    },
+    {
+      "from": "F12",
+      "to": "F23",
+      "type": "measurement_dependency"
+    },
+    {
+      "from": "F12.1",
+      "to": "F01",
+      "type": "hard_dependency"
+    },
+    {
+      "from": "F12.1",
+      "to": "F06.1",
+      "type": "hard_dependency"
+    },
+    {
+      "from": "F13",
+      "to": "F01",
+      "type": "hard_dependency"
+    },
+    {
+      "from": "F13",
+      "to": "F21",
+      "type": "security_dependency"
+    },
+    {
+      "from": "F13.1",
+      "to": "F01",
+      "type": "hard_dependency"
+    },
+    {
+      "from": "F14",
+      "to": "F01",
+      "type": "hard_dependency"
+    },
+    {
+      "from": "F14",
+      "to": "F21",
+      "type": "security_dependency"
+    },
+    {
+      "from": "F14.1",
+      "to": "F01",
+      "type": "hard_dependency"
+    },
+    {
+      "from": "F14.1",
+      "to": "F19",
+      "type": "hard_dependency"
+    },
+    {
+      "from": "F15",
+      "to": "F02",
+      "type": "hard_dependency"
+    },
+    {
+      "from": "F15",
+      "to": "F22",
+      "type": "upstream_sync_dependency"
+    },
+    {
+      "from": "F15.1",
+      "to": "F02",
+      "type": "hard_dependency"
+    },
+    {
+      "from": "F16.1",
+      "to": "F02",
+      "type": "hard_dependency"
+    },
+    {
+      "from": "F16.1",
+      "to": "F15",
+      "type": "hard_dependency"
+    },
+    {
+      "from": "F16.2",
+      "to": "F02",
+      "type": "hard_dependency"
+    },
+    {
+      "from": "F16.2",
+      "to": "F15",
+      "type": "hard_dependency"
+    },
+    {
+      "from": "F16.2",
+      "to": "F20",
+      "type": "hard_dependency"
+    },
+    {
+      "from": "F16.3",
+      "to": "F02",
+      "type": "hard_dependency"
+    },
+    {
+      "from": "F16.3",
+      "to": "F18",
+      "type": "hard_dependency"
+    },
+    {
+      "from": "F16.3",
+      "to": "F21",
+      "type": "security_dependency"
+    },
+    {
+      "from": "F16.4",
+      "to": "F01",
+      "type": "hard_dependency"
+    },
+    {
+      "from": "F17",
+      "to": "F01",
+      "type": "hard_dependency"
+    },
+    {
+      "from": "F17",
+      "to": "F23",
+      "type": "measurement_dependency"
+    },
+    {
+      "from": "F17.1",
+      "to": "F17",
+      "type": "hard_dependency"
+    },
+    {
+      "from": "F17.1",
+      "to": "F23",
+      "type": "measurement_dependency"
+    },
+    {
+      "from": "F18",
+      "to": "F01",
+      "type": "hard_dependency"
+    },
+    {
+      "from": "F18",
+      "to": "F21",
+      "type": "security_dependency"
+    },
+    {
+      "from": "F18",
+      "to": "F23",
+      "type": "measurement_dependency"
+    },
+    {
+      "from": "F19",
+      "to": "F01",
+      "type": "hard_dependency"
+    },
+    {
+      "from": "F19",
+      "to": "F23",
+      "type": "measurement_dependency"
+    },
+    {
+      "from": "F19.1",
+      "to": "F23",
+      "type": "measurement_dependency"
+    },
+    {
+      "from": "F20",
+      "to": "F01",
+      "type": "hard_dependency"
+    },
+    {
+      "from": "F20.1",
+      "to": "F01",
+      "type": "hard_dependency"
+    },
+    {
+      "from": "F20.1",
+      "to": "F20",
+      "type": "hard_dependency"
+    },
+    {
+      "from": "F21.1",
+      "to": "F01",
+      "type": "hard_dependency"
+    },
+    {
+      "from": "F21.1",
+      "to": "F22",
+      "type": "upstream_sync_dependency"
+    },
+    {
+      "from": "F21.2",
+      "to": "F01",
+      "type": "hard_dependency"
+    },
+    {
+      "from": "F21.2",
+      "to": "F21.1",
+      "type": "security_dependency"
+    },
+    {
+      "from": "F21.3",
+      "to": "F01",
+      "type": "hard_dependency"
+    },
+    {
+      "from": "F22",
+      "to": "F01",
+      "type": "hard_dependency"
+    },
+    {
+      "from": "F23",
+      "to": "F01",
+      "type": "hard_dependency"
+    },
+    {
+      "from": "F23",
+      "to": "F22",
+      "type": "upstream_sync_dependency"
+    }
+  ],
+  "conflict_and_coupling_edges": [
+    {
+      "from": "F03",
+      "to": "F03.1",
+      "type": "mutually_exclusive",
+      "note": "Full Signal Desk vs narrow Busy widget"
+    },
+    {
+      "from": "F17",
+      "to": "F17.2",
+      "type": "mutually_exclusive",
+      "note": "Keep egui vs iced/GPUI rewrite"
+    },
+    {
+      "from": "F06",
+      "to": "F06.1",
+      "type": "mutually_exclusive",
+      "note": "GPL FFmpeg replacement vs native NVENC"
+    },
+    {
+      "from": "F06",
+      "to": "F21.3",
+      "type": "license_dependency",
+      "note": "Shared MIT/Apache vs GPL distribution decision (ADR-005)"
+    },
+    {
+      "from": "F08",
+      "to": "F21.3",
+      "type": "license_dependency",
+      "note": "Model weight provenance (B17)"
+    },
+    {
+      "from": "F04.1",
+      "to": "F04",
+      "type": "shared_schema",
+      "note": "Must isolate checkpoint DB from upstream LocalStore v29"
+    },
+    {
+      "from": "F20.1",
+      "to": "F16.2",
+      "type": "shared_upstream_hook",
+      "note": "Both touch composer in crates/ui/src/lib.rs"
+    },
+    {
+      "from": "F12",
+      "to": "F12.1",
+      "type": "shared_state",
+      "note": "Both touch active.watching voice state"
+    }
+  ],
+  "shared_hotspot_coordination": [
+    {
+      "resource": "Cargo.toml / Cargo.lock",
+      "owner": "Integration Lead / Security Gate",
+      "rule": "並列AIによる同時編集禁止。F21.1(crypto-bigint)完了後にロック更新を直列化"
+    },
+    {
+      "resource": "crates/ui/src/lib.rs",
+      "owner": "UI/IME Integrator",
+      "rule": "最頻hotspot(414回/90日)。F20.1(IME)とF16.2(QuickReply)は共通hook経由で直列統合"
+    },
+    {
+      "resource": "apps/desktop/src/main.rs",
+      "owner": "Host Integrator",
+      "rule": "90日337回変更。新機能は独立crateに分離しmain.rsへの追加は登録1行のみ"
+    },
+    {
+      "resource": "crates/local-store (SQLite v29)",
+      "owner": "Storage Integrator",
+      "rule": "上流schema v29を直接変更しない。F04.1等は別DBファイルまたは別テーブル空間へ分離"
+    },
+    {
+      "resource": "crates/discord-voice",
+      "owner": "Media/Audio Integrator",
+      "rule": "DAVE暗号境界を不変とし、F06.1/F10.1/F09は個別ブランチで順次統合"
+    }
+  ]
+}

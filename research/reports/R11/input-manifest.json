@@ -1,0 +1,2442 @@
+{
+  "schema_version": "1.0",
+  "generated_at_jst": "2026-11-29T16:15:00+09:00",
+  "docs_repo": "https://github.com/choko510/Serein-docs",
+  "docs_base_main_sha": "c321cce7e4d43b47a4ad2f8b11134ea1d1dadfec",
+  "pinned_repositories": {
+    "Serein-docs_main": "c321cce7e4d43b47a4ad2f8b11134ea1d1dadfec",
+    "Serein": "6d1fa13f776545492a0250ca3973c54890d8a286",
+    "NuSerein": "d63ec3b7055b6a122ea4df469e6c6be82c7fa4e3",
+    "Nivra": "53f89bf4f7e2a64f3d57093ab505716ac163ae37",
+    "dsrp": "f5a8dfec0dfbfd345ad94dac980251783d90ac61",
+    "YapFast": "cfa11e7cad4849dd4b29307ef862ac4216deb6c7",
+    "Vencord": "ff5810de5ac334c912321d7528d6d923d28c2db5",
+    "Equicord": "8d63e9694b2ef5195806b3f8b2e03135a4b4ea2c",
+    "BetterDiscord": "033d4cb1f6bb411130fa6f6271cd360d780e9624",
+    "RustSec_DB": "3eebb903ba6c43f60c57dc0e15fa61eef06231d1"
+  },
+  "total_input_prs": 17,
+  "surveys": [
+    {
+      "research_id": "R01",
+      "pr_number": 2,
+      "pr_url": "https://github.com/choko510/Serein-docs/pull/2",
+      "pr_branch": "research/r01-upstream",
+      "pr_head_sha": "0cee2b3a950d6ac353b8157caf160b2a2e6c3d1e",
+      "pr_updated_at": "2026-11-28T14:16:20Z",
+      "file_count": 64,
+      "topic": "Serein本家アーキテクチャ",
+      "scope_summary": "Full static architecture audit of Serein upstream main",
+      "pinned_source_shas": {
+        "Serein": "6d1fa13f776545492a0250ca3973c54890d8a286"
+      },
+      "primary_reports_and_data": [
+        "research/reports/R01-upstream.md",
+        "research/reports/R01/audit-v2.md",
+        "research/reports/R01/file-inventory.csv",
+        "research/reports/R01/churn-90d.md",
+        "research/reports/R01/trust-boundaries.md"
+      ],
+      "actions_runs": [],
+      "executed_tests": [
+        "Static scan of 606/606 non-vendor Rust files",
+        "1908 blobs tree inventory",
+        "1215 commit metadata",
+        "17 hotspot path histories",
+        "47 manifests / 4 lockfiles",
+        "31 egui vendor patches"
+      ],
+      "failed_tests": [
+        "Upstream nightly macOS gateway recovery test failed once on same SHA (historical CI)"
+      ],
+      "unexecuted_tests": [
+        "Independent local build/test/fuzz/replay/soak",
+        "Full AST call graph",
+        "Live Discord runtime"
+      ],
+      "remaining_blockers": [
+        "Local DNS blocked in R01 env; independent builds delegated to R13",
+        "UI receives &mut State directly"
+      ]
+    },
+    {
+      "research_id": "R02",
+      "pr_number": 3,
+      "pr_url": "https://github.com/choko510/Serein-docs/pull/3",
+      "pr_branch": "research/r02-nuserein",
+      "pr_head_sha": "2801dc8153706c615a04025783e824aa747e0801",
+      "pr_updated_at": "2026-11-28T14:51:53Z",
+      "file_count": 5,
+      "topic": "NuSerein全変更",
+      "scope_summary": "Full NuSerein fork inventory and selective adoption analysis",
+      "pinned_source_shas": {
+        "NuSerein": "d63ec3b7055b6a122ea4df469e6c6be82c7fa4e3",
+        "Serein": "6d1fa13f776545492a0250ca3973c54890d8a286",
+        "merge_base": "d9d87471f0ea2190da3f90db815e115045461703"
+      },
+      "primary_reports_and_data": [
+        "research/reports/R02-nuserein.md",
+        "research/reports/R02/commits.csv",
+        "research/reports/R02/features.md",
+        "research/reports/R02/conflicts.md",
+        "research/reports/R02/dependencies.md"
+      ],
+      "actions_runs": [],
+      "executed_tests": [
+        "636/636 commit metadata",
+        "53 PRs / 3,065 file records",
+        "319 conflicting blob paths",
+        "18 feature buckets (NS-01..NS-18)",
+        "Selected CODE reads"
+      ],
+      "failed_tests": [
+        "Historical NuSerein native CI cancelled (13/13) on fixed SHA"
+      ],
+      "unexecuted_tests": [
+        "Independent full native FFmpeg build/runtime (delegated to R13/R17)",
+        "Full 522 non-merge semantic patch review"
+      ],
+      "remaining_blockers": [
+        "319 conflicting paths with upstream",
+        "GPL-2.0-or-later FFmpeg 7.1.5 dynamic coupling",
+        "SQLite schema v32 vs upstream v29"
+      ]
+    },
+    {
+      "research_id": "R03",
+      "pr_number": 1,
+      "pr_url": "https://github.com/choko510/Serein-docs/pull/1",
+      "pr_branch": "research/r03-nivra",
+      "pr_head_sha": "f1f247615ec224c5a16594dcc055eb208b474145",
+      "pr_updated_at": "2026-11-28T14:13:26Z",
+      "file_count": 52,
+      "topic": "Nivra全変更",
+      "scope_summary": "Full Nivra fork inventory and portability audit",
+      "pinned_source_shas": {
+        "Nivra": "53f89bf4f7e2a64f3d57093ab505716ac163ae37",
+        "Serein": "6d1fa13f776545492a0250ca3973c54890d8a286",
+        "merge_base": "56ad4471ab81fd2003f19e1feb5880b18da89a0c"
+      },
+      "primary_reports_and_data": [
+        "research/reports/R03-nivra.md",
+        "research/reports/R03/deep-audit.md",
+        "research/reports/R03/commits.csv",
+        "research/reports/R03/prs.csv",
+        "research/reports/R03/protect.md",
+        "research/reports/R03/audio-video.md",
+        "research/reports/R03/diagnostics.md"
+      ],
+      "actions_runs": [],
+      "executed_tests": [
+        "477/477 commit diff screens",
+        "138/138 PRs",
+        "925 changed paths blob check",
+        "PROTECT/audio/video/diagnostics/DLL code review"
+      ],
+      "failed_tests": [
+        "Candidate 1.0.23 patch CI failed with E0310 lifetime error in echo.rs"
+      ],
+      "unexecuted_tests": [
+        "Packet-level egress leak testing for PROTECT",
+        "4-stream PiP GPU/VRAM runtime measurement",
+        "Windows DLL load compatibility"
+      ],
+      "remaining_blockers": [
+        "PROTECT startup marker error collapses to false (P0 fail-open risk)",
+        "IPv4-only / fixed 1.1.1.1 DNS / endpoint DNS bypass",
+        "40 vs 41 missing_text_patch count discrepancy"
+      ]
+    },
+    {
+      "research_id": "R04",
+      "pr_number": 5,
+      "pr_url": "https://github.com/choko510/Serein-docs/pull/5",
+      "pr_branch": "research/r04-mod-ecosystem",
+      "pr_head_sha": "3c6f8a3166b94af908df9ca56d4dec3871c7cf81",
+      "pr_updated_at": "2026-11-28T14:17:27Z",
+      "file_count": 60,
+      "topic": "dsrp・Modエコシステム",
+      "scope_summary": "dsrp native mods and Vencord/Equicord/BD ecosystem static audit",
+      "pinned_source_shas": {
+        "dsrp": "f5a8dfec0dfbfd345ad94dac980251783d90ac61",
+        "Serein": "6d1fa13f776545492a0250ca3973c54890d8a286",
+        "merge_base": "0d9c677229d525b22d56af4cdbd765da5708d8e0",
+        "Vencord": "ff5810de5ac334c912321d7528d6d923d28c2db5",
+        "Equicord": "8d63e9694b2ef5195806b3f8b2e03135a4b4ea2c",
+        "BetterDiscord": "033d4cb1f6bb411130fa6f6271cd360d780e9624"
+      },
+      "primary_reports_and_data": [
+        "research/reports/R04-dsrp.md",
+        "research/reports/R04/deep-audit-v2.md",
+        "research/reports/R04/mod-catalog.csv",
+        "research/reports/R04/mod-claim-audit.csv",
+        "research/reports/R04/mod-port-harness.md",
+        "research/reports/R04/extension-architecture.md"
+      ],
+      "actions_runs": [],
+      "executed_tests": [
+        "83/83 dsrp commits",
+        "166 dsrp catalog entries & 31 claim static audits",
+        "937 external rows (166 dsrp + 174 Vencord + 376 Equicord + 221 BD)",
+        "491/491 external Git blobs SHA-verified"
+      ],
+      "failed_tests": [
+        "BetterDiscord store API fetch failed in R04 environment"
+      ],
+      "unexecuted_tests": [
+        "Runtime Mod execution & persistence",
+        "BetterDiscord individual addon source/license audit (partially addressed in R18)"
+      ],
+      "remaining_blockers": [
+        "Vencord/Equicord GPL-3.0-or-later license",
+        "dsrp catalog.rs embeds Vencord descriptions without GPL header",
+        "Original Mod Port Harness false passes"
+      ]
+    },
+    {
+      "research_id": "R05",
+      "pr_number": 4,
+      "pr_url": "https://github.com/choko510/Serein-docs/pull/4",
+      "pr_branch": "research/r05-yapfast-performance",
+      "pr_head_sha": "acecc7422b8456d87ca9e3d87d1180f6f7e22a25",
+      "pr_updated_at": "2026-11-28T14:00:53Z",
+      "file_count": 22,
+      "topic": "YapFast・低メモリ設計",
+      "scope_summary": "YapFast low-memory architecture and Serein overlap analysis",
+      "pinned_source_shas": {
+        "YapFast": "cfa11e7cad4849dd4b29307ef862ac4216deb6c7",
+        "Serein": "6d1fa13f776545492a0250ca3973c54890d8a286",
+        "NuSerein": "d63ec3b7055b6a122ea4df469e6c6be82c7fa4e3",
+        "Nivra": "53f89bf4f7e2a64f3d57093ab505716ac163ae37"
+      },
+      "primary_reports_and_data": [
+        "research/reports/R05-yapfast.md",
+        "research/reports/R05/deep-audit.md",
+        "research/reports/R05/optimization-candidates.csv",
+        "research/reports/R05/rendering.md",
+        "research/reports/R05/process-architecture.md",
+        "research/reports/R05/cache-strategy.md"
+      ],
+      "actions_runs": [],
+      "executed_tests": [
+        "6,154 YapFast blobs tree inventory",
+        "50 full source files (54,445 lines) indexed",
+        "D01–D25 counter-evidence",
+        "P00–P21 optimization candidates",
+        "3,733 lockfile entries"
+      ],
+      "failed_tests": [],
+      "unexecuted_tests": [
+        "Empirical client memory measurements (delegated to R17)",
+        "Windows PWS/Commit & GPU VRAM profiling"
+      ],
+      "remaining_blockers": [
+        "YapFast is GPL-3.0-or-later with AGPL-3.0-only matrix-rtc-livekit",
+        "30MB figure is historical Linux 0.2.0 author measurement, not Windows 0.4.1",
+        "Serein already has resident limits, idle texture eviction, allocator tuning"
+      ]
+    },
+    {
+      "research_id": "R06",
+      "pr_number": 9,
+      "pr_url": "https://github.com/choko510/Serein-docs/pull/9",
+      "pr_branch": "research/r06-compliance",
+      "pr_head_sha": "749f71874b06f79365f8b6cf149f6613d488ddd9",
+      "pr_updated_at": "2026-11-28T14:02:00Z",
+      "file_count": 13,
+      "topic": "ライセンス・依存関係",
+      "scope_summary": "Cross-repo license, asset, model, and distribution compliance audit",
+      "pinned_source_shas": {
+        "Serein": "6d1fa13f776545492a0250ca3973c54890d8a286",
+        "NuSerein": "d63ec3b7055b6a122ea4df469e6c6be82c7fa4e3",
+        "Nivra": "53f89bf4f7e2a64f3d57093ab505716ac163ae37",
+        "dsrp": "f5a8dfec0dfbfd345ad94dac980251783d90ac61",
+        "YapFast": "cfa11e7cad4849dd4b29307ef862ac4216deb6c7",
+        "Vencord": "ff5810de5ac334c912321d7528d6d923d28c2db5",
+        "Equicord": "8d63e9694b2ef5195806b3f8b2e03135a4b4ea2c",
+        "BetterDiscord": "033d4cb1f6bb411130fa6f6271cd360d780e9624"
+      },
+      "primary_reports_and_data": [
+        "research/reports/R06-licenses.md",
+        "research/reports/R06/license-matrix.csv",
+        "research/reports/R06/dependency-inventory.csv",
+        "research/reports/R06/assets-and-models.md",
+        "research/reports/R06/distribution-compliance.md"
+      ],
+      "actions_runs": [],
+      "executed_tests": [
+        "8 repo root license texts SHA-verified",
+        "20 lockfiles / 8,370 entries inventoried",
+        "Asset/model/font/vendor provenance screening"
+      ],
+      "failed_tests": [],
+      "unexecuted_tests": [
+        "Full target/feature resolved graph & strict cargo-audit/deny (delegated to R16)",
+        "Legal counsel review on GPL/LGPL/FFmpeg/patents"
+      ],
+      "remaining_blockers": [
+        "Discord notification sounds have no redistribution grant",
+        "NuSerein GPL-2.0-or-later FFmpeg coupling",
+        "YapFast GPL/AGPL",
+        "dsrp Vencord catalog provenance",
+        "LavaSR/DFN weight provenance"
+      ]
+    },
+    {
+      "research_id": "R07",
+      "pr_number": 8,
+      "pr_url": "https://github.com/choko510/Serein-docs/pull/8",
+      "pr_branch": "research/r07-upstream-architecture",
+      "pr_head_sha": "5a2eafb50956cc5b6124498f9431feffb283ea3f",
+      "pr_updated_at": "2026-11-28T17:13:47Z",
+      "file_count": 20,
+      "topic": "上流追従・実Git replay・契約試験",
+      "scope_summary": "Upstream-first Git strategy, patch stack, automated sync & R07-B contract verification",
+      "pinned_source_shas": {
+        "Serein": "6d1fa13f776545492a0250ca3973c54890d8a286",
+        "base_B": "16b235feb309d6cf6071d19dfd939ea9af18b73f",
+        "base_A": "e5fe9f0b58a53237a338aca36351d6325420199e"
+      },
+      "primary_reports_and_data": [
+        "research/reports/R07-upstream-sync.md",
+        "research/reports/R07/architecture-options.md",
+        "research/reports/R07/patch-management.md",
+        "research/reports/R07/sync-workflow.md",
+        "research/reports/R07/maintenance-budget.md",
+        "research/reports/R07/verification/status.md",
+        "research/reports/R07/verification/r07b-verified-results.json"
+      ],
+      "actions_runs": [
+        {
+          "run_id": 46169209017,
+          "workflow": "R07-B additional core boundary audit",
+          "head_sha": "30829b197c997862f210bb09ef5614dad00dbd60",
+          "conclusion": "success",
+          "html_url": "https://github.com/choko510/Serein-docs/actions/runs/46169209017",
+          "jobs": [
+            {
+              "job_id": 141053536812,
+              "name": "core",
+              "conclusion": "success"
+            }
+          ],
+          "artifacts": [
+            {
+              "artifact_id": 15272484642,
+              "name": "r07b-core-boundary",
+              "digest": "sha256:4e692a07b73e364d07dcaa61dc0feb90792ea6e625fc5bb8f7a2ef4c0419c4cb",
+              "size_bytes": 15961,
+              "expires_at": "2027-02-26T17:12:07Z"
+            }
+          ]
+        },
+        {
+          "run_id": 46168829104,
+          "workflow": "R07-B focused contract and historical backtrace",
+          "head_sha": "4d5c848ce24b9f40cd1bc3be9930480ca3408ae0",
+          "conclusion": "success",
+          "html_url": "https://github.com/choko510/Serein-docs/actions/runs/46168829104",
+          "jobs": [
+            {
+              "job_id": 141052365733,
+              "name": "focused (ubuntu-latest)",
+              "conclusion": "success"
+            },
+            {
+              "job_id": 141052365949,
+              "name": "focused (macos-latest)",
+              "conclusion": "success"
+            },
+            {
+              "job_id": 141052366093,
+              "name": "focused (windows-latest)",
+              "conclusion": "success"
+            },
+            {
+              "job_id": 141052366153,
+              "name": "focused (windows-11-arm)",
+              "conclusion": "success"
+            }
+          ],
+          "artifacts": [
+            {
+              "artifact_id": 15272911026,
+              "name": "r07b-focused-ubuntu-latest",
+              "digest": "sha256:edaf0ea2be8459339c434afa637b95a295e9c0daa94c7d97f2d332b88ebf1ed2",
+              "size_bytes": 8992,
+              "expires_at": "2027-02-26T17:07:56Z"
+            },
+            {
+              "artifact_id": 15272722698,
+              "name": "r07b-focused-windows-latest",
+              "digest": "sha256:7d9eaff6e0c5427c73ecbc1f8744a04388036b9d8ae08e22951ac07c8e833135",
+              "size_bytes": 9104,
+              "expires_at": "2027-02-26T17:07:56Z"
+            },
+            {
+              "artifact_id": 15272543543,
+              "name": "r07b-focused-macos-latest",
+              "digest": "sha256:2a8c98e1e365fc25e475ae60d031822443bd5a91482ae8b8d78682d93cf367b1",
+              "size_bytes": 9011,
+              "expires_at": "2027-02-26T17:07:56Z"
+            },
+            {
+              "artifact_id": 15272409700,
+              "name": "r07b-focused-windows-11-arm",
+              "digest": "sha256:a8fe7ec75f7a50d859d4e21b46c4b849bd220568247a79dfe2329b57afae261c",
+              "size_bytes": 9278,
+              "expires_at": "2027-02-26T17:07:56Z"
+            }
+          ]
+        },
+        {
+          "run_id": 46168492059,
+          "workflow": "R07 research verification",
+          "head_sha": "d72c774156bf838af31f20ca9e53f1a5983f57b2",
+          "conclusion": "success",
+          "html_url": "https://github.com/choko510/Serein-docs/actions/runs/46168492059",
+          "jobs": [
+            {
+              "job_id": 141051317716,
+              "name": "history",
+              "conclusion": "success"
+            },
+            {
+              "job_id": 141051317899,
+              "name": "contracts (macos-latest)",
+              "conclusion": "success"
+            },
+            {
+              "job_id": 141051317927,
+              "name": "contracts (windows-latest)",
+              "conclusion": "success"
+            },
+            {
+              "job_id": 141051317956,
+              "name": "contracts (ubuntu-latest)",
+              "conclusion": "success"
+            },
+            {
+              "job_id": 141051318604,
+              "name": "contracts (windows-11-arm)",
+              "conclusion": "success"
+            }
+          ],
+          "artifacts": [
+            {
+              "artifact_id": 15274566132,
+              "name": "r07-contracts-windows-11-arm",
+              "digest": "sha256:0fbecd6c9ce044cfa6db3ec29d2135df30a5e18d16955c3967ae242d3e20b381",
+              "size_bytes": 26016,
+              "expires_at": "2027-02-26T17:04:14Z"
+            },
+            {
+              "artifact_id": 15273419829,
+              "name": "r07-contracts-windows-latest",
+              "digest": "sha256:188abbec18c4b7717e129c18facfe027435d4ad7fcf7cbbd9059c176bf26b2e5",
+              "size_bytes": 25936,
+              "expires_at": "2027-02-26T17:04:14Z"
+            },
+            {
+              "artifact_id": 15273411978,
+              "name": "r07-contracts-ubuntu-latest",
+              "digest": "sha256:38f428969da5c0f17474305e5a869dbfea50cc89af91f42cd5b2e96c6ec79ee9",
+              "size_bytes": 29225,
+              "expires_at": "2027-02-26T17:04:14Z"
+            },
+            {
+              "artifact_id": 15273184477,
+              "name": "r07-contracts-macos-latest",
+              "digest": "sha256:0d5d6dd7879fa2a358e883b7aad228a8887030dd08fb63431f4e76db7b429c0b",
+              "size_bytes": 29180,
+              "expires_at": "2027-02-26T17:04:14Z"
+            },
+            {
+              "artifact_id": 15272522688,
+              "name": "r07-history-evidence",
+              "digest": "sha256:2e65e813475dfd5250a66a5d8a24925a67f77920cf099a457f5cdaa9d7c889c2",
+              "size_bytes": 198966,
+              "expires_at": "2027-02-26T17:04:14Z"
+            }
+          ]
+        },
+        {
+          "run_id": 46168492038,
+          "workflow": "R07 additional evidence gates",
+          "head_sha": "d72c774156bf838af31f20ca9e53f1a5983f57b2",
+          "conclusion": "success",
+          "html_url": "https://github.com/choko510/Serein-docs/actions/runs/46168492038",
+          "jobs": [
+            {
+              "job_id": 141051317479,
+              "name": "evidence (audit)",
+              "conclusion": "success"
+            },
+            {
+              "job_id": 141051317806,
+              "name": "evidence (perf)",
+              "conclusion": "success"
+            },
+            {
+              "job_id": 141051317904,
+              "name": "evidence (sdk)",
+              "conclusion": "success"
+            }
+          ],
+          "artifacts": [
+            {
+              "artifact_id": 15273505050,
+              "name": "r07-extra-sdk",
+              "digest": "sha256:09e21522543f33eab2af2cdc8524ce04d1b450a1dab65a48abc7106c189a3998",
+              "size_bytes": 8822,
+              "expires_at": "2027-02-26T17:04:14Z"
+            },
+            {
+              "artifact_id": 15272498334,
+              "name": "r07-extra-perf",
+              "digest": "sha256:c0ea2373d2795c83b48d573e0d5ce2bf305693833064849a9ec75f5e4fd61584",
+              "size_bytes": 6877,
+              "expires_at": "2027-02-26T17:04:14Z"
+            },
+            {
+              "artifact_id": 15272404744,
+              "name": "r07-extra-audit",
+              "digest": "sha256:4c283d1eb7a89828a04c9cef79c5356e328b16b1e1d6d54ef3b95f19da5d868c",
+              "size_bytes": 17658,
+              "expires_at": "2027-02-26T17:04:14Z"
+            }
+          ]
+        }
+      ],
+      "executed_tests": [
+        "2-interval x 3-patch real Serein Git replay (6/6 PASS, 0 conflicts)",
+        "Exact-tree integration & Git tree rollback PASS",
+        "Run 46168492059: history + 4-OS broad contracts PASS (5/5)",
+        "Run 46168829104: 4-OS focused backtrace & negative drift tests PASS (4/4)",
+        "Run 46168492038: audit/perf/sdk PASS (3/3)",
+        "Run 46169209017: additional Core boundary audit PASS"
+      ],
+      "failed_tests": [
+        "Old 4-OS contract runs failed 16 cache-on cases (449 vs 498 due to 450 cap vs 500 fixed fixture); reproduced & fixed in R07-B"
+      ],
+      "unexecuted_tests": [
+        "Full product UI/GPU/audio compatibility",
+        "User data schema migration & rollback",
+        "Large-scale multi-feature patch conflict repair time"
+      ],
+      "remaining_blockers": [
+        "Hotspot overlap rose from 25.0% (1/4) to 33.3% (2/6) after test fixture update, exceeding 25% provisional warning",
+        "Audit job used repo ignore list on test candidate"
+      ]
+    },
+    {
+      "research_id": "R08",
+      "pr_number": 6,
+      "pr_url": "https://github.com/choko510/Serein-docs/pull/6",
+      "pr_branch": "research/r08-benchmark-design",
+      "pr_head_sha": "2111436dfaaf24090ed30f6ad4e7adcc45a63657",
+      "pr_updated_at": "2026-11-28T13:57:44Z",
+      "file_count": 11,
+      "topic": "ベンチマーク設計",
+      "scope_summary": "Reproducible cross-client performance benchmark protocol and regression gate design",
+      "pinned_source_shas": {
+        "Serein": "6d1fa13f776545492a0250ca3973c54890d8a286",
+        "NuSerein": "d63ec3b7055b6a122ea4df469e6c6be82c7fa4e3",
+        "Nivra": "53f89bf4f7e2a64f3d57093ab505716ac163ae37",
+        "dsrp": "f5a8dfec0dfbfd345ad94dac980251783d90ac61",
+        "YapFast": "cfa11e7cad4849dd4b29307ef862ac4216deb6c7",
+        "Vesktop": "8852d202a23f7eb0b977e0644f728113362ce655"
+      },
+      "primary_reports_and_data": [
+        "research/reports/R08-benchmarks.md",
+        "research/reports/R08/measurement-protocol.md",
+        "research/reports/R08/scenarios.md",
+        "research/reports/R08/acceptance-contract.md",
+        "research/reports/R08/memory-budget.md",
+        "research/reports/R08/result-schema.json"
+      ],
+      "actions_runs": [],
+      "executed_tests": [
+        "6 repo benchmark/test tree census",
+        "Result schema v1.1 & shape tests",
+        "Paired >=10 trial acceptance contract",
+        "OS-specific memory metric definitions (PWS/Commit/PSS/Footprint/VRAM)"
+      ],
+      "failed_tests": [],
+      "unexecuted_tests": [
+        "Actual native client benchmark execution (delegated to R17 & Phase 3/10 hardware)"
+      ],
+      "remaining_blockers": [
+        "No physical Windows x64 RTX 4060 Ti 8GB hardware execution yet",
+        "30-50MB/100MB/200MB targets remain provisional/aspirational"
+      ]
+    },
+    {
+      "research_id": "R09",
+      "pr_number": 7,
+      "pr_url": "https://github.com/choko510/Serein-docs/pull/7",
+      "pr_branch": "research/r09-security",
+      "pr_head_sha": "93424630598c96ff921568ae4a686c95e5cbe039",
+      "pr_updated_at": "2026-11-28T14:15:38Z",
+      "file_count": 49,
+      "topic": "セキュリティ・プライバシー",
+      "scope_summary": "Security, privacy, credential, crypto, WASM, IPC, and updater static audit",
+      "pinned_source_shas": {
+        "Serein": "6d1fa13f776545492a0250ca3973c54890d8a286",
+        "NuSerein": "d63ec3b7055b6a122ea4df469e6c6be82c7fa4e3",
+        "Nivra": "53f89bf4f7e2a64f3d57093ab505716ac163ae37",
+        "dsrp": "f5a8dfec0dfbfd345ad94dac980251783d90ac61",
+        "YapFast": "cfa11e7cad4849dd4b29307ef862ac4216deb6c7",
+        "RustSec_DB": "3eebb903ba6c43f60c57dc0e15fa61eef06231d1"
+      },
+      "primary_reports_and_data": [
+        "research/reports/R09-security.md",
+        "research/reports/R09/findings.csv",
+        "research/reports/R09/dependency-security.md",
+        "research/reports/R09/advisory-candidates.json"
+      ],
+      "actions_runs": [],
+      "executed_tests": [
+        "304 priority paths (172,882 lines) static screening",
+        "16 Cargo.lock vs 267 RustSec advisories",
+        "69 CODE evidences",
+        "38 security/design observations"
+      ],
+      "failed_tests": [],
+      "unexecuted_tests": [
+        "Dynamic packet/egress/IPC/WASM/keyring runtime tests (T01–T12)",
+        "Live DAVE interop & constant-time verification"
+      ],
+      "remaining_blockers": [
+        "crypto-bigint 0.5.5 RUSTSEC-2026-0387 in Serein/Nivra/dsrp/YapFast",
+        "PROTECT startup fail-open & DNS/IPv6 gaps",
+        "YapFast Linux plaintext fallback"
+      ]
+    },
+    {
+      "research_id": "R10",
+      "pr_number": 10,
+      "pr_url": "https://github.com/choko510/Serein-docs/pull/10",
+      "pr_branch": "research/r10-discovery",
+      "pr_head_sha": "dc9baefda3e62f186c89b9ebeb909015e507d342",
+      "pr_updated_at": "2026-11-28T14:45:48Z",
+      "file_count": 77,
+      "topic": "追加fork・OSS技術発掘",
+      "scope_summary": "Discovery of additional Serein forks and external OSS Discord client techniques",
+      "pinned_source_shas": {
+        "Serein": "6d1fa13f776545492a0250ca3973c54890d8a286"
+      },
+      "primary_reports_and_data": [
+        "research/reports/R10-discovery.md",
+        "research/reports/R10/fork-assessments.md",
+        "research/reports/R10/client-inventory.csv",
+        "research/reports/R10/branch-sha-inventory.csv"
+      ],
+      "actions_runs": [],
+      "executed_tests": [
+        "240 search/metadata rows, 203 confirmed network repos (reconciled by R14)",
+        "14 external Discord clients (Rustcord, Discordo, Dissent, Abaddon, Vesktop, larperCord, gravecord, etc.)",
+        "Selected branch source reviews"
+      ],
+      "failed_tests": [
+        "Official REST /forks endpoint blocked in connector (resolved in R14 Actions)"
+      ],
+      "unexecuted_tests": [
+        "Full fork census (completed in R14)",
+        "Runtime tests of candidate patches"
+      ],
+      "remaining_blockers": [
+        "Main report/PR body stale (still states 13 forks / 285 refs vs actual 203 repos / 2,921 refs in CSVs; reconciled by R14)",
+        "High risk of re-porting already-merged upstream fixes"
+      ]
+    },
+    {
+      "research_id": "R13",
+      "pr_number": 11,
+      "pr_url": "https://github.com/choko510/Serein-docs/pull/11",
+      "pr_branch": "research/r13-build-verification",
+      "pr_head_sha": "0ce803004518a231c573930267ee4256ae4a37c9",
+      "pr_updated_at": "2026-11-28T17:25:51Z",
+      "file_count": 16,
+      "topic": "独立ビルド・実行検証",
+      "scope_summary": "Independent isolated build, test, fuzz, SDK, and registry verification across 5 clients",
+      "pinned_source_shas": {
+        "Serein": "6d1fa13f776545492a0250ca3973c54890d8a286",
+        "NuSerein": "d63ec3b7055b6a122ea4df469e6c6be82c7fa4e3",
+        "Nivra": "53f89bf4f7e2a64f3d57093ab505716ac163ae37",
+        "dsrp": "f5a8dfec0dfbfd345ad94dac980251783d90ac61",
+        "YapFast": "cfa11e7cad4849dd4b29307ef862ac4216deb6c7",
+        "RustSec_DB": "3eebb903ba6c43f60c57dc0e15fa61eef06231d1"
+      },
+      "primary_reports_and_data": [
+        "research/reports/R13-build-verification.md",
+        "research/reports/R13/build-matrix.csv",
+        "research/reports/R13/test-results.csv",
+        "research/reports/R13/failure-analysis.md",
+        "research/reports/R13/reproduction-guide.md"
+      ],
+      "actions_runs": [
+        {
+          "run_id": 46170302796,
+          "workflow": "R13 Windows isolation retry",
+          "head_sha": "b3b2fe4c2208aed0a7de67c851559f2137d53bff",
+          "conclusion": "failure",
+          "html_url": "https://github.com/choko510/Serein-docs/actions/runs/46170302796",
+          "jobs": [
+            {
+              "job_id": 141056967004,
+              "name": "windows (windows-11-arm, aarch64-pc-windows-msvc)",
+              "conclusion": "failure"
+            },
+            {
+              "job_id": 141056967290,
+              "name": "windows (windows-2025, x86_64-pc-windows-msvc)",
+              "conclusion": "failure"
+            }
+          ],
+          "artifacts": [
+            {
+              "artifact_id": 15273657283,
+              "name": "r13-windows-gateway-windows-2025-1",
+              "digest": "sha256:9d2321f779455c9c363cc2a5bba19f909b0ce8a59de22c03bb7ffdaaf444b29a",
+              "size_bytes": 9387,
+              "expires_at": "2026-12-12T17:28:27Z"
+            },
+            {
+              "artifact_id": 15273238892,
+              "name": "r13-windows-gateway-windows-11-arm-1",
+              "digest": "sha256:7d71204f441e21431efb42168bd93e7e09955d14ed0aed1025e17149479ca871",
+              "size_bytes": 9323,
+              "expires_at": "2026-12-12T17:28:38Z"
+            }
+          ]
+        },
+        {
+          "run_id": 46170048412,
+          "workflow": "R13 macOS isolated Gateway retry",
+          "head_sha": "ad22b65e29cccb222f7f5d32ea64d730e8f469ea",
+          "conclusion": "failure",
+          "html_url": "https://github.com/choko510/Serein-docs/actions/runs/46170048412",
+          "jobs": [
+            {
+              "job_id": 141056181908,
+              "name": "mac (macos-15, aarch64-apple-darwin)",
+              "conclusion": "failure"
+            },
+            {
+              "job_id": 141056182341,
+              "name": "mac (macos-15-intel, x86_64-apple-darwin)",
+              "conclusion": "failure"
+            }
+          ],
+          "artifacts": [
+            {
+              "artifact_id": 15273720885,
+              "name": "r13-mac-gateway-macos-15-intel-1",
+              "digest": "sha256:e20447637c95645858984447a9c75e275245020a6d8760433f20e7cfe322451c",
+              "size_bytes": 8619,
+              "expires_at": "2026-12-12T17:23:33Z"
+            },
+            {
+              "artifact_id": 15273472233,
+              "name": "r13-mac-gateway-macos-15-1",
+              "digest": "sha256:854efaac52e1115f8042ad13b44cdc248b5e81c1575769a0b5fd1fb00f66a89e",
+              "size_bytes": 8697,
+              "expires_at": "2026-12-12T17:22:49Z"
+            }
+          ]
+        },
+        {
+          "run_id": 46169988649,
+          "workflow": "R13 independent registry checksum and yank audit",
+          "head_sha": "940c42257e1d3da0a6aa65a2fa7b53a814e34831",
+          "conclusion": "failure",
+          "html_url": "https://github.com/choko510/Serein-docs/actions/runs/46169988649",
+          "jobs": [
+            {
+              "job_id": 141055992424,
+              "name": "audit",
+              "conclusion": "failure"
+            }
+          ],
+          "artifacts": [
+            {
+              "artifact_id": 15273197857,
+              "name": "r13-registry-1",
+              "digest": "sha256:69a5c2496fb9c7e341170482a713b44986a6663c773541ba2a00960ecd1d544a",
+              "size_bytes": 416150,
+              "expires_at": "2026-12-12T17:21:16Z"
+            }
+          ]
+        },
+        {
+          "run_id": 46169897302,
+          "workflow": "R13 isolated fuzz artifact-mount retry",
+          "head_sha": "b8fb54f2d52389fefa78b774433d27539df225ec",
+          "conclusion": "success",
+          "html_url": "https://github.com/choko510/Serein-docs/actions/runs/46169897302",
+          "jobs": [
+            {
+              "job_id": 141055726996,
+              "name": "isolated (Serein, ViceVerse-cz/Serein, 6d1fa13f776545492a0250ca3973c54890d8a286, 1.99.1, 4806023f...",
+              "conclusion": "success"
+            },
+            {
+              "job_id": 141055727207,
+              "name": "isolated (Nivra, vitorhubdev/Nivra, 53f89bf4f7e2a64f3d57093ab505716ac163ae37, 1.98.1, 7184cbccf2e...",
+              "conclusion": "success"
+            },
+            {
+              "job_id": 141055727210,
+              "name": "isolated (dsrp, projecthorizon993/dsrp, f5a8dfec0dfbfd345ad94dac980251783d90ac61, 1.98.1, 1d3fbe0...",
+              "conclusion": "success"
+            },
+            {
+              "job_id": 141055727319,
+              "name": "isolated (NuSerein, MCShotty/NuSerein, d63ec3b7055b6a122ea4df469e6c6be82c7fa4e3, 1.98.1, a9caca77...",
+              "conclusion": "success"
+            }
+          ],
+          "artifacts": [
+            {
+              "artifact_id": 15273308685,
+              "name": "r13-fuzz-retry-NuSerein-1",
+              "digest": "sha256:60a358c04c9ebefb8b8e354cdf32a0ccb41da4cc8887fb39ef8106050362a161",
+              "size_bytes": 246915,
+              "expires_at": "2026-12-12T17:27:33Z"
+            },
+            {
+              "artifact_id": 15273098922,
+              "name": "r13-fuzz-retry-Nivra-1",
+              "digest": "sha256:e81b98ef593831fd8af8606fe6366dda7cf409870d04a416926ba8a40ffb4690",
+              "size_bytes": 251532,
+              "expires_at": "2026-12-12T17:25:54Z"
+            },
+            {
+              "artifact_id": 15272957933,
+              "name": "r13-fuzz-retry-dsrp-1",
+              "digest": "sha256:5b87dcfefcf09b5226737612b2d84d9b208a3c279c69a85290deb7ca756f1924",
+              "size_bytes": 215163,
+              "expires_at": "2026-12-12T17:26:52Z"
+            },
+            {
+              "artifact_id": 15272763609,
+              "name": "r13-fuzz-retry-Serein-1",
+              "digest": "sha256:e48499dfd8a21232f69252d4fd8ccd592e9b599b44c96f306bd565b187089747",
+              "size_bytes": 224679,
+              "expires_at": "2026-12-12T17:27:17Z"
+            }
+          ]
+        },
+        {
+          "run_id": 46169833042,
+          "workflow": "R13 native host isolated Gateway reproduction",
+          "head_sha": "2c5b77b7230c255135978f2bfdafdcca31807825",
+          "conclusion": "failure",
+          "html_url": "https://github.com/choko510/Serein-docs/actions/runs/46169833042",
+          "jobs": [
+            {
+              "job_id": 141055520724,
+              "name": "mac (macos-15, aarch64-apple-darwin)",
+              "conclusion": "failure"
+            },
+            {
+              "job_id": 141055520840,
+              "name": "windows (windows-11-arm, aarch64-pc-windows-msvc)",
+              "conclusion": "failure"
+            },
+            {
+              "job_id": 141055520903,
+              "name": "mac (macos-15-intel, x86_64-apple-darwin)",
+              "conclusion": "failure"
+            },
+            {
+              "job_id": 141055520931,
+              "name": "windows (windows-2025, x86_64-pc-windows-msvc)",
+              "conclusion": "failure"
+            }
+          ],
+          "artifacts": [
+            {
+              "artifact_id": 15273611452,
+              "name": "r13-mac-gateway-macos-15-intel-1",
+              "digest": "sha256:d3d4161b8f7cc9ba2943dafe4764c74ebe24aac48a5ec48585f129c36bff5ed5",
+              "size_bytes": 8135,
+              "expires_at": "2026-12-12T17:21:14Z"
+            },
+            {
+              "artifact_id": 15273337559,
+              "name": "r13-windows-gateway-windows-2025-1",
+              "digest": "sha256:23f02f40f044c53f0a219e09352347dc95eb635a454ffb8cccb67bf5945ee8d3",
+              "size_bytes": 9211,
+              "expires_at": "2026-12-12T17:22:09Z"
+            },
+            {
+              "artifact_id": 15273153217,
+              "name": "r13-windows-gateway-windows-11-arm-1",
+              "digest": "sha256:b85b9926721ad18675ba58883c1d037d1024224cbacab393d1813b1f689f65ab",
+              "size_bytes": 9153,
+              "expires_at": "2026-12-12T17:22:23Z"
+            },
+            {
+              "artifact_id": 15272778933,
+              "name": "r13-mac-gateway-macos-15-1",
+              "digest": "sha256:a3304ad2df7fc5c3ea1da65ac330c492445e66e35fa2a9520200ddcf761fd7bf",
+              "size_bytes": 8119,
+              "expires_at": "2026-12-12T17:20:13Z"
+            }
+          ]
+        },
+        {
+          "run_id": 46169699044,
+          "workflow": "R13 native SDK staged Linux follow-up",
+          "head_sha": "e2bd4f722cc79ecdfe639009274dead1a2637f0e",
+          "conclusion": "failure",
+          "html_url": "https://github.com/choko510/Serein-docs/actions/runs/46169699044",
+          "jobs": [
+            {
+              "job_id": 141055091807,
+              "name": "isolated (NuSerein, MCShotty/NuSerein, d63ec3b7055b6a122ea4df469e6c6be82c7fa4e3, 1.98.1, a9caca77...",
+              "conclusion": "failure"
+            },
+            {
+              "job_id": 141055092133,
+              "name": "isolated (YapFast, yapfast/yapfast, cfa11e7cad4849dd4b29307ef862ac4216deb6c7, 1.100, 8e757e25f603...",
+              "conclusion": "failure"
+            }
+          ],
+          "artifacts": [
+            {
+              "artifact_id": 15274452488,
+              "name": "r13-sdk-staged-YapFast-1",
+              "digest": "sha256:adef90eaca6603a4fde722a114a6e2e0f9a9fe3bc2087674ac868e8f7516863d",
+              "size_bytes": 315651,
+              "expires_at": "2026-12-12T17:54:26Z"
+            },
+            {
+              "artifact_id": 15274093607,
+              "name": "r13-sdk-staged-NuSerein-1",
+              "digest": "sha256:f07614deeedc08ccfcdec640e4fb05a7eb6069c9a9b8bfc14a015bee01040cef",
+              "size_bytes": 231763,
+              "expires_at": "2026-12-12T18:07:08Z"
+            }
+          ]
+        },
+        {
+          "run_id": 46169516465,
+          "workflow": "R13 independent RustSec lock audit",
+          "head_sha": "c75125862b774bc1247ebfa70485dc956cb86f67",
+          "conclusion": "failure",
+          "html_url": "https://github.com/choko510/Serein-docs/actions/runs/46169516465",
+          "jobs": [
+            {
+              "job_id": 141054511493,
+              "name": "audit",
+              "conclusion": "failure"
+            }
+          ],
+          "artifacts": [
+            {
+              "artifact_id": 15273187537,
+              "name": "r13-rustsec-1",
+              "digest": "sha256:65a0af9cfe3bc9fa27a36704904437ef63fccb36e7920763592499b6de16ea61",
+              "size_bytes": 97537,
+              "expires_at": "2026-12-12T17:19:46Z"
+            }
+          ]
+        },
+        {
+          "run_id": 46169339756,
+          "workflow": "R13 isolated SDK replay and fuzz smoke",
+          "head_sha": "eba15c641029cd20835ab41f2cdff64783fe5a21",
+          "conclusion": "failure",
+          "html_url": "https://github.com/choko510/Serein-docs/actions/runs/46169339756",
+          "jobs": [
+            {
+              "job_id": 141053956173,
+              "name": "isolated (dsrp, projecthorizon993/dsrp, f5a8dfec0dfbfd345ad94dac980251783d90ac61, 1.98.1, 1d3fbe0...",
+              "conclusion": "failure"
+            },
+            {
+              "job_id": 141053956419,
+              "name": "isolated (Nivra, vitorhubdev/Nivra, 53f89bf4f7e2a64f3d57093ab505716ac163ae37, 1.98.1, 7184cbccf2e...",
+              "conclusion": "failure"
+            },
+            {
+              "job_id": 141053956429,
+              "name": "isolated (NuSerein, MCShotty/NuSerein, d63ec3b7055b6a122ea4df469e6c6be82c7fa4e3, 1.98.1, a9caca77...",
+              "conclusion": "failure"
+            },
+            {
+              "job_id": 141053956566,
+              "name": "isolated (Serein, ViceVerse-cz/Serein, 6d1fa13f776545492a0250ca3973c54890d8a286, 1.99.1, 4806023f...",
+              "conclusion": "failure"
+            }
+          ],
+          "artifacts": [
+            {
+              "artifact_id": 15273512659,
+              "name": "r13-supplement-Serein-1",
+              "digest": "sha256:29f6ddc16eef7696d57ed940788751a222fc5a95d5e83a300596a5073bd38f9f",
+              "size_bytes": 136337,
+              "expires_at": "2026-12-12T17:25:59Z"
+            },
+            {
+              "artifact_id": 15273347981,
+              "name": "r13-supplement-NuSerein-1",
+              "digest": "sha256:91244c9d4d7380a8e7736413004b46d630f3a07dd6cadfcbc71d6d96ae114ef3",
+              "size_bytes": 131137,
+              "expires_at": "2026-12-12T17:24:34Z"
+            },
+            {
+              "artifact_id": 15272883821,
+              "name": "r13-supplement-dsrp-1",
+              "digest": "sha256:dfbe73eda6f6f35840925b030ee7b283f5a0f526707243ec244e8e740f9f24ba",
+              "size_bytes": 110108,
+              "expires_at": "2026-12-12T17:20:10Z"
+            },
+            {
+              "artifact_id": 15272807384,
+              "name": "r13-supplement-Nivra-1",
+              "digest": "sha256:5e8fcee3a6234144d2aa38dae33e0984f68e4cbe1ad53786de9edade84d3b892",
+              "size_bytes": 112549,
+              "expires_at": "2026-12-12T17:19:13Z"
+            }
+          ]
+        },
+        {
+          "run_id": 46169339708,
+          "workflow": "R13 native host identity and format",
+          "head_sha": "eba15c641029cd20835ab41f2cdff64783fe5a21",
+          "conclusion": "success",
+          "html_url": "https://github.com/choko510/Serein-docs/actions/runs/46169339708",
+          "jobs": [
+            {
+              "job_id": 141053956313,
+              "name": "native (YapFast, yapfast/yapfast, cfa11e7cad4849dd4b29307ef862ac4216deb6c7, 1.100, 8e757e25f603c5...",
+              "conclusion": "success"
+            },
+            {
+              "job_id": 141053956394,
+              "name": "native (NuSerein, MCShotty/NuSerein, d63ec3b7055b6a122ea4df469e6c6be82c7fa4e3, 1.98.1, a9caca7710...",
+              "conclusion": "success"
+            },
+            {
+              "job_id": 141053956398,
+              "name": "native (NuSerein, MCShotty/NuSerein, d63ec3b7055b6a122ea4df469e6c6be82c7fa4e3, 1.98.1, a9caca7710...",
+              "conclusion": "success"
+            },
+            {
+              "job_id": 141053956400,
+              "name": "native (YapFast, yapfast/yapfast, cfa11e7cad4849dd4b29307ef862ac4216deb6c7, 1.100, 8e757e25f603c5...",
+              "conclusion": "success"
+            },
+            {
+              "job_id": 141053956405,
+              "name": "native (Nivra, vitorhubdev/Nivra, 53f89bf4f7e2a64f3d57093ab505716ac163ae37, 1.98.1, 7184cbccf2eb2...",
+              "conclusion": "success"
+            },
+            {
+              "job_id": 141053956406,
+              "name": "native (Nivra, vitorhubdev/Nivra, 53f89bf4f7e2a64f3d57093ab505716ac163ae37, 1.98.1, 7184cbccf2eb2...",
+              "conclusion": "success"
+            },
+            {
+              "job_id": 141053956430,
+              "name": "native (dsrp, projecthorizon993/dsrp, f5a8dfec0dfbfd345ad94dac980251783d90ac61, 1.98.1, 1d3fbe09e...",
+              "conclusion": "success"
+            },
+            {
+              "job_id": 141053956433,
+              "name": "native (Nivra, vitorhubdev/Nivra, 53f89bf4f7e2a64f3d57093ab505716ac163ae37, 1.98.1, 7184cbccf2eb2...",
+              "conclusion": "success"
+            },
+            {
+              "job_id": 141053956437,
+              "name": "native (Serein, ViceVerse-cz/Serein, 6d1fa13f776545492a0250ca3973c54890d8a286, 1.99.1, 4806023f33...",
+              "conclusion": "success"
+            },
+            {
+              "job_id": 141053956440,
+              "name": "native (NuSerein, MCShotty/NuSerein, d63ec3b7055b6a122ea4df469e6c6be82c7fa4e3, 1.98.1, a9caca7710...",
+              "conclusion": "success"
+            },
+            {
+              "job_id": 141053956441,
+              "name": "native (Serein, ViceVerse-cz/Serein, 6d1fa13f776545492a0250ca3973c54890d8a286, 1.99.1, 4806023f33...",
+              "conclusion": "success"
+            },
+            {
+              "job_id": 141053956446,
+              "name": "native (YapFast, yapfast/yapfast, cfa11e7cad4849dd4b29307ef862ac4216deb6c7, 1.100, 8e757e25f603c5...",
+              "conclusion": "success"
+            },
+            {
+              "job_id": 141053956469,
+              "name": "native (dsrp, projecthorizon993/dsrp, f5a8dfec0dfbfd345ad94dac980251783d90ac61, 1.98.1, 1d3fbe09e...",
+              "conclusion": "success"
+            },
+            {
+              "job_id": 141053956478,
+              "name": "native (dsrp, projecthorizon993/dsrp, f5a8dfec0dfbfd345ad94dac980251783d90ac61, 1.98.1, 1d3fbe09e...",
+              "conclusion": "success"
+            },
+            {
+              "job_id": 141053956598,
+              "name": "native (Serein, ViceVerse-cz/Serein, 6d1fa13f776545492a0250ca3973c54890d8a286, 1.99.1, 4806023f33...",
+              "conclusion": "success"
+            },
+            {
+              "job_id": 141053957671,
+              "name": "native (Serein, ViceVerse-cz/Serein, 6d1fa13f776545492a0250ca3973c54890d8a286, 1.99.1, 4806023f33...",
+              "conclusion": "success"
+            },
+            {
+              "job_id": 141053957733,
+              "name": "native (NuSerein, MCShotty/NuSerein, d63ec3b7055b6a122ea4df469e6c6be82c7fa4e3, 1.98.1, a9caca7710...",
+              "conclusion": "success"
+            },
+            {
+              "job_id": 141053957788,
+              "name": "native (Nivra, vitorhubdev/Nivra, 53f89bf4f7e2a64f3d57093ab505716ac163ae37, 1.98.1, 7184cbccf2eb2...",
+              "conclusion": "success"
+            },
+            {
+              "job_id": 141053957804,
+              "name": "native (dsrp, projecthorizon993/dsrp, f5a8dfec0dfbfd345ad94dac980251783d90ac61, 1.98.1, 1d3fbe09e...",
+              "conclusion": "success"
+            },
+            {
+              "job_id": 141053957807,
+              "name": "native (YapFast, yapfast/yapfast, cfa11e7cad4849dd4b29307ef862ac4216deb6c7, 1.100, 8e757e25f603c5...",
+              "conclusion": "success"
+            }
+          ],
+          "artifacts": [
+            {
+              "artifact_id": 15273645275,
+              "name": "r13-native-Serein-macos-15-1",
+              "digest": "sha256:6121042c2f438e5d2dbc5bf778562941c6639d24cd97b3b17ee77b30484a1cc1",
+              "size_bytes": 1734,
+              "expires_at": "2026-12-12T17:16:03Z"
+            },
+            {
+              "artifact_id": 15273625647,
+              "name": "r13-native-NuSerein-macos-15-1",
+              "digest": "sha256:b80a199651380fd0ac137ec1c3a1619c84c593e55aa401af46580f9b4b811916",
+              "size_bytes": 1717,
+              "expires_at": "2026-12-12T17:16:14Z"
+            },
+            {
+              "artifact_id": 15273585567,
+              "name": "r13-native-Serein-windows-11-arm-1",
+              "digest": "sha256:ee7afa4b1c13638afd9272788c052ab6d5a14a4ce94368e8e95fde0eea6be209",
+              "size_bytes": 1593,
+              "expires_at": "2026-12-12T17:14:38Z"
+            },
+            {
+              "artifact_id": 15273431224,
+              "name": "r13-native-Serein-macos-15-intel-1",
+              "digest": "sha256:2eb654fa70ac502eed0de962ee2bd91c8c32ce0b35b304d5cfc3728b001503dd",
+              "size_bytes": 1728,
+              "expires_at": "2026-12-12T17:15:18Z"
+            },
+            {
+              "artifact_id": 15273426431,
+              "name": "r13-native-YapFast-macos-15-intel-1",
+              "digest": "sha256:deec058d25db1859fd5224221766e40e5f41b6d54b17df5086abd0f9b5da3694",
+              "size_bytes": 1713,
+              "expires_at": "2026-12-12T17:15:56Z"
+            },
+            {
+              "artifact_id": 15273410976,
+              "name": "r13-native-dsrp-windows-2025-1",
+              "digest": "sha256:82a2a0b07eb016a7a91672def7d99500adea93b441611a27cd20f1d9cbf4ed84",
+              "size_bytes": 1581,
+              "expires_at": "2026-12-12T17:14:03Z"
+            },
+            {
+              "artifact_id": 15273371244,
+              "name": "r13-native-YapFast-windows-11-arm-1",
+              "digest": "sha256:cd713933e6f919bb4d7e90b5796bce10a533ebcd640d829e24fb7229f80dd35d",
+              "size_bytes": 1573,
+              "expires_at": "2026-12-12T17:14:49Z"
+            },
+            {
+              "artifact_id": 15273346445,
+              "name": "r13-native-Nivra-macos-15-intel-1",
+              "digest": "sha256:ca174903a23662f9143ffac4f53ddb9f5eb5922c7ead440650f33a2041175d1a",
+              "size_bytes": 1722,
+              "expires_at": "2026-12-12T17:15:14Z"
+            },
+            {
+              "artifact_id": 15273271491,
+              "name": "r13-native-Nivra-windows-2025-1",
+              "digest": "sha256:fb5faa055f7e52a5b0924a74ec19408cc331bb35c3fa9431e6f9beaa2d9debd2",
+              "size_bytes": 1581,
+              "expires_at": "2026-12-12T17:14:04Z"
+            },
+            {
+              "artifact_id": 15273251669,
+              "name": "r13-native-NuSerein-macos-15-intel-1",
+              "digest": "sha256:ae1993e3b98212a721590fc1a50f43941afa8d8a0a9adf9f4a374df5ca40dec1",
+              "size_bytes": 1714,
+              "expires_at": "2026-12-12T17:15:35Z"
+            },
+            {
+              "artifact_id": 15273221887,
+              "name": "r13-native-Nivra-macos-15-1",
+              "digest": "sha256:1ab6d212d90bd4384dccfbd34626cb9c6dacdee2402aaf8199128b099985c987",
+              "size_bytes": 1727,
+              "expires_at": "2026-12-12T17:16:18Z"
+            },
+            {
+              "artifact_id": 15273196912,
+              "name": "r13-native-dsrp-macos-15-intel-1",
+              "digest": "sha256:384a3c6d99e6260ff33d4a76a6c19febe271f4fdb9167a5889736350e00249c0",
+              "size_bytes": 1724,
+              "expires_at": "2026-12-12T17:15:27Z"
+            },
+            {
+              "artifact_id": 15273106428,
+              "name": "r13-native-dsrp-macos-15-1",
+              "digest": "sha256:042679d412ecb036ce18a8e0dfb96dd09a9bddf99a54499a6a749cd312bda620",
+              "size_bytes": 1727,
+              "expires_at": "2026-12-12T17:16:37Z"
+            },
+            {
+              "artifact_id": 15272951547,
+              "name": "r13-native-dsrp-windows-11-arm-1",
+              "digest": "sha256:1b6344d3516c906be34b39dc12ac831ec80ab3f9bcbf238ed2ea1a24bea181d0",
+              "size_bytes": 1584,
+              "expires_at": "2026-12-12T17:14:37Z"
+            },
+            {
+              "artifact_id": 15272931570,
+              "name": "r13-native-NuSerein-windows-2025-1",
+              "digest": "sha256:0b0e4c7ed50d8b7297e75f1c29b7f5749825715524307eb5e2a2c83b8c08077a",
+              "size_bytes": 1572,
+              "expires_at": "2026-12-12T17:14:13Z"
+            },
+            {
+              "artifact_id": 15272767044,
+              "name": "r13-native-Nivra-windows-11-arm-1",
+              "digest": "sha256:5594b209be44242066a376959d251bea0fefafc215e39a5c32b28a35b1de095b",
+              "size_bytes": 1585,
+              "expires_at": "2026-12-12T17:14:36Z"
+            },
+            {
+              "artifact_id": 15272692431,
+              "name": "r13-native-YapFast-macos-15-1",
+              "digest": "sha256:11116516641b730d13b36d5ca1bed13c52f29deef81c84a54a9fedf737acbbb8",
+              "size_bytes": 1711,
+              "expires_at": "2026-12-12T17:16:42Z"
+            },
+            {
+              "artifact_id": 15272613698,
+              "name": "r13-native-NuSerein-windows-11-arm-1",
+              "digest": "sha256:f5f808dd7c6f39b9636c0899ee6df655a2c17e82f7074bb0c74eaaaab5a9b078",
+              "size_bytes": 1576,
+              "expires_at": "2026-12-12T17:14:41Z"
+            },
+            {
+              "artifact_id": 15272529341,
+              "name": "r13-native-Serein-windows-2025-1",
+              "digest": "sha256:daf05a53e59ffecc981f82efe428b39dff9e8e5e315f89382d38cd3cc3402706",
+              "size_bytes": 1590,
+              "expires_at": "2026-12-12T17:14:10Z"
+            },
+            {
+              "artifact_id": 15272444954,
+              "name": "r13-native-YapFast-windows-2025-1",
+              "digest": "sha256:34784d91e01bda7b6a9034e02b3fa4bd2fef34519f098a437bcb51bcfa20278a",
+              "size_bytes": 1570,
+              "expires_at": "2026-12-12T17:14:06Z"
+            }
+          ]
+        },
+        {
+          "run_id": 46168953745,
+          "workflow": "R13 isolated Linux build and test",
+          "head_sha": "026cf297f20ca9b9971e4dcbc0c72ab13cfef795",
+          "conclusion": "failure",
+          "html_url": "https://github.com/choko510/Serein-docs/actions/runs/46168953745",
+          "jobs": [
+            {
+              "job_id": 141052751021,
+              "name": "isolated (Serein, ViceVerse-cz/Serein, 6d1fa13f776545492a0250ca3973c54890d8a286, 1.99.1, 4806023f...",
+              "conclusion": "failure"
+            },
+            {
+              "job_id": 141052751199,
+              "name": "isolated (Nivra, vitorhubdev/Nivra, 53f89bf4f7e2a64f3d57093ab505716ac163ae37, 1.98.1, 7184cbccf2e...",
+              "conclusion": "failure"
+            },
+            {
+              "job_id": 141052751211,
+              "name": "isolated (NuSerein, MCShotty/NuSerein, d63ec3b7055b6a122ea4df469e6c6be82c7fa4e3, 1.98.1, a9caca77...",
+              "conclusion": "success"
+            },
+            {
+              "job_id": 141052751230,
+              "name": "isolated (dsrp, projecthorizon993/dsrp, f5a8dfec0dfbfd345ad94dac980251783d90ac61, 1.98.1, 1d3fbe0...",
+              "conclusion": "failure"
+            },
+            {
+              "job_id": 141052751278,
+              "name": "isolated (YapFast, yapfast/yapfast, cfa11e7cad4849dd4b29307ef862ac4216deb6c7, 1.100, 8e757e25f603...",
+              "conclusion": "failure"
+            }
+          ],
+          "artifacts": [
+            {
+              "artifact_id": 15274710356,
+              "name": "r13-isolated-Nivra-1",
+              "digest": "sha256:be284388403f7ff58e025668ba13aa25806e409b9a9d766e8d8d80e1f1dc3782",
+              "size_bytes": 138573,
+              "expires_at": "2026-12-12T17:48:24Z"
+            },
+            {
+              "artifact_id": 15274527254,
+              "name": "r13-isolated-Serein-1",
+              "digest": "sha256:758219f3b49c88aa914a0da8832d45561991c0c4ad4f7b72104bed5882ea282c",
+              "size_bytes": 184194,
+              "expires_at": "2026-12-12T17:53:50Z"
+            },
+            {
+              "artifact_id": 15273992303,
+              "name": "r13-isolated-dsrp-1",
+              "digest": "sha256:555fd64d8213e770574c543abc6ff89d7b7feabf65b24f229c874cd8d337ff87",
+              "size_bytes": 150285,
+              "expires_at": "2026-12-12T17:47:50Z"
+            },
+            {
+              "artifact_id": 15273645189,
+              "name": "r13-isolated-NuSerein-1",
+              "digest": "sha256:4b17446ec26bdcba8ece07496b166c3a906bd6106be939108a900415c00dd95a",
+              "size_bytes": 139408,
+              "expires_at": "2026-12-12T17:15:30Z"
+            },
+            {
+              "artifact_id": 15273466243,
+              "name": "r13-isolated-YapFast-1",
+              "digest": "sha256:d17577132740f6fa7370ee97601da3cfbcda7e8d16c184c30898ccb4655b8315",
+              "size_bytes": 231781,
+              "expires_at": "2026-12-12T17:15:45Z"
+            }
+          ]
+        },
+        {
+          "run_id": 46168700815,
+          "workflow": "R13 independent source preflight",
+          "head_sha": "7ef3733ef2cdb77d22a0e2e263c0009e37c59df0",
+          "conclusion": "success",
+          "html_url": "https://github.com/choko510/Serein-docs/actions/runs/46168700815",
+          "jobs": [
+            {
+              "job_id": 141051967033,
+              "name": "preflight (Serein, ViceVerse-cz/Serein, 6d1fa13f776545492a0250ca3973c54890d8a286, 1.99.1, 4806023...",
+              "conclusion": "success"
+            },
+            {
+              "job_id": 141051967196,
+              "name": "preflight (NuSerein, MCShotty/NuSerein, d63ec3b7055b6a122ea4df469e6c6be82c7fa4e3, 1.98.1, a9caca7...",
+              "conclusion": "success"
+            },
+            {
+              "job_id": 141051967260,
+              "name": "preflight (dsrp, projecthorizon993/dsrp, f5a8dfec0dfbfd345ad94dac980251783d90ac61, 1.98.1, 1d3fbe...",
+              "conclusion": "success"
+            },
+            {
+              "job_id": 141051967273,
+              "name": "preflight (Nivra, vitorhubdev/Nivra, 53f89bf4f7e2a64f3d57093ab505716ac163ae37, 1.98.1, 7184cbccf2...",
+              "conclusion": "success"
+            },
+            {
+              "job_id": 141051967329,
+              "name": "preflight (YapFast, yapfast/yapfast, cfa11e7cad4849dd4b29307ef862ac4216deb6c7, 1.100, 8e757e25f60...",
+              "conclusion": "success"
+            }
+          ],
+          "artifacts": [
+            {
+              "artifact_id": 15273235340,
+              "name": "r13-preflight-NuSerein-1",
+              "digest": "sha256:f6dca64da4b0da1748866a913a2918fbf80239181ef813fee5af87525f7a2c96",
+              "size_bytes": 60213,
+              "expires_at": "2026-12-12T17:06:56Z"
+            },
+            {
+              "artifact_id": 15273215032,
+              "name": "r13-preflight-Nivra-1",
+              "digest": "sha256:b1f5fe52677f55d5b0d4fb8e37c5822d0566ec01047581c0d2531e0a53bb8f71",
+              "size_bytes": 45764,
+              "expires_at": "2026-12-12T17:06:50Z"
+            },
+            {
+              "artifact_id": 15273010391,
+              "name": "r13-preflight-YapFast-1",
+              "digest": "sha256:c51e458bde73913f4fe356e1982d9ded498f5305f834ea19ae7f92184ca4212b",
+              "size_bytes": 181968,
+              "expires_at": "2026-12-12T17:06:51Z"
+            },
+            {
+              "artifact_id": 15272865768,
+              "name": "r13-preflight-Serein-1",
+              "digest": "sha256:3fbbb8aae9d049fa2da40118d0be94bd2588c60b61c943cf08e21055811d0f19",
+              "size_bytes": 63698,
+              "expires_at": "2026-12-12T17:06:52Z"
+            },
+            {
+              "artifact_id": 15272374318,
+              "name": "r13-preflight-dsrp-1",
+              "digest": "sha256:192127198880caf0b74201b5ab19a7c1e569eb511c95f790c18ec1c25934cd06",
+              "size_bytes": 40897,
+              "expires_at": "2026-12-12T17:06:49Z"
+            }
+          ]
+        },
+        {
+          "run_id": 46168673055,
+          "workflow": ".github/workflows/r13-source-preflight.yml",
+          "head_sha": "66a4af094659a9fcef36a78a73f61590bcedc63e",
+          "conclusion": "failure",
+          "html_url": "https://github.com/choko510/Serein-docs/actions/runs/46168673055",
+          "jobs": [],
+          "artifacts": []
+        }
+      ],
+      "executed_tests": [
+        "25/25 host/project source/lock/fmt preflight PASS (Runs 46168700815 & 46169339708)",
+        "NuSerein core 683 tests PASS (Run 46168953745)",
+        "Fuzz retry 4/4 PASS (Run 46169897302)",
+        "Nivra & dsrp replay/5s soak/WASM examples PASS",
+        "Registry checksum & yank audit 4,933 records (14 yanked, 0 checksum mismatch)"
+      ],
+      "failed_tests": [
+        "Run 46168953745: Serein/Nivra/dsrp/YapFast Linux isolated jobs failed (YapFast exit 101 unstaged WebRTC; others environment/build)",
+        "Run 46169516465: 5/5 root strict RustSec FAIL",
+        "Run 46169988649: Registry yank gate FAIL (14 yanked)",
+        "Run 46169699044: Native SDK staged Linux FAIL",
+        "Run 46170048412 & 46170302796: macOS/Windows isolated Gateway canary/env FAIL (fail-closed)"
+      ],
+      "unexecuted_tests": [
+        "Full 5-OS native product builds & runtime tests",
+        "Isolated macOS/Windows gateway recovery 20x repeat",
+        "Nivra 1.0.23 E0310 reproduction"
+      ],
+      "remaining_blockers": [
+        "25/25 preflight is source/fmt only, NOT 25 native product builds",
+        "macOS/Windows network isolation not yet achieved fail-closed",
+        "All 5 root locks fail strict RustSec gate"
+      ]
+    },
+    {
+      "research_id": "R14",
+      "pr_number": 14,
+      "pr_url": "https://github.com/choko510/Serein-docs/pull/14",
+      "pr_branch": "research/r14-fork-closure",
+      "pr_head_sha": "1d750578e5980d16ef7686bf0a49431e9d9f55a8",
+      "pr_updated_at": "2026-11-28T17:21:12Z",
+      "file_count": 11,
+      "topic": "fork networkの網羅調査",
+      "scope_summary": "Official recursive fork network census and R10 reconciliation",
+      "pinned_source_shas": {
+        "Serein": "6d1fa13f776545492a0250ca3973c54890d8a286",
+        "R10_HEAD": "dc9baefda3e62f186c89b9ebeb909015e507d342"
+      },
+      "primary_reports_and_data": [
+        "research/reports/R14-fork-closure.md",
+        "research/reports/R14/census.csv",
+        "research/reports/R14/unique-heads.csv",
+        "research/reports/R14/unmerged-candidates.csv",
+        "research/reports/R14/feature-shortlist.md",
+        "research/reports/R14/coverage.json"
+      ],
+      "actions_runs": [
+        {
+          "run_id": 46169798423,
+          "workflow": "R14 verified evidence publication",
+          "head_sha": "01420748c8cc61c0dc6f9dfb9c2053470d554b14",
+          "conclusion": "success",
+          "html_url": "https://github.com/choko510/Serein-docs/actions/runs/46169798423",
+          "jobs": [
+            {
+              "job_id": 141055413779,
+              "name": "publish",
+              "conclusion": "success"
+            }
+          ],
+          "artifacts": []
+        },
+        {
+          "run_id": 46169303268,
+          "workflow": "R14 official fork census",
+          "head_sha": "3f1a2c2a2b0e4b06bd09d943a6aec4a86f9734b0",
+          "conclusion": "failure",
+          "html_url": "https://github.com/choko510/Serein-docs/actions/runs/46169303268",
+          "jobs": [
+            {
+              "job_id": 141053834578,
+              "name": "census",
+              "conclusion": "failure"
+            }
+          ],
+          "artifacts": [
+            {
+              "artifact_id": 15273176721,
+              "name": "r14-census-46169303268-1",
+              "digest": "sha256:89f74894e94ded8c9c73393de30c5d1090f183b88b68022d161a055f1ab7fde6",
+              "size_bytes": 3233694,
+              "expires_at": "2026-12-28T17:19:53Z"
+            }
+          ]
+        }
+      ],
+      "executed_tests": [
+        "Run 46168718299 & 46169303268: 212 repo IDs, 210 verified (208 direct/2 indirect), 3,010 refs, 756 unique heads, 0 unclassified observed heads",
+        "All 62 R10 300-file-capped heads recovered (301–1403 files)",
+        "7 newly discovered forks triaged (Soiree, foxcord, Marshmellow, berliandro, aurora, Miawd3, Mintybutt)",
+        "14 priority heads source-triaged"
+      ],
+      "failed_tests": [
+        "Run 46169303268 exited failure solely due to 2 inaccessible repo IDs returning 404 (surf1k/rustcord 1440756709, dajiaohuang/Serein 1467549982)"
+      ],
+      "unexecuted_tests": [
+        "Semantic evaluation of remaining 633 graph-delta candidate heads",
+        "2 inaccessible repos remain UNVERIFIED"
+      ],
+      "remaining_blockers": [
+        "2 repo IDs return 404 (maintained as UNVERIFIED)",
+        "Git head classification != full semantic feature closure"
+      ]
+    },
+    {
+      "research_id": "R15",
+      "pr_number": 15,
+      "pr_url": "https://github.com/choko510/Serein-docs/pull/15",
+      "pr_branch": "research/r15-semantic-diff",
+      "pr_head_sha": "cfbecf32497eff92f19820decf0036af79ea2066",
+      "pr_updated_at": "2026-11-28T17:22:25Z",
+      "file_count": 14,
+      "topic": "意味的差分・重複排除",
+      "scope_summary": "Full Git history, patch-id, and AST-based cross-fork semantic deduplication",
+      "pinned_source_shas": {
+        "Serein": "6d1fa13f776545492a0250ca3973c54890d8a286",
+        "NuSerein": "d63ec3b7055b6a122ea4df469e6c6be82c7fa4e3",
+        "Nivra": "53f89bf4f7e2a64f3d57093ab505716ac163ae37",
+        "dsrp": "f5a8dfec0dfbfd345ad94dac980251783d90ac61"
+      },
+      "primary_reports_and_data": [
+        "research/reports/R15-semantic-diff.md",
+        "research/reports/R15/change-groups.csv",
+        "research/reports/R15/commit-to-feature.csv",
+        "research/reports/R15/equivalence-matrix.csv",
+        "research/reports/R15/git-patch-matches.csv",
+        "research/reports/R15/port-candidates.md"
+      ],
+      "actions_runs": [
+        {
+          "run_id": 46170111635,
+          "workflow": "R15 semantic evidence supplement",
+          "head_sha": "cfbecf32497eff92f19820decf0036af79ea2066",
+          "conclusion": "success",
+          "html_url": "https://github.com/choko510/Serein-docs/actions/runs/46170111635",
+          "jobs": [
+            {
+              "job_id": 141056373818,
+              "name": "collect",
+              "conclusion": "success"
+            }
+          ],
+          "artifacts": [
+            {
+              "artifact_id": 15272629056,
+              "name": "r15-semantic-evidence",
+              "digest": "sha256:25f9848da02ea7afb1652cfd9dd03e9d4133eb25aa29a1de90231ce775ff3d14",
+              "size_bytes": 17103767,
+              "expires_at": "2026-12-28T17:28:47Z"
+            }
+          ]
+        },
+        {
+          "run_id": 46170111582,
+          "workflow": "R15 Git evidence",
+          "head_sha": "cfbecf32497eff92f19820decf0036af79ea2066",
+          "conclusion": "success",
+          "html_url": "https://github.com/choko510/Serein-docs/actions/runs/46170111582",
+          "jobs": [
+            {
+              "job_id": 141056373620,
+              "name": "collect",
+              "conclusion": "success"
+            }
+          ],
+          "artifacts": [
+            {
+              "artifact_id": 15273562641,
+              "name": "r15-git-evidence",
+              "digest": "sha256:bd401a6bf9c7bcd145307716b425b1d3a1b625bb7ae180d3591bbe7f06843b53",
+              "size_bytes": 3197283,
+              "expires_at": "2026-12-05T17:26:19Z"
+            }
+          ]
+        }
+      ],
+      "executed_tests": [
+        "Run 46168784610 & 46170111582: 2,411 commits (1,196 fork unique: Nu 636, Nivra 477, dsrp 83), 45,600 parent-child blobs, 27 stable patch-id duplicate groups (6 upstream-vs-fork)",
+        "Run 46169415011 & 46170111635: 12,655 Rust blobs tree-sitter AST scan, 196,963 declaration diffs, 34 change groups (0 OTHER), 76 equivalence rows"
+      ],
+      "failed_tests": [],
+      "unexecuted_tests": [
+        "238 Rust blobs with tree-sitter syntax parse errors",
+        "56 non-empty remerge-diff merges full hunk review",
+        "Actual upstream porting LOC & runtime equivalence"
+      ],
+      "remaining_blockers": [
+        "238 Rust parse error blobs",
+        "Mixed multi-feature commits undecomposed",
+        "Soundboard volume clamp vs reject behavioral divergence"
+      ]
+    },
+    {
+      "research_id": "R16",
+      "pr_number": 16,
+      "pr_url": "https://github.com/choko510/Serein-docs/pull/16",
+      "pr_branch": "research/r16-compliance-closure",
+      "pr_head_sha": "7b6a6f68caeb23e6acf9e82915e9fed9965f7649",
+      "pr_updated_at": "2026-11-28T17:13:06Z",
+      "file_count": 14,
+      "topic": "セキュリティ・ライセンス閉包",
+      "scope_summary": "Target/feature dependency graph closure, strict audit/deny, and license blocker gating",
+      "pinned_source_shas": {
+        "Serein": "6d1fa13f776545492a0250ca3973c54890d8a286",
+        "NuSerein": "d63ec3b7055b6a122ea4df469e6c6be82c7fa4e3",
+        "Nivra": "53f89bf4f7e2a64f3d57093ab505716ac163ae37",
+        "dsrp": "f5a8dfec0dfbfd345ad94dac980251783d90ac61",
+        "YapFast": "cfa11e7cad4849dd4b29307ef862ac4216deb6c7",
+        "RustSec_DB": "3eebb903ba6c43f60c57dc0e15fa61eef06231d1"
+      },
+      "primary_reports_and_data": [
+        "research/reports/R16-compliance-closure.md",
+        "research/reports/R16/adoption-blockers.md",
+        "research/reports/R16/audit-evidence.md",
+        "research/reports/R16/audit-findings.csv",
+        "research/reports/R16/license-closure.csv",
+        "research/reports/R16/graph-summary.csv"
+      ],
+      "actions_runs": [
+        {
+          "run_id": 46169210928,
+          "workflow": "R16 deny retry",
+          "head_sha": "fa543445636e575ef7b7fb9565172f13b973e088",
+          "conclusion": "failure",
+          "html_url": "https://github.com/choko510/Serein-docs/actions/runs/46169210928",
+          "jobs": [
+            {
+              "job_id": 141053542871,
+              "name": "deny",
+              "conclusion": "failure"
+            }
+          ],
+          "artifacts": [
+            {
+              "artifact_id": 15273416489,
+              "name": "r16-deny-retry",
+              "digest": "sha256:3d5b6c263c19194013a07e754d3070aa9458f152926d414861d28bf2c8933737",
+              "size_bytes": 782722,
+              "expires_at": "2026-12-28T17:16:32Z"
+            }
+          ]
+        },
+        {
+          "run_id": 46168596478,
+          "workflow": "R16 research dependency closure",
+          "head_sha": "4cb0789817af2d74210695bfe5fa45b5c724ab35",
+          "conclusion": "failure",
+          "html_url": "https://github.com/choko510/Serein-docs/actions/runs/46168596478",
+          "jobs": [
+            {
+              "job_id": 141051639296,
+              "name": "audit",
+              "conclusion": "failure"
+            },
+            {
+              "job_id": 141051639472,
+              "name": "graph (NuSerein, MCShotty/NuSerein, d63ec3b7055b6a122ea4df469e6c6be82c7fa4e3)",
+              "conclusion": "success"
+            },
+            {
+              "job_id": 141051639499,
+              "name": "graph (Nivra, vitorhubdev/Nivra, 53f89bf4f7e2a64f3d57093ab505716ac163ae37)",
+              "conclusion": "success"
+            },
+            {
+              "job_id": 141051639525,
+              "name": "graph (YapFast, yapfast/yapfast, cfa11e7cad4849dd4b29307ef862ac4216deb6c7)",
+              "conclusion": "success"
+            },
+            {
+              "job_id": 141051639542,
+              "name": "graph (dsrp, projecthorizon993/dsrp, f5a8dfec0dfbfd345ad94dac980251783d90ac61)",
+              "conclusion": "success"
+            },
+            {
+              "job_id": 141051639583,
+              "name": "graph (Serein, ViceVerse-cz/Serein, 6d1fa13f776545492a0250ca3973c54890d8a286)",
+              "conclusion": "success"
+            }
+          ],
+          "artifacts": [
+            {
+              "artifact_id": 15273285813,
+              "name": "r16-audit",
+              "digest": "sha256:d906447b4297c1363d572b5f09afd58f912116f8cb01e54a25f45b519b8e29bc",
+              "size_bytes": 259081,
+              "expires_at": "2027-02-26T17:05:20Z"
+            },
+            {
+              "artifact_id": 15272711088,
+              "name": "r16-graph-NuSerein",
+              "digest": "sha256:0e056681fe8e1a96dc63925c413b5b3c6732931c783a5aecb12518cf835d8093",
+              "size_bytes": 6532315,
+              "expires_at": "2027-02-26T17:05:20Z"
+            },
+            {
+              "artifact_id": 15272542957,
+              "name": "r16-graph-YapFast",
+              "digest": "sha256:370657436c65ecdeb219aac895b762e30310438f9670853288b547fa375da544",
+              "size_bytes": 6860201,
+              "expires_at": "2027-02-26T17:05:20Z"
+            },
+            {
+              "artifact_id": 15272289571,
+              "name": "r16-graph-Nivra",
+              "digest": "sha256:b5bcbba4cc5612aeef532888101b2670d47027a6eda73f627d10bb64dae19103",
+              "size_bytes": 6206336,
+              "expires_at": "2027-02-26T17:05:20Z"
+            },
+            {
+              "artifact_id": 15272229717,
+              "name": "r16-graph-dsrp",
+              "digest": "sha256:f9dfb800407c7e5f8fba6cdb7a430993bd8a1deb191eaa651b95275627ed20eb",
+              "size_bytes": 6013540,
+              "expires_at": "2027-02-26T17:05:20Z"
+            },
+            {
+              "artifact_id": 15272224801,
+              "name": "r16-graph-Serein",
+              "digest": "sha256:6707dfbb339e526fabfeaa1f6ef228a57387eebd08c292209b23cd24597302c5",
+              "size_bytes": 6298596,
+              "expires_at": "2027-02-26T17:05:20Z"
+            }
+          ]
+        }
+      ],
+      "executed_tests": [
+        "Run 46168596478: 5/5 graph jobs PASS (16 locks, 156 target/feature configs, 468 metadata/tree runs, 86,358 graph rows)",
+        "16-lock strict vs repo-policy cargo-audit (50/47 vuln occurrences)"
+      ],
+      "failed_tests": [
+        "Run 46168596478 audit job FAIL (strict vulns + initial cargo-deny CLI syntax error)",
+        "Run 46169210928 cargo-deny retry FAIL: Serein strict crypto-bigint + aux url + extensions GPL-3.0-or-later; NuSerein strict ttf-parser unmaintained; Nivra/dsrp/YapFast strict vulns/unmaintained & YapFast default-config GPL/git"
+      ],
+      "unexecuted_tests": [
+        "Runtime reachability & constant-time tests (T01–T12)",
+        "Binary SBOM & final packaging provenance",
+        "Legal review of B14/B21/B22"
+      ],
+      "remaining_blockers": [
+        "All 5 root locks fail strict RustSec/deny",
+        "B03 (crypto-bigint 0.5.5), B04 (PROTECT), B09 (dsrp catalog), B14 (GPL FFmpeg), B16 (YapFast GPL/AGPL), B17 (AI weights), B18 (Discord assets), B23 (SBOM/gate) remain BLOCKED/LEGAL_REVIEW"
+      ]
+    },
+    {
+      "research_id": "R17",
+      "pr_number": 13,
+      "pr_url": "https://github.com/choko510/Serein-docs/pull/13",
+      "pr_branch": "research/r17-memory-measurement",
+      "pr_head_sha": "79ba790e9d93fba8b6941997e109c06293ddb510",
+      "pr_updated_at": "2026-11-28T17:25:18Z",
+      "file_count": 22,
+      "topic": "メモリ・性能実測",
+      "scope_summary": "Empirical reducer, synthetic mechanism, neutral fixture, and advisory preview measurements",
+      "pinned_source_shas": {
+        "Serein": "6d1fa13f776545492a0250ca3973c54890d8a286",
+        "NuSerein": "d63ec3b7055b6a122ea4df469e6c6be82c7fa4e3",
+        "Nivra": "53f89bf4f7e2a64f3d57093ab505716ac163ae37",
+        "dsrp": "f5a8dfec0dfbfd345ad94dac980251783d90ac61",
+        "YapFast": "cfa11e7cad4849dd4b29307ef862ac4216deb6c7"
+      },
+      "primary_reports_and_data": [
+        "research/reports/R17-memory-measurement.md",
+        "research/reports/R17/baseline-results.csv",
+        "research/reports/R17/core-results.csv",
+        "research/reports/R17/mechanism-evidence.md",
+        "research/reports/R17/optimization-ranking.md",
+        "research/reports/R17/hosted-evidence.md"
+      ],
+      "actions_runs": [
+        {
+          "run_id": 46170243717,
+          "workflow": "R17 NuSerein pinned FFmpeg preview retry",
+          "head_sha": "1765b03a070ecffdf39889f2c193923a6ad2b5b0",
+          "conclusion": "success",
+          "html_url": "https://github.com/choko510/Serein-docs/actions/runs/46170243717",
+          "jobs": [
+            {
+              "job_id": 141056782401,
+              "name": "desktop (NuSerein, MCShotty/NuSerein, d63ec3b7055b6a122ea4df469e6c6be82c7fa4e3, 1.98.1, serein)",
+              "conclusion": "success"
+            }
+          ],
+          "artifacts": [
+            {
+              "artifact_id": 15274830034,
+              "name": "r17-preview-nuserein-ffmpeg",
+              "digest": "sha256:1e2c5ef4a5afc90e188515ad56491233cc7af25beba2558138a95970014ea2e1",
+              "size_bytes": 626020,
+              "expires_at": "2026-12-28T17:49:33Z"
+            }
+          ]
+        },
+        {
+          "run_id": 46170243669,
+          "workflow": "R17 neutral fixture generation",
+          "head_sha": "1765b03a070ecffdf39889f2c193923a6ad2b5b0",
+          "conclusion": "success",
+          "html_url": "https://github.com/choko510/Serein-docs/actions/runs/46170243669",
+          "jobs": [
+            {
+              "job_id": 141056781967,
+              "name": "fixture (video1080-0, video --width 1920 --stream 0 --seconds 150)",
+              "conclusion": "success"
+            },
+            {
+              "job_id": 141056782088,
+              "name": "fixture (video1080-2, video --width 1920 --stream 2 --seconds 150)",
+              "conclusion": "success"
+            },
+            {
+              "job_id": 141056782133,
+              "name": "fixture (large, large)",
+              "conclusion": "success"
+            },
+            {
+              "job_id": 141056782144,
+              "name": "fixture (gif, gif)",
+              "conclusion": "success"
+            },
+            {
+              "job_id": 141056782151,
+              "name": "fixture (video1080-1, video --width 1920 --stream 1 --seconds 150)",
+              "conclusion": "success"
+            },
+            {
+              "job_id": 141056782197,
+              "name": "fixture (video4k-0, video --width 3840 --stream 0 --seconds 150)",
+              "conclusion": "success"
+            },
+            {
+              "job_id": 141056782215,
+              "name": "fixture (audio, audio --seconds 330)",
+              "conclusion": "success"
+            },
+            {
+              "job_id": 141056782240,
+              "name": "fixture (image, image)",
+              "conclusion": "success"
+            },
+            {
+              "job_id": 141056782251,
+              "name": "fixture (small, small)",
+              "conclusion": "success"
+            }
+          ],
+          "artifacts": [
+            {
+              "artifact_id": 15273691348,
+              "name": "r17-fixture-video1080-1",
+              "digest": "sha256:3ec397faa4bcbaab732d29824871588cffa40a015b32ce678bbca6de6fe8aa10",
+              "size_bytes": 148710014,
+              "expires_at": "2026-12-05T17:24:53Z"
+            },
+            {
+              "artifact_id": 15273587215,
+              "name": "r17-fixture-audio",
+              "digest": "sha256:8b70695af5c76be55203f070945d563a378a9f90377f16a8ab2aa3ef6b196a14",
+              "size_bytes": 83349461,
+              "expires_at": "2026-12-05T17:24:46Z"
+            },
+            {
+              "artifact_id": 15273302063,
+              "name": "r17-fixture-small",
+              "digest": "sha256:7afd9326ea3ba0c21057bef02b006c0aabaaeedf8ecbd7f7bdda65236c1e678d",
+              "size_bytes": 35793,
+              "expires_at": "2026-12-05T17:25:13Z"
+            },
+            {
+              "artifact_id": 15273168374,
+              "name": "r17-fixture-gif",
+              "digest": "sha256:b77391db005e504fbf7825979c08fad790852608a756940ddf89a089a02e2476",
+              "size_bytes": 282084,
+              "expires_at": "2026-12-05T17:24:07Z"
+            },
+            {
+              "artifact_id": 15273157270,
+              "name": "r17-fixture-image",
+              "digest": "sha256:773479cef7dec44b737fc30624034b8fe044cea4cd5381e9de879efd69c4c8bf",
+              "size_bytes": 358195,
+              "expires_at": "2026-12-05T17:24:51Z"
+            },
+            {
+              "artifact_id": 15272969226,
+              "name": "r17-fixture-large",
+              "digest": "sha256:3a3b2f397a8784f3c54362c99ee4a96ac3292591473bd6e1fef6bec790d50fe0",
+              "size_bytes": 334255,
+              "expires_at": "2026-12-05T17:24:31Z"
+            },
+            {
+              "artifact_id": 15272922764,
+              "name": "r17-fixture-video1080-0",
+              "digest": "sha256:1baea07fa01885e4987566d1fc5657406967e6ebd961a6094b41fddcc4efcd2c",
+              "size_bytes": 148724172,
+              "expires_at": "2026-12-05T17:24:36Z"
+            },
+            {
+              "artifact_id": 15272793066,
+              "name": "r17-fixture-video1080-2",
+              "digest": "sha256:55b4f3727cee06509c5a26610f930c6b2ee6310c65b0791b57858e0a9ade5e32",
+              "size_bytes": 148737032,
+              "expires_at": "2026-12-05T17:24:30Z"
+            },
+            {
+              "artifact_id": 15272768427,
+              "name": "r17-fixture-video4k-0",
+              "digest": "sha256:a9c58988e85d0de73417524cb40f87dda9121b17163c600ee32ea2b0c6a686f3",
+              "size_bytes": 463294539,
+              "expires_at": "2026-12-05T17:26:03Z"
+            }
+          ]
+        },
+        {
+          "run_id": 46169943591,
+          "workflow": "R17 independent mechanism controls",
+          "head_sha": "6f952b268525e55ee5e130877b20d7fa784b05c7",
+          "conclusion": "success",
+          "html_url": "https://github.com/choko510/Serein-docs/actions/runs/46169943591",
+          "jobs": [
+            {
+              "job_id": 141055857461,
+              "name": "synthetic (lazy)",
+              "conclusion": "success"
+            },
+            {
+              "job_id": 141055857656,
+              "name": "synthetic (decode)",
+              "conclusion": "success"
+            },
+            {
+              "job_id": 141055857707,
+              "name": "synthetic (repaint)",
+              "conclusion": "success"
+            },
+            {
+              "job_id": 141055857709,
+              "name": "synthetic (allocation)",
+              "conclusion": "success"
+            },
+            {
+              "job_id": 141055857710,
+              "name": "synthetic (offscreen)",
+              "conclusion": "success"
+            },
+            {
+              "job_id": 141055857711,
+              "name": "synthetic (worker)",
+              "conclusion": "success"
+            },
+            {
+              "job_id": 141055857716,
+              "name": "synthetic (shared)",
+              "conclusion": "success"
+            }
+          ],
+          "artifacts": [
+            {
+              "artifact_id": 15273730394,
+              "name": "r17-mechanism-offscreen",
+              "digest": "sha256:5a868c366436b4b783948c6d4231360ecd8493319a9a490ea68a9d16f483a2fb",
+              "size_bytes": 4984,
+              "expires_at": "2026-12-28T17:20:44Z"
+            },
+            {
+              "artifact_id": 15273536792,
+              "name": "r17-mechanism-lazy",
+              "digest": "sha256:ba864566384e6218a675fa60ade305e2745e9119b70bdb607b01f2d1d4e38a6c",
+              "size_bytes": 4092,
+              "expires_at": "2026-12-28T17:20:44Z"
+            },
+            {
+              "artifact_id": 15273197808,
+              "name": "r17-mechanism-decode",
+              "digest": "sha256:4c294484ab4970949bd548b7d6765a4f8af9d0be899992a904e12b2f39d672eb",
+              "size_bytes": 4733,
+              "expires_at": "2026-12-28T17:20:58Z"
+            },
+            {
+              "artifact_id": 15273067035,
+              "name": "r17-mechanism-shared",
+              "digest": "sha256:3fce5e1523db8a4eb7724318da5fe5055684df387f49edffacd3d15946d2e8c4",
+              "size_bytes": 4044,
+              "expires_at": "2026-12-28T17:20:55Z"
+            },
+            {
+              "artifact_id": 15273058161,
+              "name": "r17-mechanism-worker",
+              "digest": "sha256:8055bbe8d7effa9ceda9be3ced5cf46ff4ad07f1251e3fd68657d9acb8d89282",
+              "size_bytes": 4072,
+              "expires_at": "2026-12-28T17:20:56Z"
+            },
+            {
+              "artifact_id": 15272827611,
+              "name": "r17-mechanism-allocation",
+              "digest": "sha256:81886de73559992280bb4cfc354f010734129b37d3bcd87e0e3f1bddbdc748bf",
+              "size_bytes": 6164,
+              "expires_at": "2026-12-28T17:21:02Z"
+            },
+            {
+              "artifact_id": 15272717924,
+              "name": "r17-mechanism-repaint",
+              "digest": "sha256:58ea40460ebe77cb7846b42ccc8b0e3ec24e99756a046706bee02f3d3464c7dc",
+              "size_bytes": 2942,
+              "expires_at": "2026-12-28T17:20:49Z"
+            }
+          ]
+        },
+        {
+          "run_id": 46169477670,
+          "workflow": "R17 offline desktop preview (advisory)",
+          "head_sha": "f627db1fdf764f2662b6525a305d9d01bedd6049",
+          "conclusion": "failure",
+          "html_url": "https://github.com/choko510/Serein-docs/actions/runs/46169477670",
+          "jobs": [
+            {
+              "job_id": 141054394423,
+              "name": "desktop (dsrp, projecthorizon993/dsrp, f5a8dfec0dfbfd345ad94dac980251783d90ac61, 1.98.1, dsrp)",
+              "conclusion": "failure"
+            },
+            {
+              "job_id": 141054394692,
+              "name": "desktop (Nivra, vitorhubdev/Nivra, 53f89bf4f7e2a64f3d57093ab505716ac163ae37, 1.98.1, nivra)",
+              "conclusion": "success"
+            },
+            {
+              "job_id": 141054394729,
+              "name": "desktop (Serein, ViceVerse-cz/Serein, 6d1fa13f776545492a0250ca3973c54890d8a286, 1.99.1, serein)",
+              "conclusion": "success"
+            },
+            {
+              "job_id": 141054394743,
+              "name": "desktop (YapFast, yapfast/yapfast, cfa11e7cad4849dd4b29307ef862ac4216deb6c7, 1.100, yapfast)",
+              "conclusion": "success"
+            },
+            {
+              "job_id": 141054394796,
+              "name": "desktop (NuSerein, MCShotty/NuSerein, d63ec3b7055b6a122ea4df469e6c6be82c7fa4e3, 1.98.1, serein)",
+              "conclusion": "failure"
+            }
+          ],
+          "artifacts": [
+            {
+              "artifact_id": 15273945532,
+              "name": "r17-preview-YapFast",
+              "digest": "sha256:e33d4f664fc4bb8594e8c59ece87fafd72836f62e1b40a01f8dacc96e0304f79",
+              "size_bytes": 445944,
+              "expires_at": "2026-12-28T17:35:36Z"
+            },
+            {
+              "artifact_id": 15273598388,
+              "name": "r17-preview-Nivra",
+              "digest": "sha256:7dc4cdd38bf7fb87f3fd17487299809c286b35ecfdcb4bb2482599a61c185674",
+              "size_bytes": 540724,
+              "expires_at": "2026-12-28T17:32:01Z"
+            },
+            {
+              "artifact_id": 15273554374,
+              "name": "r17-preview-Serein",
+              "digest": "sha256:b04b706bdfd9008f4ae49205b586b28f00217227b29b3d252054d1b88af18f96",
+              "size_bytes": 557196,
+              "expires_at": "2026-12-28T17:36:53Z"
+            },
+            {
+              "artifact_id": 15272867451,
+              "name": "r17-preview-NuSerein",
+              "digest": "sha256:8ec73fcef38e6f242c7dfda1b16df48418fd01b6e89fa6bb8530bbe68c0d1ce3",
+              "size_bytes": 12213,
+              "expires_at": "2026-12-28T17:21:38Z"
+            },
+            {
+              "artifact_id": 15272459316,
+              "name": "r17-preview-dsrp",
+              "digest": "sha256:aaef52185440c6df289c41378ab90877e8448e694e4eec522d523aade3a123d6",
+              "size_bytes": 11130,
+              "expires_at": "2026-12-28T17:23:56Z"
+            }
+          ]
+        },
+        {
+          "run_id": 46169477576,
+          "workflow": "R17 research measurement",
+          "head_sha": "f627db1fdf764f2662b6525a305d9d01bedd6049",
+          "conclusion": "success",
+          "html_url": "https://github.com/choko510/Serein-docs/actions/runs/46169477576",
+          "jobs": [
+            {
+              "job_id": 141054393495,
+              "name": "synthetic",
+              "conclusion": "success"
+            },
+            {
+              "job_id": 141054393655,
+              "name": "core (Serein, ViceVerse-cz/Serein, 6d1fa13f776545492a0250ca3973c54890d8a286, 1.99.1)",
+              "conclusion": "success"
+            },
+            {
+              "job_id": 141054393699,
+              "name": "core (Nivra, vitorhubdev/Nivra, 53f89bf4f7e2a64f3d57093ab505716ac163ae37, 1.98.1)",
+              "conclusion": "success"
+            },
+            {
+              "job_id": 141054393799,
+              "name": "core (dsrp, projecthorizon993/dsrp, f5a8dfec0dfbfd345ad94dac980251783d90ac61, 1.98.1)",
+              "conclusion": "success"
+            },
+            {
+              "job_id": 141054393802,
+              "name": "core (NuSerein, MCShotty/NuSerein, d63ec3b7055b6a122ea4df469e6c6be82c7fa4e3, 1.98.1)",
+              "conclusion": "success"
+            }
+          ],
+          "artifacts": [
+            {
+              "artifact_id": 15273645408,
+              "name": "r17-core-Nivra",
+              "digest": "sha256:2d9b4c02947cfff93d722dab71019f007616365b454fb97fb277b9039c879f72",
+              "size_bytes": 93615,
+              "expires_at": "2026-12-28T17:16:52Z"
+            },
+            {
+              "artifact_id": 15272931918,
+              "name": "r17-core-dsrp",
+              "digest": "sha256:a4cf3441e2a31830d8c1b5e477b6c17f2174bccf3b6d5a4bb89ace38d8c17280",
+              "size_bytes": 88160,
+              "expires_at": "2026-12-28T17:16:55Z"
+            },
+            {
+              "artifact_id": 15272792463,
+              "name": "r17-core-Serein",
+              "digest": "sha256:3c853abff2406d27333586c5f764c4a5f78da64f42872dc677c7f8926b616fda",
+              "size_bytes": 87726,
+              "expires_at": "2026-12-28T17:19:46Z"
+            },
+            {
+              "artifact_id": 15272781983,
+              "name": "r17-synthetic-cache",
+              "digest": "sha256:40cc84ad1b256e11f53b8b62c8719d783230d179f4453d004707b8f876f41071",
+              "size_bytes": 13538,
+              "expires_at": "2026-12-28T17:15:24Z"
+            },
+            {
+              "artifact_id": 15272678849,
+              "name": "r17-core-NuSerein",
+              "digest": "sha256:80721f20dbcaf44e23fef3d704385a10e5873f2bef7429f6d9e59c902fcc8a79",
+              "size_bytes": 89690,
+              "expires_at": "2026-12-28T17:17:12Z"
+            }
+          ]
+        }
+      ],
+      "executed_tests": [
+        "Run 46169203227 & 46169477576: 60/60 native release reducer trials PASS (4 clients x 3 modes x 5 runs)",
+        "Run 46169943591: 140 synthetic mechanism trials (70 local + 70 hosted) PASS",
+        "Run 46170243669: Neutral F1 fixture generation 9/9 PASS",
+        "Run 46169477670 & 46170243717: Desktop preview PASS for Serein, Nivra, YapFast, NuSerein (with pinned FFmpeg)"
+      ],
+      "failed_tests": [
+        "Run 46169477670: dsrp desktop build FAIL (Rust E0004 non-exhaustive pattern Command::MarkAllServersRead)",
+        "Run 46169477670: NuSerein initial FAIL (missing libavcodec-serein; resolved in retry 46170243717)",
+        "Synthetic scratch-buffer reuse worsened both CPU and PSS"
+      ],
+      "unexecuted_tests": [
+        "85 canonical R08 native scenario cells on Windows x64 RTX 4060 Ti 8GB",
+        "Real GPU/audio/24h soak",
+        "Common 5-client semantic workload adapters"
+      ],
+      "remaining_blockers": [
+        "Preview != production feature verification",
+        "No Windows/real GPU/real audio/common-fixture product benchmark yet",
+        "30-50MB target remains unproven"
+      ]
+    },
+    {
+      "research_id": "R18",
+      "pr_number": 12,
+      "pr_url": "https://github.com/choko510/Serein-docs/pull/12",
+      "pr_branch": "research/r18-mod-verification",
+      "pr_head_sha": "5392ce5de3bfa296f1cf4d1e8827207841e586cb",
+      "pr_updated_at": "2026-11-28T17:23:25Z",
+      "file_count": 15,
+      "topic": "Native Mod実証・検証ハーネス",
+      "scope_summary": "Native Mod claim verification, deduplication, and Mod Port Harness hardening",
+      "pinned_source_shas": {
+        "dsrp": "f5a8dfec0dfbfd345ad94dac980251783d90ac61",
+        "Serein": "6d1fa13f776545492a0250ca3973c54890d8a286",
+        "Vencord": "ff5810de5ac334c912321d7528d6d923d28c2db5",
+        "Equicord": "8d63e9694b2ef5195806b3f8b2e03135a4b4ea2c",
+        "BetterDiscord_plugins": "b4e30ecb59a8a95ba81fe6d53ae1ae908bfbc214"
+      },
+      "primary_reports_and_data": [
+        "research/reports/R18-mod-verification.md",
+        "research/reports/R18/verified-mods.csv",
+        "research/reports/R18/deduplicated-mods.csv",
+        "research/reports/R18/priority-port-plan.md",
+        "research/reports/R18/harness-test-results.md",
+        "research/reports/R18/betterdiscord-evidence.md"
+      ],
+      "actions_runs": [
+        {
+          "run_id": 46170135330,
+          "workflow": "R18 research harness",
+          "head_sha": "5392ce5de3bfa296f1cf4d1e8827207841e586cb",
+          "conclusion": "success",
+          "html_url": "https://github.com/choko510/Serein-docs/actions/runs/46170135330",
+          "jobs": [
+            {
+              "job_id": 141056445580,
+              "name": "rust-offline (windows-2025)",
+              "conclusion": "success"
+            },
+            {
+              "job_id": 141056445866,
+              "name": "betterdiscord-source-discovery",
+              "conclusion": "success"
+            },
+            {
+              "job_id": 141056445899,
+              "name": "rust-offline (ubuntu-24.04)",
+              "conclusion": "success"
+            },
+            {
+              "job_id": 141056445901,
+              "name": "synthetic-and-original (ubuntu-24.04)",
+              "conclusion": "success"
+            },
+            {
+              "job_id": 141056445929,
+              "name": "synthetic-and-original (windows-2025)",
+              "conclusion": "success"
+            }
+          ],
+          "artifacts": [
+            {
+              "artifact_id": 15273700910,
+              "name": "r18-bd-source-discovery",
+              "digest": "sha256:0bc5a47a4d85e2b512573c0ef7c990861fa2b76b45aa1c6ff3747d3631916afc",
+              "size_bytes": 42745,
+              "expires_at": "2027-02-26T17:22:31Z"
+            },
+            {
+              "artifact_id": 15273351758,
+              "name": "r18-ubuntu-24.04",
+              "digest": "sha256:2ff5abdef9b1217c6603c0914f05b2eea2fa3f0d8f923124367f6650c940fdca",
+              "size_bytes": 35333,
+              "expires_at": "2027-02-26T17:22:31Z"
+            },
+            {
+              "artifact_id": 15273313367,
+              "name": "r18-rust-ubuntu-24.04",
+              "digest": "sha256:23ed85c6b620afa6690d4a4b5814cb8fbae7d343d9866600c856afca004e167e",
+              "size_bytes": 6251,
+              "expires_at": "2027-02-26T17:22:31Z"
+            },
+            {
+              "artifact_id": 15273266959,
+              "name": "r18-windows-2025",
+              "digest": "sha256:b80aeebd417b9df2c30260b8c2304b287c476c62e69c9bdd937848e8c84ebfe9",
+              "size_bytes": 35334,
+              "expires_at": "2027-02-26T17:22:31Z"
+            },
+            {
+              "artifact_id": 15272653684,
+              "name": "r18-rust-windows-2025",
+              "digest": "sha256:e3f030d692852933327cc91c203bb6c145980ffbbe971d4364e39d59d032eeca",
+              "size_bytes": 6300,
+              "expires_at": "2027-02-26T17:22:31Z"
+            }
+          ]
+        }
+      ],
+      "executed_tests": [
+        "Reclassified 31 dsrp claims (2 upstream_reuse, 10 overlap, 9 static_candidate, 8 partial/mismatch, 2 reject)",
+        "937 rows normalized into 560 provisional groups",
+        "Reproduced original harness 4/4 false passes",
+        "28 negative mutation cases",
+        "Run 46170135330: 5/5 jobs PASS (Windows + Ubuntu Rust offline SQLite/headless UI + synthetic + BD v3 discovery)"
+      ],
+      "failed_tests": [
+        "Prior run 46169511549 failed before harness hardening (superseded by 46170135330 5/5 PASS)"
+      ],
+      "unexecuted_tests": [
+        "Full product runtime execution of all 31 dsrp claims",
+        "OS clipboard & multi-window isolation",
+        "Full BetterDiscord individual addon license closure"
+      ],
+      "remaining_blockers": [
+        "937 rows / 560 groups != 937 independent features",
+        "All 31 product runtime statuses remain NOT_RUN",
+        "Upstream SDK lacks guild total count, native DM ordering, arbitrary network effects"
+      ]
+    },
+    {
+      "research_id": "R19",
+      "pr_number": 17,
+      "pr_url": "https://github.com/choko510/Serein-docs/pull/17",
+      "pr_branch": "research/r19-japanese-support",
+      "pr_head_sha": "5bfca847190c41749d284a7eecd6455ce9f30c16",
+      "pr_updated_at": "2026-11-28T17:22:07Z",
+      "file_count": 12,
+      "topic": "日本語・IME・フォント",
+      "scope_summary": "Japanese localization, IME composition/Enter safety, CJK font, and Unicode search audit",
+      "pinned_source_shas": {
+        "Serein": "6d1fa13f776545492a0250ca3973c54890d8a286",
+        "NuSerein": "d63ec3b7055b6a122ea4df469e6c6be82c7fa4e3",
+        "Nivra": "53f89bf4f7e2a64f3d57093ab505716ac163ae37",
+        "dsrp": "f5a8dfec0dfbfd345ad94dac980251783d90ac61",
+        "YapFast": "cfa11e7cad4849dd4b29307ef862ac4216deb6c7"
+      },
+      "primary_reports_and_data": [
+        "research/reports/R19-japanese-support.md",
+        "research/reports/R19/localization-coverage.csv",
+        "research/reports/R19/font-strategy.md",
+        "research/reports/R19/ime-matrix.csv",
+        "research/reports/R19/test-plan.md",
+        "research/reports/R19/winit-pr-inventory.csv"
+      ],
+      "actions_runs": [
+        {
+          "run_id": 46169876887,
+          "workflow": "R19 pinned Rust source census",
+          "head_sha": "b8462ee217348a79e1864c83de125701ab15ccf6",
+          "conclusion": "success",
+          "html_url": "https://github.com/choko510/Serein-docs/actions/runs/46169876887",
+          "jobs": [
+            {
+              "job_id": 141055661338,
+              "name": "scan (dsrp, projecthorizon993/dsrp, f5a8dfec0dfbfd345ad94dac980251783d90ac61)",
+              "conclusion": "success"
+            },
+            {
+              "job_id": 141055661563,
+              "name": "scan (Serein, ViceVerse-cz/Serein, 6d1fa13f776545492a0250ca3973c54890d8a286)",
+              "conclusion": "success"
+            },
+            {
+              "job_id": 141055661567,
+              "name": "scan (NuSerein, MCShotty/NuSerein, d63ec3b7055b6a122ea4df469e6c6be82c7fa4e3)",
+              "conclusion": "success"
+            },
+            {
+              "job_id": 141055661601,
+              "name": "scan (Nivra, vitorhubdev/Nivra, 53f89bf4f7e2a64f3d57093ab505716ac163ae37)",
+              "conclusion": "success"
+            },
+            {
+              "job_id": 141055661678,
+              "name": "scan (YapFast, yapfast/yapfast, cfa11e7cad4849dd4b29307ef862ac4216deb6c7)",
+              "conclusion": "success"
+            }
+          ],
+          "artifacts": [
+            {
+              "artifact_id": 15273640487,
+              "name": "r19-source-Serein",
+              "digest": "sha256:3cb7b973ecd670512a52f0f855be2181824ae21997a6da8ec706667d79b7b490",
+              "size_bytes": 98656,
+              "expires_at": "2026-12-12T17:20:18Z"
+            },
+            {
+              "artifact_id": 15273476805,
+              "name": "r19-source-NuSerein",
+              "digest": "sha256:16420012fa2cec17568250b64c5d0f566ee08c573423471cf05994c152e1a7e6",
+              "size_bytes": 116610,
+              "expires_at": "2026-12-12T17:20:09Z"
+            },
+            {
+              "artifact_id": 15272873871,
+              "name": "r19-source-YapFast",
+              "digest": "sha256:f8a3fb751493380e1a429b85268ee1db32e0c4ea5c124af328a8d4b2285c5ce5",
+              "size_bytes": 46203,
+              "expires_at": "2026-12-12T17:20:23Z"
+            },
+            {
+              "artifact_id": 15272837351,
+              "name": "r19-source-dsrp",
+              "digest": "sha256:4500e83dfede42b0981abcd7ae72d015e0c1a2102061117acfacdbcbdda07b3d",
+              "size_bytes": 76126,
+              "expires_at": "2026-12-12T17:19:56Z"
+            },
+            {
+              "artifact_id": 15272737651,
+              "name": "r19-source-Nivra",
+              "digest": "sha256:e4438c96f3675180120d75b951e6f18e81ba275fdbf688cbea1e85ebbbc1b3b7",
+              "size_bytes": 47894,
+              "expires_at": "2026-12-12T17:20:21Z"
+            }
+          ]
+        },
+        {
+          "run_id": 46169480119,
+          "workflow": "R19 independent catalog and font audit",
+          "head_sha": "1bc2393f30e760959827144dc913936ef9bb860e",
+          "conclusion": "success",
+          "html_url": "https://github.com/choko510/Serein-docs/actions/runs/46169480119",
+          "jobs": [
+            {
+              "job_id": 141054401631,
+              "name": "audit",
+              "conclusion": "success"
+            }
+          ],
+          "artifacts": [
+            {
+              "artifact_id": 15273406572,
+              "name": "r19-catalog-font-evidence",
+              "digest": "sha256:624ab2614009cb55325156dbe324a54bad6bb07ddaa1dea65463aef32fab8250",
+              "size_bytes": 5508,
+              "expires_at": "2026-12-12T17:16:39Z"
+            }
+          ]
+        }
+      ],
+      "executed_tests": [
+        "Run 46169480119: Official Fluent AST & fonttools audit PASS (0 syntax errors, 8,087 common IDs signature-matched; CFF static TTC 10 faces verified)",
+        "Run 46169876887: 5/5 pinned Rust source census PASS (2,945 first-party Rust files, 13,325 lexical hits)",
+        "247 deduplicated winit IME PRs inventoried",
+        "ja key coverage: Serein 91.06% (2567/2819), NuSerein 88.08%, dsrp 96.83%, Nivra 0% (1818 unique custom keys), YapFast N/A"
+      ],
+      "failed_tests": [],
+      "unexecuted_tests": [
+        "420 runtime IME/GUI/renderer/accessibility matrix cases (MS-IME, Google Japanese Input, IBus, Fcitx5, Kotoeri)",
+        "Actual font RAM measurement",
+        "Enter-commit vs send-message hardware verification"
+      ],
+      "remaining_blockers": [
+        "All 420 runtime IME/GUI/a11y cases NOT_RUN",
+        "Serein composer Enter replay (for Korean IME) carries Japanese accidental-send risk until verified",
+        "NFC/NFKC search normalization not yet implemented"
+      ]
+    }
+  ]
+}

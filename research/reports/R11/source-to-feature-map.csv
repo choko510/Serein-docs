@@ -1,0 +1,42 @@
+source_research_id,source_item_id,source_description,mapped_feature_ids,mapping_rationale
+R02,NS-01,Signal Desk / Busy widget,F03;F03.1,"Split: full Signal Desk REJECT (F03), Busy/reduced-motion REIMPLEMENT (F03.1)"
+R02,NS-02,Desktop frame/app split refactor,F03,REJECT as bulk refactor; keep upstream ownership
+R02,NS-03,FFmpeg / HW encode / 8K,F06;F06.1,DEFER GPL FFmpeg (F06); track upstream NVENC PR #1190 (F06.1)
+R02,NS-04,GPU screen capture,F07,CONDITIONAL on RTX 4060 Ti hardware test
+R02,NS-05,GPU camera denoise,F07.1,DEFER (GPL shader cannot be copied directly)
+R02,NS-06,LavaSRv2 audio AI,F08,DEFER (B17 model license/weight provenance blocked)
+R02,NS-07,Force Sync,F04.1,REIMPLEMENT as independent controller + separate checkpoint DB
+R02,NS-08/NS-09,Bounded cache & member hints,F04;F04.2;F05,KEEP_UPSTREAM #1167 + ADOPT cache_cleanup (F04.2) + REIMPLEMENT member gen scope (F05)
+R02,NS-10/NS-11,Server moderation / Stage / Soundboard,F09;F09.1,REIMPLEMENT Soundboard (F09); CONDITIONAL admin residuals (F09.1)
+R02,NS-13,crypto-bigint 0.7.11 / hpke-rs 0.8.1 / wasmi 2.0.3,F21.1,UPSTREAM_CONTRIBUTION P0 security blocker fix
+R02,NS-14,Worker cleanup / lifecycle,F18,CONDITIONAL worker supervisor design input
+R02,NS-15,Offline gateway recovery fixtures,F01.1,UPSTREAM_CONTRIBUTION P1 test asset
+R03,Nivra-PROTECT,PROTECT WireGuard/proxy,F11,DEFER / SECURITY_BLOCKED (B04 fail-open startup & egress gaps)
+R03,Nivra-DSP,WebRTC/RNNoise/DeepFilterNet,F10,KEEP_UPSTREAM (already in Serein)
+R03,Nivra-VoiceRec,Voice recovery PR #55/#69/#72,F10.1,REIMPLEMENT narrow device/call recovery residuals
+R03,Nivra-MultiWatch,4-stream multi-watch & PiP,F12;F12.1,DEFER 4-stream (F12); REIMPLEMENT single-stream PiP (F12.1)
+R03,Nivra-Diag,Ultra diagnostics,F13,REIMPLEMENT typed redaction inside upstream diagnostics crate (B05)
+R03,Nivra-DLL,Windows DLL load protection,F13.1,UPSTREAM_CONTRIBUTION conditional on Windows hardware check
+R03,Nivra-BatchDL,Batch download & forum gallery,F14;F14.1,REIMPLEMENT batch DL (F14); DEFER forum gallery (F14.1)
+R03,Nivra-PR127,Oversize input rejection atomicity,F01.2,UPSTREAM_CONTRIBUTION narrow State::apply fix
+R04/R18,dsrp-Harness,Mod Port Harness (hardened in R18),F15,ADOPT R18 hardened harness (28 negative cases)
+R04/R18,dsrp-Catalog,dsrp generated catalog.rs & 31 claims,F15.1;F15.2;F16.1;F16.2;F16.4,REJECT catalog/bypass mods; KEEP_UPSTREAM 2; REIMPLEMENT clean-room priority mods
+R05/R17,P00/P21,Instrumentation & whole-process accounting,F23,ADOPT P0 benchmark foundation
+R05/R17,P01/P02/P04/P06/P14/P18,"Visible eviction, scaled decode, repaint skip, allocator trim",F17;F19,ADOPT/REIMPLEMENT low-intrusion Phase 5 memory optimizations
+R05/R17,P08-P10/P16/P19,Process worker isolation & supervisor,F18,CONDITIONAL on measured residual after in-process teardown
+R05/R17,P11/P12/P17,Lazy GPU / egui CPU backend / tray destroy,F17.1,EXPERIMENT_ONLY after Phase 5
+R05/R17,P13,iced full UI rewrite,F17.2,REJECT
+R10/R14,myamusashi/Serein,Integer RGBA area-average downscale,F19,REIMPLEMENT candidate for P1 image decode benchmark
+R10/R14,SergioJuniorCE/Serein,Revision-gated microphone reopen,F10.1,REIMPLEMENT narrow voice device recovery
+R10/R14,niclasspecht/Soiree,Notification sound output device routing,F10.1,REIMPLEMENT with explicit fallback privacy policy
+R10/R14,ilovesquishmallows3335/Marshmellow,Bounded spring motion (reduced motion),F03.1,REIMPLEMENT optional reduced-motion-safe animation
+R10/R14,dreamersadobe/aurora,Desktop island transparent overlay,F03.2,DEFER opt-in Phase 9+
+R10/R14,HaraldErik/Serein-Fork,Bounded extension decoration cache,F02.1,CONDITIONAL on license & render budget
+R10/R14,neckttiie090520/Serein-AI-Translate-Extension,Host-mediated local translation,F16.3,REIMPLEMENT with explicit consent & loopback allowlist
+R10/R14,koloved/Serein,NVENC hardware encoder (Serein PR #1190),F06.1,WAIT upstream PR #1190
+R10/R14,SavageTheUnicorn/SereinModded,RGB tick extension,F02,NO PORT (already merged in Serein PR #286)
+R10/R14,BunsDev/serein,GPUI experiment & Linux Enter/cache branches,F17.2;F20.1;F04,REJECT GPUI; partial overlap with upstream Enter/cache
+R10/R14,r0sc/Rustcord; ayn2op/discordo; larperCord; gravecord,"Image pipeline, state transition tests, 50MiB/32MiB cache concepts",F19;F01.1;F04,Concept-only clean-room references (no GPL copy)
+R15,34 Change Groups / 76 Equivalence,Cross-fork semantic deduplication,F01–F21,Single-source deduplication preventing duplicate porting across Nu/Nivra/dsrp
+R16,B01–B24 Blockers,Security & license compliance gates,F21.1;F21.2;F21.3,Enforced across all Phase gates & adoption-blockers.csv
+R19,Japanese FTL / IME / CJK Fonts / Unicode Search,"252 missing ja keys, Enter replay risk, CFF TTC, NFC/NFKC",F20;F20.1,UPSTREAM_CONTRIBUTION FTL (F20); REIMPLEMENT IME/search guard (F20.1)
