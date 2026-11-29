@@ -1,3 +1,3 @@
-# Current Phase 1 readiness — R12-E
+# Current Phase 1 readiness — R12-F
 
-NOT_READY. Target 0759a13864d406e700c1251b2c32aa9fd3716e5a. Prior 86/86 adapted regression now passes, 5 residual design findings in [R12-E review](r12e-review.md). [Minimal bounded correction](r12e-minimum-remediation.md). Runtime, source rights, hardware and actual GitHub server tests remain stage-specific. Human approvals still required.
+NOT_READY. Target 1f8ae428affed1199d8c250b32096c9489d11225. Prior 104/104 adapted regression passes; two remaining narrow design blockers R12F-01/02. R12F-03 deferred to actual sync/promotion gate. [Review](r12f-review.md), [minimal correction](r12f-minimum-remediation.md). Human approval remains. No further fork research or real product runtime tests before isolated Phase1.

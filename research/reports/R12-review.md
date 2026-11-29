@@ -32,3 +32,8 @@ Latest independent decision is [R12/r12d-review.md](R12/r12d-review.md): bounded
 ## R12-E targeted R11-D recheck (current)
 
 [Current result](R12/r12e-review.md): prior 86/86 adapted regression, 18 added cases 16 mismatches, 5 residual design findings. NOT_READY. Target 0759a13864d406e700c1251b2c32aa9fd3716e5a. Earlier reports are historical.
+
+
+## R12-F bounded recheck (current)
+
+[Current result](R12/r12f-review.md): prior 104/104 adapted regression; 2 narrow start blockers, 1 later secure-promotion gate. NOT_READY. Target 1f8ae428affed1199d8c250b32096c9489d11225. Earlier reports historical.
