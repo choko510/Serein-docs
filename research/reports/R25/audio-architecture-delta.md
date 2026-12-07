@@ -1,0 +1,3 @@
+# 音声設計差分 — PROPOSED
+
+[R20採用案](https://github.com/choko510/Serein-docs/blob/8b0b6b9704451674dd6ce2e187cb2aab29791ead/research/reports/R20/adoption-plan.md) / [21候補](stereo-candidate-plan.csv)。既存DSP/DAVE/デバイス世代維持。受信stereoを明示型/薄いadapterで実験、L/R・mono互換・linked limiter・deafen・AEC参照を確認。Go LiveはA/V sync。Studio micは未マージ上流branch比較後opt-in、PTT/mute/48k/44.1k/機器切替。既存VBR/FEC/channel bitrate重複なし。jitter40–100ms/16packet、resumeは独立候補、Nu/Nivraと比較。DAVE/SSRC/roster raceは暗号担当、feature branchをmainと混同しない。診断redaction。camera/OBS/moderation別責務。Opus1.6.1は415blob一致、archive/binding未確認。DNN重み省略はAI改善でない。packet-duration UIは送信経路未完成、+60dB既定なし、8DはpanningでHRTFではない。fork branding/updater非採用。Windows check、合成L/R・loss/PLC、許可された実機確認。今回native NOT_RUN。

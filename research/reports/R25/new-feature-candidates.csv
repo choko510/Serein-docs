@@ -1,0 +1,5 @@
+"candidate_id","parent_feature","scope","source","state","condition"
+"F24","F10","Stereo call and Go Live receive","https://github.com/choko510/Serein-docs/blob/8b0b6b9704451674dd6ce2e187cb2aab29791ead/research/reports/R20/adoption-plan.md","PROPOSED_ID_RESERVATION","Separate receive then stream A/V sync; not canonical/authorized"
+"F24.1","F24","Adaptive jitter/resume","https://github.com/choko510/Serein-docs/blob/8b0b6b9704451674dd6ce2e187cb2aab29791ead/research/reports/R20/feature-delta.csv","PROPOSED_ID_RESERVATION","Compare F10.1 residual; may map to existing ID"
+"F24.2","F24","Studio mic / spatial audio (separate experiments)","https://github.com/choko510/Serein-docs/blob/8b0b6b9704451674dd6ce2e187cb2aab29791ead/research/reports/R20/audio-pipeline.md","DEFER_PROPOSED","Upstream branch, DAVE/DSP; panning not HRTF"
+"F24.3","F24","Opus vendor update","https://github.com/choko510/Serein-docs/blob/8b0b6b9704451674dd6ce2e187cb2aab29791ead/research/reports/R20/opus-audit.md","CONDITIONAL_PROPOSED_ID","Archive/binding provenance, rights, build and interop; 415 matching blobs not full integrity"

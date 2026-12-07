@@ -29,3 +29,7 @@ OPEN → IN_PROGRESS → EVIDENCE_READY → REVIEWED → DECISION_PENDING → AC
 
 ## 追加調査 R13–R19
 固定SHA・成果物・状態は [統合索引](integration/README.md)、引継ぎは [残作業台帳](../docs/05-remaining-gates.md)。
+
+## 増分調査 R20–R25（R25-B 提案）
+
+[R25-B統合レポート](reports/R25-delta-synthesis.md) / [固定入力・次回差分基準](reports/R25/input-manifest.json)。R20〜R24の5件は固定HEADで参照する未マージ研究PR。R25の入力統合完了は各研究の完全実証や採用承認を意味しない。過去のPhase 0統合台帳を置き換えず、現行承認・ADR-DEV-001を維持する。

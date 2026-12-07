@@ -49,3 +49,7 @@
 | R19 | 実IME/描画/RAM/accessibility/OS runtime | BLK-11; PR-901 |
 
 各原本の個別FAIL/BLOCKED/NOT_RUN、件数、証跡を優先する。ここでは全未確認を新しいPhase 1開始条件にしない。未回収runは未回収のまま記録し、Artifact有効期限後は固定SHA・ハッシュ・manifestと再現手順を利用する。元PRの履歴は削除しない。
+
+## R25-B 増分研究の残件
+
+[残件一覧](../research/reports/R25/remaining-verification.md) / [固定入力](../research/reports/R25/input-manifest.json)。入力不足は解消。新規候補の権利、暗号、実機、意味等価性は部分未確認。採用候補に限定して実装時に確認。日常開発の開始ゲート追加なし。

@@ -1,0 +1,3 @@
+# 上流更新案
+
+製品 `ffcf4ce369a3e9ee71365220eb1e882c8a8b9fbf` → 上流 `e1b6e32facf34e40e3647d4df590e64d88073670`、41 commit差・独自0（R24および今回のbranch/上流HEAD確認）。[R24手順](https://github.com/choko510/Serein-docs/blob/889b09778ec93ff49cafbc5830c2243eddf61e41/research/reports/R24/update-sequence.md)。AI06が非昇格integrationを通常Gitで用意しAI02とfetch/merge-base/compare、最新pinを確認。製品#1 closed/unmergedの有用差分だけ回収。既存i18n branchは#1311/#1335との重複を排除。継承release/配布/writeback停止・最小権限。Rust1.100.1/MSRV1.100、schema29 startup_snapshots、Wasmi2.0.4、SDK ABI/vendor、lockを確認しWindows check/build/demo。失敗ログを保存。rollbackはrevert/別branch、mainの履歴書換え禁止。実際の同期は未実施。

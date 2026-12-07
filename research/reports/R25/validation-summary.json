@@ -1,0 +1,22 @@
+{
+  "status": "PASS_IN_MEMORY_STRUCTURAL_CHECKS",
+  "feature_count": 48,
+  "pr_count": 25,
+  "candidate_counts": {
+    "R21": 42,
+    "R20": 21,
+    "R23": 16
+  },
+  "unique_candidate_ids": 79,
+  "missing_input_heads": 0,
+  "unresolved_candidate_feature_refs": 0,
+  "canonical_untouched": true,
+  "native": "NOT_RUN",
+  "regression_ci": "NOT_RUN",
+  "scope": "Selected source tables and PR reports; no complete semantic audit",
+  "peer_head_recheck": {
+    "status": "PASS",
+    "matched": 5,
+    "expected": 5
+  }
+}
