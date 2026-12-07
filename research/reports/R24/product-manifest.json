@@ -1,0 +1,435 @@
+{
+  "audit": "R24",
+  "date_jst": "2026-12-08",
+  "verdict": "PARTIAL_SOURCE_AUDIT_REBASELINE_CANDIDATE",
+  "docs": {
+    "repo": "choko510/Serein-docs",
+    "head": "dec7fd937d0ca01c84bb906f16ee219834d5e585",
+    "base_tree": "345c5ead0010935cc14f03e87d3c552a9fcb62bb",
+    "canonical_plan_blob": "261ef077f6f8031c9789ef62f50832d1ffc573d8",
+    "policy": "ADR-DEV-001",
+    "authorization": "P1-WORK-2026-11-29",
+    "feature_count": 48,
+    "phase1_prs": [
+      {
+        "id": "PR-101",
+        "features": [
+          "F01",
+          "F02",
+          "F10",
+          "F16.4"
+        ],
+        "topic_paths": [
+          "docs/*",
+          "sync/upstream-pin.json"
+        ],
+        "shared_paths": [
+          ".github/workflows/*"
+        ]
+      },
+      {
+        "id": "PR-102",
+        "features": [
+          "F22"
+        ],
+        "topic_paths": [
+          "sync/scripts/*"
+        ],
+        "shared_paths": [
+          "sync/patch-stack.toml",
+          ".github/workflows/*"
+        ]
+      },
+      {
+        "id": "PR-103",
+        "features": [
+          "F21.1",
+          "F21.2"
+        ],
+        "topic_paths": [
+          "vendor/hpke-rs-*"
+        ],
+        "shared_paths": [
+          "Cargo.toml",
+          "Cargo.lock",
+          "extensions/Cargo.toml",
+          "extensions/Cargo.lock",
+          "examples/extensions/Cargo.lock",
+          "fuzz/Cargo.lock",
+          "sync/patch-stack.toml",
+          ".github/workflows/*",
+          "deny.toml"
+        ]
+      },
+      {
+        "id": "PR-104",
+        "features": [
+          "F23"
+        ],
+        "topic_paths": [
+          "tools/perf-harness/*"
+        ],
+        "shared_paths": [
+          "Cargo.toml",
+          "Cargo.lock",
+          ".github/workflows/*"
+        ]
+      },
+      {
+        "id": "PR-105",
+        "features": [
+          "F20",
+          "F21.3"
+        ],
+        "topic_paths": [
+          "crates/ui/locales/ja/main.ftl",
+          "assets/sounds/*",
+          "assets/ASSETS_MANIFEST.json"
+        ],
+        "shared_paths": [
+          "sync/patch-stack.toml",
+          ".github/workflows/*"
+        ]
+      }
+    ]
+  },
+  "product": {
+    "repo": "choko510/Serein",
+    "main": "ffcf4ce369a3e9ee71365220eb1e882c8a8b9fbf",
+    "branches": [
+      {
+        "name": "i18n/ja-catalog-completion",
+        "sha": "b5ae58401c915fa17227f61966d27da7bed7462d"
+      },
+      {
+        "name": "main",
+        "sha": "ffcf4ce369a3e9ee71365220eb1e882c8a8b9fbf"
+      }
+    ],
+    "phase1_integration": null,
+    "open_prs": 0,
+    "merged_prs": 0,
+    "closed_unmerged_prs": [
+      {
+        "number": 1,
+        "head": "b61d87e389b4e811ea76de5186cc3cc955da6b55",
+        "base": "6d1fa13f776545492a0250ca3973c54890d8a286",
+        "paths": [
+          "docs/ci-isolation.md",
+          "sync/upstream-pin.json"
+        ]
+      }
+    ],
+    "main_ci": [
+      {
+        "id": 46892069822,
+        "name": "Nix test build",
+        "conclusion": "success"
+      },
+      {
+        "id": 46892069942,
+        "name": "native-client",
+        "conclusion": "success"
+      }
+    ],
+    "i18n_and_pr1_actions_runs": 0,
+    "workflow_state": "UNVERIFIED_COLLECTION_REJECTED",
+    "sync_patch_stack_present": false
+  },
+  "upstream": {
+    "repo": "ViceVerse-cz/Serein",
+    "head": "e1b6e32facf34e40e3647d4df590e64d88073670",
+    "merge_base": "ffcf4ce369a3e9ee71365220eb1e882c8a8b9fbf",
+    "product_ahead": 0,
+    "product_behind": 41,
+    "product_blobs": 1832,
+    "upstream_blobs": 1883,
+    "changed_blobs": 360,
+    "compare_api_file_count": 300,
+    "changes_by_group": {
+      ".github": 6,
+      "AGENTS.md": 1,
+      "Cargo.lock": 1,
+      "Cargo.toml": 1,
+      "README.md": 1,
+      "apps": 36,
+      "crates/client-core": 36,
+      "crates/diagnostics": 1,
+      "crates/discord-api": 12,
+      "crates/discord-gateway": 3,
+      "crates/discord-protocol": 8,
+      "crates/discord-voice": 22,
+      "crates/extensions": 9,
+      "crates/local-store": 1,
+      "crates/model": 26,
+      "crates/platform": 12,
+      "crates/session-cache": 1,
+      "crates/test-support": 1,
+      "crates/ui": 78,
+      "docs": 37,
+      "examples": 3,
+      "extensions": 48,
+      "flake.lock": 1,
+      "flake.nix": 1,
+      "fuzz": 2,
+      "packaging": 5,
+      "rust-toolchain.toml": 1,
+      "vendor/egui": 6
+    },
+    "commits": [
+      {
+        "sha": "1ff83294395441a6bde106e74e9b082d3deb5ca5",
+        "subject": "i18n(ja): complete and refine Japanese localization (#1311)"
+      },
+      {
+        "sha": "4d8f737ffa4e68dc7c725e8fdb4eb176630fb9e2",
+        "subject": "fix(egui): treat a smooth-scrolling mouse as a wheel on macOS"
+      },
+      {
+        "sha": "31ebb5fbe6bcc4755fd0b13729ef0cbe32de8ae9",
+        "subject": "feat(extensions): redesign plugin catalog, add tweak plugins, move to Rust 1.100.1"
+      },
+      {
+        "sha": "59925a0fcd5b0ceeecd96e8e7e86fe4c8b860590",
+        "subject": "chore(extensions): pin catalog to 31ebb5fbe6bc"
+      },
+      {
+        "sha": "82610562d735ccbceed1689fecb96867a81a3005",
+        "subject": "feat(profile): add per-server profile editing (#1331)"
+      },
+      {
+        "sha": "f51487f40f0a8ae888efa7fcb17aa4a2be69152a",
+        "subject": "i18n: complete every catalog and require full translations (#1335)"
+      },
+      {
+        "sha": "49d75b64291e5b18d3de5b4083d12e358b3b5628",
+        "subject": "fix(ci): restore main checks on Rust 1.100 (#1323)"
+      },
+      {
+        "sha": "f93b0a6a962fba6e397ddea7ea55eec8aa813627",
+        "subject": "fix(ui): split proxied webhook messages by sender name and avatar (#1327)"
+      },
+      {
+        "sha": "11dc638fe5d5cd688a1197278d95c1d220bc3d77",
+        "subject": "fix(voice): limit boosted playback instead of hard clipping (#1322)"
+      },
+      {
+        "sha": "046a9e477842fdd505d41e0de1ed1dde2f35d62b",
+        "subject": "feat(network): native proxy routing with DPI bypass, WARP and auto-probe (#1287)"
+      },
+      {
+        "sha": "f7db792f60f57e094673fcb9a5a2b33a7770deb3",
+        "subject": "fix(window): keep the minimum in the surface's scale (#1342)"
+      },
+      {
+        "sha": "7e1f601e843324f0b70ec1e1e77763cb61bc61a9",
+        "subject": "feat(composer): show why you can't send in a server"
+      },
+      {
+        "sha": "a37f26329698ccbf1839e16ca54a0ccde1d1acfe",
+        "subject": "fix(gateway): accept the account gate event in the socket test"
+      },
+      {
+        "sha": "7e4615a699f73ff2aa2e8a322f5382ad08d1d35b",
+        "subject": "feat(startup): open the last known account while connecting"
+      },
+      {
+        "sha": "29d5fab29b2befc6fa36059a7fe7c9e4339b3aae",
+        "subject": "feat(app): quit without a confirmation dialog"
+      },
+      {
+        "sha": "2b76f46bb1818d9bcef7e8edfbc31c67514573fd",
+        "subject": "feat(forum): New pill, clickable reactions and authors on post cards"
+      },
+      {
+        "sha": "42d7fc725e2aea0c76c3d55c5a400a878f8aa751",
+        "subject": "fix(fuzz): record client-core's serde dependency in the fuzz lockfile"
+      },
+      {
+        "sha": "76df5f69692c3c484b76cf9b3e18ccaeeaddf4c3",
+        "subject": "fix(ui): treat idle IME events as non-composing (#1362)"
+      },
+      {
+        "sha": "7b461d2ef7680e185df19e879f6b8cbc21f9c5a1",
+        "subject": "feat(profiles): focus the profile card's message field on open (#1359)"
+      },
+      {
+        "sha": "06cccee5c53b3cc133b95d4326cd265f966d6098",
+        "subject": "feat(ui): copy links from embed titles, authors and source actions (#1328)"
+      },
+      {
+        "sha": "5835bac7529ca692f6946b76421455216bfe4459",
+        "subject": "feat(search): move through the filter menu and history with arrow keys (#1329)"
+      },
+      {
+        "sha": "cec42afd373df83cf94ecab2ed5838653a3e170e",
+        "subject": "feat(video): play link-embed videos inline through Discord's media proxy (#1384)"
+      },
+      {
+        "sha": "afa8205b9b65387dee214acf279a7223c2cc10f8",
+        "subject": "Change Windows screen-share source and quality while live (#1363)"
+      },
+      {
+        "sha": "c17fbdaa59c0dd32c54fd43b3d803f01eaf3017c",
+        "subject": "feat(voice): support Discord Stage channels (#1364)"
+      },
+      {
+        "sha": "0c1d6619232da318ef8109599b11462c96f2e086",
+        "subject": "fix(voice): preserve routing paths in media endpoints (#1361)"
+      },
+      {
+        "sha": "166df9acb8ab6d2c5eb75a1d82d793e21a2e5072",
+        "subject": "fix(voice): keep the capture stream open while the microphone is quiet (#1356)"
+      },
+      {
+        "sha": "0ccd87f9d5b9ac3753d632c24c140a47daed7208",
+        "subject": "feat(ui): add a setting and shortcut to hide the server list (#1354)"
+      },
+      {
+        "sha": "78cc9289d4e29c6b14add00767f3c2b56ff66809",
+        "subject": "feat(media): play a GIF on hover or when opened while Animate GIFs is off (#1353)"
+      },
+      {
+        "sha": "75c159733dab21ff6a936b523e7d87498e7bc036",
+        "subject": "fix(composer): let the verification bypass flag open the composer (#1349)"
+      },
+      {
+        "sha": "480fc448708830ea13b82096c630a31ea1b0eb85",
+        "subject": "feat(extensions): add a Friends control to the plugin interface row (#1383)"
+      },
+      {
+        "sha": "e09197a897349d0c90933d7b2d21c4403336ec7d",
+        "subject": "feat(themes): add Obsidian I theme (#1357)"
+      },
+      {
+        "sha": "1ca70db68e069be4fd37cdba7b47d798d896d254",
+        "subject": "fix(switcher): keep the shown order and highlight while the list refreshes (#1372)"
+      },
+      {
+        "sha": "aa7bd79e9dd65dfad47427ce1e6e67ecd2fdc19f",
+        "subject": "chore(extensions): pin catalog to e09197a89734"
+      },
+      {
+        "sha": "d1b17913cc643f1096fb525a2ba8a9cdef00dd10",
+        "subject": "feat(ui): render spoiler images and videos as blurred inline previews (#1381)"
+      },
+      {
+        "sha": "5777f0766e3111553452043ce60632da9de7eb08",
+        "subject": "fix(ui): open channel links inside embeds (#1341)"
+      },
+      {
+        "sha": "690241993ca504705b0de442f59fe7e2d7e638b8",
+        "subject": "feat(groups): add a remove-member action for group DMs (#1371)"
+      },
+      {
+        "sha": "0f7f2ae81e7982d3139ecf6024eae13a9494f906",
+        "subject": "feat(platform): hide to the tray on niri through its IPC (#1387)"
+      },
+      {
+        "sha": "093f2e312d47aeffe05db8affe7e46f5c7aa9206",
+        "subject": "fix(voice): re-emit server credentials with new channel after out-of-order move (#1319)"
+      },
+      {
+        "sha": "677e0d2dd18a12611ad0ab96e3b1501ca03b38d6",
+        "subject": "feat(release): build and publish Intel Mac packages on macos-26-intel"
+      },
+      {
+        "sha": "0121ef23e5be3516b413f9ef1a6de42875d29540",
+        "subject": "fix(ci): get Intel Mac and Windows ARM jobs green"
+      },
+      {
+        "sha": "e1b6e32facf34e40e3647d4df590e64d88073670",
+        "subject": "fix(deps): update serde_json to 1.0.157 for RUSTSEC-2026-0649 and -0650"
+      }
+    ]
+  },
+  "dependencies": {
+    "rust": [
+      "1.99.1",
+      "1.100.1"
+    ],
+    "msrv": [
+      "1.99",
+      "1.100"
+    ],
+    "serde_json": [
+      "1.0.154",
+      "1.0.157"
+    ],
+    "crypto_bigint": "0.5.5",
+    "hpke_rs": "0.6.1",
+    "davey": "0.1.4",
+    "openmls": "0.8.1",
+    "wasmi": "2.0.4",
+    "rusqlite": "0.41.1",
+    "sqlite_schema_native_readable": [
+      29,
+      29
+    ],
+    "egui_git": "41a2b3f6910861d61018ca7b57090827191f124a"
+  },
+  "handoff": {
+    "R20": "not present in docs main/branch listing",
+    "R21": "same",
+    "R22": "same",
+    "R23": "same",
+    "shared_feature_ids": [
+      "F01",
+      "F01.1",
+      "F01.2",
+      "F02",
+      "F02.1",
+      "F03",
+      "F03.1",
+      "F03.2",
+      "F04",
+      "F04.1",
+      "F04.2",
+      "F05",
+      "F06",
+      "F06.1",
+      "F07",
+      "F07.1",
+      "F08",
+      "F09",
+      "F09.1",
+      "F10",
+      "F10.1",
+      "F11",
+      "F12",
+      "F12.1",
+      "F13",
+      "F13.1",
+      "F14",
+      "F14.1",
+      "F15",
+      "F15.1",
+      "F15.2",
+      "F16.1",
+      "F16.2",
+      "F16.3",
+      "F16.4",
+      "F17",
+      "F17.1",
+      "F17.2",
+      "F18",
+      "F19",
+      "F19.1",
+      "F20",
+      "F20.1",
+      "F21.1",
+      "F21.2",
+      "F21.3",
+      "F22",
+      "F23"
+    ],
+    "method": "Use fixed SHA pair and canonical Feature IDs; recompare if peer uses different SHA. No contact or peer write performed."
+  },
+  "limitations": [
+    "Tree-level census complete for returned non-truncated trees; semantic review targeted, not all 360 diffs.",
+    "PR #1 patches fetched; no other product PR returned. No local build, test, merge simulation or patch-id computation.",
+    "No current external advisory DB, asset rights, or real-device verification.",
+    "R20–23 results not available at snapshot; no direct peer delivery.",
+    "Workflow enabled states unverified; no product changes."
+  ]
+}
