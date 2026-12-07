@@ -49,3 +49,7 @@
 | R19 | 実IME/描画/RAM/accessibility/OS runtime | BLK-11; PR-901 |
 
 各原本の個別FAIL/BLOCKED/NOT_RUN、件数、証跡を優先する。ここでは全未確認を新しいPhase 1開始条件にしない。未回収runは未回収のまま記録し、Artifact有効期限後は固定SHA・ハッシュ・manifestと再現手順を利用する。元PRの履歴は削除しない。
+
+## R25 増分研究の残件（実装開始を妨げない）
+
+[R25差分調査](../research/reports/R25-delta-synthesis.md): R20–R24 PR HEAD未取得、全候補照合・翻訳Mod確認・実機測定未完。既存承認を維持し、対象機能の残差だけを確認する。Phase 0再開や一律停止は不要。

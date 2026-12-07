@@ -9,3 +9,7 @@
 - [個人repoホスティング](adr/ADR-002-H-personal-hosting.md)
 
 機能・上流追従・安全性/権利の考え方は維持。共有ファイルはAI 06が管理し、通常Gitでphase1/integrationへ統合。main昇格・正式公開は別承認。研究原本と旧監査は歴史資料として保存し、新方針が独立実証済みとは主張しない。
+
+## R25 差分調査（PROPOSED・入力未揃い）
+
+[差分統合レポート](../research/reports/R25-delta-synthesis.md)。本家更新で不要となり得る独自実装の整理案。R20–R24の研究PR固定・全候補照合は未完了。既存の承認済み担当プロンプト・canonical scopeは変更せず、R25を新しい正本や開始条件としない。

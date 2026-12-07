@@ -1,0 +1,6 @@
+"candidate_id","parent_feature","scope","source","state","condition"
+"F24","F10","Stereo call audio and channel-preserving pipeline","https://github.com/BuuDevOff/Serein-Stereo/commit/1396312eeeb3c615a7e212fc84ffb9440aaeb788","PROPOSED_ID_RESERVATION","No existing specific stereo ID; verify R20–24 before canonical registration"
+"F24.1","F24","Adaptive jitter","https://github.com/BuuDevOff/Serein-Stereo/commit/dd2ba97f1bf63a21cdce910e60663b9e35651ed5","PROPOSED_ID_RESERVATION","May instead map fully to F10.1 after review"
+"F24.2","F24","Spatial audio panel","https://github.com/BuuDevOff/Serein-Stereo/commit/bc5e3e71f758feb9eccaf2e8e90739a96cb26423","DEFER_PROPOSED","UI/UX lower priority; independently evaluate"
+"F17","F17","Idle/active CPU optimization","https://github.com/MCShotty/NuSerein/commit/81d1ac59303de935a8788b332ea9709c3ab0bf3a","PROPOSED","Existing ID"
+"F19","F19","RAM/VRAM lazy resources","https://github.com/MCShotty/NuSerein/commit/5bf1ab563d166a30aca8cefa87ebcb09ed64b4eb","PROPOSED","Existing ID"
