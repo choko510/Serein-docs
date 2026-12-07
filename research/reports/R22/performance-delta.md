@@ -1,0 +1,9 @@
+# R22 Performance delta
+
+固定 upstream `e1b6e32facf34e40e3647d4df590e64d88073670` / docs `dec7fd937d0ca01c84bb906f16ee219834d5e585`。判定は静的選択調査、実機 NOT_RUN。過去の研究は改変しない。ADR-DEV-001を優先。
+
+- [#1175](https://github.com/ViceVerse-cz/Serein/pull/1175) merge SHA 6f24b471987201e5bfcdbcf0368ef0c3b08e91f7 は旧baseの祖先（compare ahead17/behind0）。新144コミットには数えないが旧設計の重複チェック対象。Vulkan MemoryUsage、paint-only、in-place upload、CJK system font優先、allocator/動画負荷削減。PR報告Intel HD620 Linux: RSS/PSS約5–7MiB低下、CJK RSS37.26MiB減。Windowsへ数字を外挿しない。
+- [#1212](https://github.com/ViceVerse-cz/Serein/pull/1212) channel index / row key reuse、同サイズ I420/NV12直接変換、hidden input bounded、texture update without paint、idle artwork eviction、Linux allocator freed-byte accounting。PR報告Apple M2 synthetic: warm selection 298.083→0.417µs、500row key 2.163→0.327ms、conversion 73–75%短縮、hidden texture stress 120–123→47–48MiB。通常offline chat footprintはflat。F17/19とPR-501/502縮小。
+- [#1143](https://github.com/ViceVerse-cz/Serein/pull/1143) still-only decode、offviewport 3frame cancel・再要求可、separable integer RGBA8 area downscale。PR報告avatar tests UI29/desktop21、resample1、ignored startup3 pass。画像全種・GPU resident budget・Windows実機未証明。
+- [#1291](https://github.com/ViceVerse-cz/Serein/pull/1291) Windows playback timer resolution、[#1211](https://github.com/ViceVerse-cz/Serein/pull/1211) Linux attachments off NVDEC、[#1186](https://github.com/ViceVerse-cz/Serein/pull/1186) debug line tables、[#1363](https://github.com/ViceVerse-cz/Serein/pull/1363) one-frame replacement mailbox、[#1256](https://github.com/ViceVerse-cz/Serein/pull/1256) 256MiB two decoded queues、startup cache 16/32MiB。既存上限を増やす前に測定。
+- [performance.md](https://github.com/ViceVerse-cz/Serein/blob/e1b6e32facf34e40e3647d4df590e64d88073670/docs/performance.md) は上流の既存計測。PR-104/ F23で新HEAD Windows x64を同一機器・同一scenarioで測定（cold/warm, hidden, scroll, image, two streams, IME）。R17旧数値は歴史baseline。方式B/C、独自allocator/texture poolは現行Aの不足を示すまで後置。無条件scratch reuseは非採用維持。

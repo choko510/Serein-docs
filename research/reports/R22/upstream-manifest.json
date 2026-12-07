@@ -1,5 +1,5 @@
 {
-  "status": "INVENTORY_VERIFIED_SEMANTIC_AUDIT_PENDING",
+  "status": "PARTIAL_STATIC_REBASELINE",
   "upstream": "ViceVerse-cz/Serein",
   "base": "6d1fa13f776545492a0250ca3973c54890d8a286",
   "head": "e1b6e32facf34e40e3647d4df590e64d88073670",
@@ -20,6 +20,37 @@
   "limitations": [
     "Tree delta reports endpoint paths, not rename pairing or intermediate-only files.",
     "Commit subjects are inventory, not behavioral proof.",
-    "PR membership and feature equivalence pending."
-  ]
+    "PR membership and feature equivalence pending.",
+    "PR search window inventory includes pre-base and removed PRs; unmatched PR ancestry not fully resolved.",
+    "No all-commit patch/symbol semantic audit, local git build, live account, or Windows runtime.",
+    "Root Cargo.lock package identities only; per-target and other lock graph audit pending."
+  ],
+  "pr_search_window": "2026-11-27..2026-12-07 UTC inclusive",
+  "pr_search_count": 113,
+  "pr_status_counts": {
+    "REACHABLE_SUBJECT_MATCH": 90,
+    "PRE_BASE_DATE_CANDIDATE": 19,
+    "REMOVED_FROM_MAIN_CONFIRMED": 2,
+    "NEEDS_ANCESTRY_VERIFICATION": 1,
+    "PRE_BASE_ANCESTRY_CONFIRMED": 1,
+    "NOT_MERGED_AT_OBSERVATION": 2
+  },
+  "feature_count": 48,
+  "feature_status_counts": {
+    "KEEP_UPSTREAM": 6,
+    "UPSTREAM_PARTIAL": 10,
+    "NEEDS_VERIFICATION": 10,
+    "OBSOLETE": 6,
+    "STILL_REQUIRED": 10,
+    "REDUCE_SCOPE": 4,
+    "REPLACE_WITH_SDK": 1,
+    "UPSTREAM_NOW_COMPLETE": 1
+  },
+  "old_pr_plan_rows": 25,
+  "root_lock_package_identity_delta": 294,
+  "ci_observed": {
+    "native_client": "in_progress",
+    "nix": "failure",
+    "release": "v1.0.0-nightly.20261205.116"
+  }
 }
