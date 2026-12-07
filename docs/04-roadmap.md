@@ -1,8 +1,8 @@
-> 初期ロードマップ（歴史資料）。最新の実装順序・Phase 1〜11のゲートは [現行設計](00-current-plan.md) と [R11-D/1 canonical plan](../research/reports/R11/canonical-plan.json) が優先。Phase 1は人間承認済み。実装・日常検証については [ADR-DEV-001](adr/ADR-DEV-001-practical-development.md) が優先。 [R25差分案](../research/reports/R25-delta-synthesis.md) は未承認・入力未揃い。
+> 初期ロードマップ（歴史資料）。最新の実装順序・Phase 1〜11のゲートは [現行設計](00-current-plan.md) と [R11-D/1 canonical plan](../research/reports/R11/canonical-plan.json) が優先。Phase 1は人間承認済み。実装・日常検証については [ADR-DEV-001](adr/ADR-DEV-001-practical-development.md) が優先。 [R25差分案](../research/reports/R25-delta-synthesis.md) は未承認・入力統合済み（部分証拠）。
 
 # ロードマップ・品質ゲート
 
-現状は Phase 0。未承認の設計を実装開始許可と解釈しない。
+以下は初期Phase 0の歴史的ロードマップ。現行はPhase 1承認済み。未承認の追加候補を実装許可と解釈しない。
 
 | Phase | 作業 | 出口条件 |
 |---|---|---|

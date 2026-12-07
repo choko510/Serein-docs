@@ -10,8 +10,6 @@
 
 機能・上流追従・安全性/権利の考え方は維持。共有ファイルはAI 06が管理し、通常Gitでphase1/integrationへ統合。main昇格・正式公開は別承認。研究原本と旧監査は歴史資料として保存し、新方針が独立実証済みとは主張しない。
 
-## R25 差分調査（PROPOSED・入力未揃い）
+## R25-B 差分調査（入力統合完了・PROPOSED）
 
-[差分統合レポート](../research/reports/R25-delta-synthesis.md)。本家更新で不要となり得る独自実装の整理案。R20–R23の研究PR固定・全候補照合は未完了。既存の承認済み担当プロンプト・canonical scopeは変更せず、R25を新しい正本や開始条件としない。
-
-R24 #24 の固定原本を照合済み（部分監査）。R20–23は未取得。
+[差分統合](../research/reports/R25-delta-synthesis.md) / [48機能](../research/reports/R25/feature-adoption-delta.csv) / [25 PR](../research/reports/R25/pr-plan-rebaseline.csv) / [79候補](../research/reports/R25/candidate-crosswalk.csv) / [担当プロンプト案](../research/reports/R25/updated-agent-prompts/README.md)。R20〜R24の固定入力が揃った。意味的・実機検証は部分的。承認済み指示・ADR-DEV-001を優先。過去研究原本を維持し、R25案を承認前に実装命令としない。
