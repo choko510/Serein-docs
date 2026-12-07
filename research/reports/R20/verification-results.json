@@ -1,0 +1,112 @@
+{
+  "status": "PARTIAL_STATIC_AUDIT",
+  "observed_jst": "2026-12-08",
+  "pins": {
+    "docs": "dec7fd937d0ca01c84bb906f16ee219834d5e585",
+    "stereo_main": "7ad08cf82a7ec412dbf93c02ff5307ed4f93c336",
+    "stereo_feature": "c67a930c7aba440bf1d988cf7a96dc331ce74fec",
+    "upstream": "e1b6e32facf34e40e3647d4df590e64d88073670",
+    "merge_base": "76df5f69692c3c484b76cf9b3e18ccaeeaddf4c3",
+    "nu": "a72640b9d1c7d595d956e68fc990b187f58950b8",
+    "nivra": "53f89bf4f7e2a64f3d57093ab505716ac163ae37",
+    "upstream_stereo_branch": "d190a27090f9d9ccd332e0a0b2945697e0e019ba"
+  },
+  "inventory": {
+    "branches": 2,
+    "main_ahead": 11,
+    "feature_ahead": 16,
+    "behind": 23,
+    "main_nonmerge": 8,
+    "feature_nonmerge": 13,
+    "main_tree_delta": 503,
+    "main_feature_tree_delta": 9,
+    "compare_file_limit": 300,
+    "prs": 0,
+    "releases": 0,
+    "actions_runs": 15,
+    "opus": {
+      "vendor": 429,
+      "tag": 755,
+      "matching": 415,
+      "changed_common": 0,
+      "vendor_only": 14,
+      "tag_only": 340,
+      "archive_sha256": "not_run"
+    }
+  },
+  "ci": {
+    "main_native": {
+      "id": 47447360717,
+      "conclusion": "success",
+      "jobs": 8,
+      "platforms": [
+        "windows-latest",
+        "windows-11-arm",
+        "ubuntu-latest",
+        "macos-latest"
+      ],
+      "voice_individual_test_logs": "not inspected"
+    },
+    "main_nix": {
+      "id": 47447360565,
+      "conclusion": "success"
+    },
+    "main_nightly_failed": [
+      47828346305,
+      47645824699,
+      47516614262,
+      47459490265
+    ],
+    "feature_head": "no matching run observed"
+  },
+  "local": {
+    "clone": "failed DNS Could not resolve host github.com",
+    "cargo": "not installed/command not found",
+    "system_opus_baseline": {
+      "library": "libopus 1.5.2",
+      "status": "pass_baseline_only",
+      "method": "Python ctypes libopus.so.0; 48000 Hz stereo, application audio 2049, forced 2ch, 128000 bps, inband FEC on, loss pct 10; 60x960 frames left 440Hz amplitude .3; decoder FEC=false; dropped frames 20,21,40 and called PLC with null pointer",
+      "frames": 60,
+      "packet_min": 196,
+      "packet_max": 287,
+      "packet_mean": 239.01666666666668,
+      "energy_L_R": [
+        2113.8789138793945,
+        2.0783569299569912e-16
+      ],
+      "separation_db": 190.07359972766653,
+      "plc": [
+        {
+          "frame": 20,
+          "samples": 960,
+          "finite": true
+        },
+        {
+          "frame": 21,
+          "samples": 960,
+          "finite": true
+        },
+        {
+          "frame": 40,
+          "samples": 960,
+          "finite": true
+        }
+      ],
+      "elapsed_ms": 27.11,
+      "limitations": "Not fork/v1.6.1, timing not application latency; no FEC recovery test"
+    }
+  },
+  "not_run": [
+    "fork cargo build/test",
+    "official release archive SHA256",
+    "registry original binding hash",
+    "full semantic hunk census and Nu/Nivra current function comparisons",
+    "resampling/clipping/latency fork execution",
+    "DAVE MLS/SSRC integration",
+    "Discord live calls",
+    "physical Windows/audio device/OBS",
+    "product CPU/RAM",
+    "independent review"
+  ],
+  "scope": "docs only; no adoption, no external write, no main merge"
+}
