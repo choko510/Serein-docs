@@ -1,0 +1,15 @@
+# Security delta — prioritized review, not closure
+
+[#53](https://github.com/MCShotty/NuSerein/pull/53) claims 7 Critical +55 High (1,929/1,929 audit file coverage), plus M-UI-1..2, source [5f14785](https://github.com/MCShotty/NuSerein/commit/5f14785baa00204e96968c78e8623ab72402a209). Claims are not independently closed; full finding-by-finding audit not completed. R16 historical closure remains fixed. Review security before real accounts; does not block unrelated development.
+
+| Group | Author change | Recommended upstream-first boundary / checks |
+|---|---|---|
+| C-1 H-PROTO-1..3 | Box UserDto; bounded visitors, wire max, remove flatten maps, overwrite limit | decoder/reducer; reject oversized malformed payload before allocation; preserve valid limits, fragmented READY; no bypass |
+| C-2 H-NET-1..3 | HTTP(S) CONNECT proxy, no direct fallback, route-change reconnect, uploads/RPC route, rate reset <=3600s, resume | use existing transport; verify fail-closed, proxy auth redaction, native trust/hostname validation, bounded retry; no auth evasion |
+| H-VOICE-1..3 | curve25519-dalek 5.1.0, ed25519-dalek 3.0.0, openmls/hpke; Davey varint/decryptor generations/rekey bounds | independently resolve actual Cargo.lock advisory/dependency closure; DAVE/MLS vectors and reconnect; avoid whole vendored tree; never rollback to known vulnerable version |
+| crypto-bigint | PR #50 predates old baseline; do not double-count; R16 historical dependency risk | compare latest full lock closure, advisories and all features; not verified here |
+| H-PLAT-1..4 | WebView subframe navigation, IPC main frame, deny permissions, bounded PWSTR; System32 lookup; KWin private temp files | per-OS minimal hooks; test deny-default/navigation, DLL trusted paths and symlink/race resistance |
+| C-3..7 H-CORE-1..9 H-DESK-1..5 H-UI-1..23 | stale index/UTF8 panics, bounded scans, code autocomplete suppression, confirmation, stale generation and updater timeout | split by invariant; tests for Unicode/IME, stale events, dangerous actions, no secret logs |
+| H-INFRA | 74 action SHA pins, rustup hash, release environment fixes | Integrator reviews existing workflows; never copy external publishing identity/signing; no product CI edits in R21 |
+
+Additional commits: [Gateway TLS fix](https://github.com/MCShotty/NuSerein/commit/9f74327de11460a82d5fa78d08610c703f646ec6), [PowerShell path](https://github.com/MCShotty/NuSerein/commit/53fd67aea2550467518def491d48d5f590b6b424), [updater Authenticode](https://github.com/MCShotty/NuSerein/commit/9aed73f195f38fbbc733bc149957f97ac4f11e9a). No claim of resolved CVEs from PR title alone. R16 requires license review of independent implementations, GPL FFmpeg, vendored code and assets. Upstream native-root policy must retain verification; do not copy browser headers to circumvent restrictions. GIF #55 bounds as reported raw upload 2 MiB/200 frames/64 MiB decode; animation decode 16 MiB wire/12 MiB/80 frames/5s idle; final limit details beyond checked cache constants unverified. Server reporting, voice status/reaction and soundboard unofficial routes remain live-unverified; owner-controlled lawful use only.
