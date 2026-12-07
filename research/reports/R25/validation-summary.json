@@ -13,5 +13,10 @@
   "canonical_untouched": true,
   "native": "NOT_RUN",
   "regression_ci": "NOT_RUN",
-  "scope": "Selected source tables and PR reports; no complete semantic audit"
+  "scope": "Selected source tables and PR reports; no complete semantic audit",
+  "peer_head_recheck": {
+    "status": "PASS",
+    "matched": 5,
+    "expected": 5
+  }
 }
