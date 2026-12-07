@@ -52,4 +52,4 @@
 
 ## R25 増分研究の残件（実装開始を妨げない）
 
-[R25差分調査](../research/reports/R25-delta-synthesis.md): R20–R24 PR HEAD未取得、全候補照合・翻訳Mod確認・実機測定未完。既存承認を維持し、対象機能の残差だけを確認する。Phase 0再開や一律停止は不要。
+[R25差分調査](../research/reports/R25-delta-synthesis.md): R20–R23 PR HEAD未取得、全候補照合・翻訳Mod確認・実機測定未完。既存承認を維持し、対象機能の残差だけを確認する。Phase 0再開や一律停止は不要。
