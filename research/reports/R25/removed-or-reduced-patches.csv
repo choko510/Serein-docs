@@ -15,3 +15,5 @@
 "F22","fork updater/release redirect","PR-102","NO_ADOPTION","Do not import fork CI/updater/branding","PROPOSED; no physical deletion authorized"
 "F03","whole UI replacement","NONE","NO_ADOPTION","Existing rejection retained","PROPOSED; no physical deletion authorized"
 "F15.2","restriction bypass mods","NONE","NO_ADOPTION","Existing rejection retained","PROPOSED; no physical deletion authorized"
+"F16.1","ClearURLs native plugin","PR-801","SHRINK","Compare plugin behavior/permissions; no duplicate implementation","PROPOSED; no physical deletion authorized"
+"F15","obsolete SDK API proxy adapter","PR-401","SHRINK","Native routing replaces api_proxy; do not recreate removed ABI","PROPOSED; no physical deletion authorized"

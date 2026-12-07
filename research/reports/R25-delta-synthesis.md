@@ -1,6 +1,6 @@
 # R25 — Incremental Research Synthesis (partial, PROPOSED)
 
-**PARTIAL_INPUTS_MISSING / NOT_READY_FOR_ADOPTION.** 2026-12-08 JST. R20–R24 research PRs/branches not found in observed docs lists. Their HEADs are null in [manifest](R25/input-manifest.json), never replaced with external repo heads. Direct evidence is useful but cannot be called complete synthesis. Existing ADR-DEV-001, approved Phase 1 work and R01–R19 original snapshots remain unchanged.
+**PARTIAL_INPUTS_MISSING / NOT_READY_FOR_ADOPTION.** 2026-12-08 JST. R20–R23 research PRs/branches not found in observed docs lists. Their HEADs are null in [manifest](R25/input-manifest.json), never replaced with external repo heads. Direct evidence is useful but cannot be called complete synthesis. Existing ADR-DEV-001, approved Phase 1 work and R01–R19 original snapshots remain unchanged.
 
 ## Findings
 
@@ -17,4 +17,8 @@ Upstream can reduce planned work for Japanese catalog, hidden-window/chat perfor
 
 ## Remaining before synthesis closure
 
-Obtain actual R20–R24 PR HEADs, review complete candidate lists and reconcile every row with canonical Feature IDs and ownership; verify upstream/product residuals, additional OSS and translation Mod coverage. Update this same Draft; retain R13 independent exception. New candidates F24 family are proposed reservations only. No canonical replacement until inputs/review and human approval. Existing authorized implementation continues without these research dependencies. No product or external writes, main merge, build or native tests. Existing lightweight regression CI is appropriate; no new verification engine.
+Obtain actual R20–R23 PR HEADs, review complete candidate lists and reconcile every row with canonical Feature IDs and ownership; verify upstream/product residuals, additional OSS and translation Mod coverage. Update this same Draft; retain R13 independent exception. New candidates F24 family are proposed reservations only. No canonical replacement until inputs/review and human approval. Existing authorized implementation continues without these research dependencies. No product or external writes, main merge, build or native tests. Existing lightweight regression CI is appropriate; no new verification engine.
+
+## R24 follow-up (pinned after initial submission)
+
+[R24 #24](https://github.com/choko510/Serein-docs/pull/24) HEAD `889b09778ec93ff49cafbc5830c2243eddf61e41`, [report](https://github.com/choko510/Serein-docs/blob/889b09778ec93ff49cafbc5830c2243eddf61e41/research/reports/R24-product-rebaseline.md), status PARTIAL_SOURCE_AUDIT. Exact upstream/product pair matches. Full blob inventory: 360 changed paths (REST cap 300); 48 Feature IDs screened, not all semantically assessed. Japanese side branch merged upstream; no replay. ClearURLs exists, native proxy replaces SDK api_proxy output; avoid obsolete adapter. Rust 1.100.1/MSRV 1.100, schema stays 29 despite new startup_snapshots; test account separation/migration. Crypto graph unchanged (davey 0.1.4, hpke-rs 0.6.1, crypto-bigint 0.5.5, openmls 0.8.1); retain vendor patches. Two existing product main CI successes reported by R24 are not R25-executed checks or runtime proof. R20–23 remain missing. Classifications in the delta apply to named subfeatures only, not whole Feature ID acceptance.

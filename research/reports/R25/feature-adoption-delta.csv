@@ -25,3 +25,5 @@
 "F22","fork updater/release redirect","REJECT","NO_ADOPTION","PR-102","AI02","https://github.com/BuuDevOff/Serein-Stereo/commit/1ab58e02fc488ece7368288acbeb2abedf823c66","Do not import fork CI/updater/branding","PROPOSED"
 "F03","whole UI replacement","REJECT","NO_ADOPTION","NONE","AI06","research/reports/R11/canonical-plan.json","Existing rejection retained","PROPOSED"
 "F15.2","restriction bypass mods","REJECT","NO_ADOPTION","NONE","AI03","research/reports/R11/canonical-plan.json","Existing rejection retained","PROPOSED"
+"F16.1","ClearURLs native plugin","UPSTREAM_PARTIAL","SHRINK","PR-801","AI06","https://github.com/choko510/Serein-docs/blob/889b09778ec93ff49cafbc5830c2243eddf61e41/research/reports/R24/duplicate-patches.csv","Compare plugin behavior/permissions; no duplicate implementation","PROPOSED"
+"F15","obsolete SDK API proxy adapter","PLAN_OVERLAP","SHRINK","PR-401","AI06","https://github.com/choko510/Serein-docs/blob/889b09778ec93ff49cafbc5830c2243eddf61e41/research/reports/R24/duplicate-patches.csv","Native routing replaces api_proxy; do not recreate removed ABI","PROPOSED"

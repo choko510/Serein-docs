@@ -226,9 +226,10 @@
     {
       "id": "R24",
       "topic": "product status",
-      "pr": null,
-      "head": null,
-      "status": "NOT_FOUND_IN_OBSERVED_PR_AND_BRANCH_LISTS"
+      "pr": 24,
+      "head": "889b09778ec93ff49cafbc5830c2243eddf61e41",
+      "status": "PINNED_PARTIAL_SOURCE_AUDIT",
+      "report": "https://github.com/choko510/Serein-docs/blob/889b09778ec93ff49cafbc5830c2243eddf61e41/research/reports/R24-product-rebaseline.md"
     }
   ],
   "direct_observations": [
@@ -278,7 +279,7 @@
       }
     }
   ],
-  "coverage": "GitHub API: docs pulls all 23; branches 24; repeat pulls after initial inspection returned no #24+. Product pulls all 1, branches 2, recursive product/upstream trees not truncated. Compare metadata and selected commit diffs; not full semantic audit. Direct snapshots do not substitute for R20–R24.",
+  "coverage": "GitHub API: docs pulls all 23; branches 24; repeat pulls after initial inspection returned no #24+. Product pulls all 1, branches 2, recursive product/upstream trees not truncated. Compare metadata and selected commit diffs; not full semantic audit. Direct snapshots do not substitute for R20–R24. Follow-up PR list after R25 creation revealed R24 #24; pinned and reviewed report, implementation-status, duplicate-patches, revised-task-proposals, update-sequence. R20–23 remain absent in that list.",
   "tests": {
     "native": "NOT_RUN",
     "phase0_script": "NOT_RUN"
