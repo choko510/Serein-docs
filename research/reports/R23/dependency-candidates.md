@@ -1,0 +1,8 @@
+# R23 dependency candidates (not approved)
+- Keep Serein egui/wgpu and existing Wasmi; F02/F17. No new dependency required for endpoint recovery, diagnostic event, timestamp UI or cache lifetime. Preserve upstream lockfile ownership.
+- YapFast [Cargo.toml](https://github.com/yapfast/yapfast/blob/30e44b51190e71d0fa4ab7211a54a020d8b5dee9/Cargo.toml) declares GPL-3.0-or-later, Iced workspace, rust-version 1.100. Desktop optional Wayland clipboard, image, winit and platform crates; vendor overrides include smithay-clipboard, WebRTC, DAVE, ffmpeg. Do not copy source or lock. Dependency versions, transitive notices and actual upstream version overlap not comprehensively checked.
+- Open PR #589 VA-API/NV12 SIMD: evaluate existing media backend on Linux first, optional runtime capability check; Windows remains primary. No new dependency recommendation without license/ABI review.
+- Open PR #231 Extism plugin system: do not replace Wasmi; potential capability/lifecycle ideas only. License of upstream Extism not verified here; no package added.
+- External mpv integration: optional executable if user explicitly opts in; do not bundle or assume license of any build; validate URL host/redirects, never pass auth or userinfo. No GPL source copied.
+- Theme fonts: preserve existing skrifa validation and 32MiB per-font limit, verify aggregate bytes, source/asset notices, release and unloading; no external fonts downloaded.
+- Security: upstream SHA subject serde_json RUSTSEC-2026-0649/0650 fix; R22 owns verification. R21/R22/R24/R25 reconcile before independent code. No cargo audit/deny, SBOM or runtime executed here. License metadata is not complete clearance.
