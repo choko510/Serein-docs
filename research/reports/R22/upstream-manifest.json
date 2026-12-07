@@ -1,0 +1,25 @@
+{
+  "status": "INVENTORY_VERIFIED_SEMANTIC_AUDIT_PENDING",
+  "upstream": "ViceVerse-cz/Serein",
+  "base": "6d1fa13f776545492a0250ca3973c54890d8a286",
+  "head": "e1b6e32facf34e40e3647d4df590e64d88073670",
+  "docs_base": "dec7fd937d0ca01c84bb906f16ee219834d5e585",
+  "head_committer_date": "2026-12-07T13:59:33Z",
+  "compare_status": "ahead",
+  "ahead_by": 144,
+  "behind_by": 0,
+  "merge_base": "6d1fa13f776545492a0250ca3973c54890d8a286",
+  "commit_count": 144,
+  "compare_file_count": 300,
+  "tree_delta_path_count": 762,
+  "base_tree_entries": 2252,
+  "head_tree_entries": 2215,
+  "trees_truncated": false,
+  "merge_commit_count": 0,
+  "explicit_revert_subject_count": 0,
+  "limitations": [
+    "Tree delta reports endpoint paths, not rename pairing or intermediate-only files.",
+    "Commit subjects are inventory, not behavioral proof.",
+    "PR membership and feature equivalence pending."
+  ]
+}
