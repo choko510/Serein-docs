@@ -1,0 +1,5 @@
+"kind","ref","sha","status","base","head","notes","evidence"
+"branch","i18n/ja-catalog-completion","b5ae58401c915fa17227f61966d27da7bed7462d","present","","","1 ahead/1 behind main; upstream PR #1311 merged; 0 runs returned","https://github.com/choko510/Serein/tree/b5ae58401c915fa17227f61966d27da7bed7462d"
+"branch","main","ffcf4ce369a3e9ee71365220eb1e882c8a8b9fbf","present","","","main ancestor, CI success (2 runs)","https://github.com/choko510/Serein/tree/ffcf4ce369a3e9ee71365220eb1e882c8a8b9fbf"
+"branch","phase1/integration","","absent","","","Not listed; no assumed integration",""
+"PR","1","b61d87e389b4e811ea76de5186cc3cc955da6b55","closed","main","phase1/pr101-isolated-bootstrap","Closed unmerged; 2 files; no CI runs returned","https://github.com/choko510/Serein/pull/1"
